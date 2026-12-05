@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as AvatarGroupStories from './FabricAvatarGroup.stories';
+---
+title: Avatar group
+description: Stacked avatars for "shared with" columns, with a count for the rest.
+nav: Components/FabricAvatarGroup/Overview
+replaces: [components-fabricavatargroup--overview]
+---
 
-<Meta of={AvatarGroupStories} name="Overview" />
-
-# FabricAvatarGroup
+import * as AvatarGroupStories from "../../../../../packages/components/src/FabricAvatarGroup/FabricAvatarGroup.stories";
 
 Stacked avatars for "shared with N users" data-grid columns. Extends MUI `AvatarGroup` with a declarative `list` of `FabricAvatarItem` objects — each auto-derives initials + deterministic background color from `name` via the underlying `FabricAvatar`. The surplus `+N` chip shows the names of hidden users in a tooltip.
 
@@ -14,71 +16,57 @@ Stacked avatars for "shared with N users" data-grid columns. Extends MUI `Avatar
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricAvatarGroup/index.tsx) · [Material Design guidance](https://m2.material.io/design/communication/avatar.html)
 
----
-
 ## Basic
 
-<Canvas of={AvatarGroupStories.Default} />
+<Example of={AvatarGroupStories.Default} />
 
 Every item's `name` drives its initials, background color, and tooltip. No manual `.map(user → { icon, fallback, tooltip })` needed anymore.
-
----
 
 ## No surplus
 
 When `list.length <= max`, all avatars render and no `+N` chip is shown.
 
-<Canvas of={AvatarGroupStories.NoSurplus} />
-
----
+<Example of={AvatarGroupStories.NoSurplus} />
 
 ## With surplus
 
 Once `list.length > max`, MUI collapses the extras into a `+N` chip. Hover it to see the hidden users' names.
 
-<Canvas of={AvatarGroupStories.WithSurplus} />
+<Example of={AvatarGroupStories.WithSurplus} />
 
 The tooltip is auto-populated from each hidden item's `tooltip` (or `name` fallback). Empty items are filtered out.
-
----
 
 ## Long surplus lists
 
 Beyond `surplusTooltipLimit` hidden names (default `10`), the tooltip appends an overflow line.
 
-<Canvas of={AvatarGroupStories.LargeSurplus} />
+<Example of={AvatarGroupStories.LargeSurplus} />
 
 Tune the cap with `surplusTooltipLimit` — useful for dense tables where a very long tooltip would push out of the viewport.
 
-<Canvas of={AvatarGroupStories.SurplusLimit} />
+<Example of={AvatarGroupStories.SurplusLimit} />
 
 Customize the overflow copy with `surplusOverflowText`.
 
-<Canvas of={AvatarGroupStories.SurplusOverflowText} />
-
----
+<Example of={AvatarGroupStories.SurplusOverflowText} />
 
 ## Content modes
 
 Items with an `image` render the image; items without fall back to initials.
 
-<Canvas of={AvatarGroupStories.MixedImagesAndInitials} />
-
----
+<Example of={AvatarGroupStories.MixedImagesAndInitials} />
 
 ## Custom tooltips
 
 `tooltip` on an item overrides the auto-tooltip derived from `name`. Show role, permission, or any ReactNode.
 
-<Canvas of={AvatarGroupStories.CustomTooltip} />
-
----
+<Example of={AvatarGroupStories.CustomTooltip} />
 
 ## Example: "Shared with" column
 
 A common table cell: who has access to a record.
 
-<Canvas of={AvatarGroupStories.SharedWithColumn} />
+<Example of={AvatarGroupStories.SharedWithColumn} />
 
 ```tsx
 import { FabricAvatarGroup } from '@fabric-kit/components';
@@ -92,8 +80,15 @@ import { FabricAvatarGroup } from '@fabric-kit/components';
 />
 ```
 
----
-
 ## API
 
-<Controls of={AvatarGroupStories.Default} />
+<PropsTable of="FabricAvatarGroup" />
+
+## Accessibility
+
+- Each avatar is named by its person's `name`, as for [FabricAvatar](?path=/docs/components-fabricavatar--overview).
+- The `+N` avatar lists the hidden names in a tooltip, which appears on hover. Where the names matter, also show them somewhere keyboard and screen-reader users can reach, such as the record's sharing settings.
+
+## Relation to MUI
+
+`FabricAvatarGroup` extends MUI `AvatarGroup`, so `max`, `spacing` and `total` work. Fabric adds `list`, so you pass data instead of children, and a `+N` tooltip that names the hidden people.

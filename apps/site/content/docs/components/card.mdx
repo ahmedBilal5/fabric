@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as CardStories from './FabricCard.stories';
+---
+title: Card
+description: A surface for content and actions about one subject.
+nav: Components/FabricCard/Overview
+replaces: [components-fabriccard--overview]
+---
 
-<Meta of={CardStories} name="Overview" />
-
-# FabricCard
+import * as CardStories from "../../../../../packages/components/src/FabricCard/FabricCard.stories";
 
 Cards contain content and actions about a single subject. `FabricCard` is a thin wrapper over MUI `Card`. You compose the inside with Fabric card parts and MUI `CardHeader`, `CardMedia`, `CardContent` and `CardActions`, so one shell covers every layout.
 
@@ -23,39 +25,29 @@ Cards contain content and actions about a single subject. `FabricCard` is a thin
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricCard/index.tsx) · [MUI Card](https://mui.com/material-ui/react-card/) · [MUI Paper](https://mui.com/material-ui/react-paper/) (Card extends Paper)
 
----
-
 ## App card
 
 Icon, title and description in a `FabricCardHeader`.
 
-<Canvas of={CardStories.AppCard} />
-
----
+<Example of={CardStories.AppCard} />
 
 ## App card with footer
 
 The same header plus a `CardActions` footer.
 
-<Canvas of={CardStories.AppCardWithFooter} />
-
----
+<Example of={CardStories.AppCardWithFooter} />
 
 ## Tag card
 
 The header `action` slot holds a count chip; the footer holds removable chips and an add button.
 
-<Canvas of={CardStories.TagCard} />
-
----
+<Example of={CardStories.TagCard} />
 
 ## Metric card
 
 `FabricCardHeader size="large"` plus `FabricCardRows`. Set `emphasized` on the row that is the total.
 
-<Canvas of={CardStories.MetricCard} />
-
----
+<Example of={CardStories.MetricCard} />
 
 ## List item card
 
@@ -63,79 +55,59 @@ A list item with a drag handle, an icon, a title and compact rows. Same shell as
 
 The tints reuse the existing status surface tokens (`surface.queued`, `surface.running`, `surface.tertiary`, `surface.success`), so they share colors with the status chips. A tinted card keeps its tint on hover and press and only changes the shadow. The drag handle is visual only; connect your own drag and drop.
 
-<Canvas of={CardStories.ListItem} />
-
----
+<Example of={CardStories.ListItem} />
 
 ## Basic usage
 
 Wrap content in a `<FabricCard>` and compose the interior with `CardContent`.
 
-<Canvas of={CardStories.Default} />
-
----
+<Example of={CardStories.Default} />
 
 ## With header
 
 Use `FabricCardHeader` (or MUI `CardHeader`) for the standard avatar + title + subheader + action pattern.
 
-<Canvas of={CardStories.WithHeader} />
-
----
+<Example of={CardStories.WithHeader} />
 
 ## With actions
 
 Use `CardActions` for a footer row of buttons.
 
-<Canvas of={CardStories.WithActions} />
-
----
+<Example of={CardStories.WithActions} />
 
 ## With media
 
 Use `CardMedia` (image or a styled `component='div'`) at the top for tiles.
 
-<Canvas of={CardStories.WithMedia} />
-
----
+<Example of={CardStories.WithMedia} />
 
 ## Clickable
 
 Pass `onClick` and the card becomes interactive: hover fill with a lifted shadow, a pressed fill, a pointer cursor, a focus ring, and Enter / Space activation. Use `interactive` to opt in without an `onClick` (for example when the card is a link via `component="a"`).
 
-<Canvas of={CardStories.Clickable} />
-
----
+<Example of={CardStories.Clickable} />
 
 ## Selected, hover and pressed states
 
 `selected` paints the selected fill. On an interactive card it also sets `aria-pressed`, so screen readers announce the toggle.
 
-<Canvas of={CardStories.States} />
-
----
+<Example of={CardStories.States} />
 
 ## Long content
 
-<Canvas of={CardStories.LongContent} />
-
----
+<Example of={CardStories.LongContent} />
 
 ## Raised / elevated
 
 `raised` bumps elevation to level 8. Use `elevation` (0–24) for finer control. When either is set, the resting `shadows.sm` is skipped.
 
-<Canvas of={CardStories.Raised} />
-
----
+<Example of={CardStories.Raised} />
 
 ## Dark mode
 
-All fills, text colors and states have dark equivalents. Switch the Storybook theme toolbar to dark to check.
+All fills, text colors and states have dark equivalents. Switch an example to Dark to check.
 
-<Canvas of={CardStories.DarkMode} />
-
----
+<Example of={CardStories.DarkMode} />
 
 ## Accessibility
 
@@ -149,18 +121,18 @@ All fills, text colors and states have dark equivalents. Switch the Storybook th
 
 Cards fill their container. For a fixed width such as 320px, use `sx={{ width: 320 }}` or the parent grid. Text wraps inside the 16px padding rather than overflowing.
 
----
-
 ## API
 
-<Controls of={CardStories.Default} />
-
----
+<PropsTable of="FabricCard" />
 
 ## See also
 
-- **<a href="../docs/components/button/" target="_top">FabricButton</a>** — for card actions.
+- **[FabricButton](?path=/docs/components-fabricbutton--overview)** — for card actions.
 - **[FabricAvatar](?path=/docs/components-fabricavatar--overview)** — for the header avatar slot.
 - **[FabricChip](?path=/docs/components-fabricchip--overview)** — for status / version indicators in the header action slot.
 - **[FabricMenu](?path=/docs/components-fabricmenu--overview)** — for the `⋮` context menu.
 - **[FabricDialog](?path=/docs/components-fabricdialog--overview)** — for modal surfaces (do not use FabricCard).
+
+## Relation to MUI
+
+`FabricCard` wraps MUI `Card`. Compose it with MUI `CardHeader`, `CardMedia`, `CardContent` and `CardActions` and Fabric's card parts; all of them take their look from the theme.

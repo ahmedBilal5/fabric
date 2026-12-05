@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as CommentStories from './FabricComments.stories';
+---
+title: Comments
+description: A comment thread with replies, @mentions, and editing and deleting your own comments.
+nav: Components/FabricComments/Overview
+replaces: [components-fabriccomments--overview]
+---
 
-<Meta of={CommentStories} name="Overview" />
-
-# FabricComments
+import * as CommentStories from "../../../../../packages/components/src/FabricComments/FabricComments.stories";
 
 A comment thread: comments with one level of replies, @mentions, and edit and delete for your own comments.
 
@@ -22,7 +24,7 @@ A comment thread: comments with one level of replies, @mentions, and edit and de
 />
 ```
 
-<Canvas of={CommentStories.Default} />
+<Example of={CommentStories.Default} />
 
 ## Mentions
 
@@ -30,7 +32,7 @@ Type "@" and pick someone from the list: arrow keys move, Enter or Tab picks, Es
 
 ⌘+Enter (Ctrl+Enter on Windows and Linux) posts.
 
-<Canvas of={CommentStories.MentionSomeone} />
+<Example of={CommentStories.MentionSomeone} />
 
 ## Replies, editing and deleting
 
@@ -38,20 +40,20 @@ Replies are one level deep, which keeps threads readable. People can edit and de
 
 `onAdd` and `onEdit` can return a promise. The button shows a spinner until it resolves, and the text stays if it rejects, so nothing is lost on a failed save.
 
-<Canvas of={CommentStories.ReplyAndEdit} />
+<Example of={CommentStories.ReplyAndEdit} />
 
 ## States
 
-<Canvas of={CommentStories.Empty} />
-<Canvas of={CommentStories.Loading} />
-<Canvas of={CommentStories.ReadOnly} />
-<Canvas of={CommentStories.LongContent} />
+<Example of={CommentStories.Empty} />
+<Example of={CommentStories.Loading} />
+<Example of={CommentStories.ReadOnly} />
+<Example of={CommentStories.LongContent} />
 
 ## Composer only
 
 `FabricCommentComposer` is exported for custom layouts, such as a comment box in a dialog.
 
-<Canvas of={CommentStories.ComposerOnly} />
+<Example of={CommentStories.ComposerOnly} />
 
 ## Accessibility
 
@@ -64,4 +66,4 @@ Replies are one level deep, which keeps threads readable. People can edit and de
 
 Built from `FabricTextField`, `FabricAvatar`, `FabricMenuButton` and MUI `Popper`. MUI has no comments or mentions component.
 
-<Controls of={CommentStories.Default} />
+<PropsTable of="FabricComments" />

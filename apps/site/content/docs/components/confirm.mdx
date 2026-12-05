@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as ConfirmStories from './FabricConfirm.stories';
+---
+title: Confirm
+description: Ask the person to confirm an action with one await.
+nav: Components/useConfirm/Overview
+replaces: [components-useconfirm--overview]
+---
 
-<Meta of={ConfirmStories} name="Overview" />
-
-# useConfirm
+import * as ConfirmStories from "../../../../../packages/components/src/FabricConfirm/FabricConfirm.stories";
 
 Ask the user to confirm an action with one `await`. `useConfirm()` returns `confirm(options)`, which opens a [FabricDialog](?path=/docs/components-fabricdialog--overview) and resolves to `true` when the user confirms, or `false` when they cancel, press Escape, click the backdrop or close the dialog.
 
@@ -40,7 +42,7 @@ async function publish() {
 }
 ```
 
-<Canvas of={ConfirmStories.Basic} />
+<Example of={ConfirmStories.Basic} />
 
 Write the title as the question and name the action on the confirm button ("Publish", not "OK"), so the user can answer without reading the description.
 
@@ -48,23 +50,23 @@ Write the title as the question and name the action on the confirm button ("Publ
 
 `danger` turns the confirm button red and puts focus on Cancel, so pressing Enter by accident doesn't destroy anything.
 
-<Canvas of={ConfirmStories.Danger} />
+<Example of={ConfirmStories.Danger} />
 
 For actions that can't be undone, `typeToConfirm` also requires typing "DELETE" before the button enables.
 
-<Canvas of={ConfirmStories.TypeToConfirm} />
+<Example of={ConfirmStories.TypeToConfirm} />
 
 ## Acknowledge only
 
 `hideCancel` leaves a single button, for a notice the user must read before continuing.
 
-<Canvas of={ConfirmStories.Acknowledge} />
+<Example of={ConfirmStories.Acknowledge} />
 
 ## Several requests
 
 Requests made while a dialog is open wait their turn and resolve in order.
 
-<Canvas of={ConfirmStories.Queued} />
+<Example of={ConfirmStories.Queued} />
 
 ## Options
 
@@ -91,5 +93,3 @@ Requests made while a dialog is open wait their turn and resolve in order.
 ## Relation to MUI
 
 There is no MUI equivalent. The dialog is a `FabricDialog`, so it inherits its look, full-screen layout on small screens and the theme's `MuiDialog` overrides.
-
-<Controls of={ConfirmStories.Basic} />
