@@ -1,9 +1,11 @@
-import { Meta, Story, Canvas, Source, Controls } from '@storybook/addon-docs/blocks';
-import * as MenuStories from './FabricMenu.stories';
+---
+title: Menu
+description: A list of actions or options that opens from a button.
+nav: Components/FabricMenu/Overview
+replaces: [components-fabricmenu--overview]
+---
 
-<Meta of={MenuStories} name="Overview" />
-
-# FabricMenu
+import * as MenuStories from "../../../../../packages/components/src/FabricMenu/FabricMenu.stories";
 
 Headless anchored menu — a thin wrapper around MUI `Menu` that bakes in Fabric's menu look (8px radius, dropdown shadow, 232px min-width, SemiBold 14/20 capitalized labels, hover / press / active colors) and accepts a data-driven `items` prop OR arbitrary children. Extends MUI `Menu`.
 
@@ -17,33 +19,25 @@ Headless anchored menu — a thin wrapper around MUI `Menu` that bakes in Fabric
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricMenu/index.tsx) · [WAI-ARIA menu-button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) · [Material Design guidance](https://m2.material.io/components/menus)
 
----
-
 ## With children
 
 Pass `<MenuItem>` children when you need custom item rendering (icons, dividers, submenus, custom content).
 
-<Canvas of={MenuStories.WithChildren} />
-
----
+<Example of={MenuStories.WithChildren} />
 
 ## With items array
 
 Pass an `items` array for the common case — Fabric builds the `<MenuItem>` elements internally. Each item accepts `label`, `icon`, `onClick`, `disabled`, `selected`, `divideAfter`, `testId`, and `sx`.
 
-<Canvas of={MenuStories.WithItems} />
+<Example of={MenuStories.WithItems} />
 
 > If both `items` and `children` are supplied, `items` wins and `children` is ignored — pass one or the other.
-
----
 
 ## App shortcuts
 
 The default look: 232px wide, 8px radius, 32px icon slot, and 1px separators between groups. `divideAfter: true` on an item renders a separator after it (ignored on the last item). With `children`, place a `<Divider component="li" />` between items — it picks up the same separator color.
 
-<Canvas of={MenuStories.AppShortcuts} />
-
----
+<Example of={MenuStories.AppShortcuts} />
 
 ## Item states
 
@@ -55,33 +49,25 @@ The default look: 232px wide, 8px radius, 32px icon slot, and 1px separators bet
 | active | `selected: true` (or `selected` on a child `MenuItem`) |
 | disabled | `disabled: true` |
 
-<Canvas of={MenuStories.ActiveAndDisabled} />
+<Example of={MenuStories.ActiveAndDisabled} />
 
 Labels are capitalized by default. Override with `slotProps.list.sx['& .MuiMenuItem-root'].textTransform = 'none'` when a menu needs sentence case.
-
----
 
 ## Custom anchor origin
 
 `anchorOrigin` + `transformOrigin` position the menu relative to the anchor. Defaults to `{ vertical: 'bottom', horizontal: 'left' }` matching MUI.
 
-<Canvas of={MenuStories.CustomAnchorOrigin} />
-
----
+<Example of={MenuStories.CustomAnchorOrigin} />
 
 ## Consumer paper override
 
 `slotProps.paper.sx` merges into the DS paper defaults — consumer keys win.
 
-<Canvas of={MenuStories.ConsumerPaperOverride} />
-
----
+<Example of={MenuStories.ConsumerPaperOverride} />
 
 ## Kitchen sink
 
-<Canvas of={MenuStories.KitchenSink} />
-
----
+<Example of={MenuStories.KitchenSink} />
 
 ## Limitations
 
@@ -97,15 +83,21 @@ Passing both silently drops `children`. If you need custom item rendering, use `
 
 Set `open` + `anchorReference="anchorPosition"` + `anchorPosition={{ top, left }}` on the raw MUI props — Fabric doesn't add a shortcut for this pattern because it's rare enough to keep the API surface small.
 
----
-
 ## API
 
-<Controls of={MenuStories.WithItems} />
-
----
+<PropsTable of="FabricMenu" />
 
 ## See also
 
 - **[FabricMenuButton](?path=/docs/components-fabricmenubutton--overview)** — trigger + menu compound with a built-in `IconButton`.
-- **<a href="../docs/components/button/" target="_top">FabricButton</a>** — the `menu` prop on FabricButton renders a split-button (main label + caret) using this same primitive under the hood.
+- **[FabricButton](?path=/docs/components-fabricbutton--overview)** — the `menu` prop on FabricButton renders a split-button (main label + caret) using this same primitive under the hood.
+
+## Accessibility
+
+- The menu is a `menu` with `menuitem`s. Arrow keys move between items, typing a letter jumps to the next item that starts with it, Enter chooses, and Escape closes.
+- Focus moves to the first item when the menu opens and back to its button when it closes.
+- Icons are decorative: every item needs a text label.
+
+## Relation to MUI
+
+`FabricMenu` wraps MUI `Menu` with Fabric's paper and item styling. Pass MUI `MenuItem`s as children, or use `items` to describe them as data.

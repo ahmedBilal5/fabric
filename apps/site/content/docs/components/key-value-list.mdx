@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as KVStories from './FabricKeyValueList.stories';
+---
+title: Key-value list
+description: Labelled values for a record's details, in one or more columns.
+nav: Components/FabricKeyValueList/Overview
+replaces: [components-fabrickeyvaluelist--overview]
+---
 
-<Meta of={KVStories} name="Overview" />
-
-# FabricKeyValueList
+import * as KVStories from "../../../../../packages/components/src/FabricKeyValueList/FabricKeyValueList.stories";
 
 Label and value pairs that summarize a record: an invoice's customer, amount and due date, or a server's region and IP address.
 
@@ -21,24 +23,24 @@ Label and value pairs that summarize a record: an invoice's customer, amount and
 />
 ```
 
-<Canvas of={KVStories.Default} />
+<Example of={KVStories.Default} />
 
 ## Two columns
 
 `columns={2}` fits more on wide pages; it drops to one column on phones. `fullWidth` on an item spans both columns, for notes and addresses.
 
-<Canvas of={KVStories.TwoColumns} />
+<Example of={KVStories.TwoColumns} />
 
 ## Stacked
 
 `layout="stacked"` puts the label above the value. It suits narrow columns and long labels.
 
-<Canvas of={KVStories.Stacked} />
+<Example of={KVStories.Stacked} />
 
 ## Dividers and dense rows
 
-<Canvas of={KVStories.WithDividers} />
-<Canvas of={KVStories.InACard} />
+<Example of={KVStories.WithDividers} />
+<Example of={KVStories.InACard} />
 
 ## Copyable values
 
@@ -52,7 +54,7 @@ Label and value pairs that summarize a record: an invoice's customer, amount and
 
 Labels and values wrap, including long unbroken strings such as keys and URLs.
 
-<Canvas of={KVStories.LongValues} />
+<Example of={KVStories.LongValues} />
 
 ## Accessibility
 
@@ -64,4 +66,4 @@ Labels and values wrap, including long unbroken strings such as keys and URLs.
 
 MUI has no description-list component. `FabricKeyValueList` is built with `Box` and theme variables; labels use the same color as field labels.
 
-<Controls of={KVStories.Default} />
+<PropsTable of="FabricKeyValueList" />

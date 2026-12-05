@@ -1,15 +1,17 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as Stories from './FabricFileUpload.stories';
+---
+title: File upload
+description: Drop or pick files, with progress, errors and retry for each one.
+nav: Components/FabricFileUpload/Overview
+replaces: [components-fabricfileupload--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# FabricFileUpload
+import * as Stories from "../../../../../packages/components/src/FabricFileUpload/FabricFileUpload.stories";
 
 A drop zone and a file list with progress, retry and remove.
 
 **Use it for** attachments, documents and imports. For a single profile picture with a preview, build on `useFileUpload` with your own trigger.
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ## Usage
 
@@ -42,25 +44,25 @@ const uploads = useFileUpload({
 
 `accept`, `maxSize` and `maxFiles` are checked before anything uploads. Refused files get a reason ("photo.png isn't an allowed file type.") and never reach `onAdd`. The zone's hint is written from the rules ("PDF or images · up to 10 MB · 5 files max") unless you pass `helperText`. Check files again on your server.
 
-<Canvas of={Stories.RulesAndUpload} />
+<Example of={Stories.RulesAndUpload} />
 
 ## File states
 
 Each file shows its size and state: a progress bar while uploading, a check when done, or the error with Retry.
 
-<Canvas of={Stories.FileStates} />
-<Canvas of={Stories.RetryFailed} />
+<Example of={Stories.FileStates} />
+<Example of={Stories.RetryFailed} />
 
 ## Variants
 
 `variant="button"` swaps the zone for a "Choose files" button; dropping onto it still works.
 
-<Canvas of={Stories.ButtonVariant} />
+<Example of={Stories.ButtonVariant} />
 
 ## States and long content
 
-<Canvas of={Stories.States} />
-<Canvas of={Stories.LongContent} />
+<Example of={Stories.States} />
+<Example of={Stories.LongContent} />
 
 ## Accessibility
 
@@ -72,4 +74,4 @@ Each file shows its size and state: a progress bar while uploading, a check when
 
 MUI has no upload component. This uses MUI `LinearProgress`, `IconButton` and theme variables, and a hidden native `<input type="file">`.
 
-<Controls of={Stories.Default} />
+<PropsTable of="FabricFileUpload" />

@@ -1,21 +1,23 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as EmptyStories from './FabricEmptyState.stories';
+---
+title: Empty state
+description: What to show when there's nothing yet, and how to get started.
+nav: Components/FabricEmptyState/Overview
+replaces: [components-fabricemptystate--overview]
+---
 
-<Meta of={EmptyStories} name="Overview" />
-
-# FabricEmptyState
+import * as EmptyStories from "../../../../../packages/components/src/FabricEmptyState/FabricEmptyState.stories";
 
 What to show where content would be: a list with nothing in it yet, a search with no results, or a section that failed to load. A good empty state says what happened and offers the next step, instead of leaving a blank area.
 
 **Use it for:** empty lists and tables, searches and filters that match nothing, first-run screens, failed loads inside a page section, and "nothing selected" panels.
 
-**Don't use it for:** loading (use `FabricSkeleton`), whole-page errors such as 404 (use <a href="../docs/patterns/system-pages/" target="_top"><code>FabricSystemPage</code></a> from `@fabric-kit/patterns`), or messages next to content (use `FabricAlert`).
+**Don't use it for:** loading (use `FabricSkeleton`), whole-page errors such as 404 (use [`FabricSystemPage`](?path=/docs/patterns-system-pages--docs) from `@fabric-kit/patterns`), or messages next to content (use `FabricAlert`).
 
 ## First run
 
 The user hasn't created anything yet. Lead with the action that creates the first item.
 
-<Canvas of={EmptyStories.FirstRun} />
+<Example of={EmptyStories.FirstRun} />
 
 ```tsx
 <FabricEmptyState
@@ -34,32 +36,32 @@ The user hasn't created anything yet. Lead with the action that creates the firs
 
 A search or filter matched nothing. Repeat what they searched for, and offer a way back.
 
-<Canvas of={EmptyStories.NoResults} />
+<Example of={EmptyStories.NoResults} />
 
 ## Load error
 
 Say what failed in plain words and offer a retry. The icon takes the error color.
 
-<Canvas of={EmptyStories.LoadError} />
+<Example of={EmptyStories.LoadError} />
 
 ## Sizes
 
 `size="md"` (default) suits a page or a large section. `size="sm"` fits a card, a table body or a side panel.
 
-<Canvas of={EmptyStories.InACard} />
+<Example of={EmptyStories.InACard} />
 
 ## Your own illustration
 
 `illustration` replaces the variant's icon. Use theme colors (`var(--mui-palette-*)`) in SVG art so it follows the brand and dark mode. `illustration={null}` shows no image.
 
-<Canvas of={EmptyStories.CustomIllustration} />
-<Canvas of={EmptyStories.NoImage} />
+<Example of={EmptyStories.CustomIllustration} />
+<Example of={EmptyStories.NoImage} />
 
 ## Long content
 
 Title and description wrap within a readable width.
 
-<Canvas of={EmptyStories.LongContent} />
+<Example of={EmptyStories.LongContent} />
 
 ## Writing tips
 
@@ -77,4 +79,4 @@ Title and description wrap within a readable width.
 
 MUI has no empty-state component. `FabricEmptyState` is built from Fabric primitives and theme variables, so it follows the brand and dark mode.
 
-<Controls of={EmptyStories.FirstRun} />
+<PropsTable of="FabricEmptyState" />
