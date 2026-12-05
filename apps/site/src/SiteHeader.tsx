@@ -1,5 +1,5 @@
-import { Finder } from "./Finder";
 import { docsUrl, EXAMPLE_APP_URL, GITHUB_URL } from "./links";
+import { Search } from "./search/Search";
 
 /** The site's top bar: wordmark, docs search and the main links. Shared by every page. */
 export function SiteHeader({ current }: { current?: "docs" }) {
@@ -7,7 +7,9 @@ export function SiteHeader({ current }: { current?: "docs" }) {
     <header className="nav">
       <div className="container nav__inner">
         <Wordmark />
-        <Finder />
+        <div className="finder">
+          <Search />
+        </div>
         <nav aria-label="Primary" className="nav__links">
           <a href={EXAMPLE_APP_URL}>Example app</a>
           <a href={docsUrl()} aria-current={current === "docs" ? "true" : undefined}>

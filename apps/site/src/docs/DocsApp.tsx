@@ -48,12 +48,19 @@ export function DocsApp({ slug, page }: DocsAppProps) {
         )}
         <main id="main" className="docs__main">
           {meta && Content ? (
-            <article className="prose">
-              <p className="docs__eyebrow">{meta.section}</p>
+            // Pagefind indexes the article only, and files it under its section.
+            <article
+              className="prose"
+              data-pagefind-body
+              data-pagefind-meta={`section:${meta.section}`}
+            >
+              <p className="docs__eyebrow" data-pagefind-ignore>
+                {meta.section}
+              </p>
               <h1>{meta.title}</h1>
               <p className="lead docs__lead">{meta.description}</p>
               <Content components={mdxComponents} />
-              <footer className="docs__foot">
+              <footer className="docs__foot" data-pagefind-ignore>
                 <a href={`${GITHUB_URL}/edit/main/${meta.file}`} className="docs__edit">
                   Edit this page on GitHub
                 </a>

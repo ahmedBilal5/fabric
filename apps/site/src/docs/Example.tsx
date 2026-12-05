@@ -54,7 +54,7 @@ export function Example({ id, name, height, children }: ExampleProps) {
   const dark = scheme === "dark";
   return (
     <figure className="example">
-      <div className="example__bar">
+      <div className="example__bar" data-pagefind-ignore>
         <button
           type="button"
           className="example__control"
@@ -89,7 +89,7 @@ export function Example({ id, name, height, children }: ExampleProps) {
       />
       {children && (
         <details className="example__code">
-          <summary>Show code</summary>
+          <summary data-pagefind-ignore>Show code</summary>
           {children}
         </details>
       )}
