@@ -1,0 +1,166 @@
+---
+title: Design tokens
+description: The named values behind every visual decision in Fabric, and how they reach your components.
+nav: Foundations/Design Tokens/Overview
+---
+
+Design tokens are the single source of truth for every visual decision in Fabric: colors, typography, spacing, elevation, motion and more. See every value in Storybook: [Colors](?path=/story/foundations-design-tokens--colors), [Typography](?path=/story/foundations-design-tokens--typography) and [Scales](?path=/story/foundations-design-tokens--scales).
+
+## What are design tokens?
+
+Design tokens are the **atomic visual values** that define how a product looks and feels. Rather than scattering raw hex codes, pixel values and font stacks through a codebase, tokens give those values **semantic names** that say what they're for, not what they look like.
+
+A token is the smallest piece of a design system's visual language: a named constant for one design decision. When the design picks Fabric's clay for interactive elements, that decision becomes the token `action.primary`. When the spacing between sections is 24px, it becomes `spacing.xl`.
+
+### Why tokens instead of raw values?
+
+- **Change once, update everywhere.** Rebrand from clay to blue? Change the theme once and every button, link and icon follows.
+- **Light and dark.** Dark mode, high contrast and future themes are alternative token sets mapped to the same names.
+- **Shared vocabulary.** Designers and engineers use the same names. "Use `text.secondary`" means the same thing in design files, code and docs.
+- **Guardrails.** TypeScript rejects ad-hoc values: if it's not a token, it won't compile, so the UI stays consistent by default.
+- **Scale, not snowflakes.** Constrained scales (spacing, font size, radii) remove the one-off pixel values that erode consistency over time.
+- **Platform agnostic.** Tokens are plain data. Today they drive React and MUI; they could also generate iOS, Android or CSS custom properties.
+
+## How tokens fit into Fabric
+
+Design tokens are the **foundation layer**: everything above depends on them, and they depend on nothing.
+
+1. **Design tokens:** raw values and semantic names.
+2. **Theme:** maps the tokens to an MUI theme.
+3. **Primitives:** layout components that read the tokens through the theme.
+4. **Components:** full UI components styled with the system.
+
+> **Key principle:** components never use raw hex values or pixel numbers. They read tokens through the theme, so every visual decision traces back to one definition.
+
+## Token groups
+
+`@fabric-kit/design-tokens` ships these groups:
+
+| Group | Import | Purpose |
+| --- | --- | --- |
+| Brand | `brand` | Core identity colors: the clay primary, its lighter tint and the warm ink |
+| Text | `text` | Foreground colors by role: primary, secondary, medium, muted, disabled, inverse, heading |
+| Surface | `surface` | Background colors: page, card, panel, contextual highlights |
+| Border | `border` | Stroke colors for dividers, inputs and focus rings |
+| Status | `status` | Feedback colors: success, warning, error, info, published |
+| Status text | `statusText` | A darker shade of each status color (running, success, warning, cancelled, error), for text on the matching `surface` tint |
+| Action | `action` | Interactive state colors: default, hover, active, disabled, selected |
+| Labels | `labels` | Categorical palette for tags, badges and chips |
+| Charts | `charts` | Data visualization series colors |
+| Dark mode | `dark` | The full dark-mode set: `dark.brand`, `dark.text`, `dark.surface` and so on |
+| Typography | `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `textVariant`, `fluidFontSize` | Font stacks, the weight and size scales, composite text presets, and `clamp()`-based fluid sizes for responsive headings |
+| Breakpoints | `breakpoints` | Six steps: `xs` (0), `sm` (600), `md` (900), `lg` (1200), `xl` (1440), `2xl` (1920) |
+| Spacing | `spacing` | A 4px-based scale, `xs` (4) to `4xl` (64) |
+| Radii | `radii` | Border radius scale, sharp to fully rounded |
+| Shadows | `shadows` | Elevation from subtle (`xs`) to prominent (`panel`) |
+| Z-index | `zIndex` | Layering for overlays, dropdowns, modals and toasts |
+| Opacity | `opacity` | Transparency for disabled states and overlays |
+| Animation | `duration`, `easing` | Motion timing and curves |
+| Sizes | `iconSize`, `controlHeight` | Standard dimensions for icons and interactive controls |
+| Layout | `panelWidth`, `dialogWidth`, `containerWidth` | Widths for panels, dialogs and containers |
+| Letter spacing | `letterSpacing` | Tracking for headings, labels and body text |
+
+## Naming
+
+Tokens follow a **category → role** pattern that reads like natural language:
+
+```
+category.role
+```
+
+For example:
+
+- `text.primary`: the main foreground color
+- `surface.tertiary`: the third-level background
+- `action.primaryHover`: a button's hover state
+- `spacing.xl`: a large spacing step (24px)
+- `shadows.md`: medium elevation
+
+### Why semantic names?
+
+| Approach | Code | Problem |
+| --- | --- | --- |
+| Raw value | `color: '#B23E2A'` | Meaningless: what is this red for? |
+| Descriptive | `color: colors.blue600` | Still abstract: when do I use 600 and when 500? |
+| **Semantic** | `color: action.primary` | Clear intent: an interactive primary element |
+
+Semantic names answer *"what role does this value play?"* rather than *"what does it look like?"*. Code documents itself, and visual values can change (a rebrand, dark mode) without touching the code that uses them.
+
+## Usage
+
+### Install
+
+```bash
+npm install @fabric-kit/design-tokens
+```
+
+### Import tokens directly
+
+```tsx
+import { brand, text, spacing, shadows } from '@fabric-kit/design-tokens';
+
+// Use in inline styles, CSS-in-JS, or anywhere that accepts values
+const header = {
+  color: text.heading,
+  padding: spacing.lg,
+  boxShadow: shadows.header,
+  backgroundColor: brand.primary,
+};
+```
+
+### Through the theme (recommended)
+
+Usually you don't import tokens at all: they flow through `@fabric-kit/theme`.
+
+```tsx
+import { FabricButton } from '@fabric-kit/components';
+
+// The button already uses action.primary, text.inverse and spacing.md.
+// You never need to specify colors: the design system handles it.
+<FabricButton variant="contained">Save</FabricButton>
+```
+
+When you need a token value in custom styling, use the `sx` prop, which reads the theme (which reads the tokens):
+
+```tsx
+<Box sx={{ color: 'text.secondary', p: 2, borderRadius: 1 }} />
+```
+
+### TypeScript support
+
+Every token object is exported `as const` with a matching type, for autocomplete and compile-time checks:
+
+```tsx
+import { spacing, type Spacing } from '@fabric-kit/design-tokens';
+
+function getSpacing(key: keyof Spacing): number {
+  return spacing[key]; // Only valid keys accepted
+}
+```
+
+## Design decisions
+
+### One direction of flow
+
+Changes flow one way: tokens → theme → components. A component never defines a color or size that the tokens or theme don't already name.
+
+### Flat objects over deep trees
+
+Tokens are flat objects (`text.primary`, `spacing.xl`) rather than deep structures (`tokens.color.text.primary.value`). That keeps imports simple, autocomplete fast and bundles small.
+
+### Dark mode as a parallel token set
+
+Instead of swapping CSS variables at the token level, `@fabric-kit/design-tokens` exports a `dark` object with the same shape as the light tokens. `@fabric-kit/theme` switches modes with MUI's CSS variables, so the tokens stay pure data.
+
+### Constrained scales
+
+Spacing, font size, radii and z-index use **named steps** (`xs`, `sm`, `md`, `lg`, `xl`) rather than arbitrary numbers. That prevents "spacing drift", where one-off values (13px, 17px, 22px) slowly erode the rhythm.
+
+## Adding or changing tokens
+
+1. **Edit the file** in `packages/design-tokens/src/` (for example `colors.ts` or `spacing.ts`).
+2. **Export it from `index.ts`** if you add a new group.
+3. **Build:** `pnpm turbo build --filter=@fabric-kit/design-tokens`.
+4. **Update the theme** if the token feeds `@fabric-kit/theme`.
+
+> **Rule:** tokens are decisions, not code conveniences. Add one only when a value is reused for the same reason in several places, and give it a name that says why.

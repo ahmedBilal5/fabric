@@ -26,7 +26,13 @@ import {
   schemePalette,
 } from "../../../../.storybook/brand-palettes";
 import { composeStory, type MetaAnnotations, type StoryAnnotations } from "./compose";
-import { type FrameMessage, isThemeMessage, type Scheme } from "./messages";
+import {
+  type FrameMessage,
+  type FrameSize,
+  frameSize,
+  isThemeMessage,
+  type Scheme,
+} from "./messages";
 
 /** The sample brands from Storybook's toolbar, built the way an app builds its theme. */
 const themes = new Map<BrandName, Theme>();
@@ -70,7 +76,7 @@ function SyncScheme({ scheme }: { scheme: Scheme }) {
   return null;
 }
 
-function Frame({ Story }: { Story: ComponentType }) {
+function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
   const [theme, setTheme] = useState<{ scheme: Scheme; brand: string }>({
     scheme: "light",
     brand: "fabric",
@@ -93,7 +99,11 @@ function Frame({ Story }: { Story: ComponentType }) {
     const report = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() =>
-        post({ type: "fabric-example:height", height: contentHeight(root) }),
+        post({
+          type: "fabric-example:height",
+          height: size.height ?? contentHeight(root),
+          width: size.width,
+        }),
       );
     };
     const resize = new ResizeObserver(report);
@@ -101,14 +111,18 @@ function Frame({ Story }: { Story: ComponentType }) {
     const portals = new MutationObserver(report);
     portals.observe(document.body, { childList: true, subtree: true, attributes: true });
     document.addEventListener("transitionend", report);
-    post({ type: "fabric-example:ready", height: contentHeight(root) });
+    post({
+      type: "fabric-example:ready",
+      height: size.height ?? contentHeight(root),
+      width: size.width,
+    });
     return () => {
       resize.disconnect();
       portals.disconnect();
       document.removeEventListener("transitionend", report);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [size]);
 
   return (
     <ThemeProvider
@@ -146,7 +160,14 @@ async function start() {
     exportName,
   );
   document.title = `${Story.displayName} · Fabric example`;
-  root.render(<Frame Story={Story} />);
+  const story = mod[exportName] as StoryAnnotations;
+  const meta = mod.default as MetaAnnotations;
+  const size = frameSize(
+    { ...meta.parameters, ...story.parameters },
+    { ...meta.globals, ...story.globals },
+  );
+  if (size.fullscreen) document.documentElement.classList.add("fullscreen");
+  root.render(<Frame Story={Story} size={size} />);
 }
 
 start();

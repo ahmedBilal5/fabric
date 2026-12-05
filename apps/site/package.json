@@ -22,6 +22,7 @@
     "@fabric-kit/design-tokens": "workspace:*",
     "@fabric-kit/forms": "workspace:*",
     "@fabric-kit/global-search": "workspace:*",
+    "@fabric-kit/hooks": "workspace:*",
     "@fabric-kit/icons": "workspace:*",
     "@fabric-kit/layout": "workspace:*",
     "@fabric-kit/patterns": "workspace:*",

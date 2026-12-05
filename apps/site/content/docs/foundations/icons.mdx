@@ -1,8 +1,10 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+---
+title: Icons
+description: 3,300+ Material Symbols as React components, used exactly like MUI's icons.
+nav: Foundations/Icons/Overview
+---
 
-<Meta title="Foundations/Icons/Overview" />
-
-# Icons
+import * as IconStories from "../../../../../packages/icons/docs/Icons.stories";
 
 `@fabric-kit/icons` gives you 3,300+ [Material Symbols](https://fonts.google.com/icons) as React components. Each icon is a React component with a PascalCase name (`bookmark` → `Bookmark`, `3d_rotation` → `ThreeDRotation`).
 
@@ -11,8 +13,6 @@ Icons are Material Symbols **weight 300, 24px grid**. They work exactly like `@m
 ## Use an icon
 
 ```tsx
-import Bookmark from '@fabric-kit/icons/Bookmark';
-import Description from '@fabric-kit/icons/Description';
 
 <Bookmark />
 ```
@@ -31,6 +31,8 @@ Import each icon from its own path, as with `@mui/icons-material`. There is no r
 
 By default an icon uses the current text color.
 
+<Example of={IconStories.Customizing} />
+
 ```tsx
 <Bookmark fontSize="small" color="primary" />
 <Description sx={{ fontSize: 40, color: 'success.main' }} />
@@ -42,7 +44,7 @@ Every `@mui/icons-material/<Name>` path also exists as `@fabric-kit/icons/<Name>
 
 ## Find an icon
 
-Use the [Gallery](?path=/story/foundations-icons--gallery). Search by name and click an icon to copy its import.
+Use the [icon gallery](?path=/story/foundations-icons--gallery) in Storybook. Search by name and click an icon to copy its import.
 
 ## Add or update an icon
 

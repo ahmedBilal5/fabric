@@ -1,14 +1,14 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as FilterStories from './FabricFilterBar.stories';
+---
+title: Filter bar
+description: Search, filter buttons and a result count above a list or grid, with filters kept in the URL.
+nav: Patterns/Filter bar
+---
 
-<Meta of={FilterStories} name="Docs" />
-
-# Filter bar
+import * as FilterStories from "../../../../../packages/patterns/docs/FabricFilterBar.stories";
 
 `FabricFilterBar` sits above a list or grid: a search box, a button per filter, "Clear all" and the number of results.
 
 ```tsx
-import { FabricFilterBar, useFilterParams } from '@fabric-kit/patterns';
 
 const FILTERS = [
   { id: 'status', label: 'Status', multiple: true, options: [{ value: 'paid', label: 'Paid' }, …] },
@@ -28,13 +28,13 @@ const filters = useFilterParams(FILTERS);
 />
 ```
 
-<Canvas of={FilterStories.Default} />
+<Example of={FilterStories.Default} />
 
 ## Filters
 
 Each filter is a button that opens a menu. With `multiple`, options are checkboxes and the menu stays open; otherwise picking an option closes it, and picking the selected option again clears it. An active filter is tinted and shows its choice: "Owner: Sam Lee", or "Status: 2 selected".
 
-<Canvas of={FilterStories.WithActiveFilters} />
+<Example of={FilterStories.WithActiveFilters} />
 
 ## Keep filters in the URL
 
@@ -51,19 +51,19 @@ const filters = useFilterParams(FILTERS, {
 
 `filtersToSearchParams` and `filtersFromSearchParams` do the conversion if you need it elsewhere, for example to build the API request.
 
-<Canvas of={FilterStories.SyncedToUrl} />
+<Example of={FilterStories.SyncedToUrl} />
 
 ## Search
 
 The search box calls `onSearchChange` on every keystroke. Debounce the fetch, not the box: `useDebounce(search, 300)` from `@fabric-kit/hooks`. Omit `search` and `onSearchChange` to hide it.
 
-<Canvas of={FilterStories.WithoutSearch} />
+<Example of={FilterStories.WithoutSearch} />
 
 ## Narrow screens
 
 Filters wrap, and the search box takes the full width on phones.
 
-<Canvas of={FilterStories.Narrow} />
+<Example of={FilterStories.Narrow} />
 
 ## Accessibility
 
@@ -76,4 +76,6 @@ Filters wrap, and the search box takes the full width on phones.
 
 Built from `FabricTextField`, `FabricButton` and `FabricMenu`. The MUI X grid has its own filter panel; this bar is for the common filters people use all the time, and works for any list, not only grids.
 
-<Controls of={FilterStories.Default} />
+## API
+
+<PropsTable of="FabricFilterBar" />

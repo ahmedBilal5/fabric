@@ -25,6 +25,7 @@ export function Example({ id, name, height, children }: ExampleProps) {
   const frame = useRef<HTMLIFrameElement>(null);
   const reserved = Number(height) || 120;
   const [frameHeight, setFrameHeight] = useState(reserved);
+  const [frameWidth, setFrameWidth] = useState<number | undefined>(undefined);
   const [scheme, setScheme] = useState<Scheme>("light");
   const [brand, setBrand] = useState<string>(DEFAULT_BRAND);
   const theme = useRef({ scheme, brand });
@@ -41,6 +42,7 @@ export function Example({ id, name, height, children }: ExampleProps) {
       if (event.source !== frame.current?.contentWindow || !isFrameMessage(event.data)) return;
       if (event.data.type === "fabric-example:ready") send();
       setFrameHeight(Math.max(event.data.height, 48));
+      setFrameWidth(event.data.width);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -81,11 +83,16 @@ export function Example({ id, name, height, children }: ExampleProps) {
       </div>
       <iframe
         ref={frame}
-        className="example__frame"
+        className={`example__frame${frameWidth ? " example__frame--device" : ""}`}
         title={`Example: ${name}`}
         src={`${base}example.html?story=${encodeURIComponent(id)}`}
         loading="lazy"
-        style={{ height: frameHeight }}
+        // A story shown at a phone or tablet size gets a frame that wide, so its
+        // breakpoints apply.
+        style={{
+          height: frameHeight,
+          width: frameWidth ? `min(100%, ${frameWidth}px)` : undefined,
+        }}
       />
       {children && (
         <details className="example__code">

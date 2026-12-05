@@ -1,8 +1,8 @@
-import { Meta } from '@storybook/addon-docs/blocks';
-
-<Meta title="Foundations/Theming" />
-
-# Theming
+---
+title: Theming
+description: Change Fabric's brand colors, neutrals, type and component defaults with createFabricTheme.
+nav: Foundations/Theming
+---
 
 Fabric ships one theme: warm neutrals, a clay brand color, Geist type, and full light and dark color schemes. It is an ordinary MUI theme, so everything MUI's theming guide says applies. This page covers the common changes.
 
@@ -52,9 +52,9 @@ const theme = createFabricTheme({
 
 Fabric derives its control colors from those: field labels, tab text, input underlines and disabled tabs live in `palette.control` and follow your `text` and `divider` colors. Set a `control` key yourself only when you want a different value; Fabric merges it with the derived ones. App-shell and data-grid colors (`palette.appShell`, `palette.datagrid`) also take partial overrides.
 
-### Try it in this Storybook
+### Try the example brands
 
-Use the **Theme** menu (paintbrush icon) in the toolbar to switch every story and docs page between three brands, each in light and dark mode:
+Every live example in these docs has a brand menu and a Dark button, and Storybook's **Theme** menu (paintbrush icon) does the same for every story. Each switches between three brands, in light and dark mode:
 
 | Theme | Light primary | Dark primary |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ import { spacing, radii, duration, status } from '@fabric-kit/design-tokens';
 const chartColors = [status.running, status.success, status.warning];
 ```
 
-Inside components, prefer theme paths (`'primary.main'`) or CSS variables (`var(--mui-palette-primary-main)`): they switch with the color mode, while raw token values don't.
+Inside components, prefer theme paths (`'primary.main'`) or CSS variables (`var(--mui-palette-primary-main)`): they switch with the color mode, while raw token values don't. See [Design tokens](?path=/docs/foundations-design-tokens-overview--docs) for every group.
 
 ## Color modes
 
@@ -119,4 +119,4 @@ import { FabricText } from '@fabric-kit/primitives';
 <FabricText textVariant="bodyMd" color="text.secondary">Manage plans and invoices.</FabricText>
 ```
 
-See **Foundations → Design Tokens → Typography** for the full list.
+See [Typography](?path=/story/foundations-design-tokens--typography) for the full list.

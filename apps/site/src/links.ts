@@ -30,6 +30,6 @@ export function docsUrl(id?: string): string {
  * visitors see what changed.
  */
 export const WHATS_NEW = {
-  label: "New in Phase 4",
-  text: "A starter app and a complete example admin app, built only from Fabric.",
+  label: "New in Phase 5",
+  text: "A docs site with live examples, generated props tables and full-text search.",
 };

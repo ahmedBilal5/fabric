@@ -1,13 +1,14 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from './FabricSettingsPage.stories';
+---
+title: Settings page
+description: A settings screen with a section list, grouped rows and a danger zone.
+nav: Patterns/Settings page
+---
 
-<Meta of={Stories} name="Docs" />
-
-# Settings page
+import * as Stories from "../../../../../packages/patterns/docs/FabricSettingsPage.stories";
 
 `FabricSettingsPage` is a settings screen: a page header, a list of sections on the left, and the chosen section on the right, built from `FabricSettingsGroup` cards of `FabricSettingsRow`s.
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ```tsx
 <FabricSettingsPage
@@ -35,7 +36,7 @@ function NotificationSettings() {
 
 A row is one setting: its name and a sentence on what it does on the left, the control on the right. Give the control an `id` and the row `htmlFor`, so clicking the name works too. Use `stacked` for wide controls. Group related rows in a `FabricSettingsGroup`; rows inside are separated by lines.
 
-<Canvas of={Stories.Notifications} />
+<Example of={Stories.Notifications} />
 
 ## Saving
 
@@ -48,20 +49,24 @@ Two patterns, and a page can mix them:
 
 `danger` gives a group a red border and heading, for actions that can't be undone. Confirm them with `useConfirm`.
 
-<Canvas of={Stories.DangerZone} />
+<Example of={Stories.DangerZone} />
 
 ## Navigation
 
 The section list is a `<nav>` of buttons; the current one has `aria-current="page"`. Clicking moves focus to the section's heading; arrow keys move through the list. Pass `section` and `onSectionChange` to keep the section in the URL.
 
-<Canvas of={Stories.Navigation} />
+<Example of={Stories.Navigation} />
 
 ## Mobile
 
 Below the `md` breakpoint the list becomes a row of buttons that scrolls sideways, and each row stacks its control under its text.
 
-<Canvas of={Stories.Mobile} />
+<Example of={Stories.Mobile} />
 
 ## Built from
 
 `FabricPageHeader` (layout) and Fabric inputs. Pair it with `@fabric-kit/forms` for groups with a Save button.
+
+## API
+
+<PropsTable of="FabricSettingsPage" />

@@ -1,22 +1,23 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from './StarterApp.stories';
+---
+title: Starter app
+description: Start a new React app with Fabric already set up, using npm create @fabric-kit/app.
+nav: Examples/Starter app
+replaces: [examples-starter-app--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Starter app
+import * as Stories from "../../../../../packages/create-app/docs/StarterApp.stories";
 
 `@fabric-kit/create-app` starts a new React app with Fabric already set up: the theme and fonts, the app shell, and one page of each kind, ready to rename and fill with your data.
 
 ```bash
 npm create @fabric-kit/app@latest my-app
-# or
 pnpm create @fabric-kit/app my-app
 yarn create @fabric-kit/app my-app
 ```
 
 Then `cd my-app`, install, and run `npm run dev`. The folder must be new or empty; its name becomes the package name. Leave out the folder and it asks for one.
 
-<Canvas of={Stories.Home} />
+<Example of={Stories.Home} />
 
 ## What you get
 
@@ -38,7 +39,7 @@ A [Vite](https://vite.dev) and TypeScript app with:
 
 It uses only free packages: Fabric, MUI, the free MUI X tiers, React Hook Form and Zod.
 
-<Canvas of={Stories.Projects} />
+<Example of={Stories.Projects} />
 
 ## Make it yours
 
@@ -53,4 +54,4 @@ For a bigger example built the same way, see the [admin app](?path=/docs/example
 
 The starter keeps the patterns' keyboard and screen-reader support, and adds what an app needs around them: after each navigation, focus moves to the new page's heading and the browser tab is renamed after it. On phones the sidebar starts closed and closes after each navigation.
 
-<Canvas of={Stories.CreateAProject} />
+<Example of={Stories.CreateAProject} />

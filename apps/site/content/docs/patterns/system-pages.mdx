@@ -1,9 +1,10 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as SystemStories from './FabricSystemPage.stories';
+---
+title: System pages
+description: Not found, forbidden, server error and maintenance pages, with plain-language copy and next steps.
+nav: Patterns/System pages
+---
 
-<Meta of={SystemStories} name="Docs" />
-
-# System pages
+import * as SystemStories from "../../../../../packages/patterns/docs/FabricSystemPage.stories";
 
 `FabricSystemPage` covers the pages an app shows when it can't show what was asked for. Each `kind` comes with a status code or icon, plain-language copy and the actions people need next. Override any of them.
 
@@ -27,13 +28,13 @@ Use it for your router's catch-all route. Pass `onHome` to navigate with your ro
 <Route path="*" element={<FabricSystemPage kind="not-found" onHome={() => navigate('/')} />} />
 ```
 
-<Canvas of={SystemStories.NotFound} />
+<Example of={SystemStories.NotFound} />
 
 ## Forbidden and no access
 
 `forbidden` is for a page this user may not see; `no-access` is for a workspace they don't belong to yet. Pass `onRequestAccess` to add a "Request access" button.
 
-<Canvas of={SystemStories.NoAccess} />
+<Example of={SystemStories.NoAccess} />
 
 ## Server error
 
@@ -49,25 +50,25 @@ Use it in an error boundary. `onRetry` runs for "Try again" (the default reloads
 </ErrorBoundary>
 ```
 
-<Canvas of={SystemStories.ServerError} />
+<Example of={SystemStories.ServerError} />
 
 ## Maintenance
 
 `meta` adds a line such as when you expect to be back. Link to your status page in `actions`.
 
-<Canvas of={SystemStories.Maintenance} />
+<Example of={SystemStories.Maintenance} />
 
 ## Inside the app shell
 
 Without `fullHeight`, the page centers in its container, so it can fill the content area of `FabricAppShell` while the sidebar and top bar stay usable.
 
-<Canvas of={SystemStories.InsideContent} />
+<Example of={SystemStories.InsideContent} />
 
 ## Your own copy
 
 `title`, `description`, `actions` and `illustration` replace the defaults. Name the missing thing when you know it.
 
-<Canvas of={SystemStories.CustomCopy} />
+<Example of={SystemStories.CustomCopy} />
 
 ## Writing tips
 
@@ -82,4 +83,6 @@ Without `fullHeight`, the page centers in its container, so it can fill the cont
 - The status code or icon is decorative and hidden from screen readers; the title carries the meaning.
 - The root is not a landmark, so place it inside your own `<main>` (the app shell already provides one).
 
-<Controls of={SystemStories.NotFound} />
+## API
+
+<PropsTable of="FabricSystemPage" />

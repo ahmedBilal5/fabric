@@ -1,0 +1,191 @@
+---
+title: Responsive design
+description: Breakpoints, responsive props, visibility helpers and fluid type, so Fabric layouts work on every screen by default.
+nav: Foundations/Responsive Design
+---
+
+Fabric makes responsive layouts the default: breakpoint tokens, responsive props on the primitives, CSS-only visibility helpers and fluid type.
+
+## Breakpoint tokens
+
+All breakpoints are defined in `@fabric-kit/design-tokens` and wired into the MUI theme. Use them everywhere instead of pixel values.
+
+| Token | px | Target | Notes |
+| --- | --- | --- | --- |
+| `xs` | 0 | Small phones | 320–599px |
+| `sm` | 600 | Large phones, small tablets | Density shift point |
+| `md` | 900 | Tablets, small laptops | **Primary layout shift** |
+| `lg` | 1200 | Desktops | Standard desktop layout |
+| `xl` | 1440 | Large desktops | Primary design target |
+| `2xl` | 1920 | Ultra-wide | Max-width cap |
+
+### The two shift points
+
+- **Below `md` (900px), the layout restructures.** The sidebar becomes an overlay drawer, content goes full width, flex rows become columns and panels stack.
+- **Below `sm` (600px), density and type shrink.** The top bar compacts, dialogs go full-screen, grids go to one column, the data grid gets denser and type shrinks one step.
+
+## Responsive props on primitives
+
+Every layout primitive (`FabricFlex`, `FabricStack`, `FabricInline`, `FabricGrid`, `FabricText`) takes **responsive objects** on its core props. Pass a single value for every breakpoint, or a `{ breakpoint: value }` object to change it at specific breakpoints.
+
+```tsx
+import { FabricFlex, FabricStack, FabricGrid, FabricText } from '@fabric-kit/primitives';
+
+// A column on phones, a row on desktops
+<FabricFlex
+  direction={{ xs: 'column', md: 'row' }}
+  gap={{ xs: 'sm', md: 'lg' }}
+>
+  <Panel />
+  <Panel />
+</FabricFlex>
+
+// 1 column on phones, 3 on desktops
+<FabricGrid
+  columns={{ xs: '1fr', md: '1fr 1fr 1fr' }}
+  gap={{ xs: 'sm', lg: 'xl' }}
+>
+  <Card /><Card /><Card />
+</FabricGrid>
+
+// Text size changes at breakpoints
+<FabricText size={{ xs: 'lg', md: '2xl' }}>
+  Responsive heading
+</FabricText>
+```
+
+### Responsive props
+
+| Primitive | Responsive props |
+| --- | --- |
+| `FabricFlex` | `direction`, `gap`, `align`, `justify`, `wrap` |
+| `FabricStack` | `gap`, `align`, `justify` |
+| `FabricInline` | `gap`, `align` |
+| `FabricGrid` | `gap`, `columns`, `rows`, `align`, `justify` |
+| `FabricText` | `size` |
+
+### TypeScript
+
+`@fabric-kit/primitives` exports the `ResponsiveValue<T>` type:
+
+```tsx
+import type { ResponsiveValue, Space, Breakpoint } from '@fabric-kit/primitives';
+
+// ResponsiveValue<T> = T | Partial<Record<Breakpoint, T>>
+const gap: ResponsiveValue<Space> = { xs: 'sm', md: 'lg' };
+```
+
+## The useBreakpoint hook
+
+A typed wrapper around MUI's `useMediaQuery`, tied to Fabric's breakpoint tokens. Import it from `@fabric-kit/theme` instead of using `useMediaQuery` directly.
+
+```tsx
+import { useBreakpoint } from '@fabric-kit/theme';
+
+function MyComponent() {
+  const isMobile = useBreakpoint('down', 'md');
+  const isDesktop = useBreakpoint('up', 'lg');
+  const isTabletOnly = useBreakpoint('only', 'md');
+  const isBetween = useBreakpoint('between', 'sm', 'lg');
+
+  return isMobile ? <MobileLayout /> : <DesktopLayout />;
+}
+```
+
+| Call | Returns `true` when |
+| --- | --- |
+| `useBreakpoint('up', 'md')` | the viewport is at least 900px |
+| `useBreakpoint('down', 'md')` | the viewport is under 900px |
+| `useBreakpoint('only', 'md')` | the viewport is 900px to under 1200px |
+| `useBreakpoint('between', 'sm', 'lg')` | the viewport is 600px to under 1200px |
+
+> **Prefer CSS over JavaScript.** Use responsive props or `sx` breakpoint objects where you can. Keep `useBreakpoint` for when you need to *render* different components, not just style them differently.
+
+## Showing and hiding components
+
+`Show` and `Hide` show or hide their children at breakpoints with CSS (`display: none`): no JavaScript and no layout shift.
+
+```tsx
+import { Show, Hide } from '@fabric-kit/primitives';
+
+// The sidebar only on desktops
+<Show above="md">
+  <Sidebar />
+</Show>
+
+// The menu button only on phones
+<Show below="md">
+  <HamburgerButton />
+</Show>
+
+// Hide advanced filters on small screens
+<Hide below="sm">
+  <AdvancedFilters />
+</Hide>
+```
+
+| Prop | Type | Effect |
+| --- | --- | --- |
+| `above` | `Breakpoint` | Show or hide at this breakpoint and above |
+| `below` | `Breakpoint` | Show or hide below this breakpoint |
+
+Combine `above` and `below` to target a range.
+
+## Fluid typography
+
+Heading variants (`h1` to `h5`, `subtitle1`) use `clamp()` font sizes that scale smoothly between the `sm` (600px) and `xl` (1440px) breakpoints, instead of jumping at breakpoints.
+
+| Variant | At 600px | At 1440px | Token |
+| --- | --- | --- | --- |
+| h1 | 24px | 32px | `fluidFontSize['4xl']` |
+| h2 | 20px | 24px | `fluidFontSize['3xl']` |
+| h3 | 18px | 20px | `fluidFontSize['2xl']` |
+| h4 | 16px | 18px | `fluidFontSize.xl` |
+| h5 | 15px | 16px | `fluidFontSize.lg` |
+| body1, body2, caption | Fixed | Fixed | `fontSize.md`, `fontSize.sm` |
+
+Body text, labels and captions stay fixed: they're already small enough for phones.
+
+```tsx
+import { fluidFontSize } from '@fabric-kit/design-tokens';
+
+// Use it in your own styles
+const heroStyle = { fontSize: fluidFontSize['4xl'] };
+// Or use MUI's Typography variants, which already use fluid sizes
+<Typography variant="h1">Scales automatically</Typography>
+```
+
+## Responsive defaults in components
+
+Some components adapt on their own:
+
+| Component | Prop | Default | Behavior |
+| --- | --- | --- | --- |
+| `FabricDialog` | `responsiveFullScreen` | `true` | Goes full-screen below 600px |
+| `FabricDatagrid` | `responsiveDensity` | `true` | Compact rows (36px) and headers (32px) below 600px |
+
+The theme also adapts these for every app:
+
+- **Dialog paper:** smaller margins and max width below `sm`.
+- **Drawer paper:** capped at `drawerWidth.mobileMax` on phones.
+- **Tabs:** a smaller minimum height on phones.
+- **Container:** `maxWidth="xl"` by default.
+
+The component props default to `true`, so apps get responsive behavior for free. Turn it off with `responsiveFullScreen={false}` or `responsiveDensity={false}`.
+
+## Responsive values in sx
+
+Every Fabric component takes MUI's responsive `sx` objects, for any CSS property:
+
+```tsx
+<Box
+  sx={{
+    flexDirection: { xs: 'column', md: 'row' },
+    padding: { xs: 1, sm: 2, md: 3 },
+    display: { xs: 'none', md: 'flex' },
+    fontSize: { xs: '0.875rem', lg: '1rem' },
+  }}
+/>
+```
+
+> **Prefer typed responsive props over raw `sx`.** Write `<FabricFlex direction={{ xs: 'column', md: 'row' }}>` rather than `sx={{ flexDirection: { xs: 'column', md: 'row' } }}`: the typed props autocomplete and are checked when you compile.
