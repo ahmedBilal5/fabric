@@ -1,11 +1,12 @@
-import { Meta, Story, Canvas, Source, Controls } from '@storybook/addon-docs/blocks';
-import * as ButtonStories from './FabricButton.stories';
+---
+title: Button
+description: Buttons trigger actions and decisions, such as Save, Delete, Confirm and Export.
+nav: Components/FabricButton
+replaces: [components-fabricbutton--overview]
+---
+import * as ButtonStories from "../../../../../packages/components/src/FabricButton/FabricButton.stories";
 
-<Meta of={ButtonStories} name="Overview" />
-
-# FabricButton
-
-Buttons trigger actions and decisions: Save, Delete, Confirm, Export. `FabricButton` extends MUI `Button` (every MUI prop works), applies Fabric's look (4px corners, a semi-bold capitalized label, compact padding, no shadow) from the design tokens and theme, and adds `shape`, `loading`, `tooltip` (works on disabled buttons) and `menu` (split-button dropdown).
+`FabricButton` extends MUI `Button` (every MUI prop works), applies Fabric's look (4px corners, a semi-bold capitalized label, compact padding, no shadow) from the design tokens and theme, and adds `shape`, `loading`, `tooltip` (works on disabled buttons) and `menu` (split-button dropdown).
 
 **Use it in:**
 - Toolbars and header CTAs
@@ -21,13 +22,13 @@ Buttons trigger actions and decisions: Save, Delete, Confirm, Export. `FabricBut
 
 `FabricButton` ships with the same three variants as MUI: `contained` (default emphasis), `outlined` (medium emphasis), and `text` (low emphasis). All three share Fabric's look (4px corners and a capitalized semi-bold label), so no per-page restyling is needed.
 
-<Canvas of={ButtonStories.AllVariants} />
+<Example of={ButtonStories.AllVariants} />
 
 ### Contained
 
 High-emphasis action. Use for the single primary action per surface — the one thing you most want the user to do.
 
-<Canvas of={ButtonStories.Default} />
+<Example of={ButtonStories.Default} />
 
 ### Outlined
 
@@ -43,10 +44,9 @@ Low-emphasis. Use in dense rows, dialog headers, and inside cards where the butt
 
 `onClick` receives the standard React mouse event on the root `<button>` element. When the button also has a `menu`, `onClick` fires **before** the menu opens.
 
-<Source
-  code={`<FabricButton onClick={(event) => save(event)}>Save</FabricButton>`}
-  language="tsx"
-/>
+```tsx
+<FabricButton onClick={(event) => save(event)}>Save</FabricButton>
+```
 
 ---
 
@@ -54,7 +54,7 @@ Low-emphasis. Use in dense rows, dialog headers, and inside cards where the butt
 
 `shape="standard"` (default) has 4px corners. `shape="round"` has 24px corners and 4px more side padding. Use `round` sparingly, for friendly call-to-action buttons; keep `standard` for toolbars, forms and dialogs.
 
-<Canvas of={ButtonStories.Shapes} />
+<Example of={ButtonStories.Shapes} />
 
 ---
 
@@ -62,7 +62,7 @@ Low-emphasis. Use in dense rows, dialog headers, and inside cards where the butt
 
 Every variant has default, hover, press and disabled states. A button with a `menu` also shows an active look while the menu is open. For on/off toggles, use [FabricToggleButtonGroup](?path=/docs/components-fabrictogglebuttongroup--overview).
 
-<Canvas of={ButtonStories.States} />
+<Example of={ButtonStories.States} />
 
 ---
 
@@ -70,11 +70,11 @@ Every variant has default, hover, press and disabled states. A button with a `me
 
 Passing a `color` value routes through MUI's palette so brand colors, dark-mode, and theme overrides work automatically. `primary` and the four semantic colors (`error`, `info`, `success`, `warning`) have tuned styles; filled semantic buttons are solid and darken slightly on hover. `color="error"` with `variant="outlined"` has a solid red border and label. `secondary` and `inherit` keep MUI defaults.
 
-<Canvas of={ButtonStories.AllColors} />
+<Example of={ButtonStories.AllColors} />
 
 For destructive actions specifically, use `color="error"` on a `contained` variant — it's the convention for delete / remove / discard operations.
 
-<Canvas of={ButtonStories.Destructive} />
+<Example of={ButtonStories.Destructive} />
 
 ---
 
@@ -82,11 +82,11 @@ For destructive actions specifically, use `color="error"` on a `contained` varia
 
 `small` (12px label, 26px tall), `medium` (default; 14px label, 28px tall) and `large` (16px label, 40px tall). Medium suits toolbars, forms and dialogs; use large for prominent calls to action such as a landing-page hero.
 
-<Canvas of={ButtonStories.AllSizes} />
+<Example of={ButtonStories.AllSizes} />
 
 A label longer than its container wraps instead of overflowing.
 
-<Canvas of={ButtonStories.LongLabel} />
+<Example of={ButtonStories.LongLabel} />
 
 ---
 
@@ -94,21 +94,21 @@ A label longer than its container wraps instead of overflowing.
 
 Icons help users scan a row of actions faster. Pass `startIcon` for the common case (icon before label). Use `endIcon` when the icon signals direction or reveals content (arrows, dropdowns, external links).
 
-<Canvas of={ButtonStories.WithStartIcon} />
-<Canvas of={ButtonStories.WithEndIcon} />
+<Example of={ButtonStories.WithStartIcon} />
+<Example of={ButtonStories.WithEndIcon} />
 
-**Tip:** for icon-only buttons, use MUI's `IconButton` — `FabricButton` requires a text label for accessibility.
+**Tip:** for icon-only buttons, use [FabricIconButton](?path=/docs/components-fabriciconbutton--overview) with an `aria-label`. `FabricButton` needs a text label for accessibility.
 
 ---
 
 ## Loading
 
-Use the `loading` prop to show a spinner in place of the label and disable interaction. The button width stays the same so the row layout doesn't reflow.
+Use the `loading` prop to show a spinner in place of the label and disable interaction. Screen readers still announce the label, and the button is marked busy (`aria-busy`).
 
-<Canvas of={ButtonStories.Loading} />
-<Canvas of={ButtonStories.LoadingInteractive} />
+<Example of={ButtonStories.Loading} />
+<Example of={ButtonStories.LoadingInteractive} />
 
-> **Gotcha:** `loading` must be `boolean` or `null` — never conditionally spread. `<FabricButton {...(isSaving && { loading: true })}>` can trigger a [Google Translate crash](https://github.com/mui/material-ui/issues/27853) in the browser. Set the prop directly: `<FabricButton loading={isSaving}>`.
+Pass the prop directly, `<FabricButton loading={isSaving}>`, rather than spreading it in conditionally.
 
 ---
 
@@ -116,13 +116,13 @@ Use the `loading` prop to show a spinner in place of the label and disable inter
 
 Wrap any button in an MUI `Tooltip` by passing a `tooltip` prop. Works with `disabled` buttons because `FabricButton` wraps the button in a `<span>` — MUI Tooltip's listeners can't attach directly to a disabled `<button>`.
 
-<Canvas of={ButtonStories.WithTooltip} />
+<Example of={ButtonStories.WithTooltip} />
 
 ### On disabled buttons
 
 The span-wrap is why `<FabricButton disabled tooltip={{ title: 'Fix errors first' }}>` actually shows a tooltip — raw MUI wouldn't.
 
-<Canvas of={ButtonStories.WithTooltipOnDisabled} />
+<Example of={ButtonStories.WithTooltipOnDisabled} />
 
 Related: [FabricTooltip](?path=/docs/components-fabrictooltip--overview) for standalone tooltips.
 
@@ -132,11 +132,11 @@ Related: [FabricTooltip](?path=/docs/components-fabrictooltip--overview) for sta
 
 Pass a `menu` array to render a split-button — main label + caret dropdown. The main `onClick` still fires (open the menu), and each menu item has its own `onClick` handler.
 
-<Canvas of={ButtonStories.SplitMenu} />
+<Example of={ButtonStories.SplitMenu} />
 
 Menu items accept `startIcon`, `disabled`, `destructive` (red, for rows like Delete), and `data-testid`. The menu opens below the button with 4px corners, a 1px border, 26px rows and a primary-colored label on hover. While it is open the button shows its active look.
 
-<Canvas of={ButtonStories.SplitMenuWithIcons} />
+<Example of={ButtonStories.SplitMenuWithIcons} />
 
 Related: [FabricMenu](?path=/docs/components-fabricmenu--overview) and [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview) when the trigger isn't a button (or when you want more control over positioning).
 
@@ -146,8 +146,8 @@ Related: [FabricMenu](?path=/docs/components-fabricmenu--overview) and [FabricMe
 
 `FabricDialog.actions` accepts a `FabricButtonProps[]` — you get the full `FabricButton` surface (loading, tooltip, menu, `data-cy`) on each dialog action without extra config.
 
-<Source
-  code={`<FabricDialog
+```tsx
+<FabricDialog
   open={open}
   onClose={onClose}
   title='Delete workspace'
@@ -155,9 +155,8 @@ Related: [FabricMenu](?path=/docs/components-fabricmenu--overview) and [FabricMe
     { label: 'Cancel', onClick: onClose, variant: 'outlined' },
     { label: 'Delete', onClick: onDelete, variant: 'contained', color: 'error', loading: deleting },
   ]}
-/>`}
-  language="tsx"
 />
+```
 
 Related: [FabricDialog](?path=/docs/components-fabricdialog--overview).
 
@@ -167,7 +166,7 @@ Related: [FabricDialog](?path=/docs/components-fabricdialog--overview).
 
 Every knob at once — variants × colors × sizes × icons × loading × tooltip × menu.
 
-<Canvas of={ButtonStories.KitchenSink} />
+<Example of={ButtonStories.KitchenSink} />
 
 ---
 
@@ -176,10 +175,6 @@ Every knob at once — variants × colors × sizes × icons × loading × toolti
 ### Tooltip on disabled buttons requires the span-wrap
 
 Disabled `<button>` elements don't fire pointer events, so MUI Tooltip can't hook listeners onto them. `FabricButton` wraps its root in a `<span>` whenever `tooltip` is set — this is how the tooltip works on disabled buttons. Side effect: the effective DOM is `<span><button>...</button></span>`. If you're targeting the button with CSS selectors or refs, account for the extra span.
-
-### `loading` must be `boolean` or `null`
-
-The loading spinner overlay is always mounted (even when `loading={false}`) to prevent the [Google Translate crash](https://github.com/mui/material-ui/issues/27853) that hits conditionally-mounted DOM. Consequence: `loading` can't be `undefined` inside a conditional spread. Always pass an explicit boolean.
 
 ### `menu` opens on primary click, not caret click
 
@@ -193,10 +188,16 @@ The caret is decorative — the whole button opens the menu when `menu.length > 
 
 ## API
 
-Every prop below comes from the TypeScript types and JSDoc. Change the controls to try them on the example; every other MUI `Button` prop also works.
+`FabricButton` takes every MUI [`Button` prop](https://mui.com/material-ui/api/button/), plus:
 
-<Controls of={ButtonStories.Default} />
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shape` | `"standard" \| "round"` | `"standard"` | 4px or 24px corners. |
+| `loading` | `boolean \| null` | `false` | Shows a spinner in place of the label and disables the button. |
+| `tooltip` | `Omit<TooltipProps, "children">` | | Wraps the button in a tooltip that also works when it's disabled. |
+| `menu` | `FabricButtonMenuItem[]` | | Turns the button into a split button with a dropdown menu. |
 
+To try every prop on a live button, open the [Default story in Storybook](?path=/story/components-fabricbutton--default) and use its controls.
 ---
 
 ## See also

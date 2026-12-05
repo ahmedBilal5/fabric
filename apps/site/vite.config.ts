@@ -8,6 +8,9 @@ import { createCssVariablesTheme } from "shiki";
 import { defineConfig } from "vite";
 import { docsIndex } from "./docs-index";
 import { rehypeToc } from "./rehype-toc";
+import { remarkExamples } from "./remark-examples";
+
+const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 // Code colours are CSS variables (set in styles/docs.css), so they follow the site's tokens.
 const codeTheme = createCssVariablesTheme({ name: "fabric", variablePrefix: "--code-" });
@@ -36,7 +39,7 @@ export default defineConfig({
     {
       enforce: "pre",
       ...mdx({
-        remarkPlugins: [remarkFrontmatter, remarkGfm],
+        remarkPlugins: [remarkFrontmatter, remarkGfm, [remarkExamples, { repoRoot }]],
         rehypePlugins: [
           rehypeToc,
           [
@@ -50,16 +53,28 @@ export default defineConfig({
       }),
     },
     react({ include: /\.(mdx|tsx?|jsx?)$/ }),
-    docsIndex(fileURLToPath(new URL("../..", import.meta.url))),
+    docsIndex(repoRoot),
+    {
+      // Stories import their test helpers; the example frame only needs `fn`, and
+      // `play` functions never run there. Storybook's own modules keep the real one.
+      name: "fabric-stories-test-helpers",
+      enforce: "pre",
+      resolveId(source, importer) {
+        if (source === "storybook/test" && importer && /\.stories\.tsx?$/.test(importer))
+          return fileURLToPath(new URL("src/examples/storybook-test.ts", import.meta.url));
+      },
+    },
   ],
   build: {
     outDir: "dist",
     rollupOptions: {
       // 404.html is what GitHub Pages serves for a missing path. docs.html is the
-      // template the prerender fills in for every docs page.
+      // template the prerender fills in for every docs page. example.html is the frame
+      // a docs page shows each live example in.
       input: {
         main: fileURLToPath(new URL("index.html", import.meta.url)),
         docs: fileURLToPath(new URL("docs.html", import.meta.url)),
+        example: fileURLToPath(new URL("example.html", import.meta.url)),
         notFound: fileURLToPath(new URL("404.html", import.meta.url)),
       },
       output: { manualChunks: vendorChunk },

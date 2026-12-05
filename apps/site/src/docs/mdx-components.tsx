@@ -1,6 +1,7 @@
 import { knownIds, redirects } from "virtual:docs-index";
 import { type ComponentProps, type ReactNode, useRef, useState } from "react";
 import { resolveDocsLink } from "../../docs-nav";
+import { Example } from "./Example";
 
 const base = import.meta.env.BASE_URL;
 
@@ -77,5 +78,6 @@ export const mdxComponents: Record<string, (props: { children?: ReactNode }) => 
   h2: heading("h2"),
   h3: heading("h3"),
   pre: Pre,
+  Example: Example as (props: { children?: ReactNode }) => ReactNode,
   table: Table,
 };

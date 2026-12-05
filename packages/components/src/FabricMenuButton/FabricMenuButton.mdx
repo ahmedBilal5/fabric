@@ -13,7 +13,7 @@ import * as MenuButtonStories from './FabricMenuButton.stories';
 - Card-corner action lists (share, export, archive)
 - Any tap-target-then-menu pattern where the trigger is a small icon
 
-**Do not use for:** wide triggers (whole buttons that open a menu) — use [FabricButton](?path=/docs/components-fabricbutton--overview) with the `menu` prop for split-buttons, or compose `IconButton` + [FabricMenu](?path=/docs/components-fabricmenu--overview) manually for custom anchors.
+**Do not use for:** wide triggers (whole buttons that open a menu) — use <a href="../docs/components/button/" target="_top">FabricButton</a> with the `menu` prop for split-buttons, or compose `IconButton` + [FabricMenu](?path=/docs/components-fabricmenu--overview) manually for custom anchors.
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricMenuButton/index.tsx) · [WAI-ARIA menu-button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)
 
@@ -85,7 +85,7 @@ Replace the entire `IconButton` with a custom trigger element via `trigger` rend
 
 ### Trigger is an `IconButton` by default
 
-If you need the trigger to be a real button (variant + color + label), use [FabricButton](?path=/docs/components-fabricbutton--overview) with the `menu` prop instead — it renders a proper split-button. `FabricMenuButton` is specifically for icon-only triggers.
+If you need the trigger to be a real button (variant + color + label), use <a href="../docs/components/button/" target="_top">FabricButton</a> with the `menu` prop instead — it renders a proper split-button. `FabricMenuButton` is specifically for icon-only triggers.
 
 ### Menu closes on any item click
 
@@ -106,5 +106,5 @@ When the tooltip is open and the user clicks to open the menu, the tooltip hides
 ## See also
 
 - **[FabricMenu](?path=/docs/components-fabricmenu--overview)** — headless menu primitive used internally.
-- **[FabricButton](?path=/docs/components-fabricbutton--overview)** — for label + caret split-buttons via the `menu` prop.
+- **<a href="../docs/components/button/" target="_top">FabricButton</a>** — for label + caret split-buttons via the `menu` prop.
 - **[FabricTooltip](?path=/docs/components-fabrictooltip--overview)** — the trigger tooltip.

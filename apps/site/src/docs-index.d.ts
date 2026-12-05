@@ -16,3 +16,11 @@ declare module "virtual:docs-index" {
 declare module "*.mdx" {
   export const toc: import("../rehype-toc").TocItem[];
 }
+
+/** Stories that docs pages show as examples, built by `docs-index.ts`. */
+declare module "virtual:examples" {
+  /** Story id → its stories file and export. */
+  export const stories: Record<string, [file: string, exportName: string]>;
+  /** Stories file → a loader for its module. */
+  export const files: Record<string, () => Promise<Record<string, unknown>>>;
+}

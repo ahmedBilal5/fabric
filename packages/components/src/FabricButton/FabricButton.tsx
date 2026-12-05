@@ -54,6 +54,7 @@ import {
 import ArrowDropDownIcon from "@fabric-kit/icons/ArrowDropDown";
 import ArrowDropUpIcon from "@fabric-kit/icons/ArrowDropUp";
 import {
+  Box,
   Button,
   type ButtonProps,
   CircularProgress,
@@ -64,6 +65,16 @@ import type { SxProps, Theme } from "@mui/material/styles";
 import { styled } from "@mui/material/styles";
 import React, { forwardRef, memo, type ReactNode, useState } from "react";
 import { FabricMenu } from "../FabricMenu";
+
+/** Hides text visually but keeps it for screen readers. */
+const visuallyHidden = {
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+} as const;
 
 /** Corner style: `standard` is 4px, `round` is 24px. */
 export type FabricButtonShape = "standard" | "round";
@@ -284,11 +295,22 @@ const FabricButtonImpl = forwardRef<HTMLButtonElement, FabricButtonProps>(functi
         hasEndIcon={!!resolvedEndIcon}
         className={buttonClassName || undefined}
         disabled={disabled || !!loading}
+        aria-busy={loading ? true : undefined}
         onClick={handleClick}
         endIcon={resolvedEndIcon}
         {...rest}
       >
-        {loading ? <CircularProgress size={20} color="inherit" /> : children}
+        {loading ? (
+          // The label stays for screen readers, so the button keeps its name while busy.
+          <>
+            <CircularProgress size={20} color="inherit" aria-hidden />
+            <Box component="span" sx={visuallyHidden}>
+              {children}
+            </Box>
+          </>
+        ) : (
+          children
+        )}
       </StyledButton>
     </span>
   );
