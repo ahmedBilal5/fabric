@@ -1,9 +1,10 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as HeaderStories from './FabricPageHeader.stories';
+---
+title: Page header
+description: The top of a page: breadcrumbs, title, status and actions, the same on every screen.
+nav: Kits/Layout/FabricPageHeader
+---
 
-<Meta of={HeaderStories} name="Docs" />
-
-# FabricPageHeader
+import * as HeaderStories from "../../../../../packages/kits/layout/docs/FabricPageHeader.stories";
 
 The top of a page: where you are, what the page is, its status and what you can do here. Nearly every screen in a business app starts with one, so using the same header everywhere makes pages feel related.
 
@@ -15,7 +16,7 @@ The top of a page: where you are, what the page is, its status and what you can 
 
 Title, a one-line description and the page's main actions. Put the primary action last, where the eye ends.
 
-<Canvas of={HeaderStories.ListPage} />
+<Example of={HeaderStories.ListPage} />
 
 ```tsx
 <FabricPageHeader
@@ -35,7 +36,7 @@ Title, a one-line description and the page's main actions. Put the primary actio
 
 Breadcrumbs show the way back, `status` sits next to the title, and `meta` holds the record's key facts. Less common actions go in the `moreActions` menu, so the header keeps one or two visible buttons.
 
-<Canvas of={HeaderStories.DetailPage} />
+<Example of={HeaderStories.DetailPage} />
 
 ```tsx
 <FabricPageHeader
@@ -52,19 +53,19 @@ Breadcrumbs show the way back, `status` sits next to the title, and `meta` holds
 
 `tabs` adds `FabricTabs` under the header for records split into sections. `icon` shows an avatar or logo before the title.
 
-<Canvas of={HeaderStories.WithTabs} />
+<Example of={HeaderStories.WithTabs} />
 
 ## Back button
 
 `onBack` adds a back button before the title. Use it in a flow with one obvious way back; use breadcrumbs when the page sits in a hierarchy.
 
-<Canvas of={HeaderStories.WithBackButton} />
+<Example of={HeaderStories.WithBackButton} />
 
 ## Long content and small screens
 
 Long titles wrap. When the row is too narrow, the actions move under the title.
 
-<Canvas of={HeaderStories.LongContent} />
+<Example of={HeaderStories.LongContent} />
 
 ## Sticky
 
@@ -80,4 +81,4 @@ Long titles wrap. When the row is too narrow, the actions move under the title.
 
 MUI has no page header. `FabricPageHeader` composes `FabricBreadcrumbs`, `FabricMenuButton` and `FabricTabs`, so each part behaves as it does on its own.
 
-<Controls of={HeaderStories.ListPage} />
+<PropsTable of="FabricPageHeader" />

@@ -12,7 +12,7 @@ pnpm add @fabric-kit/layout @mui/material @emotion/react @emotion/styled
 import { FabricAppShell } from "@fabric-kit/layout";
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/?path=/docs/kits-layout-overview--docs](https://ahmedbilal5.github.io/fabric/docs/?path=/docs/kits-layout-overview--docs)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/kits/layout/](https://ahmedbilal5.github.io/fabric/docs/kits/layout/)
 
 ## License
 

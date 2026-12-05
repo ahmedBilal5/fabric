@@ -30,7 +30,7 @@ Features: token streaming, a stop button, starter suggestions, source links, err
 | `isAbortError`         | helper    | True for the error thrown when a request is aborted.            |
 | `FabricChatbot*` types | types     | Props, messages, sources, labels and the `onSend` handler type. |
 
-Full docs: [Kits → Chatbot](https://ahmedbilal5.github.io/fabric/docs/?path=/docs/kits-chatbot-overview--docs).
+Full docs: [Kits → Chatbot](https://ahmedbilal5.github.io/fabric/docs/kits/chatbot/).
 
 ## License
 

@@ -1,9 +1,10 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as Stories from './FabricVersionHistoryDrawer.stories';
+---
+title: Version history
+description: A drawer that shows a document's saved versions, with preview, rename, restore, duplicate and delete.
+nav: Kits/Versioning/Overview
+---
 
-<Meta title="Kits/Versioning/Overview" />
-
-# Version history
+import * as Stories from "../../../../../packages/kits/versioning/docs/FabricVersionHistoryDrawer.stories";
 
 `FabricVersionHistoryDrawer` shows a document's saved versions on a timeline, like the version history in a docs or design tool. Published versions show their names; runs of autosaved drafts collapse into a single group. Each version has a menu for **Preview**, **Rename**, **Restore**, **Duplicate** and **Delete**.
 
@@ -11,7 +12,7 @@ import * as Stories from './FabricVersionHistoryDrawer.stories';
 pnpm add @fabric-kit/versioning
 ```
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ## Usage
 
@@ -60,7 +61,7 @@ interface FabricVersion {
 
 Set `readOnly` to hide everything except Preview, for example for viewers without edit rights.
 
-<Canvas of={Stories.ReadOnly} />
+<Example of={Stories.ReadOnly} />
 
 ## Previews
 
@@ -93,4 +94,4 @@ Every string is in `labels`, including the autosave group heading:
 
 ## API
 
-<Controls of={Stories.Default} />
+<PropsTable of="FabricVersionHistoryDrawer" />

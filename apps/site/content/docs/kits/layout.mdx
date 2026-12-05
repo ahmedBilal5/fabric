@@ -1,9 +1,10 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as AppShellStories from './FabricAppShell.stories';
+---
+title: Layout kit
+description: An application frame: a collapsible sidebar, a top bar, an optional banner and footer, and a notification drawer.
+nav: Kits/Layout/Overview
+---
 
-<Meta title="Kits/Layout/Overview" />
-
-# Layout kit
+import * as AppShellStories from "../../../../../packages/kits/layout/docs/FabricAppShell.stories";
 
 `@fabric-kit/layout` gives you a complete application frame: a collapsible sidebar, a top bar, an optional banner and footer, and a notification drawer. Drop your page inside `FabricAppShell` and you get a responsive, dark-mode-ready shell in a few lines.
 
@@ -11,7 +12,7 @@ import * as AppShellStories from './FabricAppShell.stories';
 pnpm add @fabric-kit/layout @fabric-kit/theme @mui/material @emotion/react @emotion/styled
 ```
 
-<Canvas of={AppShellStories.Default} />
+<Example of={AppShellStories.Default} />
 
 ## What's in the kit
 
@@ -86,6 +87,8 @@ topBarProps={{
 
 Pass `renderSearch` to put a search field in the bar (for example `FabricGlobalSearch` from `@fabric-kit/global-search`), and `showThemeToggle` with `themeMode` and `onThemeToggleClick` to add a light/dark switch.
 
+<Example of={AppShellStories.WithSearchAndWorkspaces} />
+
 ## Banners and footers
 
 ```tsx
@@ -105,6 +108,8 @@ Pass `renderSearch` to put a search field in the bar (for example `FabricGlobalS
 
 Inside the shell, pass `fixed={false}`: the shell measures the banner and pushes the sidebar and content down. On its own, a `FabricBanner` is fixed to the top of the viewport.
 
+<Example of={AppShellStories.WithBanner} />
+
 ## Responsive behavior
 
 - **Desktop (≥ md):** a permanent sidebar, 240px open and 66px collapsed, with a toggle at the bottom. A 56px top bar with the search slot visible.
@@ -116,3 +121,7 @@ Inside the shell, pass `fixed={false}`: the shell measures the banner and pushes
 - The selected navigation item has `aria-current="page"`.
 - Every icon button in the top bar has an accessible label; custom `actions` use their `label`.
 - The banner uses `role="alert"` for warnings and errors and `role="status"` otherwise.
+
+## Relation to MUI
+
+The shell is built from Fabric components and MUI layout pieces (the sidebar is an MUI `Drawer`), themed from the tokens. It has no MUI counterpart: MUI leaves the app frame to you.

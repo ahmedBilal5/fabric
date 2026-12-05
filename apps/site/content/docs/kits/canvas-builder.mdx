@@ -1,0 +1,119 @@
+---
+title: Canvas builder
+description: A node-based workflow canvas on React Flow, for automation builders, pipelines and approval flows.
+nav: Kits/Canvas Builder/FabricCanvasBuilder/Overview
+---
+
+import * as Stories from "../../../../../packages/kits/canvas-builder/docs/FabricCanvasBuilder.stories";
+
+`FabricCanvasBuilder` is a canvas of nodes and connections that people edit by dragging. It's built on [React Flow](https://reactflow.dev). Use it for automation builders, data pipelines, approval flows and any other graph people design themselves.
+
+```bash
+pnpm add @fabric-kit/canvas-builder @xyflow/react react-dnd react-dnd-html5-backend
+```
+
+<Example of={Stories.DefaultEditMode} />
+
+The kit also has the pieces around the canvas: a top bar, a [node palette](?path=/docs/kits-canvas-builder-node-palette-overview--docs) to drag from, and a validation widget. See them together in the [full workspace](?path=/story/kits-canvas-builder-full-canvas--workspace), which needs a wide window.
+
+## The pieces
+
+| Piece | What it does |
+| --- | --- |
+| `FabricCanvasBuilder` | The canvas: React Flow with zoom controls, a minimap, and dropping nodes from the palette. |
+| `FabricCanvasNode` | A node card: icon, label, subtitle, badge, validation border and handles. Double-click the label to rename it. |
+| `FabricCanvasNodeToolbar` | Configure and Delete buttons above the selected node. Delete asks for confirmation. |
+| `FabricCanvasEdge` | A curved connection, with an optional label, an arrow and a Delete button when selected. |
+| `FabricCanvasHandle` | A connection point, filled once something is connected, with an optional label. |
+| `FabricCanvasNodePalette`, `FabricCanvasNodePalettePanel` | The rail of nodes to drag onto the canvas. |
+| `FabricCanvasWorkspaceTopBar`, `FabricCanvasValidationWidget` | The bar above the canvas, and a summary of problems in the workflow. |
+
+## Usage
+
+The canvas is controlled: your app keeps `nodes` and `edges`, and the canvas reports changes. Your node types render `FabricCanvasNode`, so every node looks the same.
+
+```tsx
+import { FabricCanvasBuilder, FabricCanvasNode, FabricCanvasNodeToolbar } from "@fabric-kit/canvas-builder";
+import { addEdge, applyEdgeChanges, applyNodeChanges, type Node, type NodeProps } from "@xyflow/react";
+
+// A node type renders FabricCanvasNode with its config (icon, handles, badge).
+function StepNode({ id, data, selected }: NodeProps<Node<StepData>>) {
+  return (
+    <FabricCanvasNode
+      id={id}
+      data={data}
+      selected={selected}
+      mode="edit"
+      nodeConfig={stepConfig}
+      onNodeConfigure={openSettings}
+      onNodeDelete={removeNode}
+      onNodeLabelChange={renameNode}
+      renderNodeToolbar={(toolbar) => <FabricCanvasNodeToolbar {...toolbar} />}
+    />
+  );
+}
+const nodeTypes = { step: StepNode };
+
+<FabricCanvasBuilder
+  mode="edit"
+  nodes={nodes}
+  edges={edges}
+  nodeTypes={nodeTypes}
+  onNodesChange={(changes) => setNodes((n) => applyNodeChanges(changes, n))}
+  onEdgesChange={(changes) => setEdges((e) => applyEdgeChanges(changes, e))}
+  onConnect={(connection) => setEdges((e) => addEdge(connection, e))}
+/>
+```
+
+- Wrap the app in react-dnd's `DndProvider` so nodes can be dropped from the palette.
+- Keep nodes and edges serializable, so you can save the graph as JSON.
+- Keep each node's handle ids stable. Edges refer to them, and renaming one breaks its connections.
+- Configure in the toolbar, or a double-click on the node, calls `onNodeConfigure(nodeId, config)`. Open your settings dialog or drawer there and write the result back to `nodes`.
+- Pass `isValidConnection` to refuse connections. `createsCycle` checks whether a new connection would make a loop.
+
+## View mode
+
+`mode="view"` shows the graph without editing: no dragging, connecting, renaming or deleting. Use it for run history and read-only screens.
+
+<Example of={Stories.ViewModeNoEditing} />
+
+## Validation
+
+A node with errors or warnings gets a coloured border and a status icon, and the validation widget lists every problem in the workflow.
+
+<Example of={Stories.ValidationStates} />
+
+## Node shapes and states
+
+`shape` sets a node's proportions: `"wide"` (the default, 128×88) or `"square"` (112×96). Pick one per app. `disabled` greys out the whole card, including its handles.
+
+<Example of={Stories.SquareNodeShape} />
+<Example of={Stories.DisabledNode} />
+
+## Connections
+
+Connections are curves with an optional label. Put secondary outputs, such as an error path or a loop body, on a handle at the bottom, so the main path runs left to right.
+
+<Example of={Stories.EdgeLabelsOnCurvedEdges} />
+<Example of={Stories.LoopEdgeState} />
+
+## Empty canvas
+
+Pass `emptyState` to tell people what to do first, such as dragging a node from the palette.
+
+<Example of={Stories.EmptyState} />
+
+## API
+
+<PropsTable of="FabricCanvasBuilder" />
+
+## Accessibility
+
+- The node toolbar's Configure and Delete buttons and the connection's Delete button have accessible names and work with Enter and Space.
+- A node's label is text, not an icon. Renaming starts with a double-click, and Enter saves. There's no keyboard way to start renaming yet, so offer a Rename field in your settings dialog too.
+- Connections have a wider invisible hit area than the line, so they're easier to select with a pointer.
+- Dragging nodes and drawing connections need a pointer. For people who can't drag, offer another way to build the same graph, such as a form or a list of steps.
+
+## Relation to React Flow
+
+Every React Flow concept works as usual: node and edge types, change handlers, `fitView` and the rest. Fabric supplies the look (nodes, connections, handles, controls and minimap themed from the tokens, in light and dark) and the editing actions.
