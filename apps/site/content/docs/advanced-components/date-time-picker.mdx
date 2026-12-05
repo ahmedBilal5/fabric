@@ -1,0 +1,56 @@
+---
+title: Date and time picker
+description: Pick a date and a time of day together.
+nav: Advanced Components/FabricDateTimePicker/Overview
+replaces: [advanced-components-fabricdatetimepicker--overview]
+---
+
+import * as DateTimePickerStories from "../../../../../packages/advanced-components/date-picker/src/FabricDateTimePicker/FabricDateTimePicker.stories";
+
+`FabricDateTimePicker` picks a date and a time of day as one value. Its popup has a calendar beside hour, minute and second columns, with a readout of the time and an AM/PM toggle.
+
+**Use it for** one moment: when a meeting starts, a cutoff, when something is scheduled to publish.
+
+**Use something else for** a date only ([FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)), a time only ([FabricTimePicker](?path=/docs/advanced-components-fabrictimepicker--overview)) or a range ([FabricDateRangePicker](?path=/docs/advanced-components-fabricdaterangepicker--overview)).
+
+**Links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/advanced-components/date-picker/src/FabricDateTimePicker/index.tsx) · [MUI X Date Time Picker](https://mui.com/x/react-date-pickers/date-time-picker/)
+
+<Example of={DateTimePickerStories.Default} />
+
+```tsx
+<FabricDateTimePicker label="Starts at" value={startsAt} onChange={setStartsAt} />
+```
+
+## How it behaves
+
+- There's no Cancel or OK: each pick applies straight away. The popup stays open so the person can set the date and the time, and closes on Escape or a click outside.
+- `value` takes a `Date`, a Day.js object, an ISO string or `null`; `onChange` gives a plain `Date` or `null`.
+- The clock is 12-hour with an AM/PM toggle. `ampm={false}` makes it 24-hour.
+
+<Example of={DateTimePickerStories.Controlled} />
+
+## Without seconds
+
+Seconds show by default. Most scheduling only needs minutes: `withSeconds={false}` hides the seconds column and readout.
+
+<Example of={DateTimePickerStories.WithoutSeconds} />
+
+## States
+
+`required`, `error`, `helperText` and `disabled` work as on the date picker.
+
+<Example of={DateTimePickerStories.States} />
+
+## API
+
+<PropsTable of="FabricDateTimePicker" />
+
+## Accessibility
+
+- The field is a group of date and time sections named by its label. Type into each section, or change it with the up and down arrows.
+- The popup is a dialog with "Date" and "Time" headings. Arrow keys move around the calendar and up and down each time column, and Escape closes it.
+- `helperText` is linked with `aria-describedby`, and `error` sets `aria-invalid`.
+
+## Relation to MUI X
+
+It's the free MUI X `DateTimePicker` with Fabric's time panel in place of MUI's clock: a readout, one-step columns and an AM/PM toggle instead of a meridiem column.

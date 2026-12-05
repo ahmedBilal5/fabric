@@ -1,0 +1,70 @@
+---
+title: Date picker
+description: Pick a single date by typing or from a calendar.
+nav: Advanced Components/FabricDatePicker/Overview
+replaces: [advanced-components-fabricdatepicker--overview]
+---
+
+import * as DatePickerStories from "../../../../../packages/advanced-components/date-picker/src/FabricDatePicker/FabricDatePicker.stories";
+
+`FabricDatePicker` lets people pick one calendar date, by typing it or from a calendar. It wraps MUI X `DatePicker` with the localization provider and the Day.js adapter built in, so you don't add a provider or install Day.js.
+
+```bash
+pnpm add @fabric-kit/date-picker @mui/x-date-pickers
+```
+
+**Use it for** a single date: a due date, an effective-from date, a single-date filter.
+
+**Use something else for** a date and a time together ([FabricDateTimePicker](?path=/docs/advanced-components-fabricdatetimepicker--overview)), a start and an end ([FabricDateRangePicker](?path=/docs/advanced-components-fabricdaterangepicker--overview)), or a relative offset such as "in 2 weeks" (a `FabricNumberField` with a unit).
+
+**Links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/advanced-components/date-picker/src/FabricDatePicker/index.tsx) · [MUI X Date Picker](https://mui.com/x/react-date-pickers/date-picker/)
+
+<Example of={DatePickerStories.Default} />
+
+```tsx
+import { FabricDatePicker } from "@fabric-kit/date-picker";
+
+const [dueDate, setDueDate] = useState<Date | null>(null);
+
+<FabricDatePicker label="Due date" value={dueDate} onChange={setDueDate} />
+```
+
+## Values
+
+`value` takes a `Date`, a Day.js object, an ISO string or `null`, so you can pass what your API returns. `onChange` always gives you a plain `Date` or `null`.
+
+<Example of={DatePickerStories.Controlled} />
+
+## States
+
+`label`, `required`, `error`, `helperText` and `disabled` work as on `FabricTextField`. The calendar button sits at the start of the field.
+
+<Example of={DatePickerStories.States} />
+
+## Limits
+
+`minDate` and `maxDate` (Day.js objects), `disablePast` and `disableFuture` grey out the days people can't pick. Say why in `helperText`, such as "Within the next 90 days."
+
+<Example of={DatePickerStories.MinMaxRange} />
+
+## Width
+
+The picker fills its container. Pass `width` for a fixed size, for example in a filter bar.
+
+<Example of={DatePickerStories.FullWidth} />
+
+## API
+
+Every MUI X `DatePicker` prop works as well, except that `value` and `onChange` use plain dates.
+
+<PropsTable of="FabricDatePicker" />
+
+## Accessibility
+
+- The field is a group of date sections (month, day, year) named by its label. Type digits into each section, or use the up and down arrows to change it.
+- `helperText` is linked with `aria-describedby`, and `error` sets `aria-invalid`.
+- The calendar opens in a dialog. Arrow keys move by day and week, Page Up and Page Down by month, Shift with them by year, and Escape closes it, returning focus to the button.
+
+## Relation to MUI X
+
+It's the free MUI X `DatePicker` with Fabric's field styling and built-in localization. The date format follows the Day.js locale, which defaults to English (US).

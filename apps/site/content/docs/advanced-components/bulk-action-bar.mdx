@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as BarStories from './FabricBulkActionBar.stories';
+---
+title: Bulk action bar
+description: Actions for the rows selected in a data grid, including selection across pages.
+nav: Advanced Components/FabricBulkActionBar/Overview
+replaces: [advanced-components-fabricbulkactionbar--overview]
+---
 
-<Meta of={BarStories} name="Overview" />
-
-# FabricBulkActionBar
+import * as BarStories from "../../../../../packages/advanced-components/datagrid/docs/FabricBulkActionBar.stories";
 
 The bar that appears when rows are selected: how many are selected, what you can do with them, "Select all N" and a way to clear the selection.
 
@@ -31,7 +33,7 @@ const count = getSelectedCount(selection, rows.length);
 />
 ```
 
-<Canvas of={BarStories.WithGrid} />
+<Example of={BarStories.WithGrid} />
 
 The bar doesn't read the grid. You pass the count and the handlers, so it works with client-side rows, server-side paging, or any other list. `getSelectedCount` turns a MUI X selection model into a count. MUI X stores "select all" as "every row except these", which is why it needs the row total.
 
@@ -39,25 +41,25 @@ The bar doesn't read the grid. You pass the count and the handlers, so it works 
 
 When the grid shows one page of a larger result, pass `totalCount` and `onSelectAll`. The bar offers "Select all 1,284"; what "all" means for your actions (for example, sending the current filter to the server instead of IDs) is up to your code.
 
-<Canvas of={BarStories.SelectAllAcrossPages} />
+<Example of={BarStories.SelectAllAcrossPages} />
 
 ## More actions
 
 Keep two or three common actions as buttons and put the rest in `moreActions`.
 
-<Canvas of={BarStories.WithMoreActions} />
+<Example of={BarStories.WithMoreActions} />
 
 ## Floating
 
 `variant="floating"` hovers at the bottom of the viewport, for long pages where the grid's top scrolls out of view. It slides in when the selection starts.
 
-<Canvas of={BarStories.Floating} />
+<Example of={BarStories.Floating} />
 
 ## Narrow containers
 
 Actions wrap under the count.
 
-<Canvas of={BarStories.Narrow} />
+<Example of={BarStories.Narrow} />
 
 ## Accessibility
 
@@ -70,4 +72,4 @@ Actions wrap under the count.
 
 MUI X has no bulk action bar in its free tier. This is a Fabric component that sits next to `FabricDatagrid` and uses Fabric buttons and menus.
 
-<Controls of={BarStories.Default} />
+<PropsTable of="FabricBulkActionBar" />
