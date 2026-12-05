@@ -1,11 +1,13 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as IconButtonStories from './FabricIconButton.stories';
+---
+title: Icon button
+description: A compact button with only an icon, for toolbars and rows.
+nav: Components/FabricIconButton/Overview
+replaces: [components-fabriciconbutton--overview]
+---
 
-<Meta of={IconButtonStories} name="Overview" />
+import * as IconButtonStories from "../../../../../packages/components/src/FabricIconButton/FabricIconButton.stories";
 
-# FabricIconButton
-
-An icon-only button. `FabricIconButton` wraps MUI `IconButton` with Fabric's button look at a fixed 26px square. It sits next to <a href="../docs/components/button/" target="_top">FabricButton</a> and takes the same `variant` and `shape` props.
+An icon-only button. `FabricIconButton` wraps MUI `IconButton` with Fabric's button look at a fixed 26px square. It sits next to [FabricButton](?path=/docs/components-fabricbutton--overview) and takes the same `variant` and `shape` props.
 
 **Props added to MUI `IconButton`:**
 - `variant`: `text` (default), `outlined` or `contained`.
@@ -17,50 +19,36 @@ Both MUI `size` values render at 26px. The icon slot is 18px in the `round` shap
 
 **Use it for:** toolbar actions, close / delete / edit buttons, and menu triggers that show only an icon.
 
-**Do not use for:** actions with a text label (use <a href="../docs/components/button/" target="_top">FabricButton</a>).
+**Do not use for:** actions with a text label (use [FabricButton](?path=/docs/components-fabricbutton--overview)).
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricIconButton/FabricIconButton.tsx) · [MUI IconButton](https://mui.com/material-ui/react-button/#icon-buttons)
 
----
-
 ## Playground
 
-<Canvas of={IconButtonStories.Default} />
-<Controls of={IconButtonStories.Default} />
-
----
+<Example of={IconButtonStories.Default} />
+<PropsTable of="FabricIconButton" />
 
 ## Variants
 
-<Canvas of={IconButtonStories.Variants} />
-
----
+<Example of={IconButtonStories.Variants} />
 
 ## Shapes
 
-<Canvas of={IconButtonStories.Shapes} />
-
----
+<Example of={IconButtonStories.Shapes} />
 
 ## Colors
 
-<Canvas of={IconButtonStories.Colors} />
-
----
+<Example of={IconButtonStories.Colors} />
 
 ## Disabled
 
-<Canvas of={IconButtonStories.Disabled} />
-
----
+<Example of={IconButtonStories.Disabled} />
 
 ## Dark mode
 
 Dark mode uses the dark-scheme tokens. The right button below sits in a `.dark` wrapper.
 
-<Canvas of={IconButtonStories.DarkMode} />
-
----
+<Example of={IconButtonStories.DarkMode} />
 
 ## Accessibility
 
@@ -68,4 +56,8 @@ Dark mode uses the dark-scheme tokens. The right button below sits in a `.dark` 
 - It is a native `button`: Tab focuses it, and Enter and Space activate it.
 - At 26px the touch target is small. For touch-first screens, set a larger `width` and `height` in `sx`.
 
-<Canvas of={IconButtonStories.Keyboard} />
+<Example of={IconButtonStories.Keyboard} />
+
+## Relation to MUI
+
+`FabricIconButton` wraps MUI `IconButton` with Fabric's button look in the same `variant`s and `shape`s as `FabricButton`, at a fixed 26px. It requires `aria-label`, which MUI leaves optional.

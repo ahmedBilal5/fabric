@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as ListStories from './FabricListItemSimple.stories';
+---
+title: Simple list
+description: A compact single-selection list for sub-navigation and pick-lists.
+nav: Components/FabricListItemSimple/Overview
+replaces: [components-fabriclistitemsimple--overview]
+---
 
-<Meta of={ListStories} name="Overview" />
-
-# FabricListItemSimple
+import * as ListStories from "../../../../../packages/components/src/FabricListItemSimple/FabricListItemSimple.stories";
 
 Lists present information in a concise, easy-to-follow format through a continuous, vertical index of text or images. `FabricListItemSimple` is a single-select sidebar list built on MUI `ListItemButton` for settings pages and similar sub-navigation.
 
@@ -16,15 +18,11 @@ Lists present information in a concise, easy-to-follow format through a continuo
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricListItemSimple/index.tsx) · [MUI List](https://mui.com/material-ui/react-list/) · [WAI-ARIA listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
 
----
-
 ## Basic usage
 
 A settings sidebar with icons, the most common use. Labels use the heading font at Medium weight.
 
-<Canvas of={ListStories.Default} />
-
----
+<Example of={ListStories.Default} />
 
 ## Settings list
 
@@ -37,49 +35,37 @@ sx={{
 }}
 ```
 
-<Canvas of={ListStories.SettingsList} />
-
----
+<Example of={ListStories.SettingsList} />
 
 ## Without icons
 
 Text-only items — used in simpler sidebars like Workflow's PermissionsSidebar.
 
-<Canvas of={ListStories.NoIcons} />
-
----
+<Example of={ListStories.NoIcons} />
 
 ## No selection (uncontrolled)
 
 Omit `value` and `onChange` to render a static list. Items are still focusable via keyboard but nothing highlights.
 
-<Canvas of={ListStories.NoSelection} />
-
----
+<Example of={ListStories.NoSelection} />
 
 ## Disabled items
 
 Individual items can be disabled via `{ disabled: true }`.
 
-<Canvas of={ListStories.DisabledItem} />
-
----
+<Example of={ListStories.DisabledItem} />
 
 ## Rich labels (ReactNode)
 
 Labels are widened from `string` to `ReactNode` — supports badges, chips, status indicators, or any inline content.
 
-<Canvas of={ListStories.ReactNodeLabels} />
-
----
+<Example of={ListStories.ReactNodeLabels} />
 
 ## Custom styling
 
 Override the container's visual appearance via `sx`. The component renders a MUI `List` root.
 
-<Canvas of={ListStories.CustomSx} />
-
----
+<Example of={ListStories.CustomSx} />
 
 ## Accessibility
 
@@ -87,16 +73,16 @@ Override the container's visual appearance via `sx`. The component renders a MUI
 - Each item uses MUI `ListItemButton` which handles `aria-selected`, focus management, and keyboard interaction.
 - **Keyboard:** Tab focuses the list, Arrow Up/Down moves between items, Enter/Space selects.
 
----
-
 ## API
 
-<Controls of={ListStories.Default} />
-
----
+<PropsTable of="FabricListItemSimple" />
 
 ## See also
 
 - **[FabricTabs](?path=/docs/components-fabrictabs--overview)** — tab-strip navigation for content sections.
 - **[FabricDrawer](?path=/docs/components-fabricdrawer--overview)** — side panel that often contains this list.
 - **[FabricMenu](?path=/docs/components-fabricmenu--overview)** — popup menu for contextual actions.
+
+## Relation to MUI
+
+`FabricListItemSimple` is built from MUI `List` and `ListItemButton`, with selection driven by `value` and `onChange` instead of per-item props.

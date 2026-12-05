@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as Stories from './FabricNumberField.stories';
+---
+title: Number field
+description: A text field for numbers, with steppers, limits and locale-aware formatting.
+nav: Components/FabricNumberField/Overview
+replaces: [components-fabricnumberfield--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# FabricNumberField
+import * as Stories from "../../../../../packages/components/src/FabricNumberField/FabricNumberField.stories";
 
 A field for numbers: seats, prices, percentages, weights. It has − and + buttons, arrow-key stepping, `min` and `max`, and formats the number for the locale when it loses focus.
 
@@ -20,7 +22,7 @@ A field for numbers: seats, prices, percentages, weights. It has − and + butto
 />
 ```
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ## Value
 
@@ -37,9 +39,9 @@ The value is a `number`, or `null` when the field is empty. `onChange` fires as 
 | `{ style: "unit", unit: "kilogram" }` | 2.5 kg |
 | none | 12,480 |
 
-<Canvas of={Stories.Currency} />
-<Canvas of={Stories.Percent} />
-<Canvas of={Stories.Units} />
+<Example of={Stories.Currency} />
+<Example of={Stories.Percent} />
+<Example of={Stories.Units} />
 
 `prefix` and `suffix` add any text ("seats", "≈") when there's no matching unit. `stepper={false}` hides the buttons, for amounts nobody steps through, like a budget.
 
@@ -47,11 +49,11 @@ The value is a `number`, or `null` when the field is empty. `onChange` fires as 
 
 People type with their own decimal mark: "1.234,5" in German is 1234.5. Pass `locale` or let it follow the browser.
 
-<Canvas of={Stories.OtherLocale} />
+<Example of={Stories.OtherLocale} />
 
 ## States
 
-<Canvas of={Stories.States} />
+<Example of={Stories.States} />
 
 ## Keyboard
 
@@ -61,7 +63,7 @@ People type with their own decimal mark: "1.234,5" in German is 1234.5. Pass `lo
 | Shift + ↑ / ↓, Page Up / Page Down | Step by 10 × `step` |
 | Home / End | Jump to `min` / `max` |
 
-<Canvas of={Stories.Keyboard} />
+<Example of={Stories.Keyboard} />
 
 ## Accessibility
 
@@ -73,4 +75,4 @@ People type with their own decimal mark: "1.234,5" in German is 1234.5. Pass `lo
 
 Built on `FabricTextField` (MUI `TextField`) with `type="text"`, not `type="number"`: native number inputs can't show formatting, ignore locales and change value on scroll.
 
-<Controls of={Stories.Default} />
+<PropsTable of="FabricNumberField" />

@@ -1,15 +1,17 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as Stories from './FabricMeter.stories';
+---
+title: Meter
+description: Usage against a limit, such as 8 of 10 seats.
+nav: Components/FabricMeter/Overview
+replaces: [components-fabricmeter--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# FabricMeter
+import * as Stories from "../../../../../packages/components/src/FabricMeter/FabricMeter.stories";
 
 A thin bar with a label and the value in words, for how much of something is used ("8 of 10 seats") or done ("3 of 5 steps").
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
-<Controls of={Stories.Default} />
+<PropsTable of="FabricMeter" />
 
 ```tsx
 <FabricMeter label="Seats" value={8} max={10} unit="seats" />
@@ -26,25 +28,25 @@ A thin bar with a label and the value in words, for how much of something is use
 
 A quota turns amber at 80% and red at the limit, and says "Nearly full", "Limit reached" or "Over limit" beside an icon, so color is never the only cue. The value may go over `max`: the bar stays full, the text reads "12 of 10 seats" and the status says "Over limit". Change the points with `thresholds` (fractions of `max`) and the words with `statusText`.
 
-<Canvas of={Stories.QuotaLevels} />
+<Example of={Stories.QuotaLevels} />
 
 ## Formats
 
 `format` reads the value as `"fraction"` ("8 of 10 seats"), `"percent"` ("80%") or `"value"` ("8 seats"). For units such as gigabytes or money, pass the exact words in `valueText`.
 
-<Canvas of={Stories.Formats} />
+<Example of={Stories.Formats} />
 
 ## Progress
 
 Progress is always the brand color and has no levels.
 
-<Canvas of={Stories.Progress} />
+<Example of={Stories.Progress} />
 
 ## In tables
 
 `size="small"` draws a 4px bar; `hideLabel` keeps the label for screen readers only.
 
-<Canvas of={Stories.InATable} />
+<Example of={Stories.InATable} />
 
 ## Accessibility
 
@@ -52,7 +54,7 @@ Progress is always the brand color and has no levels.
 - `helperText` is linked as the description.
 - The fill animates only when the user hasn't asked for reduced motion.
 
-<Canvas of={Stories.ScreenReader} />
+<Example of={Stories.ScreenReader} />
 
 ## Relation to MUI
 

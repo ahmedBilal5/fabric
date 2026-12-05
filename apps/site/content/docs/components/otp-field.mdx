@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as Stories from './FabricOtpField.stories';
+---
+title: One-time code field
+description: Enter a one-time code, one character per box, with paste support.
+nav: Components/FabricOtpField/Overview
+replaces: [components-fabricotpfield--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# FabricOtpField
+import * as Stories from "../../../../../packages/components/src/FabricOtpField/FabricOtpField.stories";
 
 Boxes for a one-time code: a 6-digit sign-in code, a verification code from a text or email, a PIN.
 
@@ -13,7 +15,7 @@ Boxes for a one-time code: a 6-digit sign-in code, a verification code from a te
 <FabricOtpField label="Verification code" value={code} onChange={setCode} onComplete={verify} />
 ```
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ## Behavior
 
@@ -23,17 +25,17 @@ Boxes for a one-time code: a 6-digit sign-in code, a verification code from a te
 - The first box has `autoComplete="one-time-code"`, so phones offer codes from messages.
 - Only digits are accepted by default; `type="alphanumeric"` allows letters (uppercased).
 
-<Canvas of={Stories.TypingAndPaste} />
+<Example of={Stories.TypingAndPaste} />
 
 ## Variants
 
-<Canvas of={Stories.Grouped} />
-<Canvas of={Stories.Alphanumeric} />
-<Canvas of={Stories.Masked} />
+<Example of={Stories.Grouped} />
+<Example of={Stories.Alphanumeric} />
+<Example of={Stories.Masked} />
 
 ## States
 
-<Canvas of={Stories.States} />
+<Example of={Stories.States} />
 
 ## Accessibility
 
@@ -45,4 +47,4 @@ Boxes for a one-time code: a 6-digit sign-in code, a verification code from a te
 
 MUI has no one-time-code input. This is plain `<input>`s styled with theme variables, so it follows the brand and dark mode.
 
-<Controls of={Stories.Default} />
+<PropsTable of="FabricOtpField" />
