@@ -231,7 +231,10 @@ const toSxArray = (sx: SxProps<Theme> | undefined) => {
 export interface FabricButtonProps extends ButtonProps {
   /** Corner style: `standard` (4px, default) or `round` (24px). */
   shape?: FabricButtonShape;
-  /** `small` (26px), `medium` (28px, default) or `large` (40px). */
+  /**
+   * `small` (26px), `medium` (28px) or `large` (40px).
+   * @default "medium"
+   */
   size?: ButtonProps["size"];
   /** Show a spinner in place of children and block interaction. */
   loading?: boolean | null;

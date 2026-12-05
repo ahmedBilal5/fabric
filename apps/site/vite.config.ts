@@ -9,6 +9,7 @@ import { defineConfig } from "vite";
 import { docsIndex } from "./docs-index";
 import { rehypeToc } from "./rehype-toc";
 import { remarkExamples } from "./remark-examples";
+import { remarkPropsTables } from "./remark-props";
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -39,7 +40,12 @@ export default defineConfig({
     {
       enforce: "pre",
       ...mdx({
-        remarkPlugins: [remarkFrontmatter, remarkGfm, [remarkExamples, { repoRoot }]],
+        remarkPlugins: [
+          remarkFrontmatter,
+          remarkGfm,
+          [remarkExamples, { repoRoot }],
+          [remarkPropsTables, { repoRoot }],
+        ],
         rehypePlugins: [
           rehypeToc,
           [
