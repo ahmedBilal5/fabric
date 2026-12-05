@@ -1,13 +1,15 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from './Wizard.stories';
+---
+title: Wizard
+description: One form split into steps, with per-step validation, a review step and focus handling.
+nav: Forms/Wizard/Overview
+replaces: [forms-wizard--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Wizard
+import * as Stories from "../../../../../packages/forms/docs/Wizard.stories";
 
 `FabricWizard` splits one form into steps, with a stepper, Back and Continue, and an optional review step. Use it for setup flows people do once (create a workspace, import data, onboard a customer), where seeing everything at once would overwhelm. For forms people return to and edit, use a single page with sections instead.
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ```tsx
 const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues, mode: "onTouched" });
@@ -34,7 +36,7 @@ const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues, mod
 - **Submit errors**: throw from `onSubmit` and the message shows above the last step.
 - On phones the stepper becomes a progress bar, and "Step 2 of 4" stays above the heading.
 
-<Canvas of={Stories.StepValidation} />
+<Example of={Stories.StepValidation} />
 
 ## Controlled steps
 
@@ -54,3 +56,7 @@ const [step, setStep] = useStepParam(); // your router
 ## Relation to MUI
 
 The header is `FabricStepper` (MUI `Stepper`). The wizard adds validation, navigation and focus handling on top.
+
+## API
+
+<PropsTable of="FabricWizard" />

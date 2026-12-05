@@ -1,0 +1,73 @@
+---
+title: Recipes
+description: Worked solutions for validation timing, server errors, disabled fields, transforms, multiple selection and repeated rows.
+nav: Forms/Recipes
+---
+
+import * as Stories from "../../../../../packages/forms/docs/Recipes.stories";
+
+Common React Hook Form situations, worked through with Fabric bindings. Start with the [Forms overview](?path=/docs/forms-introduction--overview) for the basics.
+
+## Validation, touched fields and reset
+
+This form uses nested field paths (`profile.email`) and `mode: "onBlur"`, so each field is checked when the person leaves it. Submit it empty: every message appears under its field and focus moves to the first problem. Fill it in and it saves after a short delay; Reset puts back the starting values and hints.
+
+It uses a plain `<form>` inside `FormProvider` instead of `FabricForm`. The bindings find the form either way, so you don't pass `control`.
+
+<Example of={Stories.ValidationAndReset} />
+
+## Server errors
+
+Report a server's verdict on a field with `setError`. It shows under the field like any other message, and `shouldFocus` moves focus there:
+
+```ts
+form.setError("profile.email", { type: "server", message: "This email is already in use." }, { shouldFocus: true });
+```
+
+<Example of={Stories.ServerError} />
+
+## Disabled and read-only fields
+
+`disabled` on `useForm` disables every input; `disabled` on one binding disables just that field. Either way, React Hook Form leaves disabled fields out of the submitted values. To show a value the person can't change but still submit it, use the input's `readOnly` instead.
+
+<Example of={Stories.DisabledForm} />
+<Example of={Stories.DisabledFieldSubmission} />
+
+## Schemas that transform values
+
+When a schema converts what's typed (here, text to a number of seats), the form edits the schema's input and submits its output. Give `useForm` both types and the bindings follow:
+
+```ts
+useForm<z.input<typeof schema>, unknown, z.output<typeof schema>>({ resolver: zodResolver(schema) });
+```
+
+Check for an empty value before converting it, so the message is "Enter a seat count", not "Expected number". For plain numbers, `FabricFormNumberField` stores a `number` and needs no transform.
+
+<Example of={Stories.SchemaTransform} />
+
+## Multiple selection and free text
+
+`FabricFormAutocomplete` keeps the option objects you pass it, an array of them with `multiple`, and typed text with `freeSolo`. `FabricFormToggleButtonGroup` stores an array when `exclusive={false}`. [Bindings](?path=/docs/forms-bindings--overview) lists the value every binding stores.
+
+<Example of={Stories.MultipleAndFreeSolo} />
+
+## Date ranges
+
+`FabricFormDateRangePicker` shows the first message from either end of the range ("Choose an end date."). A message for the whole range, such as "The end date must be after the start date.", wins over both.
+
+<Example of={Stories.NestedRangeErrors} />
+
+## Repeated rows
+
+Use `useFieldArray` for lists of rows, name each binding with the row's index (`members.${index}.name`), and key rows by the `id` it gives you, not the index. Values then stay with their rows as people add, move and remove them.
+
+<Example of={Stories.FieldArrays} />
+
+## Accessibility
+
+- Bindings keep each input's label and keyboard behavior. Give every input a visible label, or an `aria-label` where a label isn't shown (as on toggle groups).
+- Checkbox, switch, radio and toggle bindings link their message with `aria-describedby`; other inputs already do.
+- A failed submit focuses the first invalid field, including inside radio groups, checkbox groups and date pickers.
+- With `FabricFormField`, wire `error`, `helperText` and `describedBy` to your own input to get the same behavior.
+
+For sections, Save bars and wizards, see [Layout](?path=/docs/forms-layout--overview) and [Wizard](?path=/docs/forms-wizard--overview).

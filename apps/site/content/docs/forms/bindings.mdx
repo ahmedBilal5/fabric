@@ -1,13 +1,15 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from './Bindings.stories';
+---
+title: Bindings
+description: Every Fabric input connected to React Hook Form, the value each one stores, and how to bind your own.
+nav: Forms/Bindings/Overview
+replaces: [forms-bindings--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Bindings
+import * as Stories from "../../../../../packages/forms/docs/Bindings.stories";
 
 A binding is a Fabric input connected to React Hook Form: it reads and writes the field's value, marks it touched on blur, shows its validation message in place of the hint, and can be focused by `form.setFocus(name)` or a failed submit. Each one looks and behaves exactly like the input it wraps.
 
-<Canvas of={Stories.AllInputs} />
+<Example of={Stories.AllInputs} />
 
 ## Bindings and their values
 
@@ -45,14 +47,14 @@ Everything else goes to the input: `label`, `placeholder`, `options`, `format`, 
 
 ## Errors and disabled
 
-<Canvas of={Stories.Errors} />
-<Canvas of={Stories.Disabled} />
+<Example of={Stories.Errors} />
+<Example of={Stories.Disabled} />
 
 ## Numbers
 
 `FabricFormNumberField` stores a `number` (or `null`), so schemas check numbers directly: `z.number().min(1)`. Typed values are kept within `min` and `max` when the field loses focus.
 
-<Canvas of={Stories.NumberField} />
+<Example of={Stories.NumberField} />
 
 ## Uploads
 
