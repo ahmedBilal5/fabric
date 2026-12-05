@@ -72,16 +72,15 @@ Reuse lower layers instead of rebuilding them. A kit that needs a table uses `@f
 
 ## Docs and stories
 
-The docs are moving from Storybook to the site (Phases 5 and 6). Storybook stays as the workshop at `/fabric/storybook/`.
+The docs live on the site, at `/fabric/docs/`. Storybook is the workshop at `/fabric/storybook/`: stories, controls and browser tests, with no MDX pages.
 
 - **Site docs pages** are MDX in `apps/site/content/docs/<section>/<page>.mdx`, with frontmatter `title`, `description` (one sentence) and `nav` (the Storybook-style place, e.g. `Foundations/Installation`). The page's `#` heading comes from `title`, so start the body with prose and use `##` and `###`. Every page is prerendered to `/fabric/docs/<section>/<page>/`.
-- **Moving a page:** create the site page, delete the Storybook MDX, and set `replaces: [<storybook-docs-id>]` if its id isn't the default `<nav>--docs`. Old links redirect automatically, and the sidebar order follows `ORDER` in `apps/site/docs-nav.ts` (keep it in step with `storySort` in `.storybook/preview.tsx`).
+- **Old links:** pages that moved from Storybook keep `replaces: [<storybook-docs-id>]`, so old `?path=/docs/…` URLs redirect. Don't remove it. The sidebar order follows `ORDER` in `apps/site/docs-nav.ts` (keep it in step with `storySort` in `.storybook/preview.tsx`).
 - **Links between pages:** write `[Theming](?path=/docs/foundations-theming--docs)`. The site sends it to the moved page or to Storybook, and the build fails on an id that doesn't exist.
 - **Live examples:** import the stories as a namespace and write `<Example of={ButtonStories.Default} />` (see `apps/site/content/docs/components/button.mdx`). The example runs the story in its own frame (`example.html`), with a light/dark and brand switch, the story's code and an "Open in Storybook" link. The code shown is built from the story's `render` or `args`, so write stories the way an app would use the component. Pass `height` for an example that needs room before it loads.
 - **Props tables:** write `<PropsTable of="FabricButton" />`. It is generated from the component's TypeScript types and JSDoc at build time (`apps/site/props.ts`): the component's own props in full, and the ones it inherits from MUI by name with a link to MUI's docs. So a prop's JSDoc is its documentation: write it as a sentence, and add `@default` when the default isn't in the destructuring.
-- **Storybook links to moved pages:** inside Storybook, link to a moved page with `<a href="../docs/<section>/<page>/" target="_top">`. The site build fails while a Storybook page still links to a moved page's old id.
 
-Every public component has an MDX page and stories in Storybook. Docs cover:
+Every public component has a docs page on the site (`apps/site/content/docs/<section>/<page>.mdx`) and stories in Storybook. Docs cover:
 
 - What it is and when to use it.
 - Basic usage.
@@ -96,8 +95,8 @@ Stories cover the default, common variants, disabled/loading/error/empty states,
 
 Phases 0 and 1 set these conventions. Follow them so new work looks the same.
 
-- **Files:** a component lives in `packages/<pkg>/src/FabricX/index.tsx` (extra files in the same folder) and is exported from `src/index.ts`. In `components`, the `FabricX.stories.tsx` and `FabricX.mdx` sit beside the source. In `datagrid`, `charts` and `patterns` they live in the package's `docs/` folder, with shared sample data (`docs/sampleData.ts`, `docs/invoices.tsx`). Pages that have moved to the docs site (the Foundations guides, the Kits overview, Patterns and Examples) are MDX in `apps/site/content/docs/`, and only their stories stay beside the code.
-- **Stories:** titles are `Components/FabricX`, `Advanced Components/FabricX`, `Forms/<Topic>` (form layout, bindings, wizard), `Charts/<Topic>` (bar chart, stat card, …), `Patterns/<Name>` or `Examples/<App>`. Add `tags: ["test"]` so the stories run as browser tests (`pnpm test-storybook`), and use `play` functions for interactions. Each MDX page opens with `<Meta of={Stories} name="Overview" />`.
+- **Files:** a component lives in `packages/<pkg>/src/FabricX/index.tsx` (extra files in the same folder) and is exported from `src/index.ts`. In `components`, `FabricX.stories.tsx` sits beside the source. In `datagrid`, `charts` and `patterns` stories live in the package's `docs/` folder, with shared sample data (`docs/sampleData.ts`, `docs/invoices.tsx`). Docs pages are MDX in `apps/site/content/docs/`.
+- **Stories:** titles are `Components/FabricX`, `Advanced Components/FabricX`, `Forms/<Topic>` (form layout, bindings, wizard), `Charts/<Topic>` (bar chart, stat card, …), `Patterns/<Name>` or `Examples/<App>`. Add `tags: ["test"]` so the stories run as browser tests (`pnpm test-storybook`), and use `play` functions for interactions.
 - **Unit tests:** put pure logic (parsing, URL sync, selection maths) in plain `.ts` files and test it in Node. Each package with tests has a `vitest.config.ts` (`environment: "node"`, `include: ["test/**/*.test.ts"]`) and a `test` script.
 - **Dependencies between packages:** add `workspace:*` to `package.json` and a reference in `tsconfig.json`. Keep to the layer order.
 - **Data stays with the app:** patterns take rows, values and callbacks. They never fetch.

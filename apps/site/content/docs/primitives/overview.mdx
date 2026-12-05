@@ -1,0 +1,66 @@
+---
+title: Primitives
+description: Layout building blocks: stacks, rows, grids, surfaces, text and spacing, and which one to pick.
+nav: Primitives/Index
+replaces: [primitives--index]
+---
+
+import * as PrimitivesStories from "../../../../../packages/primitives/docs/Primitives.stories";
+
+Fabric's layout primitives, from `@fabric-kit/primitives`. Pick one by what you are laying out; each name links to its examples in Storybook.
+
+## Layout containers
+
+| Primitive | When to use |
+|---|---|
+| [`FabricSurface`](?path=/docs/primitives-fabricsurface--docs) | Themed background container (elevated / secondary / outlined). Wraps MUI `Paper`. |
+| [`FabricContainer`](?path=/docs/primitives-utilities--docs) | Responsive-max-width page/section wrapper. Wraps MUI `Container`. |
+
+## Flex layouts
+
+| Primitive | When to use |
+|---|---|
+| [`FabricStack`](?path=/docs/primitives-fabricstack--docs) | Vertical column of items with token-scale gap. |
+| [`FabricInline`](?path=/docs/primitives-fabricinline--docs) | Wrapped horizontal row + `alignItems: center` baked in. Icon+label pairs, chip strips. |
+| [`FabricCenter`](?path=/docs/primitives-utilities--docs) | Full centering both axes. No knobs. |
+| [`FabricFlex`](?path=/docs/primitives-fabricflex--docs) | Arbitrary `direction` / `align` / `justify` / `wrap` / `gap`. When Stack / Inline / Center don't fit. |
+| [`FabricGrid`](?path=/docs/primitives-fabricgrid--docs) | CSS Grid container with responsive columns, rows, gap, align, justify. |
+
+## Content & spacing
+
+| Primitive | When to use |
+|---|---|
+| [`FabricText`](?path=/docs/primitives-fabrictext--docs) | Design-system typography. Wraps MUI `Typography` with token-scale `size` + layout props. |
+| [`FabricDivider`](?path=/docs/primitives-fabricdivider--docs) | Themed horizontal or vertical rule with token-scale `spacing`. |
+| [`FabricGrow`](?path=/docs/primitives-utilities--docs) | Content wrapper that fills remaining flex space (`flex: 1`). |
+| [`FabricSpacer`](?path=/docs/primitives-utilities--docs) | Aria-hidden empty space between flex items (fixed size OR flex fill). |
+
+## Responsive visibility
+
+| Primitive | When to use |
+|---|---|
+| [`Show`](?path=/docs/primitives-fabricvisibility--docs) | Render children only at/above or below a breakpoint. Pure CSS — no JS, no layout shift. |
+| [`Hide`](?path=/docs/primitives-fabricvisibility--docs) | Hide children at/above or below a breakpoint. Pure CSS — no JS, no layout shift. |
+
+## Choosing a primitive
+
+If your intent is …
+
+- **Center both axes** → [`FabricCenter`](?path=/docs/primitives-utilities--docs)
+- **Column of items with gap** → [`FabricStack`](?path=/docs/primitives-fabricstack--docs)
+- **Wrapped row with gap + centered** → [`FabricInline`](?path=/docs/primitives-fabricinline--docs)
+- **Anything else with `display: flex`** → [`FabricFlex`](?path=/docs/primitives-fabricflex--docs)
+- **CSS grid layout** → [`FabricGrid`](?path=/docs/primitives-fabricgrid--docs)
+- **Elevated / bordered surface** → [`FabricSurface`](?path=/docs/primitives-fabricsurface--docs)
+- **Responsive-max-width page** → [`FabricContainer`](?path=/docs/primitives-utilities--docs)
+- **Typography** → [`FabricText`](?path=/docs/primitives-fabrictext--docs)
+- **Fill leftover space** → [`FabricGrow`](?path=/docs/primitives-utilities--docs)
+- **Empty gap between two items** → [`FabricSpacer`](?path=/docs/primitives-utilities--docs)
+- **Themed rule/separator** → [`FabricDivider`](?path=/docs/primitives-fabricdivider--docs)
+- **Show/hide at breakpoint** → [`Show` / `Hide`](?path=/docs/primitives-fabricvisibility--docs)
+
+## Every primitive
+
+Each primitive with the code that produces it.
+
+<Example of={PrimitivesStories.OverviewAndPhilosophy} />

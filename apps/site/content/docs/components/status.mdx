@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as StatusStories from './FabricStatus.stories';
+---
+title: Status
+description: A record's state as a coloured dot and a word, such as Active or Overdue.
+nav: Components/FabricStatus/Overview
+replaces: [components-fabricstatus--overview]
+---
 
-<Meta of={StatusStories} name="Overview" />
-
-# FabricStatus
+import * as StatusStories from "../../../../../packages/components/src/FabricStatus/FabricStatus.stories";
 
 A colored dot with a short label for the state of a record, job or service: "Active", "Failed", "Deploying".
 
@@ -16,37 +18,37 @@ A colored dot with a short label for the state of a record, job or service: "Act
 <FabricStatus status="running" label="Deploying" pulse />
 ```
 
-<Canvas of={StatusStories.Default} />
+<Example of={StatusStories.Default} />
 
 ## Statuses
 
 The colors are the theme's semantic palette, the same ones `FabricTag` and `FabricChip` use, so they follow dark mode and any brand overrides.
 
-<Canvas of={StatusStories.AllStatuses} />
+<Example of={StatusStories.AllStatuses} />
 
 ## Work in progress
 
 `pulse` adds a soft ripple. It stops for people who turn on reduced motion in their system settings.
 
-<Canvas of={StatusStories.Pulsing} />
+<Example of={StatusStories.Pulsing} />
 
 ## Sizes
 
 `size="sm"` fits dense tables.
 
-<Canvas of={StatusStories.Small} />
+<Example of={StatusStories.Small} />
 
 ## Dot only
 
 Where space is tight, drop the label and pass `aria-label`; the dot is then announced as an image with that name. Consider a tooltip so sighted users can read it too.
 
-<Canvas of={StatusStories.DotOnly} />
+<Example of={StatusStories.DotOnly} />
 
 ## Long labels
 
 Labels wrap; the dot stays aligned with the first line.
 
-<Canvas of={StatusStories.LongLabel} />
+<Example of={StatusStories.LongLabel} />
 
 ## Accessibility
 
@@ -58,4 +60,4 @@ Labels wrap; the dot stays aligned with the first line.
 
 MUI has no status component; `FabricStatus` is a plain `<span>` styled with theme variables. It accepts `sx`, `className`, a ref and any span attribute.
 
-<Controls of={StatusStories.Default} />
+<PropsTable of="FabricStatus" />

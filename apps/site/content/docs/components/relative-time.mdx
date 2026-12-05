@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as TimeStories from './FabricRelativeTime.stories';
+---
+title: Relative time
+description: A time shown as "3 minutes ago", with the exact date on hover, kept up to date.
+nav: Components/FabricRelativeTime/Overview
+replaces: [components-fabricrelativetime--overview]
+---
 
-<Meta of={TimeStories} name="Overview" />
-
-# FabricRelativeTime
+import * as TimeStories from "../../../../../packages/components/src/FabricRelativeTime/FabricRelativeTime.stories";
 
 "3 minutes ago" text that keeps itself current, inside a real `<time>` element. Hover or focus it to see the exact date and time.
 
@@ -15,20 +17,20 @@ import * as TimeStories from './FabricRelativeTime.stories';
 <FabricRelativeTime date={comment.createdAt} />
 ```
 
-<Canvas of={TimeStories.Default} />
+<Example of={TimeStories.Default} />
 
 ## Ranges
 
 Seconds, minutes, hours, days, weeks, months and years, and future times too. With the default `numeric="auto"`, you get words such as "yesterday".
 
-<Canvas of={TimeStories.Ranges} />
+<Example of={TimeStories.Ranges} />
 
 ## Style and language
 
 `style="short"` or `"narrow"` saves space. `locale` sets the language; text comes from the browser's `Intl`, so there is nothing to translate.
 
-<Canvas of={TimeStories.ShortStyle} />
-<Canvas of={TimeStories.OtherLocale} />
+<Example of={TimeStories.ShortStyle} />
+<Example of={TimeStories.OtherLocale} />
 
 ## Updating
 
@@ -36,7 +38,7 @@ The text re-renders every 10 seconds for times under a minute, every 30 seconds 
 
 ## Without the tooltip
 
-<Canvas of={TimeStories.WithoutTooltip} />
+<Example of={TimeStories.WithoutTooltip} />
 
 ## Accessibility
 
@@ -47,4 +49,4 @@ The text re-renders every 10 seconds for times under a minute, every 30 seconds 
 
 `FabricRelativeTime` is `useRelativeTime` from `@fabric-kit/hooks` plus a `<time>` element and a `FabricTooltip`. Use the hook directly when you need the string elsewhere.
 
-<Controls of={TimeStories.Default} />
+<PropsTable of="FabricRelativeTime" />

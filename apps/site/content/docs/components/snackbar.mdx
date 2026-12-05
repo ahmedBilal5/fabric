@@ -1,11 +1,13 @@
-import { Meta, Story, Canvas, Source, Controls } from '@storybook/addon-docs/blocks';
-import * as SnackbarStories from './FabricSnackbar.stories';
+---
+title: Snackbar
+description: A brief message about a completed action, in a corner of the screen.
+nav: Components/FabricSnackbar/Overview
+replaces: [components-fabricsnackbar--overview]
+---
 
-<Meta of={SnackbarStories} name="Overview" />
+import * as SnackbarStories from "../../../../../packages/components/src/FabricSnackbar/FabricSnackbar.stories";
 
-# FabricSnackbar
-
-Brief, non-critical notifications that float above the UI to confirm actions or surface background events. "Changes saved", "Refresh in progress", "Failed to sync — retry?" — all render through `FabricSnackbar`. Composes MUI `Snackbar` + <a href="../docs/components/alert/" target="_top">FabricAlert</a> in its `standardAlt` look (white fill, semantic border, text and icon) with a drop shadow, so a toast matches the alerts in light and dark mode.
+Brief, non-critical notifications that float above the UI to confirm actions or surface background events. "Changes saved", "Refresh in progress", "Failed to sync — retry?" — all render through `FabricSnackbar`. Composes MUI `Snackbar` + [FabricAlert](?path=/docs/components-fabricalert--overview) in its `standardAlt` look (white fill, semantic border, text and icon) with a drop shadow, so a toast matches the alerts in light and dark mode.
 
 **Use it for:**
 - Confirmation toasts after a save / delete / bulk action
@@ -17,84 +19,64 @@ Brief, non-critical notifications that float above the UI to confirm actions or 
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricSnackbar/index.tsx) · [WAI-ARIA alert role](https://www.w3.org/TR/wai-aria-1.1/#alert) · [Material Design guidance](https://m2.material.io/components/snackbars)
 
----
-
 ## Primary
 
-Every story below opens from a button because MUI Snackbar is a fixed-position portal — permanently-open stories would overflow Storybook's canvas.
+Each example opens the snackbar from a button, because a snackbar is fixed to the corner of the window.
 
-<Canvas of={SnackbarStories.Primary} />
-
----
+<Example of={SnackbarStories.Primary} />
 
 ## Severities
 
 Four severities, each mapped to a FabricAlert `subVariant` (color + icon): `success` → `completeSuccess`, `info` → `runningInProgressInfo`, `warning` → `warningFailed`, `error` → `criticalUrgent`. Only one snackbar visible at a time to avoid stacking.
 
-<Canvas of={SnackbarStories.AllSeverities} />
-
----
+<Example of={SnackbarStories.AllSeverities} />
 
 ## Title only
 
 Header-only snackbar for terse confirmations.
 
-<Canvas of={SnackbarStories.TitleOnly} />
-
----
+<Example of={SnackbarStories.TitleOnly} />
 
 ## Body only
 
 Body-only for background-process messages that don't warrant a bold header.
 
-<Canvas of={SnackbarStories.BodyOnly} />
-
----
+<Example of={SnackbarStories.BodyOnly} />
 
 ## Rich title (ReactNode)
 
 `title` is a `ReactNode`: compose icons, formatted spans, or `<strong>` emphasis.
 
-<Canvas of={SnackbarStories.RichTitle} />
-
----
+<Example of={SnackbarStories.RichTitle} />
 
 ## Positioning
 
 `vertical="top" | "bottom"` and `horizontal="left" | "center" | "right"` — flat props that compose into MUI's `anchorOrigin` internally. Defaults to `top` / `right`.
 
-<Canvas of={SnackbarStories.TopLeft} />
-<Canvas of={SnackbarStories.BottomCenter} />
-
----
+<Example of={SnackbarStories.TopLeft} />
+<Example of={SnackbarStories.BottomCenter} />
 
 ## Offset below a fixed banner
 
 `topOffset?: number` pushes a top-anchored toast down, for example below a fixed `FabricBanner` or app bar.
 
-<Canvas of={SnackbarStories.TopOffset} />
-
----
+<Example of={SnackbarStories.TopOffset} />
 
 ## Alert-props override
 
 `alertProps` forwards to the inner FabricAlert — pass `sx`, `className`, a custom `action` button, or another `variant` (e.g. `filled`). Consumer `sx` keys win over DS defaults.
 
-<Canvas of={SnackbarStories.AlertPropsOverride} />
-
----
+<Example of={SnackbarStories.AlertPropsOverride} />
 
 ## Kitchen sink
 
-<Canvas of={SnackbarStories.KitchenSink} />
-
----
+<Example of={SnackbarStories.KitchenSink} />
 
 ## Limitations
 
-### Portal — permanently-open stories overflow Storybook
+### It renders in a portal
 
-MUI Snackbar renders into a portal at `document.body` with `position: fixed`. Every Storybook demo uses a button-trigger render to avoid overflowing the canvas iframe. Consumers writing tests should render inside a portal-aware container (e.g. `render(<Snackbar open>` with a jsdom body).
+MUI Snackbar renders into a portal at `document.body` with `position: fixed`. In tests, query it from `document.body` (for example with Testing Library's `screen`), not from the component's container.
 
 ### `onClose(event, reason)` — `clickaway` fires on every backdrop click
 
@@ -114,15 +96,21 @@ The severity icon comes from `iconMapping`; the outer `Snackbar` doesn't have an
 
 Rendering two `open` snackbars stacks them at the same viewport corner. For queued notifications, use `notistack` or manage a queue in state and render one at a time.
 
----
-
 ## API
 
-<Controls of={SnackbarStories.Primary} />
-
----
+<PropsTable of="FabricSnackbar" />
 
 ## See also
 
 - **<a href="../docs/components/dialog/" target="_top">FabricDialog</a>** — for blocking confirmations that require user acknowledgement.
 - **[FabricTooltip](?path=/docs/components-fabrictooltip--overview)** — for hover-only inline hints.
+
+## Accessibility
+
+- The message is an alert, so screen readers announce it when it appears without moving focus.
+- The auto-hide timer pauses while the pointer is over it or it has focus. Keep messages short, and give people enough time to read them.
+- Don't put the only way to do something in a snackbar. An Undo is fine, as long as the action can be found elsewhere too.
+
+## Relation to MUI
+
+`FabricSnackbar` is MUI `Snackbar` holding a `FabricAlert`, with a shadow and a `title`. To show messages from anywhere without managing state, use [useToast](?path=/docs/components-usetoast--overview).
