@@ -1,9 +1,11 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as CircularProgressStories from './FabricCircularProgress.stories';
+---
+title: Circular progress
+description: A spinner for work in progress, or a ring that shows how far along it is.
+nav: Components/FabricCircularProgress/Overview
+replaces: [components-fabriccircularprogress--overview]
+---
 
-<Meta of={CircularProgressStories} name="Overview" />
-
-# FabricCircularProgress
+import * as CircularProgressStories from "../../../../../packages/components/src/FabricCircularProgress/FabricCircularProgress.stories";
 
 Loading spinner for asynchronous work — button submit states, layout skeleton screens, tree-row fetches, and full-page load overlays. Extends MUI `CircularProgress` verbatim; the one change is that `size` defaults to `24` (MUI's default is `40`), which suits buttons, rows and dense layouts.
 
@@ -15,22 +17,18 @@ Loading spinner for asynchronous work — button submit states, layout skeleton 
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricCircularProgress/index.tsx) · [Material Design guidance](https://m2.material.io/components/progress-indicators)
 
----
-
 ## Basic spinner
 
 Default renders an indeterminate 24 px spinner in the primary theme color.
 
-<Canvas of={CircularProgressStories.Default} />
-
----
+<Example of={CircularProgressStories.Default} />
 
 ## Sizes
 
 `size` accepts both `number` (px) and `string` (any CSS length — `"1.5rem"`, `"32px"`, `"2em"`). Default is `24`.
 
-<Canvas of={CircularProgressStories.AllSizes} />
-<Canvas of={CircularProgressStories.StringSize} />
+<Example of={CircularProgressStories.AllSizes} />
+<Example of={CircularProgressStories.StringSize} />
 
 Common sizing conventions in the codebase:
 
@@ -42,55 +40,47 @@ Common sizing conventions in the codebase:
 | Page-level overlay | `40` |
 | Determinate with percentage label | `56` |
 
----
-
 ## Colors
 
 Standard MUI theme colors plus `"inherit"` (matches the parent text color — useful inside colored buttons).
 
-<Canvas of={CircularProgressStories.AllColors} />
-
----
+<Example of={CircularProgressStories.AllColors} />
 
 ## Thickness
 
 `thickness` controls the stroke width of the ring (default `3.6`). Heavier values read better at small sizes.
 
-<Canvas of={CircularProgressStories.Thickness} />
-
----
+<Example of={CircularProgressStories.Thickness} />
 
 ## Indeterminate vs. determinate
 
 `variant="indeterminate"` (default) spins continuously and is used when the total work is unknown. `variant="determinate"` fills the ring from `0` to `value` (`0–100`) and is used when progress is measurable.
 
-<Canvas of={CircularProgressStories.Indeterminate} />
-<Canvas of={CircularProgressStories.Determinate} />
-<Canvas of={CircularProgressStories.DeterminateProgression} />
+<Example of={CircularProgressStories.Indeterminate} />
+<Example of={CircularProgressStories.Determinate} />
+<Example of={CircularProgressStories.DeterminateProgression} />
 
 ### Determinate with a percentage label
 
 The most common composition — wrap the spinner in a positioned `Box` and center a `<Typography>` on top.
 
-<Canvas of={CircularProgressStories.DeterminateWithLabel} />
-
----
+<Example of={CircularProgressStories.DeterminateWithLabel} />
 
 ## Inside a submit button
 
 Loading spinners inside disabled buttons — the single most common consumer pattern (hundreds of call sites). `size={16}` + `sx={{ color: '#fff' }}` matches the button's foreground.
 
-<Canvas of={CircularProgressStories.InsideButton} />
-
----
+<Example of={CircularProgressStories.InsideButton} />
 
 ## Inside a dense list row
 
 Small inline spinners inside table cells and tree items. Use `size={14–20}` and a heavier `thickness={5}` so the ring stays visible at small sizes.
 
-<Canvas of={CircularProgressStories.InsideTableRow} />
+<Example of={CircularProgressStories.InsideTableRow} />
 
----
+## API
+
+<PropsTable of="FabricCircularProgress" />
 
 ## Accessibility
 
@@ -102,8 +92,6 @@ For indeterminate spinners inside a labeled region (a section, a card, a dialog)
 <FabricCircularProgress aria-label="Loading products" />
 ```
 
----
-
 ## Anti-patterns
 
 Do **not** use `FabricCircularProgress` for:
@@ -111,3 +99,7 @@ Do **not** use `FabricCircularProgress` for:
 - **Buttons that should stay clickable while loading.** Use MUI `<LoadingButton>` (the button itself owns the spinner slot).
 - **Long-running background work** where the user has moved on. Fire a `FabricSnackbar` with an action instead — a spinner someone can't see is invisible progress.
 - **Skeleton loading of *content*.** Use MUI `<Skeleton>` — it conveys shape and hierarchy while loading, not just "something is happening".
+
+## Relation to MUI
+
+`FabricCircularProgress` extends MUI `CircularProgress` unchanged, except that `size` defaults to 24 (MUI's is 40), which suits buttons and rows.

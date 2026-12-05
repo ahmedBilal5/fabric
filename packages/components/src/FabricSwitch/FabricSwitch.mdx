@@ -13,7 +13,7 @@ On/off toggles for a single boolean setting where the state change takes effect 
 - Row-level toggles ("Active", "Notifications")
 - Mobile-primary UX where switches read as physical toggles
 
-**Do not use for:** submit-form toggles (use [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview) — expected UX in form contexts) · multi-option choice (use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview) or [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)).
+**Do not use for:** submit-form toggles (use <a href="../docs/components/checkbox/" target="_top">FabricCheckbox</a> — expected UX in form contexts) · multi-option choice (use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview) or <a href="../docs/components/checkbox-group/" target="_top">CheckboxGroup</a>).
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricSwitch/index.tsx) · [Material Design guidance](https://m2.material.io/components/selection-controls#switches)
 
@@ -107,7 +107,7 @@ The track, thumb and height are literal px values in the styled component — no
 
 ### `onChange` vs `onCheckedChange` fire order
 
-Same as [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview) — event handler fires first, then the boolean shorthand. Consumers that `preventDefault` in `onChange` will still see `onCheckedChange`.
+Same as <a href="../docs/components/checkbox/" target="_top">FabricCheckbox</a> — event handler fires first, then the boolean shorthand. Consumers that `preventDefault` in `onChange` will still see `onCheckedChange`.
 
 ---
 
@@ -119,5 +119,5 @@ Same as [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview) — ev
 
 ## See also
 
-- **[FabricCheckbox](?path=/docs/components-fabriccheckbox--overview)** — for form-context booleans.
+- **<a href="../docs/components/checkbox/" target="_top">FabricCheckbox</a>** — for form-context booleans.
 - **[FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview)** — for mutually-exclusive choices.

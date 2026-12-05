@@ -1,9 +1,11 @@
-import { Meta, Story, Canvas, Source, Controls } from '@storybook/addon-docs/blocks';
-import * as ChipStories from './FabricChip.stories';
+---
+title: Chip
+description: A compact element for an input, attribute, filter or action.
+nav: Components/FabricChip/Overview
+replaces: [components-fabricchip--overview]
+---
 
-<Meta of={ChipStories} name="Overview" />
-
-# FabricChip
+import * as ChipStories from "../../../../../packages/components/src/FabricChip/FabricChip.stories";
 
 Compact elements that represent an input, attribute, or action. Filter tokens, status tags, permission badges, and category labels all render through `FabricChip`. Extends MUI `Chip` verbatim — every prop, every variant, every callback is preserved.
 
@@ -15,13 +17,9 @@ Compact elements that represent an input, attribute, or action. Filter tokens, s
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricChip/index.tsx) · [Material Design guidance](https://m2.material.io/components/chips)
 
----
-
 ## Basic chip
 
-<Canvas of={ChipStories.Default} />
-
----
+<Example of={ChipStories.Default} />
 
 ## Variants, colors and sizes
 
@@ -30,17 +28,13 @@ Compact elements that represent an input, attribute, or action. Filter tokens, s
 - `size="small" | "medium"`: 18px and 26px high.
 - `disabled` uses muted colors (the last chip in each row).
 
-<Canvas of={ChipStories.AllColors} />
-
----
+<Example of={ChipStories.AllColors} />
 
 ## Thumbnail
 
 Pass an `<Avatar>` to `avatar`; it renders at 16px before the label.
 
-<Canvas of={ChipStories.WithThumbnail} />
-
----
+<Example of={ChipStories.WithThumbnail} />
 
 ## Use cases
 
@@ -48,21 +42,19 @@ Pass an `<Avatar>` to `avatar`; it renders at 16px before the label.
 
 Show the processing state of a file upload.
 
-<Canvas of={ChipStories.FileProgress} />
+<Example of={ChipStories.FileProgress} />
 
 ### Save status
 
 Show autosave state. Pass a cloud icon to `icon`; it renders at 16px with a 4px gap.
 
-<Canvas of={ChipStories.SaveStatus} />
+<Example of={ChipStories.SaveStatus} />
 
 ### Versions
 
 Version and edit-mode labels.
 
-<Canvas of={ChipStories.Versions} />
-
----
+<Example of={ChipStories.Versions} />
 
 ## Actions
 
@@ -70,15 +62,13 @@ Version and edit-mode labels.
 
 Passing `onClick` makes the chip focusable and gives it hover/press states.
 
-<Canvas of={ChipStories.Clickable} />
+<Example of={ChipStories.Clickable} />
 
 ### Deletable
 
 Passing `onDelete` renders an X icon. The default delete-icon slot can be replaced with `deleteIcon`.
 
-<Canvas of={ChipStories.Deletable} />
-
----
+<Example of={ChipStories.Deletable} />
 
 ## Limitations
 
@@ -94,14 +84,20 @@ The delete icon has its own click target — the parent chip's `onClick` won't f
 
 The outlined variant has a lower-contrast focus ring than the filled variant on dark backgrounds. If you're rendering chips on `surface.tertiary` or dark mode, verify focus visibility manually.
 
----
-
 ## API
 
-<Controls of={ChipStories.Default} />
-
----
+<PropsTable of="FabricChip" />
 
 ## See also
 
-- **<a href="../docs/components/button/" target="_top">FabricButton</a>** — for actual actions (Save, Delete). Chips are for tokens/tags/status.
+- **[FabricButton](?path=/docs/components-fabricbutton--overview)** — for actual actions (Save, Delete). Chips are for tokens/tags/status.
+
+## Accessibility
+
+- A plain chip is text. With `onClick` it's a button: Tab reaches it, and Enter or Space activates it.
+- With `onDelete`, Backspace or Delete removes a focused chip, and the delete icon is a click target only. Name what's removed in the label so it's clear.
+- Colour is never the only signal: the label says the status ("Overdue", not just a red chip).
+
+## Relation to MUI
+
+`FabricChip` extends MUI `Chip` unchanged: every prop, variant and callback works. Fabric adds status colours such as `queued` and a `filledAlt` variant.

@@ -1,9 +1,11 @@
-import { Meta, Story, Canvas, Source, Controls } from '@storybook/addon-docs/blocks';
-import * as CheckboxStories from './FabricCheckbox.stories';
+---
+title: Checkbox
+description: Select one or more items from a set, or turn a single setting on or off.
+nav: Components/FabricCheckbox/Overview
+replaces: [components-fabriccheckbox--overview]
+---
 
-<Meta of={CheckboxStories} name="Overview" />
-
-# FabricCheckbox
+import * as CheckboxStories from "../../../../../packages/components/src/FabricCheckbox/FabricCheckbox.stories";
 
 Checkboxes let users select one or more items from a set. Use it for settings, filters and multi-select rows. Extends MUI `Checkbox`, defaults `color="primary"`, and adds a first-class `label` slot so labeled checkboxes don't need a separate `<FormControlLabel>` wrapper.
 
@@ -15,106 +17,80 @@ Checkboxes let users select one or more items from a set. Use it for settings, f
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricCheckbox/index.tsx) · [WAI-ARIA checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) · [Material Design guidance](https://m2.material.io/components/selection-controls#checkboxes)
 
----
-
 ## Basic checkboxes
 
 The `label` prop renders the checkbox inside a `<FormControlLabel>` automatically. Omit `label` to get a bare `<input type="checkbox">` — useful inside table cells where the row's text already labels the control.
 
-<Canvas of={CheckboxStories.Default} />
-<Canvas of={CheckboxStories.BareNoLabel} />
-
----
+<Example of={CheckboxStories.Default} />
+<Example of={CheckboxStories.BareNoLabel} />
 
 ## Sizes
 
 `size="small" | "medium"` — `medium` (24px) is the default; `small` (20px) is denser and fits well in table cells / filter rows.
 
-<Canvas of={CheckboxStories.AllSizes} />
-
----
+<Example of={CheckboxStories.AllSizes} />
 
 ## Info icon
 
 `showInfo` adds the 16px info icon after the label. It is ignored when `label` is omitted.
 
-<Canvas of={CheckboxStories.ShowInfo} />
-
----
+<Example of={CheckboxStories.ShowInfo} />
 
 ## Color
 
 Semantic color routes through MUI's palette so brand colors and dark-mode work automatically.
 
-<Canvas of={CheckboxStories.AllColors} />
-
----
+<Example of={CheckboxStories.AllColors} />
 
 ## Label placement
 
 `labelPlacement="start" | "end" | "top" | "bottom"` — `end` (default) works for the vast majority of forms. Use `start` when the label describes a right-aligned column.
 
-<Canvas of={CheckboxStories.LabelPlacement} />
-
----
+<Example of={CheckboxStories.LabelPlacement} />
 
 ## Indeterminate
 
 The tri-state pattern for "some children selected." Visually distinct from both checked and unchecked. Semantically the checkbox is still binary — indeterminate is a display concern only.
 
-<Canvas of={CheckboxStories.Indeterminate} />
-
----
+<Example of={CheckboxStories.Indeterminate} />
 
 ## Controlled — event vs. shorthand
 
 `onChange(event, checked)` fires the standard React event; `onCheckedChange(checked)` is the boolean-only shortcut for the common case. Use `onChange` when you need `event.currentTarget` for form libraries.
 
-<Canvas of={CheckboxStories.OnCheckedChangeShorthand} />
-<Canvas of={CheckboxStories.StopPropagation} />
-
----
+<Example of={CheckboxStories.OnCheckedChangeShorthand} />
+<Example of={CheckboxStories.StopPropagation} />
 
 ## Custom icons
 
 Pass `icon` (unchecked) and `checkedIcon` — e.g. bookmark/star toggles.
 
-<Canvas of={CheckboxStories.CustomIcons} />
-
----
+<Example of={CheckboxStories.CustomIcons} />
 
 ## Disabled and required
 
 Both propagate to the underlying `<input>` and the `<FormControlLabel>` styling.
 
-<Canvas of={CheckboxStories.DisabledAndRequired} />
-
----
+<Example of={CheckboxStories.DisabledAndRequired} />
 
 ## `disableTypography`
 
 By default the label is wrapped in MUI `<Typography>`. Pass `disableTypography` when you want the raw label node (custom `<Text>`, styled `<span>`, etc.).
 
-<Canvas of={CheckboxStories.DisableTypography} />
-
----
+<Example of={CheckboxStories.DisableTypography} />
 
 ## Multi-checkbox groups
 
 For actual multi-checkbox groups (Notification channels, Preferences), use [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview) — the group provides the `<FormGroup>` semantic tree, group label, helper text, and error state.
 
-<Canvas of={CheckboxStories.Group_Vertical} />
-<Canvas of={CheckboxStories.Group_Horizontal} />
-<Canvas of={CheckboxStories.Group_Error} />
-<Canvas of={CheckboxStories.Group_SelectAll} />
-
----
+<Example of={CheckboxStories.Group_Vertical} />
+<Example of={CheckboxStories.Group_Horizontal} />
+<Example of={CheckboxStories.Group_Error} />
+<Example of={CheckboxStories.Group_SelectAll} />
 
 ## Kitchen sink
 
-<Canvas of={CheckboxStories.KitchenSink} />
-
----
+<Example of={CheckboxStories.KitchenSink} />
 
 ## Limitations
 
@@ -130,16 +106,23 @@ When both are supplied, `onChange(event, checked)` fires FIRST, then `onCheckedC
 
 `label` is typed as `ReactNode` — but MUI's `<FormControlLabel>` `label` prop is `ReactNode`, so this is a widening. Passing complex nodes (icons + text) works; passing `null` renders the checkbox with an empty label wrapper. Prefer omitting `label` entirely for icon-only cells.
 
----
-
 ## API
 
-<Controls of={CheckboxStories.Default} />
-
----
+<PropsTable of="FabricCheckbox" />
 
 ## See also
 
 - **[FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)** — multi-checkbox composite with group label, helper text, error state.
 - **[FabricRadio](?path=/docs/components-fabricradio--overview)** / **[FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview)** — single-choice from a set (mutually exclusive).
 - **[FabricSwitch](?path=/docs/components-fabricswitch--overview)** — on/off for a single setting (use when only one option and toggling has immediate effect).
+
+## Accessibility
+
+- It's a native `<input type="checkbox">`: Space toggles it, and its `label` is its accessible name.
+- A bare checkbox (no `label`) needs a name: pass `inputProps={{ "aria-label": "Select Northwind" }}`, or label it with the row's text.
+- Indeterminate is visual. If the mixed state matters, say so in the label ("Select all, 3 of 8 selected").
+- For several related checkboxes, wrap them in [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview) so the group has a name.
+
+## Relation to MUI
+
+`FabricCheckbox` extends MUI `Checkbox`, so every MUI prop works. Fabric defaults `color` to `primary` and adds `label`, `labelPlacement`, `showInfo` and `onCheckedChange`, so a labelled checkbox needs no `FormControlLabel`.

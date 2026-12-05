@@ -18,7 +18,7 @@ A loading placeholder for the moment between "component mounted" and "data arriv
 - Code or rich-text editors as a `Suspense` fallback (`variant="editor"`)
 - Anywhere the raw MUI shape is what you want (`variant="text" | "rectangular" | "rounded" | "circular"` pass through untouched)
 
-**Do not use for:** actual determinate progress (use [`FabricCircularProgress`](?path=/docs/components-fabriccircularprogress--overview)) · transient "saving…" spinners inside buttons (`loading` prop on <a href="../docs/components/button/" target="_top">`FabricButton`</a>) · error / empty states (render the real error / empty UI, not a placeholder — a skeleton that never resolves reads as "the app is hung").
+**Do not use for:** actual determinate progress (use <a href="../docs/components/circular-progress/" target="_top"><code>FabricCircularProgress</code></a>) · transient "saving…" spinners inside buttons (`loading` prop on <a href="../docs/components/button/" target="_top">`FabricButton`</a>) · error / empty states (render the real error / empty UI, not a placeholder — a skeleton that never resolves reads as "the app is hung").
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricSkeleton/index.tsx) · [MUI Skeleton](https://mui.com/material-ui/react-skeleton/) · [WAI-ARIA `role="status"`](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)
 
@@ -176,7 +176,7 @@ Every variant in one view — useful for verifying visual output before shipping
 - Wrap the loading section in a region with `role="status"` and `aria-live="polite"` if the load state itself should be announced (e.g. "Loading products…"). Once real content arrives, the surrounding region announces the new content naturally.
 - For skeletons standing in for interactive controls (`variant="field"`, `variant="row"`), remove any keyboard focus interception on the skeleton — the placeholder should not appear in the `Tab` order.
 - `prefers-reduced-motion: reduce` respected automatically — the `wave` / `pulse` animation is disabled for vestibular-sensitive users.
-- Do NOT wrap a skeleton in a `role="progressbar"` — Skeleton is qualitative feedback ("something is happening here"), not quantitative progress. Use [`FabricCircularProgress variant="determinate"`](?path=/docs/components-fabriccircularprogress--overview) for measurable progress.
+- Do NOT wrap a skeleton in a `role="progressbar"` — Skeleton is qualitative feedback ("something is happening here"), not quantitative progress. Use <a href="../docs/components/circular-progress/" target="_top"><code>FabricCircularProgress variant="determinate"</code></a> for measurable progress.
 
 ---
 
@@ -184,7 +184,7 @@ Every variant in one view — useful for verifying visual output before shipping
 
 Do **not** use `FabricSkeleton` for:
 
-- **Determinate progress with a known percentage.** Use [`FabricCircularProgress variant="determinate" value={n}`](?path=/docs/components-fabriccircularprogress--overview) — a skeleton implies "unknown duration".
+- **Determinate progress with a known percentage.** Use <a href="../docs/components/circular-progress/" target="_top"><code>FabricCircularProgress variant="determinate" value={n}</code></a> — a skeleton implies "unknown duration".
 - **Button loading states.** Use the `loading` prop on <a href="../docs/components/button/" target="_top">`FabricButton`</a> — the button owns the spinner slot and disables interaction correctly.
 - **Empty / error states.** Render the actual empty-state or error message. A skeleton that never resolves reads as "the app is hung" to the user.
 - **Instantaneous loads** (under ~200 ms). The skeleton flash creates unnecessary visual noise; skip the placeholder and render the real content directly.

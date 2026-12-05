@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as FeedStories from './FabricActivityFeed.stories';
+---
+title: Activity feed
+description: A dated list of what happened to a record: who did what, to what, and when.
+nav: Components/FabricActivityFeed/Overview
+replaces: [components-fabricactivityfeed--overview]
+---
 
-<Meta of={FeedStories} name="Overview" />
-
-# FabricActivityFeed
+import * as FeedStories from "../../../../../packages/components/src/FabricActivityFeed/FabricActivityFeed.stories";
 
 A dated list of what happened to a record: who did what, to what, and when.
 
@@ -20,7 +22,7 @@ A dated list of what happened to a record: who did what, to what, and when.
 />
 ```
 
-<Canvas of={FeedStories.Default} />
+<Example of={FeedStories.Default} />
 
 ## Events
 
@@ -39,19 +41,19 @@ Write the action so the line reads as a sentence: actor, action, target.
 
 By default events are grouped under "Today", "Yesterday" and dated headings, in the order you pass them. `groupByDay={false}` shows one list.
 
-<Canvas of={FeedStories.Ungrouped} />
+<Example of={FeedStories.Ungrouped} />
 
 ## Dense
 
-<Canvas of={FeedStories.Dense} />
+<Example of={FeedStories.Dense} />
 
 ## Loading, empty and paging
 
 `loading` shows placeholder rows. With no items, `emptyState` is shown. `hasMore` and `onLoadMore` add a "Show more" button; your code fetches the next page and passes the longer list.
 
-<Canvas of={FeedStories.Loading} />
-<Canvas of={FeedStories.Empty} />
-<Canvas of={FeedStories.LoadMore} />
+<Example of={FeedStories.Loading} />
+<Example of={FeedStories.Empty} />
+<Example of={FeedStories.LoadMore} />
 
 ## Accessibility
 
@@ -64,4 +66,4 @@ By default events are grouped under "Today", "Yesterday" and dated headings, in 
 
 MUI Lab has a `Timeline`, but it is built for alternating, centered layouts. `FabricActivityFeed` is a plain list styled with theme variables, sized for side panels and detail pages.
 
-<Controls of={FeedStories.Default} />
+<PropsTable of="FabricActivityFeed" />

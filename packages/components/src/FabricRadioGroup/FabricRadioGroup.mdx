@@ -13,7 +13,7 @@ Data-driven radio group with a first-class `options` API. Wraps MUI's `<FormCont
 - Sort direction / Layout mode / Theme mode selectors
 - Any small enum picker where the user must see all options
 
-**Do not use for:** ≥7 options (use [FabricSelect](?path=/docs/components-fabricselect--overview)) · multi-select (use [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)).
+**Do not use for:** ≥7 options (use [FabricSelect](?path=/docs/components-fabricselect--overview)) · multi-select (use <a href="../docs/components/checkbox-group/" target="_top">CheckboxGroup</a>).
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricRadioGroup/index.tsx) · [WAI-ARIA radio pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
 
@@ -109,7 +109,7 @@ Each option's `label` is `ReactNode` — compose icons + text + descriptions inl
 
 ### Options are data, children are not accepted
 
-Unlike [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview), `FabricRadioGroup` requires the `options` array — passing `children` won't render radios. This is intentional: the data-driven API guarantees every radio shares the group's `name`.
+Unlike <a href="../docs/components/checkbox-group/" target="_top">CheckboxGroup</a>, `FabricRadioGroup` requires the `options` array — passing `children` won't render radios. This is intentional: the data-driven API guarantees every radio shares the group's `name`.
 
 ### Custom control per option
 
@@ -130,5 +130,5 @@ Passing `size` on the group applies to every option. To vary sizes per option, u
 ## See also
 
 - **[FabricRadio](?path=/docs/components-fabricradio--overview)** — the individual radio.
-- **[FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)** — multi-select equivalent.
+- **<a href="../docs/components/checkbox-group/" target="_top">CheckboxGroup</a>** — multi-select equivalent.
 - **[FabricSelect](?path=/docs/components-fabricselect--overview)** — for long option lists.

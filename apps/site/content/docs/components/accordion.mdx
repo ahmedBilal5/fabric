@@ -1,17 +1,17 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as AccordionStories from './FabricAccordion.stories';
+---
+title: Accordion
+description: Show and hide sections of related content, as section headers, document rows or nested trees.
+nav: Components/FabricAccordion/Overview
+replaces: [components-fabricaccordion--overview]
+---
 
-<Meta of={AccordionStories} name="Overview" />
-
-# FabricAccordion
+import * as AccordionStories from "../../../../../packages/components/src/FabricAccordion/FabricAccordion.stories";
 
 Show and hide sections of related content. Extends MUI `Accordion` and adds `title` / `titleIcon` / `action` slots, a `summaryContent` slot for custom summaries, and `variant` + `level` props for section headers, document rows and nested trees. Rows are flat, have no fixed width, and fill their container.
 
 **Do not use for:** navigation menus · tab switching (use MUI `Tabs`) · always-visible content.
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricAccordion/index.tsx) · [WAI-ARIA accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
-
----
 
 ## Which row do I need?
 
@@ -28,34 +28,30 @@ Show and hide sections of related content. Extends MUI `Accordion` and adds `tit
 | Highlighted row | add `mapIndicator` for a corner mark in the primary color |
 | Selected leaf | `selected` on `FabricAccordionLeaf` |
 
----
-
 ## Section
 
-<Canvas of={AccordionStories.Section} />
-<Canvas of={AccordionStories.SectionExpanded} />
-<Canvas of={AccordionStories.SectionDraggableAndClosable} />
+<Example of={AccordionStories.Section} />
+<Example of={AccordionStories.SectionExpanded} />
+<Example of={AccordionStories.SectionDraggableAndClosable} />
 
 ## Document
 
-<Canvas of={AccordionStories.Document} />
+<Example of={AccordionStories.Document} />
 
 ## Content
 
-<Canvas of={AccordionStories.Content} />
+<Example of={AccordionStories.Content} />
 
 ## Nested tree
 
 Nest `FabricAccordion` rows (`level` 2) and `FabricAccordionLeaf` rows (`level` 3). Details padding is removed automatically when children are rows.
 
-<Canvas of={AccordionStories.NestedTree} />
-<Canvas of={AccordionStories.Leaf} />
+<Example of={AccordionStories.NestedTree} />
+<Example of={AccordionStories.Leaf} />
 
 ## Disabled
 
-<Canvas of={AccordionStories.Disabled} />
-
----
+<Example of={AccordionStories.Disabled} />
 
 ## Customization
 
@@ -67,26 +63,24 @@ No width is fixed. Size the parent, or use `sx`. Row indent comes from `level` (
 
 A custom `expandIcon` is placed at the start (end for `document`) and rotates 180°. Use `expandIconRotationDegrees` to change it.
 
-<Canvas of={AccordionStories.CustomExpandIcon} />
+<Example of={AccordionStories.CustomExpandIcon} />
 
 ### Custom summary — `summaryContent`
 
 Replaces `titleIcon` / `title` / `action`.
 
-<Canvas of={AccordionStories.CustomSummarySwitch} />
-<Canvas of={AccordionStories.CustomSummaryCheckbox} />
+<Example of={AccordionStories.CustomSummarySwitch} />
+<Example of={AccordionStories.CustomSummaryCheckbox} />
 
 ### `sx`, `summarySx`, `detailsSx`
 
 Consumer keys win over defaults. Icon sizes inside the summary are set by the row, so use `summarySx` rather than a per-icon `fontSize`.
 
-<Canvas of={AccordionStories.SummaryAndDetailsSx} />
+<Example of={AccordionStories.SummaryAndDetailsSx} />
 
 ### One expanded at a time
 
-<Canvas of={AccordionStories.OneExpandedAtATime} />
-
----
+<Example of={AccordionStories.OneExpandedAtATime} />
 
 ## Limitations
 
@@ -97,8 +91,17 @@ Consumer keys win over defaults. Icon sizes inside the summary are set by the ro
 - `summaryContent` replaces the default summary composition.
 - `variant` is the Fabric row variant. Paper's `variant` is not available.
 
----
-
 ## API
 
-<Controls of={AccordionStories.Section} />
+<PropsTable of="FabricAccordion" />
+
+## Accessibility
+
+- Each summary is a button with `aria-expanded`, linked to its content with `aria-controls`. Ids are unique per instance.
+- Enter and Space open and close a section; Tab moves between summaries and any actions in them.
+- A selected content row (the last level of a tree) has `aria-current="true"`.
+- Actions in the summary are separate buttons, so pressing them doesn't toggle the section. Give icon-only actions an `aria-label`.
+
+## Relation to MUI
+
+`FabricAccordion` extends MUI `Accordion`, so every MUI prop works. Fabric adds the `title`, `titleIcon`, `action` and `summaryContent` slots, and `variant` and `level` for section headers, document rows and nested trees.
