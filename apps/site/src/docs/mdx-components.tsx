@@ -25,7 +25,7 @@ function heading(Tag: "h2" | "h3") {
       <Tag id={id} {...rest}>
         {children}
         {id && (
-          <a className="prose__anchor" href={`#${id}`}>
+          <a className="prose__anchor" href={`#${id}`} data-pagefind-ignore>
             <span aria-hidden="true">#</span>
             <span className="visually-hidden">Link to this section</span>
           </a>
