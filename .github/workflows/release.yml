@@ -1,8 +1,13 @@
 name: Release
 
 # Opens a "Version packages" PR from pending changesets. Merging that PR publishes
-# the new versions to npm. Requires an NPM_TOKEN repository secret with publish
-# rights on the @fabric-kit scope.
+# the new versions to npm.
+#
+# Publishing uses npm trusted publishing: npm trusts this workflow file in this
+# repository, so no npm token is stored anywhere and every version gets provenance.
+# Each package needs a trusted publisher on npmjs.com (Settings → Trusted publisher →
+# GitHub Actions, repository ahmedBilal5/fabric, workflow release.yml). A new package
+# is published once by hand first; see CONTRIBUTING.md.
 on:
   push:
     branches: [main]
@@ -12,33 +17,31 @@ concurrency: release-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
-  id-token: write
+  id-token: write # lets npm verify that this workflow is publishing
 
 jobs:
   release:
+    # Forks can't publish, so don't try.
+    if: github.repository == 'ahmedBilal5/fabric'
     runs-on: ubuntu-latest
-    env:
-      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
     steps:
-      - name: Skip until NPM_TOKEN is set
-        if: env.HAS_NPM_TOKEN != 'true'
-        run: echo "::notice::NPM_TOKEN secret is not set, so nothing is published."
       - uses: actions/checkout@v4
-        if: env.HAS_NPM_TOKEN == 'true'
       - uses: pnpm/action-setup@v4
-        if: env.HAS_NPM_TOKEN == 'true'
         with:
           version: 9.15.0
+      # No registry-url: it writes an .npmrc that expects a token, which stops npm
+      # from using trusted publishing.
       - uses: actions/setup-node@v4
-        if: env.HAS_NPM_TOKEN == 'true'
         with:
           node-version: 22
           cache: pnpm
-          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      # `pnpm publish` hands the upload to npm, so this is the npm that publishes.
+      - run: npm install -g npm@11
       - run: pnpm install --frozen-lockfile
-        if: env.HAS_NPM_TOKEN == 'true'
+      # No NPM_TOKEN or NODE_AUTH_TOKEN: if either is set, npm uses it instead of
+      # trusted publishing.
       - name: Create release PR or publish
-        if: env.HAS_NPM_TOKEN == 'true'
         uses: changesets/action@v1
         with:
           version: pnpm changeset version
@@ -47,5 +50,3 @@ jobs:
           commit: Version packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

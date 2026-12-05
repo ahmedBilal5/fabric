@@ -53,6 +53,15 @@ Each layer may use the layers above it in that list, never below; `icons` and `h
 4. If the change affects a published package, add a changeset: `pnpm changeset`. Don't edit versions by hand.
 5. Open a pull request.
 
+## Adding a package
+
+Contributors add the package and a changeset in their pull request, like any other change. The maintainer then gets it onto npm, because npm only lets a workflow publish a package that already exists:
+
+1. Merge the pull request, then the "Version packages" pull request. CI publishes the existing packages; the new one fails because npm doesn't know it yet.
+2. Publish its first version by hand from `main`: `pnpm --filter @fabric-kit/<name> publish --access public`.
+3. On npmjs.com, open the package's **Settings → Trusted publisher**, choose GitHub Actions, and enter `ahmedBilal5` / `fabric` / `release.yml`.
+4. The connection expires unless CI publishes the package within 2 days, so add the trusted publisher just before a release that includes the package (or add a patch changeset for it).
+
 ## Ground rules
 
 - Free dependencies only. Never import `@mui/x-*-pro`, `@mui/x-*-premium` or `@mui/x-license` (lint blocks it).
