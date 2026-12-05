@@ -77,6 +77,8 @@ The docs are moving from Storybook to the site (Phases 5 and 6). Storybook stays
 - **Site docs pages** are MDX in `apps/site/content/docs/<section>/<page>.mdx`, with frontmatter `title`, `description` (one sentence) and `nav` (the Storybook-style place, e.g. `Foundations/Installation`). The page's `#` heading comes from `title`, so start the body with prose and use `##` and `###`. Every page is prerendered to `/fabric/docs/<section>/<page>/`.
 - **Moving a page:** create the site page, delete the Storybook MDX, and set `replaces: [<storybook-docs-id>]` if its id isn't the default `<nav>--docs`. Old links redirect automatically, and the sidebar order follows `ORDER` in `apps/site/docs-nav.ts` (keep it in step with `storySort` in `.storybook/preview.tsx`).
 - **Links between pages:** write `[Theming](?path=/docs/foundations-theming--docs)`. The site sends it to the moved page or to Storybook, and the build fails on an id that doesn't exist.
+- **Live examples:** import the stories as a namespace and write `<Example of={ButtonStories.Default} />` (see `apps/site/content/docs/components/button.mdx`). The example runs the story in its own frame (`example.html`), with a light/dark and brand switch, the story's code and an "Open in Storybook" link. The code shown is built from the story's `render` or `args`, so write stories the way an app would use the component. Pass `height` for an example that needs room before it loads.
+- **Storybook links to moved pages:** inside Storybook, link to a moved page with `<a href="../docs/<section>/<page>/" target="_top">`. The site build fails while a Storybook page still links to a moved page's old id.
 
 Every public component has an MDX page and stories in Storybook. Docs cover:
 

@@ -245,6 +245,84 @@
   }
 }
 
+/* Live examples (src/docs/Example.tsx). The example runs in its own frame, so only
+ * the frame's chrome is styled here. */
+.example {
+  margin: 0 0 var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.example__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+  font-size: var(--text-xs);
+}
+.example__control {
+  min-height: 32px;
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.example__control[aria-pressed="true"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.example__brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+}
+.example__brand select {
+  min-height: 30px;
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.prose .example__storybook {
+  margin-left: auto;
+  padding: var(--space-2xs) var(--space-xs);
+  color: var(--color-ink-2);
+  text-decoration-color: var(--color-accent-2);
+}
+.example__frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--color-paper);
+}
+.example__code {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.example__code summary {
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.example__code .code {
+  margin: 0;
+}
+.example__code .code pre {
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-radius: 0;
+}
+
 /* Tables. */
 .prose__table {
   margin: 0 0 var(--space-lg);
