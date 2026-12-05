@@ -1,0 +1,7 @@
+# @fabric-kit/icons
+
+## 0.1.1
+
+### Patch Changes
+
+- 5902222: Published from GitHub Actions with npm trusted publishing, so this and every later version carries a provenance attestation linking it to the commit and workflow that built it.

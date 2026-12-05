@@ -1,5 +1,17 @@
 # @fabric-kit/datagrid
 
+## 0.2.1
+
+### Patch Changes
+
+- 5902222: Published from GitHub Actions with npm trusted publishing, so this and every later version carries a provenance attestation linking it to the commit and workflow that built it.
+- Updated dependencies [5902222]
+  - @fabric-kit/components@0.2.1
+  - @fabric-kit/design-tokens@0.2.1
+  - @fabric-kit/icons@0.1.1
+  - @fabric-kit/primitives@0.1.2
+  - @fabric-kit/theme@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

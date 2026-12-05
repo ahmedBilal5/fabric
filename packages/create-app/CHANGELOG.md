@@ -1,5 +1,12 @@
 # @fabric-kit/create-app
 
+## 0.1.1
+
+### Patch Changes
+
+- dee7da3: The starter's `vite.config.ts` now puts `@babel/runtime` in the `mui` chunk. In the shared `mui-x` chunk it made `mui` and `mui-x` import each other (a circular chunk).
+- 5902222: Published from GitHub Actions with npm trusted publishing, so this and every later version carries a provenance attestation linking it to the commit and workflow that built it.
+
 ## 0.1.0
 
 ### Minor Changes
