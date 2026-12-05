@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as ViewStories from './FabricSavedViews.stories';
+---
+title: Saved views
+description: Named filter, sort and column setups for a data grid that people can save and switch between.
+nav: Advanced Components/FabricSavedViews/Overview
+replaces: [advanced-components-fabricsavedviews--overview]
+---
 
-<Meta of={ViewStories} name="Overview" />
-
-# FabricSavedViews
+import * as ViewStories from "../../../../../packages/advanced-components/datagrid/docs/FabricSavedViews.stories";
 
 Named grid views: "All invoices", "Overdue", and the ones people save themselves. Switch views, save changes, save as a new view, rename and delete.
 
@@ -14,7 +16,7 @@ Two pieces work together:
 
 Your code connects them to the grid: read the grid's settings into a view, and apply a view's settings to the grid.
 
-<Canvas of={ViewStories.WithGrid} />
+<Example of={ViewStories.WithGrid} />
 
 ## Connect it to the grid
 
@@ -63,19 +65,19 @@ To remember everything the grid knows instead (column widths, order, density), s
 
 When the grid's settings differ from the active view, the button shows "Edited" and the menu offers "Save changes" and "Discard changes". `isModified` compares the settings and ignores key order.
 
-<Canvas of={ViewStories.Edited} />
+<Example of={ViewStories.Edited} />
 
 ## Built-in views
 
 Views in `defaultViews` ship with the app. People can switch to them and copy them with "Save as new view", but can't rename, overwrite or delete them.
 
-<Canvas of={ViewStories.BuiltInActive} />
+<Example of={ViewStories.BuiltInActive} />
 
 ## Naming
 
 The name dialog trims spaces and rejects empty names and names already in use, ignoring case.
 
-<Canvas of={ViewStories.SaveAsChecksNames} />
+<Example of={ViewStories.SaveAsChecksNames} />
 
 ## Accessibility
 
@@ -87,4 +89,4 @@ The name dialog trims spaces and rejects empty names and names already in use, i
 
 Saved views are a paid feature in some grids. This is built only on the free MUI X `DataGrid` and works with any state your grid can export and restore.
 
-<Controls of={ViewStories.Default} />
+<PropsTable of="FabricSavedViews" />

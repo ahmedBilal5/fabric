@@ -1,0 +1,48 @@
+---
+title: Time picker
+description: Pick a time of day by typing or from a list.
+nav: Advanced Components/FabricTimePicker/Overview
+replaces: [advanced-components-fabrictimepicker--overview]
+---
+
+import * as TimePickerStories from "../../../../../packages/advanced-components/date-picker/src/FabricTimePicker/FabricTimePicker.stories";
+
+`FabricTimePicker` picks a time of day, by typing or from hour, minute and second columns. It's the date and time picker's time panel on its own.
+
+**Use it for** a time without a date: a daily cutoff, opening hours, a reminder time.
+
+**Use something else for** a date and a time together ([FabricDateTimePicker](?path=/docs/advanced-components-fabricdatetimepicker--overview)) or a duration such as "2 hours 30 minutes" (two `FabricNumberField`s).
+
+**Links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/advanced-components/date-picker/src/FabricTimePicker/index.tsx) · [MUI X Time Picker](https://mui.com/x/react-date-pickers/time-picker/)
+
+<Example of={TimePickerStories.Default} />
+
+```tsx
+<FabricTimePicker label="Start time" value={time} onChange={setTime} />
+```
+
+## Values
+
+`value` takes a `Date`, a Day.js object, an ISO string or `null`; `onChange` gives a plain `Date` or `null`; read the hours and minutes from it.
+
+<Example of={TimePickerStories.Controlled} />
+
+## States
+
+`required`, `error`, `helperText` and `disabled` work as on the date picker.
+
+<Example of={TimePickerStories.States} />
+
+## API
+
+<PropsTable of="FabricTimePicker" />
+
+## Accessibility
+
+- The field is a group of time sections named by its label. Type into each, or change it with the up and down arrows.
+- The popup's columns are lists: arrow keys move through them, and Escape closes the popup.
+- `helperText` is linked with `aria-describedby`, and `error` sets `aria-invalid`.
+
+## Relation to MUI X
+
+It's the free MUI X `TimePicker` with the same panel as `FabricDateTimePicker`, and no Cancel or OK: picks apply straight away.

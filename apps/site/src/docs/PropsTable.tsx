@@ -35,7 +35,8 @@ export function PropsTable({ doc }: PropsTableProps) {
   return (
     <div className="props">
       {doc.props.length > 0 && (
-        <div className="prose__table">
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users scroll a wide table
+        <section className="prose__table" tabIndex={0} aria-label={`${doc.name} props`}>
           <table className="props__table">
             <caption className="visually-hidden">{doc.name} props</caption>
             <thead>
@@ -73,7 +74,7 @@ export function PropsTable({ doc }: PropsTableProps) {
               ))}
             </tbody>
           </table>
-        </div>
+        </section>
       )}
       {doc.inherited.map((group) => (
         <details key={group.from} className="props__inherited">
