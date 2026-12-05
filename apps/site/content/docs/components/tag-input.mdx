@@ -1,9 +1,11 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as Stories from './FabricTagInput.stories';
+---
+title: Tag input
+description: Type values and turn them into tags, such as email addresses or keywords.
+nav: Components/FabricTagInput/Overview
+replaces: [components-fabrictaginput--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# FabricTagInput
+import * as Stories from "../../../../../packages/components/src/FabricTagInput/FabricTagInput.stories";
 
 A text box that turns what people type into removable tags: labels, keywords, a list of email addresses.
 
@@ -13,7 +15,7 @@ A text box that turns what people type into removable tags: labels, keywords, a 
 <FabricTagInput label="Labels" value={labels} onChange={setLabels} suggestions={["Priority", "EMEA"]} />
 ```
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ## Adding and removing
 
@@ -23,24 +25,24 @@ A text box that turns what people type into removable tags: labels, keywords, a 
 - **Backspace** in the empty box removes the last tag; each tag's × removes it.
 - Duplicates are ignored, ignoring case.
 
-<Canvas of={Stories.Keyboard} />
+<Example of={Stories.Keyboard} />
 
 ## Suggestions
 
 `suggestions` offers known tags in a list as people type. Anything else can still be typed.
 
-<Canvas of={Stories.WithSuggestions} />
+<Example of={Stories.WithSuggestions} />
 
 ## Validation and limits
 
 `validate(tag)` returns a message to refuse a tag; the message replaces the hint until the next keystroke. `maxTags` refuses further tags with a message.
 
-<Canvas of={Stories.EmailList} />
+<Example of={Stories.EmailList} />
 
 ## States and long content
 
-<Canvas of={Stories.States} />
-<Canvas of={Stories.LongContent} />
+<Example of={Stories.States} />
+<Example of={Stories.LongContent} />
 
 ## Accessibility
 
@@ -52,4 +54,4 @@ A text box that turns what people type into removable tags: labels, keywords, a 
 
 Built on `FabricAutocomplete` (MUI `Autocomplete` with `multiple` and `freeSolo`), adding separators, paste splitting, validation and limits.
 
-<Controls of={Stories.Default} />
+<PropsTable of="FabricTagInput" />

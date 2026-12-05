@@ -1,15 +1,17 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
-import * as ToastStories from './FabricToast.stories';
+---
+title: Toast
+description: Show brief notifications from anywhere with useToast, stacked and dismissible.
+nav: Components/useToast/Overview
+replaces: [components-usetoast--overview]
+---
 
-<Meta of={ToastStories} name="Overview" />
-
-# useToast
+import * as ToastStories from "../../../../../packages/components/src/FabricToast/FabricToast.stories";
 
 Show a toast with one call. `useToast()` returns `toast(options)` with `success`, `info`, `warning` and `error` shortcuts, and `dismiss`. Toasts queue and show one at a time. Each is a [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview), so it matches the alerts in light and dark mode.
 
 **Use it for:** confirming that something happened ("Invoice sent"), background events ("Import finished"), and undo after a destructive action.
 
-**Don't use it for:** questions (use <a href="../docs/components/confirm/" target="_top">useConfirm</a>), errors the user must fix before going on (show them inline), or anything they need to read later.
+**Don't use it for:** questions (use [useConfirm](?path=/docs/components-useconfirm--overview)), errors the user must fix before going on (show them inline), or anything they need to read later.
 
 ## Setup
 
@@ -34,7 +36,7 @@ toast.success('Invoice sent');
 toast.error("Couldn't save", { message: 'Check your connection and try again.' });
 ```
 
-<Canvas of={ToastStories.Severities} />
+<Example of={ToastStories.Severities} />
 
 ## Undo
 
@@ -47,25 +49,25 @@ toast({
 });
 ```
 
-<Canvas of={ToastStories.WithUndo} />
+<Example of={ToastStories.WithUndo} />
 
 ## Queue
 
 Toasts show one after another. Beyond `maxQueue` waiting toasts (5 by default), the oldest waiting one is dropped.
 
-<Canvas of={ToastStories.Queued} />
+<Example of={ToastStories.Queued} />
 
 ## Persistent toasts
 
 `duration: null` keeps a toast until the user closes it or you call `toast.dismiss(id)` with the id `toast` returned.
 
-<Canvas of={ToastStories.Persistent} />
+<Example of={ToastStories.Persistent} />
 
 ## Position
 
 The provider places toasts at the bottom center by default. Set `vertical` and `horizontal` to move them, and `topOffset` to clear a fixed app bar.
 
-<Canvas of={ToastStories.TopRight} />
+<Example of={ToastStories.TopRight} />
 
 ## Options
 
@@ -88,4 +90,6 @@ The provider places toasts at the bottom center by default. Set `vertical` and `
 
 MUI's `Snackbar` shows one message whose open state you manage. `useToast` adds the state, the queue, the action button and the close button on top of `FabricSnackbar`.
 
-<Controls of={ToastStories.Severities} />
+## API
+
+<PropsTable of="FabricToastProvider" />

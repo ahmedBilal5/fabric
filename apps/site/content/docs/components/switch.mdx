@@ -1,9 +1,11 @@
-import { Meta, Story, Canvas, Source, Controls } from '@storybook/addon-docs/blocks';
-import * as SwitchStories from './FabricSwitch.stories';
+---
+title: Switch
+description: Turn a setting on or off, taking effect straight away.
+nav: Components/FabricSwitch/Overview
+replaces: [components-fabricswitch--overview]
+---
 
-<Meta of={SwitchStories} name="Overview" />
-
-# FabricSwitch
+import * as SwitchStories from "../../../../../packages/components/src/FabricSwitch/FabricSwitch.stories";
 
 On/off toggles for a single boolean setting where the state change takes effect immediately. Use it for settings such as "Dark mode", "Notifications" or "Auto-save". Extends MUI `Switch` with a 34×20 track, a 16px thumb and a primary-colored checked track (from `@fabric-kit/design-tokens`), and adds a first-class `label` slot.
 
@@ -13,74 +15,56 @@ On/off toggles for a single boolean setting where the state change takes effect 
 - Row-level toggles ("Active", "Notifications")
 - Mobile-primary UX where switches read as physical toggles
 
-**Do not use for:** submit-form toggles (use <a href="../docs/components/checkbox/" target="_top">FabricCheckbox</a> — expected UX in form contexts) · multi-option choice (use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview) or <a href="../docs/components/checkbox-group/" target="_top">CheckboxGroup</a>).
+**Do not use for:** submit-form toggles (use [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview) — expected UX in form contexts) · multi-option choice (use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview) or [CheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)).
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricSwitch/index.tsx) · [Material Design guidance](https://m2.material.io/components/selection-controls#switches)
-
----
 
 ## Basic switches
 
 `label` renders inside `<FormControlLabel>`. Omit `label` for a bare switch (e.g. inside table cells where the row already labels it).
 
-<Canvas of={SwitchStories.Default} />
-<Canvas of={SwitchStories.BareNoLabel} />
-
----
+<Example of={SwitchStories.Default} />
+<Example of={SwitchStories.BareNoLabel} />
 
 ## States
 
 Off, on, disabled and required. Disabled dims the track with `opacity.disabled` and the label uses `text.disabled`.
 
-<Canvas of={SwitchStories.States} />
-
----
+<Example of={SwitchStories.States} />
 
 ## Sizes
 
 `size="medium"` (default) keeps the thumb inside the track, scaled to a 34×20 track with a 16px thumb. `size="small"` is the same design at 26×16 with a 12px thumb.
 
-<Canvas of={SwitchStories.Sizes} />
-
----
+<Example of={SwitchStories.Sizes} />
 
 ## Color
 
 The default `color="primary"` uses the theme primary color. Other palette colors work too.
 
-<Canvas of={SwitchStories.AllColors} />
-
----
+<Example of={SwitchStories.AllColors} />
 
 ## Label placement
 
-<Canvas of={SwitchStories.LabelPlacement} />
-
----
+<Example of={SwitchStories.LabelPlacement} />
 
 ## Info icon
 
 `showInfo` adds the 16px info icon after the label. It is ignored when `label` is omitted.
 
-<Canvas of={SwitchStories.ShowInfo} />
-
----
+<Example of={SwitchStories.ShowInfo} />
 
 ## Rich label (ReactNode)
 
 `label` is `ReactNode` — icon + text, formatted spans, price + description.
 
-<Canvas of={SwitchStories.ReactNodeLabel} />
-
----
+<Example of={SwitchStories.ReactNodeLabel} />
 
 ## Controlled — event vs. shorthand
 
 `onChange(event, checked)` fires the MUI-standard event; `onCheckedChange(checked)` is the boolean shortcut. Both fire when set — event handler first.
 
-<Canvas of={SwitchStories.OnCheckedChangeShorthand} />
-
----
+<Example of={SwitchStories.OnCheckedChangeShorthand} />
 
 ## Limitations
 
@@ -107,17 +91,23 @@ The track, thumb and height are literal px values in the styled component — no
 
 ### `onChange` vs `onCheckedChange` fire order
 
-Same as <a href="../docs/components/checkbox/" target="_top">FabricCheckbox</a> — event handler fires first, then the boolean shorthand. Consumers that `preventDefault` in `onChange` will still see `onCheckedChange`.
-
----
+Same as [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview) — event handler fires first, then the boolean shorthand. Consumers that `preventDefault` in `onChange` will still see `onCheckedChange`.
 
 ## API
 
-<Controls of={SwitchStories.Default} />
-
----
+<PropsTable of="FabricSwitch" />
 
 ## See also
 
-- **<a href="../docs/components/checkbox/" target="_top">FabricCheckbox</a>** — for form-context booleans.
+- **[FabricCheckbox](?path=/docs/components-fabriccheckbox--overview)** — for form-context booleans.
 - **[FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview)** — for mutually-exclusive choices.
+
+## Accessibility
+
+- It's a native checkbox with `role="switch"`, named by its `label`. Space toggles it.
+- A bare switch needs a name: pass `inputProps={{ "aria-label": "Email notifications" }}`.
+- A switch takes effect straight away. In a form that saves with a button, use a [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview) instead.
+
+## Relation to MUI
+
+`FabricSwitch` extends MUI `Switch` with a `label` and an `onCheckedChange` shorthand, like `FabricCheckbox`.

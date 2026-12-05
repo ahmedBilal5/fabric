@@ -1,9 +1,11 @@
-import { Meta, Story, Canvas, Source, Controls } from '@storybook/addon-docs/blocks';
-import * as GroupStories from './FabricRadioGroup.stories';
+---
+title: Radio group
+description: Choose exactly one option from a short list, all visible at once.
+nav: Components/FabricRadioGroup/Overview
+replaces: [components-fabricradiogroup--overview]
+---
 
-<Meta of={GroupStories} name="Overview" />
-
-# FabricRadioGroup
+import * as GroupStories from "../../../../../packages/components/src/FabricRadioGroup/FabricRadioGroup.stories";
 
 Data-driven radio group with a first-class `options` API. Wraps MUI's `<FormControl>` + `<FormLabel>` + `<RadioGroup>` + `<FormHelperText>` and generates a unique `name` per instance so multiple groups on one page don't interfere. Semantic `variant="warning"` for high-attention selections.
 
@@ -13,103 +15,79 @@ Data-driven radio group with a first-class `options` API. Wraps MUI's `<FormCont
 - Sort direction / Layout mode / Theme mode selectors
 - Any small enum picker where the user must see all options
 
-**Do not use for:** ≥7 options (use [FabricSelect](?path=/docs/components-fabricselect--overview)) · multi-select (use <a href="../docs/components/checkbox-group/" target="_top">CheckboxGroup</a>).
+**Do not use for:** ≥7 options (use [FabricSelect](?path=/docs/components-fabricselect--overview)) · multi-select (use [CheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)).
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricRadioGroup/index.tsx) · [WAI-ARIA radio pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
-
----
 
 ## Basic group
 
 Pass `options` as an array — each item is `{ value, label, disabled? }`. Group label above, helper text below, both auto-wired to `aria-labelledby` / `aria-describedby`.
 
-<Canvas of={GroupStories.Default} />
-
----
+<Example of={GroupStories.Default} />
 
 ## Row layout
 
 `row` lays options horizontally. Good for compact enum pickers (Layout: List / Grid / Kanban).
 
-<Canvas of={GroupStories.RowLayout} />
-
----
+<Example of={GroupStories.RowLayout} />
 
 ## No group label
 
 Omit `label` when the group's meaning comes from surrounding context (e.g. a column header). ARIA linkage falls back to the parent — pass `aria-labelledby` explicitly if a screen reader label is needed.
 
-<Canvas of={GroupStories.NoGroupLabel} />
-
----
+<Example of={GroupStories.NoGroupLabel} />
 
 ## Sizes
 
 `size="small" | "medium"` propagates to every radio in the group.
 
-<Canvas of={GroupStories.SizeVariants} />
-
----
+<Example of={GroupStories.SizeVariants} />
 
 ## Multiple groups on one page
 
 Each group generates a unique `name` via `useId()` — you can render multiple groups side by side without them interfering.
 
-<Canvas of={GroupStories.MultipleGroupsIndependent} />
-
----
+<Example of={GroupStories.MultipleGroupsIndependent} />
 
 ## Controlled — event vs. shorthand
 
 `onChange(event, value)` is MUI-standard; `onValueChange(value)` is the shorthand for consumers who only need the string.
 
-<Canvas of={GroupStories.OnChangeWithEvent} />
-
----
+<Example of={GroupStories.OnChangeWithEvent} />
 
 ## Helper text and error
 
 `helperText` renders below; `error` lights up the group label and helper text in `error.main`.
 
-<Canvas of={GroupStories.HelperTextAndError} />
-
----
+<Example of={GroupStories.HelperTextAndError} />
 
 ## Warning variant
 
 `variant="warning"` gives the selected option a `warning.main` ~20%-alpha background. Use for "this choice has consequences" pickers (Delete all data / Reset workspace).
 
-<Canvas of={GroupStories.WarningVariant} />
-
----
+<Example of={GroupStories.WarningVariant} />
 
 ## Disabled options
 
 Per-option `disabled: true` — disables the specific choice without disabling the group.
 
-<Canvas of={GroupStories.DisabledOptions} />
-
----
+<Example of={GroupStories.DisabledOptions} />
 
 ## Rich labels
 
 Each option's `label` is `ReactNode` — compose icons + text + descriptions inline.
 
-<Canvas of={GroupStories.RichLabels} />
-
----
+<Example of={GroupStories.RichLabels} />
 
 ## Kitchen sink
 
-<Canvas of={GroupStories.KitchenSink} />
-
----
+<Example of={GroupStories.KitchenSink} />
 
 ## Limitations
 
 ### Options are data, children are not accepted
 
-Unlike <a href="../docs/components/checkbox-group/" target="_top">CheckboxGroup</a>, `FabricRadioGroup` requires the `options` array — passing `children` won't render radios. This is intentional: the data-driven API guarantees every radio shares the group's `name`.
+Unlike [CheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview), `FabricRadioGroup` requires the `options` array — passing `children` won't render radios. This is intentional: the data-driven API guarantees every radio shares the group's `name`.
 
 ### Custom control per option
 
@@ -119,16 +97,22 @@ If a specific option needs a custom control (e.g. a colored radio), pass `contro
 
 Passing `size` on the group applies to every option. To vary sizes per option, use standalone `FabricRadio` instances instead.
 
----
-
 ## API
 
-<Controls of={GroupStories.Default} />
-
----
+<PropsTable of="FabricRadioGroup" />
 
 ## See also
 
 - **[FabricRadio](?path=/docs/components-fabricradio--overview)** — the individual radio.
-- **<a href="../docs/components/checkbox-group/" target="_top">CheckboxGroup</a>** — multi-select equivalent.
+- **[CheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)** — multi-select equivalent.
 - **[FabricSelect](?path=/docs/components-fabricselect--overview)** — for long option lists.
+
+## Accessibility
+
+- The group is named by its `label` (`aria-labelledby`) and described by its `helperText` (`aria-describedby`).
+- Tab moves into the group, to the selected radio (or the first one); arrow keys move the selection; Tab leaves.
+- Every group gets its own `name`, so several groups on a page keep separate selections.
+
+## Relation to MUI
+
+`FabricRadioGroup` extends MUI `RadioGroup` with an `options` list, `label`, `error`, `helperText` and an `onValueChange` shorthand, and wires the ids for you.
