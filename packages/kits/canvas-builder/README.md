@@ -12,7 +12,7 @@ pnpm add @fabric-kit/canvas-builder @xyflow/react react-dnd react-dnd-html5-back
 import { FabricCanvasBuilder } from "@fabric-kit/canvas-builder";
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/?path=/docs/kits-canvas-builder-fabriccanvasbuilder-overview--docs](https://ahmedbilal5.github.io/fabric/docs/?path=/docs/kits-canvas-builder-fabriccanvasbuilder-overview--docs)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/kits/canvas-builder/](https://ahmedbilal5.github.io/fabric/docs/kits/canvas-builder/)
 
 ## License
 

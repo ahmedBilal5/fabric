@@ -12,7 +12,7 @@ pnpm add @fabric-kit/versioning @mui/material @mui/lab @emotion/react @emotion/s
 import { FabricVersionHistoryDrawer } from "@fabric-kit/versioning";
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/?path=/docs/kits-versioning-overview--docs](https://ahmedbilal5.github.io/fabric/docs/?path=/docs/kits-versioning-overview--docs)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/kits/version-history/](https://ahmedbilal5.github.io/fabric/docs/kits/version-history/)
 
 ## License
 

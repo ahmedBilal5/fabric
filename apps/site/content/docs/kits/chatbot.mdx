@@ -1,9 +1,10 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from '../src/FabricChatbot/FabricChatbot.stories';
+---
+title: Chatbot
+description: A floating assistant with streaming answers, suggestions and sources, connected to any backend with one function.
+nav: Kits/Chatbot/Overview
+---
 
-<Meta title="Kits/Chatbot/Overview" />
-
-# Chatbot
+import * as Stories from "../../../../../packages/kits/chatbot/src/FabricChatbot/FabricChatbot.stories";
 
 `FabricChatbot` is a floating assistant: a launcher button in the corner that opens a chat panel. It handles the UI (streaming text, a stop button, starter suggestions, source links, errors, keyboard and screen-reader support). You connect it to any backend with one async function.
 
@@ -67,7 +68,7 @@ onSend={async (question, { signal }) => {
 }}
 ```
 
-<Canvas of={Stories.StreamingAnswer} />
+<Example of={Stories.StreamingAnswer} />
 
 ## Behavior
 
@@ -84,7 +85,7 @@ Only one question is in flight at a time.
 
 ## Props
 
-| Prop | Type | Default | |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `onSend` | `(question, { signal, onToken, history }) => Promise<Reply \| string \| void>` | required | Calls your backend. |
 | `initialMessage` | `string` | `"Hi! How can I help you today?"` | First assistant message. `""` for none. |
