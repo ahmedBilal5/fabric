@@ -1,0 +1,50 @@
+---
+title: Welcome
+description: Fabric is a free, open-source design system on top of MUI, with a warm theme, polished components and ready-made kits.
+nav: Foundations/Welcome
+---
+
+Fabric is a free, open-source design system on top of MUI: a warm theme, polished components and ready-made kits for the screens every product needs. MUI, with the app already built.
+
+Start a new app with the app shell, the theme and one page of each kind:
+
+```bash
+npm create @fabric-kit/app@latest
+```
+
+Already have an MUI app? Follow the [installation guide](?path=/docs/foundations-installation--docs). To see Fabric in use, open the [example admin app](https://ahmedbilal5.github.io/fabric/admin/), read [what the starter includes](?path=/docs/examples-starter-app--overview), or browse the [kits](?path=/docs/kits-overview--docs).
+
+## Woven in layers
+
+Each layer builds only on the ones above it. Install what you need; every package is tree-shakeable.
+
+| Layer | Packages | What it gives you |
+| --- | --- | --- |
+| Tokens | `@fabric-kit/design-tokens` | Color, type, spacing, radii, shadows and motion as plain values. See [Design tokens](?path=/docs/foundations-design-tokens-overview--docs). |
+| Theme | `@fabric-kit/theme` | An MUI theme with light and dark modes, plus `createFabricTheme` for your brand. See [Theming](?path=/docs/foundations-theming--docs). |
+| Primitives | `@fabric-kit/primitives` | Flex, Stack, Inline, Grid, Text and Surface for layout without one-off CSS. See [Primitives](?path=/docs/primitives--index). |
+| Components | `@fabric-kit/components` | MUI components with better defaults and extra props: loading buttons, data-driven selects, menus, dialogs. See [Button](?path=/docs/components-fabricbutton--overview). |
+| Data controls | `datagrid`, `date-picker`, `tree-view` | The free, MIT-licensed MUI X controls, styled to match. See [Data grid](?path=/docs/advanced-components-fabricdatagrid--overview). |
+| Kits | `layout`, `global-search`, `chatbot`, `versioning`, `canvas-builder` | Whole features: an app shell, a search palette, an AI assistant, version history and a workflow canvas. See [Kits](?path=/docs/kits-overview--docs). |
+| Forms | `@fabric-kit/forms` | React Hook Form and Zod bindings for every Fabric input, form sections and rows, a sticky Save bar, an error summary and a wizard. See [Forms](?path=/docs/forms-introduction--overview). |
+| Charts | `@fabric-kit/charts` | Bar, line, area, pie and sparkline charts on the free MUI X Charts, a chart card with a table view, and stat cards. Colors follow the brand and dark mode. See [Charts](?path=/docs/charts-introduction--overview). |
+| Patterns | `@fabric-kit/patterns` | Whole pages assembled from the layers above: list, detail, form, settings and dashboard pages, a filter bar, and 404, 403, error and maintenance pages. See [System pages](?path=/docs/patterns-system-pages--docs). |
+| Examples | `@fabric-kit/create-app` | A starter app (`npm create @fabric-kit/app@latest`) and a complete example admin app, both built only from the layers above. See [Admin app](?path=/docs/examples-admin-app--overview). |
+| Hooks | `@fabric-kit/hooks` | Disclosure, debounce, hotkeys, clipboard and local-storage hooks, plus locale-aware date, number and file-size formatting. See [Hooks and formatting](?path=/docs/foundations-hooks-and-formatting--docs). |
+| Icons | `@fabric-kit/icons` | 3,300+ Material Symbols, plus every `@mui/icons-material` name. See [Icons](?path=/docs/foundations-icons-overview--docs). |
+
+## How Fabric thinks
+
+Three rules decide every API.
+
+### Still MUI
+
+Every Fabric component accepts its MUI props, `sx` and refs. Use raw MUI next to Fabric whenever you like.
+
+### Bring your backend
+
+Kits never call an API. Search, chat and version history take async functions, so they work with REST, GraphQL or anything else.
+
+### Free, all the way
+
+MIT licensed, and built only on free MUI packages. No license key, no paid tier.

@@ -1,18 +1,18 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as DetailStories from './FabricDetailPage.stories';
+---
+title: Detail page
+description: A whole page for one record: header, summary, tabbed sections and a side panel.
+nav: Patterns/Detail page
+---
 
-<Meta of={DetailStories} name="Docs" />
-
-# Detail page
+import * as DetailStories from "../../../../../packages/patterns/docs/FabricDetailPage.stories";
 
 `FabricDetailPage` is a whole page for one record: a header with breadcrumbs, status and actions, a summary of key facts, tabbed sections, and a side panel, usually the record's activity.
 
-<Canvas of={DetailStories.Default} />
+<Example of={DetailStories.Default} />
 
 ## Usage
 
 ```tsx
-import { FabricDetailPage } from '@fabric-kit/patterns';
 
 <FabricDetailPage
   title="INV-2041"
@@ -46,9 +46,11 @@ import { FabricDetailPage } from '@fabric-kit/patterns';
 
 ## Variants
 
-<Canvas of={DetailStories.Loading} />
-<Canvas of={DetailStories.WithoutSections} />
-<Canvas of={DetailStories.WithoutSidePanel} />
+<Example of={DetailStories.Loading} />
+
+<Example of={DetailStories.WithoutSections} />
+
+<Example of={DetailStories.WithoutSidePanel} />
 
 ## When the record doesn't exist
 
@@ -59,3 +61,7 @@ Render `FabricSystemPage kind="not-found"` with a title that names the record, s
 - The title is the page's `h1`; the side panel is an `aside` named by its `h2`.
 - Tabs and panels are linked with `aria-controls` and `aria-labelledby`, so the panel is named after its tab.
 - The summary is a `section` named "Summary" containing a description list.
+
+## API
+
+<PropsTable of="FabricDetailPage" />

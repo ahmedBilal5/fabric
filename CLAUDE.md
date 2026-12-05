@@ -10,7 +10,7 @@ Think like a design-system maintainer: the goal is stable, well-documented packa
 
 - **Scope:** [`docs/ROADMAP.md`](docs/ROADMAP.md) lists every phase and item, with its issue number.
 - **Progress:** the pinned [Roadmap issue #42](https://github.com/ahmedBilal5/fabric/issues/42) and the issues it links. An item is done when its issue is closed.
-- **Done:** Phase 0 (#1–#8), Phase 1 (#9–#17), Phase 2 (#18–#26), Phase 3 (#27–#30) and Phase 4 (#31–#33). **Next:** Phase 5, the docs site (#52–#55), then Phase 6 (#56–#58). The unordered "Later" items (#34–#41) can be picked up any time; ask the maintainer first.
+- **Done:** Phase 0 (#1–#8), Phase 1 (#9–#17), Phase 2 (#18–#26), Phase 3 (#27–#30), Phase 4 (#31–#33) and Phase 5, the docs site (#52–#55). **Next:** Phase 6, moving the docs (#56–#58). The unordered "Later" items (#34–#41) can be picked up any time; ask the maintainer first.
 - One branch per phase (or per item), cut from `main`, e.g. `phase-2-forms`. Open the PR against `main` with `Closes #n` for each item, so the issues close on merge. Don't stack a PR on another unmerged branch: Phase 1 was once merged into its base branch instead of `main` by mistake.
 - When issues close, tick their boxes in #42.
 
@@ -42,7 +42,7 @@ design-tokens → theme → primitives → components → advanced-components �
 
 `packages/create-app` is the starter CLI. Its `template/` folder is a workspace package (`fabric-app-template`), so CI builds and typechecks it. Keep the template's Fabric dependencies as `workspace:^`: the CLI's build records the current versions in `dist/versions.json` and swaps them in when it scaffolds an app.
 
-Both apps load each page with `React.lazy` and put React, MUI, charts and the data grid in their own chunks (see `docs/BundleSize.mdx`). Keep it that way: when Vite warns about a big chunk, split it instead of raising `chunkSizeWarningLimit`.
+Both apps load each page with `React.lazy` and put React, MUI, charts and the data grid in their own chunks (see `apps/site/content/docs/foundations/bundle-size.mdx`). Keep it that way: when Vite warns about a big chunk, split it instead of raising `chunkSizeWarningLimit`.
 
 Reuse lower layers instead of rebuilding them. A kit that needs a table uses `@fabric-kit/datagrid`.
 
@@ -96,14 +96,14 @@ Stories cover the default, common variants, disabled/loading/error/empty states,
 
 Phases 0 and 1 set these conventions. Follow them so new work looks the same.
 
-- **Files:** a component lives in `packages/<pkg>/src/FabricX/index.tsx` (extra files in the same folder) and is exported from `src/index.ts`. In `components`, the `FabricX.stories.tsx` and `FabricX.mdx` sit beside the source. In `datagrid`, `charts` and `patterns` they live in the package's `docs/` folder, with shared sample data (`docs/sampleData.ts`, `docs/invoices.tsx`).
+- **Files:** a component lives in `packages/<pkg>/src/FabricX/index.tsx` (extra files in the same folder) and is exported from `src/index.ts`. In `components`, the `FabricX.stories.tsx` and `FabricX.mdx` sit beside the source. In `datagrid`, `charts` and `patterns` they live in the package's `docs/` folder, with shared sample data (`docs/sampleData.ts`, `docs/invoices.tsx`). Pages that have moved to the docs site (the Foundations guides, the Kits overview, Patterns and Examples) are MDX in `apps/site/content/docs/`, and only their stories stay beside the code.
 - **Stories:** titles are `Components/FabricX`, `Advanced Components/FabricX`, `Forms/<Topic>` (form layout, bindings, wizard), `Charts/<Topic>` (bar chart, stat card, …), `Patterns/<Name>` or `Examples/<App>`. Add `tags: ["test"]` so the stories run as browser tests (`pnpm test-storybook`), and use `play` functions for interactions. Each MDX page opens with `<Meta of={Stories} name="Overview" />`.
 - **Unit tests:** put pure logic (parsing, URL sync, selection maths) in plain `.ts` files and test it in Node. Each package with tests has a `vitest.config.ts` (`environment: "node"`, `include: ["test/**/*.test.ts"]`) and a `test` script.
 - **Dependencies between packages:** add `workspace:*` to `package.json` and a reference in `tsconfig.json`. Keep to the layer order.
 - **Data stays with the app:** patterns take rows, values and callbacks. They never fetch.
 - **Accessibility:** use an explicit `aria-label` when a button's visible text is split up (e.g. "Status: 2 selected"), `aria-live="polite"` for counts that change, `role="toolbar"` / `role="search"` where they fit, `menuitemcheckbox` / `menuitemradio` in choice menus, Escape to dismiss, and respect reduced motion.
 - **Changesets:** one per package per feature, `minor` for new features and `patch` for fixes (see the `phase-1-*` files in `.changeset/`).
-- **Docs:** when adding a package or pattern, update the package README, the package table in the root `README.md`, and `docs/Introduction.mdx`.
+- **Docs:** when adding a package or pattern, update the package README, the package table in the root `README.md`, and the layers table on the Welcome page (`apps/site/content/docs/foundations/welcome.mdx`).
 
 ## Pitfalls
 

@@ -16,7 +16,7 @@ import { DesignSystemProvider } from "@fabric-kit/theme";
 </DesignSystemProvider>;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/?path=/docs/foundations-theming--docs](https://ahmedbilal5.github.io/fabric/docs/?path=/docs/foundations-theming--docs)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/foundations/theming/](https://ahmedbilal5.github.io/fabric/docs/foundations/theming/)
 
 ## License
 

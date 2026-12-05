@@ -11,6 +11,6 @@ import { createFabricTheme } from "@fabric-kit/theme";
  *     },
  *   })
  *
- * See https://ahmedbilal5.github.io/fabric/docs/?path=/docs/foundations-theming--docs
+ * See https://ahmedbilal5.github.io/fabric/docs/foundations/theming/
  */
 export const theme = createFabricTheme();

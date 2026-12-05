@@ -1,9 +1,10 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as ListStories from './FabricListPage.stories';
+---
+title: List page
+description: A whole list page: header, filter bar, data grid, bulk actions and every empty and error state.
+nav: Patterns/List page
+---
 
-<Meta of={ListStories} name="Docs" />
-
-# List page
+import * as ListStories from "../../../../../packages/patterns/docs/FabricListPage.stories";
 
 `FabricListPage` is a whole list page: a page header, a filter bar, a data grid, a bulk action bar, and the empty, no-results, loading and error states in between. It wires them together the way most admin lists need:
 
@@ -13,14 +14,13 @@ import * as ListStories from './FabricListPage.stories';
 - With no data at all, the first-run state offers your primary action.
 - Export downloads the visible rows as CSV, or calls your function for a server-side export.
 
-<Canvas of={ListStories.Default} />
+<Example of={ListStories.Default} />
 
 ## Usage
 
 The page doesn't fetch or filter. Pass the rows to show and handle the callbacks, so it works with client-side filtering and with server-side search and paging alike.
 
 ```tsx
-import { FabricListPage, useFilterParams } from '@fabric-kit/patterns';
 
 const filters = useFilterParams(FILTERS); // search and filters live in the URL
 const rows = useInvoices(filters.values, filters.search); // your data hook
@@ -64,10 +64,13 @@ const rows = useInvoices(filters.values, filters.search); // your data hook
 
 ## States
 
-<Canvas of={ListStories.NoResults} />
-<Canvas of={ListStories.FirstRun} />
-<Canvas of={ListStories.Loading} />
-<Canvas of={ListStories.LoadError} />
+<Example of={ListStories.NoResults} />
+
+<Example of={ListStories.FirstRun} />
+
+<Example of={ListStories.Loading} />
+
+<Example of={ListStories.LoadError} />
 
 ## Accessibility
 
@@ -79,3 +82,7 @@ const rows = useInvoices(filters.values, filters.search); // your data hook
 ## Building your own
 
 Every piece is exported on its own: `FabricPageHeader` (`@fabric-kit/layout`), `FabricFilterBar` and `useFilterParams` (`@fabric-kit/patterns`), `FabricDatagrid`, `FabricBulkActionBar` and `FabricSavedViews` (`@fabric-kit/datagrid`), and `FabricEmptyState` (`@fabric-kit/components`). Compose them directly when the page needs a different layout.
+
+## API
+
+<PropsTable of="FabricListPage" />

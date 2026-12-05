@@ -12,7 +12,7 @@ pnpm add @fabric-kit/design-tokens
 import { spacing, radii, status } from "@fabric-kit/design-tokens";
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/?path=/docs/foundations-design-tokens-overview--docs](https://ahmedbilal5.github.io/fabric/docs/?path=/docs/foundations-design-tokens-overview--docs)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/foundations/design-tokens/](https://ahmedbilal5.github.io/fabric/docs/foundations/design-tokens/)
 
 ## License
 

@@ -255,6 +255,9 @@ importers:
       '@fabric-kit/global-search':
         specifier: workspace:*
         version: link:../../packages/kits/global-search
+      '@fabric-kit/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@fabric-kit/icons':
         specifier: workspace:*
         version: link:../../packages/icons

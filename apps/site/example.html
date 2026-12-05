@@ -9,6 +9,9 @@
       /* The page sizes the frame to its content, so the frame never scrolls. */
       html, body { margin: 0; overflow: hidden; }
       #root { padding: 24px; }
+      /* A full-screen story (an app, a whole page) fills a fixed-height frame instead. */
+      .fullscreen, .fullscreen body { height: 100%; overflow: auto; }
+      .fullscreen #root { padding: 0; }
     </style>
   </head>
   <body>

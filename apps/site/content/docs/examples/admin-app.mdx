@@ -1,15 +1,17 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from './AdminApp.stories';
+---
+title: Admin app
+description: A complete example app built only from Fabric, running on mock data in the browser.
+nav: Examples/Admin app
+replaces: [examples-admin-app--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Admin app
+import * as Stories from "../../../../admin/docs/AdminApp.stories";
 
 A complete example app built only from Fabric: an app shell, a dashboard, a customer list, a customer page, create and edit forms, settings and a not-found page. It runs on mock data in the browser, with no backend.
 
 Use it to see how the page patterns fit together, and as a reference when you build your own screens. To start a new app with the same structure, use [`@fabric-kit/create-app`](?path=/docs/examples-starter-app--overview).
 
-<Canvas of={Stories.Dashboard} />
+<Example of={Stories.Dashboard} />
 
 ## Try it
 
@@ -30,7 +32,7 @@ Use it to see how the page patterns fit together, and as a reference when you bu
 
 Around every page: `FabricAppShell` (sidebar, top bar, user menu), `FabricNotificationDrawer`, `FabricToastProvider` and `FabricConfirmProvider`.
 
-<Canvas of={Stories.Customer} />
+<Example of={Stories.Customer} />
 
 ## How it's put together
 
@@ -59,7 +61,7 @@ const filters = useFilterParams(FILTERS, {
 
 **Brands.** Each brand is a theme from `createFabricTheme`, passed to `DesignSystemProvider`. Every page follows the brand and light or dark mode, with no colors of its own.
 
-<Canvas of={Stories.Settings} />
+<Example of={Stories.Settings} />
 
 ## Accessibility
 
@@ -69,4 +71,4 @@ const filters = useFilterParams(FILTERS, {
 - The dashboard's charts each have a table view, and stat cards say their change in words ("Up 12%").
 - On phones the sidebar starts closed and closes after each navigation.
 
-<Canvas of={Stories.Mobile} />
+<Example of={Stories.Mobile} />

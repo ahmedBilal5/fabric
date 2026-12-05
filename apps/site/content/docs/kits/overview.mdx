@@ -1,0 +1,68 @@
+---
+title: Kits
+description: Whole features to drop into an app, from an app shell and search to an AI assistant, version history and a workflow canvas.
+nav: Kits/Overview
+---
+
+import layoutShot from "../../media/kits/layout.jpg";
+import searchShot from "../../media/kits/search.jpg";
+import chatbotShot from "../../media/kits/chatbot.jpg";
+import versioningShot from "../../media/kits/versioning.jpg";
+import canvasShot from "../../media/kits/canvas.jpg";
+
+Kits are whole features, built from Fabric components, that you drop into an app. Each is its own package, so you install only the ones you use. None of them calls an API: you pass async functions, so they work with REST, GraphQL or a local store.
+
+## Layout
+
+<img className="prose__shot" src={layoutShot} alt="App shell with a sidebar, top bar and dashboard content" width="1650" height="1050" loading="lazy" />
+
+The frame around every page: a collapsible sidebar, a top bar, banners, a footer and a notification drawer.
+
+- `FabricAppShell` wires them together and manages the sidebar.
+- Responsive: a rail on desktop, an overlay on mobile.
+
+Install `@fabric-kit/layout`. See the [Layout docs](?path=/docs/kits-layout-overview--docs).
+
+## Global search
+
+<img className="prose__shot" src={searchShot} alt="Search box showing grouped results for customers, orders and products" width="1317" height="824" loading="lazy" />
+
+A search box that groups results by type, plus a full results page with a tab and a data grid per type.
+
+- Debouncing, stale-request cancelling and highlighting built in.
+- Server-side sorting, filtering and paging on the results page.
+
+Install `@fabric-kit/global-search`. See the [Global search docs](?path=/docs/kits-global-search-overview--docs).
+
+## Chatbot
+
+<img className="prose__shot" src={chatbotShot} alt="Assistant panel answering a question with formatted text" width="1497" height="936" loading="lazy" />
+
+A floating assistant panel for your AI backend, with streaming answers, suggested questions, sources and a stop button.
+
+- Stream tokens as they arrive; helpers read text streams and server-sent events.
+- Plain text by default; plug in your own Markdown renderer.
+
+Install `@fabric-kit/chatbot`. See the [Chatbot docs](?path=/docs/kits-chatbot-overview--docs).
+
+## Versioning
+
+<img className="prose__shot" src={versioningShot} alt="Version history drawer with a timeline of published versions and drafts" width="1500" height="938" loading="lazy" />
+
+A version history drawer: a timeline of published versions and autosaved drafts, with preview, rename and restore.
+
+- Runs of autosaves collapse into groups.
+- Each action appears only when you pass its handler.
+
+Install `@fabric-kit/versioning`. See the [Versioning docs](?path=/docs/kits-versioning-overview--docs).
+
+## Canvas builder
+
+<img className="prose__shot" src={canvasShot} alt="Workflow canvas with connected nodes and a node palette" width="1800" height="1140" loading="lazy" />
+
+A node-and-edge workflow editor on React Flow, with a drag-and-drop palette, validation states and labelled edges.
+
+- Edit and view-only modes.
+- Keyboard paths for labels and deleting.
+
+Install `@fabric-kit/canvas-builder`. See the [Canvas builder docs](?path=/docs/kits-canvas-builder-fabriccanvasbuilder-overview--docs).

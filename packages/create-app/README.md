@@ -24,7 +24,7 @@ A Vite and TypeScript app with Fabric's theme, the app shell (sidebar and top ba
 
 Sample data lives in memory behind one hook, ready to swap for your API. A small hash router keeps it free of extra dependencies. Every package it installs is free and MIT licensed.
 
-See the [docs](https://ahmedbilal5.github.io/fabric/docs/?path=/docs/examples-starter-app--overview) for a tour.
+See the [docs](https://ahmedbilal5.github.io/fabric/docs/examples/starter-app/) for a tour.
 
 ## License
 

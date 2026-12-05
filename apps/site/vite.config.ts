@@ -12,6 +12,7 @@ import { remarkExamples } from "./remark-examples";
 import { remarkPropsTables } from "./remark-props";
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
+const siteRoot = fileURLToPath(new URL(".", import.meta.url)).replace(/\\/g, "/");
 
 // Code colours are CSS variables (set in styles/docs.css), so they follow the site's tokens.
 const codeTheme = createCssVariablesTheme({ name: "fabric", variablePrefix: "--code-" });
@@ -68,6 +69,20 @@ export default defineConfig({
       resolveId(source, importer) {
         if (source === "storybook/test" && importer && /\.stories\.tsx?$/.test(importer))
           return fileURLToPath(new URL("src/examples/storybook-test.ts", import.meta.url));
+      },
+    },
+    {
+      // Stories (and the package code they import) use Fabric packages their own package
+      // may not depend on: Storybook finds them with aliases. Resolve every Fabric import
+      // from outside the site as the site would, so it builds and the example frame
+      // shares one copy of each package (one theme, one set of contexts).
+      name: "fabric-packages-from-site",
+      enforce: "pre",
+      resolveId(source, importer) {
+        if (!source.startsWith("@fabric-kit/") || !importer) return;
+        const file = importer.replace(/\\/g, "/");
+        if (!file.startsWith(repoRoot.replace(/\\/g, "/")) || file.startsWith(siteRoot)) return;
+        return this.resolve(source, `${siteRoot}index.html`, { skipSelf: true });
       },
     },
   ],
