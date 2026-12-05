@@ -1,5 +1,14 @@
 # @fabric-kit/components
 
+## 0.2.2
+
+### Patch Changes
+
+- 50723ba: `FabricButton` keeps its label for screen readers while `loading`, and sets `aria-busy`. Before, the spinner replaced the label, so a loading button had no accessible name.
+- Updated dependencies [613457a]
+  - @fabric-kit/design-tokens@0.2.2
+  - @fabric-kit/theme@0.2.2
+
 ## 0.2.1
 
 ### Patch Changes
