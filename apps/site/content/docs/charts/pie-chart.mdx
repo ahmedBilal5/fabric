@@ -1,13 +1,15 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from './PieChart.stories';
+---
+title: Pie chart
+description: Parts of a whole at a glance, as a donut or a pie.
+nav: Charts/Pie chart/Overview
+replaces: [charts-pie-chart--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Pie chart
+import * as Stories from "../../../../../packages/advanced-components/charts/docs/PieChart.stories";
 
 `FabricPieChart` shows parts of a whole, as a donut by default. Use it when there are six parts or fewer and the differences are large. To compare close values, a bar chart reads better.
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ```tsx
 <FabricPieChart
@@ -25,17 +27,19 @@ Unlike MUI X `PieChart`, it takes a plain `data` list instead of `series`; other
 
 ## Pie
 
-<Canvas of={Stories.Pie} />
+`variant="pie"` fills the middle. A donut is usually easier to read, and leaves room for the total.
+
+<Example of={Stories.Pie} />
 
 ## More than six slices
 
 Past `maxSlices` (6), the largest slices stay in their order and the rest fold into one "Other" slice. The table view lists each slice's share of the total.
 
-<Canvas of={Stories.FoldedSlices} />
+<Example of={Stories.FoldedSlices} />
 
 ## Props
 
-| Prop | Default | |
+| Prop | Default | Description |
 | --- | --- | --- |
 | `data` | | Slices: `label`, `value`, optional `id` and `color`. |
 | `variant` | `"donut"` | `"pie"` fills the middle. |
@@ -48,4 +52,10 @@ Plus `title`, `view`, `valueFormat`, `locale` and `categoryLabel` (see the bar c
 
 ## Accessibility
 
-Slices are separated by a gap in the surface color rather than relying on color alone; the legend names every slice, and the table gives each value and share.
+- The chart is a `<figure>` named by its `title` or card, with a table that gives each slice's value and share.
+- Slices are separated by a gap in the surface color, and the legend names every one, so color is never the only cue.
+- The chart can be focused, and arrow keys move between slices.
+
+## Relation to MUI X
+
+`FabricPieChart` wraps MUI X `PieChart` from the free tier. It builds the `series` from `data` for you; every other prop passes through.
