@@ -1,13 +1,15 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
-import * as Stories from './BarChart.stories';
+---
+title: Bar chart
+description: Compare amounts across categories, grouped, stacked or sideways.
+nav: Charts/Bar chart/Overview
+replaces: [charts-bar-chart--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Bar chart
+import * as Stories from "../../../../../packages/advanced-components/charts/docs/BarChart.stories";
 
 `FabricBarChart` compares amounts across categories: months, plans, channels, accounts. It wraps MUI X `BarChart` with Fabric's colors and defaults.
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ```tsx
 <FabricBarChart
@@ -30,31 +32,33 @@ import * as Stories from './BarChart.stories';
 
 Several series sit side by side. Give them the same `stack` to stack them into a total.
 
-<Canvas of={Stories.Grouped} />
+<Example of={Stories.Grouped} />
 
-<Canvas of={Stories.Stacked} />
+<Example of={Stories.Stacked} />
 
 ## Horizontal
 
 `layout="horizontal"` puts categories on the y axis, for long names. Set the axis `width` so names fit.
 
-<Canvas of={Stories.Horizontal} />
+<Example of={Stories.Horizontal} />
 
 ## Without a card
 
 Pass `title` so screen readers know what the chart shows.
 
-<Canvas of={Stories.WithoutCard} />
+<Example of={Stories.WithoutCard} />
 
 ## Loading and empty
 
-<Canvas of={Stories.LoadingAndEmpty} />
+Pass `loading` while data is on its way, and the chart holds its space with a placeholder. With no data, it says there's nothing to show rather than drawing empty bars.
+
+<Example of={Stories.LoadingAndEmpty} />
 
 ## Props
 
 Every [MUI X `BarChart` prop](https://mui.com/x/api/charts/bar-chart/) works, plus:
 
-| Prop | Default | |
+| Prop | Default | Description |
 | --- | --- | --- |
 | `title` | the card's title | What the chart shows. Names the figure and captions the table. |
 | `view` | `"chart"` | `"table"` shows the data as a table. |
@@ -65,4 +69,11 @@ Every [MUI X `BarChart` prop](https://mui.com/x/api/charts/bar-chart/) works, pl
 
 ## Accessibility
 
-The chart is a `<figure>` with a table of its data that screen readers can browse. The chart can be focused, and arrow keys move between bars; the tooltip follows.
+- The chart is a `<figure>` named by its `title`, or by the card around it.
+- A table of the data goes with it, which screen readers can browse; in a chart card, the Table switch shows it to everyone.
+- The chart can be focused, and arrow keys move between bars; the tooltip follows.
+- Colors are never the only cue: two or more series always get a legend.
+
+## Relation to MUI X
+
+`FabricBarChart` wraps MUI X `BarChart` from the free, MIT-licensed tier. It takes the same `series`, `xAxis`, `yAxis` and `dataset` props and passes the rest through.

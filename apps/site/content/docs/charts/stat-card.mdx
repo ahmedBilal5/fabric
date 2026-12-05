@@ -1,13 +1,15 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
-import * as Stories from './StatCard.stories';
+---
+title: Stat card
+description: One key number, its change versus the previous period, and an optional trend.
+nav: Charts/Stat card/Overview
+replaces: [charts-stat-card--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Stat card
+import * as Stories from "../../../../../packages/advanced-components/charts/docs/StatCard.stories";
 
 `FabricStatCard` shows one key number with its change versus the previous period and, optionally, a sparkline of the trend. Lead a dashboard with a row of them.
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ```tsx
 <FabricStatCard
@@ -24,27 +26,27 @@ import * as Stories from './StatCard.stories';
 
 The change is green when it's good news and red when it's bad. Most numbers should go up; for churn, wait times or errors set `goodDirection="down"`. Use `"neutral"` when neither way is better: the change shows in gray.
 
-<Canvas of={Stories.Row4} />
+<Example of={Stories.Row4} />
 
 ## The change
 
 Pass `previousValue` and the card works out the change, or pass `change` as a ratio (0.12 is +12%) when your API gives it. It's shown as a percentage, or with `changeFormat="absolute"` as an amount in the value's format (useful for rates, where "down 0.1%" means percentage points).
 
-<Canvas of={Stories.Simple} />
+<Example of={Stories.Simple} />
 
 ## Loading
 
-<Canvas of={Stories.Loading} />
+<Example of={Stories.Loading} />
 
 ## Clickable
 
 `href` (with `LinkComponent` for your router) or `onClick` makes the whole card a link or button, for drilling into a report.
 
-<Canvas of={Stories.Clickable} />
+<Example of={Stories.Clickable} />
 
 ## Props
 
-<ArgTypes of={Stories} />
+<PropsTable of="FabricStatCard" />
 
 ## Accessibility
 
@@ -52,4 +54,4 @@ Pass `previousValue` and the card works out the change, or pass `change` as a ra
 - The card is a group named by its label. A clickable card is a link or button named by its label, value and change, in the order they appear, then the direction: "New customers 92 19.5% vs last month, up". Voice-control users can say what they see.
 - The value uses proportional figures, since it stands alone; the sparkline has its own spoken summary.
 
-<Canvas of={Stories.ScreenReaderText} />
+<Example of={Stories.ScreenReaderText} />

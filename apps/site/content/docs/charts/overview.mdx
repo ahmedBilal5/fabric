@@ -1,9 +1,11 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from './Overview.stories';
+---
+title: Charts
+description: Bar, line, area, pie and sparkline charts, chart cards and stat cards, built on the free tier of MUI X Charts.
+nav: Charts/Introduction/Overview
+replaces: [charts-introduction--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Charts
+import * as Stories from "../../../../../packages/advanced-components/charts/docs/Overview.stories";
 
 `@fabric-kit/charts` gives you bar, line, area, pie and sparkline charts, a card to frame them, and stat cards for key numbers. They're built on the free, MIT-licensed tier of [MUI X Charts](https://mui.com/x/react-charts/), and take their colors from the theme, so brand themes and dark mode apply.
 
@@ -11,7 +13,7 @@ import * as Stories from './Overview.stories';
 pnpm add @fabric-kit/charts @mui/x-charts
 ```
 
-<Canvas of={Stories.Showcase} />
+<Example of={Stories.Showcase} />
 
 ## The pieces
 
@@ -24,7 +26,7 @@ pnpm add @fabric-kit/charts @mui/x-charts
 | [`FabricPieChart`](?path=/docs/charts-pie-chart--overview) | Parts of a whole at a glance, six slices at most. |
 | [`FabricSparkline`](?path=/docs/charts-sparkline--overview) | The shape of a trend beside a number or in a table row. |
 
-For a whole page, see <a href="../docs/patterns/dashboard-page/" target="_top">Patterns › Dashboard page</a>. For usage against a limit ("8 of 10 seats"), use [`FabricMeter`](?path=/docs/components-fabricmeter--overview).
+For a whole page, see [Patterns › Dashboard page](?path=/docs/patterns-dashboard-page--docs). For usage against a limit ("8 of 10 seats"), use [`FabricMeter`](?path=/docs/components-fabricmeter--overview).
 
 ## Choosing a chart
 
@@ -38,7 +40,7 @@ For a whole page, see <a href="../docs/patterns/dashboard-page/" target="_top">P
 
 A chart with one series uses the brand's primary color. With several, series take the chart palette in order: the first series is always blue, the second orange, and so on. The order keeps neighbours distinguishable for color-blind readers, in light and dark mode.
 
-<Canvas of={Stories.Palette} />
+<Example of={Stories.Palette} />
 
 Keep a series' color tied to what it is: if a filter hides one series, don't reorder the others so their colors change. Past eight series, fold the smallest into "Other" (pie charts do this for you) or split the chart.
 

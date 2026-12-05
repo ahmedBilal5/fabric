@@ -1,13 +1,15 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
-import * as Stories from './ChartCard.stories';
+---
+title: Chart card
+description: A titled card around a chart, with an action, a footer and a Chart/Table switch.
+nav: Charts/Chart card/Overview
+replaces: [charts-chart-card--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Chart card
+import * as Stories from "../../../../../packages/advanced-components/charts/docs/ChartCard.stories";
 
 `FabricChartCard` frames one chart: a title, an optional description and action, and a Chart/Table switch so anyone can read the exact values. Use it for every chart on a dashboard.
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ```tsx
 <FabricChartCard title="Monthly recurring revenue" description="USD, 2026">
@@ -21,23 +23,23 @@ A Fabric chart inside the card takes the card's title as its accessible name and
 
 `action` sits at the top right: a link to the full report, or a menu. `footer` holds a note on how the numbers are counted.
 
-<Canvas of={Stories.WithActionAndFooter} />
+<Example of={Stories.WithActionAndFooter} />
 
 ## Table view
 
 The switch shows the chart's data as a table, with the same number formats as the tooltips. Turn it off with `tableToggle={false}` only where the numbers are shown elsewhere. Control it with `view` and `onViewChange`.
 
-<Canvas of={Stories.TableView} />
+<Example of={Stories.TableView} />
 
 ## Loading
 
 Pass `loading` to the chart. On the first load it shows "Loading data…"; when data is already on screen it stays there, dimmed, until the new data arrives, so the layout never jumps.
 
-<Canvas of={Stories.Refreshing} />
+<Example of={Stories.Refreshing} />
 
 ## Props
 
-<ArgTypes of={Stories} />
+<PropsTable of="FabricChartCard" />
 
 ## Accessibility
 

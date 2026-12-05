@@ -1,13 +1,15 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Stories from './LineChart.stories';
+---
+title: Line and area charts
+description: Show change over time, as lines or stacked areas.
+nav: Charts/Line and area charts/Overview
+replaces: [charts-line-and-area-charts--overview]
+---
 
-<Meta of={Stories} name="Overview" />
-
-# Line and area charts
+import * as Stories from "../../../../../packages/advanced-components/charts/docs/LineChart.stories";
 
 `FabricLineChart` shows change over time. `FabricAreaChart` fills under each line: use it for a running total, or with `stacked` for parts that add up to a total. Both wrap MUI X `LineChart`.
 
-<Canvas of={Stories.Default} />
+<Example of={Stories.Default} />
 
 ```tsx
 <FabricLineChart
@@ -25,29 +27,35 @@ import * as Stories from './LineChart.stories';
 
 ## Several series
 
-<Canvas of={Stories.MultipleSeries} />
+<Example of={Stories.MultipleSeries} />
 
 When lines cross a lot, past four or so series, split them into small charts side by side instead.
 
 ## Area and stacked area
 
-<Canvas of={Stories.Area} />
+`FabricAreaChart` fills under the line with a light wash. With `stacked`, each series sits on the one before, so the top line is the total.
 
-<Canvas of={Stories.StackedArea} />
+<Example of={Stories.Area} />
+
+<Example of={Stories.StackedArea} />
 
 ## Percentages and markers
 
-<Canvas of={Stories.Percentages} />
+For rates, pass percent `valueFormat` options; values are ratios, so 0.021 shows as 2.1%. `showMarks` puts a dot on each point, which helps when there are few of them.
+
+<Example of={Stories.Percentages} />
 
 ## Compact ticks
 
-<Canvas of={Stories.CompactTicks} />
+Once the value axis reaches 10,000, its ticks go compact ("$40K"). Tooltips and the table keep the full value ("$36,900").
+
+<Example of={Stories.CompactTicks} />
 
 ## Props
 
 Every [MUI X `LineChart` prop](https://mui.com/x/api/charts/line-chart/) works, plus `title`, `view`, `valueFormat`, `locale`, `categoryLabel` and `height` (see the bar chart), and:
 
-| Prop | Default | |
+| Prop | Default | Description |
 | --- | --- | --- |
 | `area` | `false` | Fill under every line. `FabricAreaChart` sets it. |
 | `stacked` | `false` | Stack every series on the last. |
@@ -57,4 +65,8 @@ Settings on a series (`area`, `stack`, `curve`, `showMark`, `color`) win over th
 
 ## Accessibility
 
-As for the bar chart: a named `<figure>`, a table of the data, and arrow-key navigation between points.
+As for the [bar chart](?path=/docs/charts-bar-chart--overview): a named `<figure>`, a table of the data, a legend for two or more series, and arrow-key navigation between points.
+
+## Relation to MUI X
+
+Both charts wrap MUI X `LineChart` from the free tier and take its props. `area`, `stacked` and `showMarks` set the matching option on every series.
