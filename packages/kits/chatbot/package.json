@@ -1,6 +1,6 @@
 {
   "name": "@fabric-kit/chatbot",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Floating AI assistant launcher and chat panel for Fabric apps. Backend-agnostic.",
   "license": "MIT",
   "author": "Ahmed Bilal",

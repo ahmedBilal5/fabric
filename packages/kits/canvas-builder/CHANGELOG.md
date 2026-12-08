@@ -1,5 +1,15 @@
 # @fabric-kit/canvas-builder
 
+## 0.1.3
+
+### Patch Changes
+
+- 6b11a4d: The README links to the kit's page on the docs site.
+- Updated dependencies [50723ba]
+- Updated dependencies [613457a]
+  - @fabric-kit/components@0.2.2
+  - @fabric-kit/design-tokens@0.2.2
+
 ## 0.1.2
 
 ### Patch Changes

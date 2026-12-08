@@ -1,5 +1,11 @@
 # @fabric-kit/create-app
 
+## 0.1.2
+
+### Patch Changes
+
+- 613457a: Link to the docs site's Theming, Design tokens and Starter app pages instead of their old Storybook URLs.
+
 ## 0.1.1
 
 ### Patch Changes
