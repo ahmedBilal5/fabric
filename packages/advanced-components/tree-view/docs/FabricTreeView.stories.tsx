@@ -94,7 +94,7 @@ const dataModelNodes: FabricTreeViewNode[] = [
 const meta = {
   title: "Advanced Components/FabricTreeView",
   component: FabricTreeView,
-  tags: ["autodocs"],
+  
   parameters: {
     layout: "padded",
     // Storybook 10's dynamic source serializer recurses through the rendered

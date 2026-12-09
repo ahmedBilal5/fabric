@@ -68,7 +68,7 @@ Every public component needs enough documentation for someone to use it without 
 - Include long labels, missing optional data and large item counts when they're realistic.
 - Tag stories with `test` so they run as browser tests, and use `play` functions for interactions.
 
-Guides like this one live in `apps/site/content/docs/`. Component pages still live next to their stories in Storybook while the docs move to this site.
+Docs pages, guides and component pages alike, live on this site in `apps/site/content/docs/<section>/<page>.mdx`. Show the stories as live examples with `<Example of={Stories.Default} />`, and add `<PropsTable of="FabricButton" />` for the props, which are read from the component's types and JSDoc. Storybook is the workshop: stories, controls, viewports, the accessibility panel and browser tests, with no docs pages. [Button](?path=/docs/components-fabricbutton--overview) is a good page to copy.
 
 ## Before you open a pull request
 

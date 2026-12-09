@@ -18,7 +18,7 @@ interface Node {
   children?: Node[];
 }
 
-const TAG = /<PropsTable\s+of=["'](\w+)["']/g;
+const TAG = /<PropsTable\s+of=["']([\w/-]+)["']/g;
 
 function mdxFiles(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {

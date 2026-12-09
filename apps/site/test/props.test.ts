@@ -4,6 +4,7 @@ import {
   type DocgenProp,
   defaultText,
   propOrigin,
+  splitComponentName,
   toComponentDoc,
   typeText,
 } from "../props";
@@ -45,6 +46,22 @@ describe("propOrigin", () => {
     const file = "/repo/node_modules/@mui/x-date-pickers/DatePicker/DatePicker.types.d.ts";
     expect(propOrigin(prop("value", file))).toMatchObject({
       href: "https://mui.com/x/api/date-pickers/date-picker/",
+    });
+  });
+});
+
+describe("splitComponentName", () => {
+  it("reads a plain component name", () => {
+    expect(splitComponentName("FabricButton")).toEqual({ name: "FabricButton" });
+  });
+  it("reads a package-qualified name, so same-named components can be told apart", () => {
+    expect(splitComponentName("primitives/FabricGrid")).toEqual({
+      pkg: "primitives",
+      name: "FabricGrid",
+    });
+    expect(splitComponentName("advanced-components/tree-view/FabricTreeView")).toEqual({
+      pkg: "advanced-components/tree-view",
+      name: "FabricTreeView",
     });
   });
 });

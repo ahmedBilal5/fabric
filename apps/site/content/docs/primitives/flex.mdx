@@ -1,0 +1,57 @@
+---
+title: Flex
+description: A flex container with direction, alignment, wrapping and a gap from the spacing scale.
+nav: Primitives/FabricFlex
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricFlex.stories";
+
+`FabricFlex` is the general flex container. Use it when [FabricStack](?path=/docs/primitives-fabricstack--docs) (a column) and [FabricInline](?path=/docs/primitives-fabricinline--docs) (a wrapping row) don't fit.
+
+```tsx
+<FabricFlex direction="row" gap="md" align="center">
+  <FabricAvatar name="Jane Doe" />
+  <FabricText>Jane Doe</FabricText>
+</FabricFlex>
+```
+
+<Example of={Stories.Row} />
+
+## Direction and wrapping
+
+`direction` is `row` (the default) or `column`. `wrap` lets items flow onto the next line.
+
+<Example of={Stories.Column} />
+<Example of={Stories.Wrapping} />
+
+## Alignment and justify
+
+`align` lines items up across the main axis and `justify` spreads them along it. Both take the CSS values: `align="center"`, `justify="space-between"` and so on.
+
+<Example of={Stories.Alignment} />
+<Example of={Stories.Justify} />
+
+## Gap
+
+`gap` takes a name from the spacing scale, from `none` to `xl` and up.
+
+<Example of={Stories.GapScale} />
+
+## Responsive
+
+Every layout prop takes breakpoints. A common one: a column on phones that becomes a row from `md`.
+
+<Example of={Stories.ResponsiveDirection} />
+<Example of={Stories.ResponsiveGap} />
+
+## API
+
+<PropsTable of="primitives/FabricFlex" />
+
+## Accessibility
+
+Flex changes only the visual layout. Don't use `direction="row-reverse"` or ordering to show things in a different order than they're read.
+
+## Relation to MUI
+
+`FabricFlex` is built on MUI `Box` and takes `sx`. Its props are shorter names for the flex CSS properties, with gaps from Fabric's spacing scale.
