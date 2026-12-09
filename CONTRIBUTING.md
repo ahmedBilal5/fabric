@@ -33,7 +33,7 @@ packages/create-app           the starter CLI and its template
 apps/site                     the landing page and docs site (dogfoods the packages)
 apps/site/content/docs        docs pages, as MDX
 apps/admin                    the example admin app
-docs/                         Storybook guides not yet moved to the docs site
+docs/                         the roadmap
 ```
 
 Each layer may use the layers above it in that list, never below; `icons` and `hooks` can be used by any layer from primitives up. Kits never depend on each other. [CLAUDE.md](CLAUDE.md) has the full rules and the quality bar for components, and the [contribution guidelines](https://ahmedbilal5.github.io/fabric/docs/foundations/contributing/) cover API design, docs and the review checklist.
@@ -41,7 +41,7 @@ Each layer may use the layers above it in that list, never below; `icons` and `h
 ## Making a change
 
 1. Branch from `main`.
-2. Make the change with stories and docs. Check it in Storybook in light and dark mode and at mobile width.
+2. Make the change with stories and docs. Stories go in Storybook, the workshop, beside the component or in the package's `docs/` folder. Docs pages go on the site, in `apps/site/content/docs/<section>/<page>.mdx`, with live examples from the stories (`<Example of={…} />`) and a generated props table (`<PropsTable of="FabricX" />`). Check the change in Storybook in light and dark mode and at mobile width.
 3. Run the checks:
 
    ```bash

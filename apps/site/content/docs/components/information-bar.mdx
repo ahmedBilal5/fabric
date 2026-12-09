@@ -1,0 +1,48 @@
+---
+title: Information bar
+description: A thin, single-line notice for a page, with an icon, an optional action and a close button.
+nav: Components/FabricInformationBar
+---
+
+import * as Stories from "../../../../../packages/components/src/FabricAlert/InformationBar.stories";
+
+`FabricInformationBar` is a thin bar with one line of text: "Sync paused", "You're viewing an archived version". Use it for passive notices about the page. For a message with a title or more text, use [FabricAlert](?path=/docs/components-fabricalert--overview).
+
+```tsx
+<FabricInformationBar variant="warning" action={<FabricButton size="small">Resume</FabricButton>}>
+  Sync is paused. Changes are saved on this device only.
+</FabricInformationBar>
+```
+
+<Example of={Stories.Default} />
+
+## States
+
+`variant` sets the background and icon: `default`, `information`, `success`, `warning`, `cancelled` or `urgent`. Pass `icon` to replace the icon, or `icon={false}` to hide it.
+
+<Example of={Stories.AllStates} />
+<Example of={Stories.NoIcon} />
+
+## Action and close
+
+`action` puts a small button after the text. `onClose` adds a close button, named "Close" (change it with `closeText`).
+
+<Example of={Stories.WithAction} />
+<Example of={Stories.Dismissible} />
+
+## Long text
+
+<Example of={Stories.LongText} />
+
+## API
+
+<PropsTable of="FabricInformationBar" />
+
+## Accessibility
+
+- An `urgent` bar has `role="alert"`, so it's announced at once. Every other state has `role="status"`, announced politely.
+- The close button has an accessible name; the icon is decorative, so the text must carry the message.
+
+## Relation to MUI
+
+MUI has no information bar. It's a Fabric component styled from the tokens, beside [FabricAlert](?path=/docs/components-fabricalert--overview), which wraps MUI `Alert`.

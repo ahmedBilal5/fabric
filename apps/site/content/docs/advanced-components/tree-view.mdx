@@ -1,0 +1,72 @@
+---
+title: Tree view
+description: A tree for nested data such as folders, categories or org charts, with an optional file-browser layout.
+nav: Advanced Components/FabricTreeView
+---
+
+import * as Stories from "../../../../../packages/advanced-components/tree-view/docs/FabricTreeView.stories";
+
+`FabricTreeView` shows nested data: folders, categories, data models, org charts. It wraps the free MUI X `SimpleTreeView` with Fabric's styling.
+
+```bash
+pnpm add @fabric-kit/tree-view @mui/x-tree-view
+```
+
+```tsx
+import { FabricTreeView } from "@fabric-kit/tree-view";
+
+<FabricTreeView
+  nodes={[
+    { id: "docs", label: "Documents", children: [{ id: "q3", label: "Q3 report.pdf" }] },
+  ]}
+  defaultExpandedItems={["docs"]}
+/>
+```
+
+<Example of={Stories.Default} />
+
+## From data or by hand
+
+Pass `nodes` to render a tree from data. For rows that come flat from an API, `buildTreeViewNodes` builds the nodes from each row's path. For full control, leave out `nodes` and pass MUI X `TreeItem` children.
+
+<Example of={Stories.FromFlatData} />
+<Example of={Stories.ManualChildren} />
+
+## Styles
+
+`fabricTreeViewStyles` has three looks to pass as `sx`: `rowList` (full-width rows), `compact` (dense, for sidebars) and `unstyled` (MUI's own look).
+
+<Example of={Stories.RowListPreset} />
+<Example of={Stories.CompactPreset} />
+
+## File-browser columns
+
+`columns` adds cells beside each name, with a header row above the tree, for sizes, owners or dates.
+
+<Example of={Stories.FileBrowserColumns} />
+
+## Expansion and selection
+
+Every MUI X prop works: `defaultExpandedItems` or controlled `expandedItems`, `selectedItems`, and `multiSelect`.
+
+<Example of={Stories.ControlledExpansion} />
+<Example of={Stories.ControlledSelection} />
+<Example of={Stories.MultiSelect} />
+
+## Custom icons
+
+<Example of={Stories.CustomIcons} />
+
+## API
+
+<PropsTable of="FabricTreeView" />
+
+## Accessibility
+
+- The tree uses the ARIA tree pattern: it's one Tab stop, and arrow keys move through it. Right opens a branch and Left closes it, Home and End jump to the first and last item, and typing a letter jumps to the next item that starts with it.
+- Enter or Space selects an item. With `multiSelect`, Shift and Ctrl/Cmd extend the selection.
+- Give the tree a name with `aria-label` when no heading labels it.
+
+## Relation to MUI X
+
+It's the free MUI X `SimpleTreeView` with every prop passed through, plus `nodes`, `columns` and the style presets. `RichTreeView` features such as drag-and-drop reordering and lazy loading are Pro, and Fabric doesn't use them.

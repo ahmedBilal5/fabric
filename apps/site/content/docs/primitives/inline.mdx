@@ -1,0 +1,50 @@
+---
+title: Inline
+description: A wrapping row of items, centred vertically, for chips, tags and icon-and-label pairs.
+nav: Primitives/FabricInline
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricInline.stories";
+
+`FabricInline` lays items out in a row that wraps onto the next line, with items centred vertically. Use it for chips, tags, buttons and icon-and-label pairs.
+
+```tsx
+<FabricInline gap="sm">
+  <FabricChip label="Paid" />
+  <FabricChip label="Overdue" />
+</FabricInline>
+```
+
+<Example of={Stories.Default} />
+
+## Wrapping
+
+Items flow onto new lines when the row runs out of room, keeping the same gap between lines.
+
+<Example of={Stories.Wrapping} />
+
+## Gap
+
+<Example of={Stories.GapScale} />
+
+## Vertical alignment
+
+`align` is `center` by default. Use `flex-start` or `baseline` for items of different heights, such as text beside a larger control.
+
+<Example of={Stories.VerticalAlignment} />
+
+## Responsive gap
+
+<Example of={Stories.ResponsiveGap} />
+
+## API
+
+<PropsTable of="primitives/FabricInline" />
+
+## Accessibility
+
+An inline row only lays things out; reading and Tab order follow the code. For a set of related buttons, use `role="toolbar"` or `role="group"` with a label on the row.
+
+## Relation to MUI
+
+`FabricInline` is built on MUI `Box` and takes `sx`. It's `FabricFlex` with `wrap` and centring set.

@@ -1,0 +1,43 @@
+---
+title: Surface
+description: A themed background for content, raised or outlined.
+nav: Primitives/FabricSurface
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricSurface.stories";
+
+`FabricSurface` is a themed area for content: a panel, a card body, a sidebar. It takes its colours from the theme, so it follows dark mode and brand themes.
+
+```tsx
+<FabricSurface variant="outlined" sx={{ p: 2 }}>
+  <FabricText>Card content</FabricText>
+</FabricSurface>
+```
+
+## Variants
+
+`variant` is `primary` (the default page surface), `secondary` (a subtle tint, for grouping) or `outlined` (a border instead of a shadow).
+
+<Example of={Stories.Variants} />
+
+## Elevation
+
+`elevation` adds a shadow from the theme's scale, for surfaces that float above the page.
+
+<Example of={Stories.Elevation} />
+
+## As a card
+
+<Example of={Stories.CardPattern} />
+
+## API
+
+<PropsTable of="primitives/FabricSurface" />
+
+## Accessibility
+
+A surface is a `div` with no role. When it holds a distinct region, give it a role and a name, such as `component="section"` with `aria-labelledby` pointing to its heading.
+
+## Relation to MUI
+
+`FabricSurface` wraps MUI `Paper`, with Fabric's three variants in place of Paper's `elevation` and `outlined`.

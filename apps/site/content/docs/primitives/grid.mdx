@@ -1,0 +1,55 @@
+---
+title: Grid (primitive)
+description: A CSS grid container with responsive columns, rows and gaps from the spacing scale.
+nav: Primitives/FabricGrid
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricGrid.stories";
+
+`FabricGrid` from `@fabric-kit/primitives` is a CSS grid container: you describe the columns with CSS grid templates. It's a different component from the 12-column [FabricGrid in components](?path=/docs/components-fabricgrid--overview), which wraps MUI's `Grid`; both are called `FabricGrid`, so import from the package you mean.
+
+```tsx
+import { FabricGrid } from "@fabric-kit/primitives";
+
+<FabricGrid columns="1fr 1fr 1fr" gap="lg">
+  <Card />
+  <Card />
+  <Card />
+</FabricGrid>
+```
+
+<Example of={Stories.ThreeColumn} />
+
+## Columns
+
+`columns` is a CSS `grid-template-columns` value, so equal (`1fr 1fr`), mixed (`2fr 1fr`) and fixed widths all work.
+
+<Example of={Stories.TwoColumn} />
+<Example of={Stories.MixedColumns} />
+
+## Rows and gaps
+
+`rows` sets `grid-template-rows`, and `gap` takes a name from the spacing scale.
+
+<Example of={Stories.GapScale} />
+<Example of={Stories.RowsAndColumns} />
+
+## Responsive
+
+Give `columns` and `gap` breakpoints, such as one column on phones and three from `md`.
+
+<Example of={Stories.ResponsiveColumns} />
+<Example of={Stories.ResponsiveGap} />
+<Example of={Stories.DashboardLayout} />
+
+## API
+
+<PropsTable of="primitives/FabricGrid" />
+
+## Accessibility
+
+The grid only lays things out. Screen readers and Tab follow the order in the code, not the visual placement, so don't move items far from their place in the markup.
+
+## Relation to MUI
+
+It's built on MUI `Box` with `display: grid`, not on MUI's `Grid`.

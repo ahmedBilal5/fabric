@@ -12,7 +12,10 @@
         var moved = /*redirects*/ {};
         var id = /[?&]path=\/docs\/([^&#]+)/.exec(q);
         var to = id && moved[decodeURIComponent(id[1])];
-        location.replace(to || `%BASE_URL%storybook/${q}${location.hash}`);
+        // A docs link Storybook sent here that hasn't moved has nowhere to go: stay on the docs home.
+        if (to) location.replace(to);
+        else if (!/[?&]from=storybook\b/.test(q))
+          location.replace(`%BASE_URL%storybook/${q}${location.hash}`);
       })();
     </script>
     <!--head-->

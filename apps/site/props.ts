@@ -54,6 +54,8 @@ export interface DocgenProp {
 
 export interface DocgenComponent {
   displayName: string;
+  /** The file react-docgen-typescript read it from. */
+  filePath?: string;
   props: Record<string, DocgenProp>;
 }
 
@@ -152,16 +154,32 @@ function packageFiles(repoRoot: string): string[] {
   return sources;
 }
 
-/** The file that declares an exported component, e.g. `FabricButton`. */
-export function findComponent(repoRoot: string, name: string): string {
+/**
+ * Splits a props-table name into its package folder and component. Two packages can
+ * export the same name (`FabricGrid` is in components and primitives), so a page can
+ * say which one it means: `primitives/FabricGrid`.
+ */
+export function splitComponentName(qualified: string): { pkg?: string; name: string } {
+  const at = qualified.lastIndexOf("/");
+  return at < 0
+    ? { name: qualified }
+    : { pkg: qualified.slice(0, at), name: qualified.slice(at + 1) };
+}
+
+/** The file that declares an exported component, e.g. `FabricButton` or `primitives/FabricGrid`. */
+export function findComponent(repoRoot: string, qualified: string): string {
+  const { pkg, name } = splitComponentName(qualified);
   const declares = new RegExp(`export\\s+(?:const|function)\\s+${name}\\b`);
+  const inPackage = (file: string) => !pkg || file.includes(`/packages/${pkg}/src/`);
   // Components live in a folder or file named after them; look there first.
-  const files = [...packageFiles(repoRoot)].sort(
-    (a, b) => Number(b.includes(`/${name}`)) - Number(a.includes(`/${name}`)),
-  );
+  const files = packageFiles(repoRoot)
+    .filter(inPackage)
+    .sort((a, b) => Number(b.includes(`/${name}`)) - Number(a.includes(`/${name}`)));
   const found = files.find((file) => declares.test(readFileSync(file, "utf8")));
   if (!found)
-    throw new Error(`<PropsTable of="${name}">: no package exports a component called ${name}`);
+    throw new Error(
+      `<PropsTable of="${qualified}">: no package exports a component called ${qualified}`,
+    );
   return found;
 }
 
@@ -207,7 +225,7 @@ export function readComponentDocs(repoRoot: string, names: string[]): Map<string
   for (const name of new Set(names)) {
     const file = findComponent(repoRoot, name);
     const key = cacheKey(repoRoot, file);
-    const cached = join(cacheDir, `${name}.json`);
+    const cached = join(cacheDir, `${name.replace(/\//g, "__")}.json`);
     if (existsSync(cached)) {
       const entry = JSON.parse(readFileSync(cached, "utf8")) as { key: string; doc: ComponentDoc };
       if (entry.key === key) {
@@ -229,10 +247,17 @@ export function readComponentDocs(repoRoot: string, names: string[]): Map<string
   ]) as unknown as DocgenComponent[];
   mkdirSync(cacheDir, { recursive: true });
   for (const { name, file, key } of todo) {
-    const found = parsed.find((d) => d.displayName === name);
+    const component = splitComponentName(name).name;
+    // Match the file too: two packages can declare the same name.
+    const found =
+      parsed.find((d) => d.displayName === component && d.filePath?.replace(/\\/g, "/") === file) ??
+      parsed.find((d) => d.displayName === component);
     if (!found) throw new Error(`<PropsTable of="${name}">: can't read the props of ${name}`);
     const doc = toComponentDoc(found, relative(repoRoot, file).replace(/\\/g, "/"));
-    writeFileSync(join(cacheDir, `${name}.json`), JSON.stringify({ key, doc }));
+    writeFileSync(
+      join(cacheDir, `${name.replace(/\//g, "__")}.json`),
+      JSON.stringify({ key, doc }),
+    );
     out.set(name, doc);
   }
   return out;

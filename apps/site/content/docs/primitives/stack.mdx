@@ -1,0 +1,50 @@
+---
+title: Stack
+description: A vertical column of items with a gap from the spacing scale.
+nav: Primitives/FabricStack
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricStack.stories";
+
+`FabricStack` lays its children out in a column with an even gap. It's `FabricFlex` with `direction="column"`, and the primitive you'll reach for most: form fields, card contents, page sections.
+
+```tsx
+import { FabricStack, FabricText } from "@fabric-kit/primitives";
+
+<FabricStack gap="md">
+  <FabricText>First</FabricText>
+  <FabricText>Second</FabricText>
+</FabricStack>
+```
+
+<Example of={Stories.Default} />
+
+## Gap
+
+`gap` takes a name from the spacing scale: `none` (0), `xs` (4px), `sm` (8px), `md` (12px), `lg` (16px), `xl` (24px) and up. Use the scale rather than pixel values, so spacing stays consistent.
+
+<Example of={Stories.GapScale} />
+
+## Alignment
+
+`align` sets how items line up across the column, with CSS `align-items` values: `stretch` (the default), `flex-start`, `center` or `flex-end`.
+
+<Example of={Stories.Alignment} />
+
+## Responsive gap
+
+Any layout prop takes an object of breakpoints, such as `gap={{ xs: "sm", md: "xl" }}`.
+
+<Example of={Stories.ResponsiveGap} />
+
+## API
+
+<PropsTable of="primitives/FabricStack" />
+
+## Accessibility
+
+A stack only lays things out. Screen readers and the Tab key follow the order in the code, so keep that order meaningful.
+
+## Relation to MUI
+
+`FabricStack` is built on MUI `Box`, and takes `sx` like any MUI component. Unlike MUI `Stack`, its gaps come from Fabric's named spacing scale.

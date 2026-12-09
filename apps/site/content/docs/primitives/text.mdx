@@ -1,0 +1,55 @@
+---
+title: Text
+description: Typography from the type scale, with truncation and responsive sizes.
+nav: Primitives/FabricText
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricText.stories";
+
+`FabricText` renders text in Fabric's type scale. Use it for any text that isn't inside a component that styles its own.
+
+```tsx
+<FabricText size="lg" truncate>Northwind Traders, annual contract renewal</FabricText>
+<FabricText textVariant="heading.md">Billing</FabricText>
+```
+
+## Sizes
+
+`size` picks a size from the type scale.
+
+<Example of={Stories.SizeScale} />
+
+## Text variants
+
+`textVariant` applies a named style from the design tokens, such as `heading.md` or `body.sm`: size, weight and line height together.
+
+<Example of={Stories.TextVariants} />
+
+## Truncation
+
+`truncate` cuts long text to one line with an ellipsis. Show the full text somewhere else too, such as a tooltip or the detail page, since truncated text can't be read in full.
+
+<Example of={Stories.Truncate} />
+
+## Responsive size
+
+<Example of={Stories.ResponsiveSize} />
+
+## MUI props
+
+Every MUI `Typography` prop still works, such as `color` and `fontWeight`.
+
+<Example of={Stories.WithMUIProps} />
+
+## API
+
+<PropsTable of="primitives/FabricText" />
+
+## Accessibility
+
+- A text variant changes how text looks, not what it is. For a heading, render a heading element, for example with MUI `Typography`'s `component="h2"`.
+- Keep text colours from the theme, so contrast holds in light and dark mode.
+
+## Relation to MUI
+
+`FabricText` wraps MUI `Typography`, adding token-based `size`, `textVariant` and `truncate`.

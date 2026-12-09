@@ -1,0 +1,56 @@
+---
+title: Show and Hide
+description: Show or hide content at a breakpoint, in CSS only, with no layout shift.
+nav: Primitives/FabricVisibility
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricVisibility.stories";
+
+`Show` and `Hide` render their children only above or below a breakpoint. They use CSS media queries, so there's no JavaScript, no flash on load and no layout shift.
+
+```tsx
+import { Hide, Show } from "@fabric-kit/primitives";
+
+<Show above="md"><DesktopSidebar /></Show>
+<Hide above="md"><MobileMenuButton /></Hide>
+```
+
+## Show
+
+`above="md"` shows the content from `md` up; `below="sm"` shows it up to `sm`.
+
+<Example of={Stories.ShowAbove} />
+<Example of={Stories.ShowBelow} />
+
+## Hide
+
+`Hide` is the opposite.
+
+<Example of={Stories.HideAbove} />
+<Example of={Stories.HideBelow} />
+
+## Swapping layouts
+
+A common use: one version for phones and another for desktops.
+
+<Example of={Stories.MobileDesktopSwap} />
+<Example of={Stories.CombinedRange} />
+<Example of={Stories.RealWorldPattern} />
+
+## API
+
+### Show
+
+<PropsTable of="primitives/Show" />
+
+### Hide
+
+<PropsTable of="primitives/Hide" />
+
+## Accessibility
+
+Hidden content uses `display: none`, so it's hidden from screen readers too. Both versions are in the page, though: give them the same content and names, so nothing is lost at any width.
+
+## Relation to MUI
+
+They're built on MUI `Box` with the theme's breakpoints. They replace MUI's deprecated `Hidden` component.

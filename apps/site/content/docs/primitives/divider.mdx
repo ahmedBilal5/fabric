@@ -1,0 +1,35 @@
+---
+title: Divider (primitive)
+description: A themed rule with spacing above and below from the spacing scale.
+nav: Primitives/FabricDivider
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricDivider.stories";
+
+`FabricDivider` from `@fabric-kit/primitives` draws a themed rule with space around it. It's a different component from the [FabricDivider in components](?path=/docs/components-fabricdivider--overview), which passes everything to MUI's `Divider`.
+
+```tsx
+import { FabricDivider } from "@fabric-kit/primitives";
+
+<FabricDivider spacing="md" />
+```
+
+<Example of={Stories.Default} />
+
+## Spacing
+
+`spacing` sets the space above and below from the spacing scale.
+
+<Example of={Stories.SpacingScale} />
+
+## API
+
+<PropsTable of="primitives/FabricDivider" />
+
+## Accessibility
+
+A divider is a separator to screen readers. If it's only decorative, the space alone may do; don't use dividers in place of headings to structure a page.
+
+## Relation to MUI
+
+It's MUI `Divider` with the theme's colour and token-based spacing.

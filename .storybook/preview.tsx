@@ -1,4 +1,3 @@
-import { DocsContainer } from "@storybook/addon-docs/blocks";
 import type { Preview } from "@storybook/react-vite";
 import React from "react";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
@@ -11,12 +10,9 @@ import "@fontsource/geist-mono/400.css";
 
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { useColorScheme } from "@mui/material/styles";
-import { UPDATE_GLOBALS } from "storybook/internal/core-events";
-import { addons } from "storybook/preview-api";
 import { useDarkMode } from "storybook-dark-mode";
-import { sbDarkTheme, sbLightTheme, sbTheme } from "./sb-themes";
+import { sbDarkTheme, sbLightTheme } from "./sb-themes";
 import { BRAND_THEMES, brandTheme, DEFAULT_BRAND } from "./themes";
-import "./docs.css";
 
 // storybook-dark-mode tags the preview <body> with `light` before it reads our
 // `classTarget: "html"` setting, and never removes it. MUI's color-scheme selector
@@ -47,49 +43,6 @@ function SyncColorScheme() {
     setMode(isDark ? "dark" : "light");
   }, [isDark, setMode]);
   return null;
-}
-
-// Docs pages render outside the story decorators, so they can't read
-// `context.globals`. Instead they read the brand from the preview's store and
-// listen for UPDATE_GLOBALS, the event the toolbar sends to the preview.
-// (GLOBALS_UPDATED and SET_GLOBALS are sent *by* the preview, so its own
-// listeners never hear them.)
-type PreviewGlobals = {
-  __STORYBOOK_PREVIEW__?: {
-    storyStoreValue?: { userGlobals?: { get(): Record<string, unknown> } };
-  };
-};
-
-function storedBrand(): string {
-  const brand = (
-    globalThis as PreviewGlobals
-  ).__STORYBOOK_PREVIEW__?.storyStoreValue?.userGlobals?.get()?.brand;
-  return typeof brand === "string" ? brand : DEFAULT_BRAND;
-}
-
-const brandListeners = new Set<(brand: string) => void>();
-let brandChannelReady = false;
-
-function listenForBrand() {
-  if (brandChannelReady) return;
-  brandChannelReady = true;
-  addons.getChannel().on(UPDATE_GLOBALS, ({ globals }: { globals?: Record<string, unknown> }) => {
-    if (typeof globals?.brand !== "string") return;
-    for (const listener of brandListeners) listener(globals.brand);
-  });
-}
-
-function useBrandGlobal(): string {
-  listenForBrand();
-  const [brand, setBrand] = React.useState<string>(storedBrand);
-  React.useEffect(() => {
-    brandListeners.add(setBrand);
-    setBrand(storedBrand());
-    return () => {
-      brandListeners.delete(setBrand);
-    };
-  }, []);
-  return brand;
 }
 
 export const globalTypes = {
@@ -221,24 +174,6 @@ const preview: Preview = {
           name: "Wide (1920×1080)",
           styles: { width: "1920px", height: "1080px" },
         },
-      },
-    },
-    docs: {
-      // Component descriptions come from JSDoc. Keep the summary and drop tag blocks
-      // such as @example, whose JSX would otherwise render as stray text.
-      extractComponentDescription: (component: { __docgenInfo?: { description?: string } }) =>
-        (component?.__docgenInfo?.description ?? "").split(/\n\s*@\w+/)[0].trim() || null,
-      container: ({ children, ...props }: React.ComponentProps<typeof DocsContainer>) => {
-        const isDark = useDarkMode();
-        const brand = useBrandGlobal();
-        return (
-          <DocsContainer {...props} theme={sbTheme(brand, isDark ? "dark" : "light")}>
-            <ThemeProvider theme={brandTheme(brand)}>
-              <SyncColorScheme />
-              {children}
-            </ThemeProvider>
-          </DocsContainer>
-        );
       },
     },
     darkMode: {

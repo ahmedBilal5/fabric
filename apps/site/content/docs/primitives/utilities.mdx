@@ -1,0 +1,66 @@
+---
+title: Layout utilities
+description: Center, Grow, Spacer and Container, for the small layout jobs between the bigger primitives.
+nav: Primitives/Utilities
+---
+
+import * as Stories from "../../../../../packages/primitives/docs/FabricUtilities.stories";
+
+Four small primitives for the jobs the others leave: centring something, filling leftover space, adding space between two items, and limiting a page's width.
+
+## FabricCenter
+
+Centres its children horizontally and vertically. Give it a height.
+
+```tsx
+<FabricCenter sx={{ height: 200 }}>
+  <FabricCircularProgress />
+</FabricCenter>
+```
+
+<Example of={Stories.Center} />
+
+## FabricGrow
+
+Fills the space left in a flex row (`flex: 1` and `min-width: 0`), pushing its siblings to the edges. Long content inside it can truncate instead of overflowing.
+
+```tsx
+<FabricFlex align="center">
+  <Logo />
+  <FabricGrow>{title}</FabricGrow>
+  <UserMenu />
+</FabricFlex>
+```
+
+<Example of={Stories.Grow} />
+
+## FabricSpacer
+
+Empty space between two items: a fixed `size` from the spacing scale, or `flex` to fill what's left. It's hidden from screen readers.
+
+<Example of={Stories.SpacerFixed} />
+<Example of={Stories.SpacerFlex} />
+
+## FabricContainer
+
+Centres a page or section and limits its width at each breakpoint. It wraps MUI `Container`.
+
+<Example of={Stories.Container} />
+
+## API
+
+### FabricCenter
+
+<PropsTable of="primitives/FabricCenter" />
+
+### FabricGrow
+
+<PropsTable of="primitives/FabricGrow" />
+
+### FabricSpacer
+
+<PropsTable of="primitives/FabricSpacer" />
+
+### FabricContainer
+
+<PropsTable of="primitives/FabricContainer" />
