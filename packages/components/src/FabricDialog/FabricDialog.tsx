@@ -127,6 +127,9 @@ const TITLE_ICON_TONE_SX = {
 } as const;
 
 // 32px circle: the close button is an 8px pad around a 16px icon with a 1px stroke inside.
+// The padding MUI's DialogTitle has in the theme, now on the header row around it.
+const HEADER_SX = { padding: `${spacing.lg}px ${spacing.xl}px` } as const;
+
 const CLOSE_BUTTON_SX = {
   flexShrink: 0,
   width: iconSize["3xl"],
@@ -233,56 +236,56 @@ const FabricDialogImpl = forwardRef<HTMLDivElement, FabricDialogProps>(function 
       {...rest}
     >
       {(hasTitle || closable) && (
-        <DialogTitle>
-          <FabricFlex align="center" gap="lg">
-            {titleIcon &&
-              (titleIconTone ? (
-                <FabricFlex
-                  align="center"
-                  justify="center"
-                  sx={{
-                    flexShrink: 0,
-                    padding: `${spacing.xs}px`,
-                    borderRadius: `${radii.full}px`,
-                    "& svg": { fontSize: iconSize["2xl"] },
-                    ...TITLE_ICON_TONE_SX[titleIconTone],
-                  }}
-                >
-                  {titleIcon}
-                </FabricFlex>
-              ) : (
-                titleIcon
-              ))}
-            <FabricGrow>
-              <FabricStack gap="xs">
-                {hasTitle && (
-                  <FabricText id={titleId} variant="inherit" component="span">
-                    {title}
-                  </FabricText>
-                )}
-                {hasSubtitle && (
-                  <FabricText
-                    id={subtitleId}
-                    variant="body2"
-                    color="text.secondary"
-                    sx={{ textTransform: "none" }}
-                  >
-                    {subtitle}
-                  </FabricText>
-                )}
-              </FabricStack>
-            </FabricGrow>
-            {closable && onClose && (
-              <IconButton
-                aria-label="close"
-                onClick={(event) => onClose(event, "escapeKeyDown")}
-                sx={CLOSE_BUTTON_SX}
+        // The <h2> holds only the title: MUI names the dialog after it, and a
+        // heading shouldn't contain the subtitle or the close button.
+        <FabricFlex align="center" gap="lg" sx={HEADER_SX}>
+          {titleIcon &&
+            (titleIconTone ? (
+              <FabricFlex
+                align="center"
+                justify="center"
+                sx={{
+                  flexShrink: 0,
+                  padding: `${spacing.xs}px`,
+                  borderRadius: `${radii.full}px`,
+                  "& svg": { fontSize: iconSize["2xl"] },
+                  ...TITLE_ICON_TONE_SX[titleIconTone],
+                }}
               >
-                <CloseIcon />
-              </IconButton>
-            )}
-          </FabricFlex>
-        </DialogTitle>
+                {titleIcon}
+              </FabricFlex>
+            ) : (
+              titleIcon
+            ))}
+          <FabricGrow>
+            <FabricStack gap="xs">
+              {hasTitle && (
+                <DialogTitle id={titleId} sx={{ padding: 0 }}>
+                  {title}
+                </DialogTitle>
+              )}
+              {hasSubtitle && (
+                <FabricText
+                  id={subtitleId}
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ textTransform: "none" }}
+                >
+                  {subtitle}
+                </FabricText>
+              )}
+            </FabricStack>
+          </FabricGrow>
+          {closable && onClose && (
+            <IconButton
+              aria-label="close"
+              onClick={(event) => onClose(event, "escapeKeyDown")}
+              sx={CLOSE_BUTTON_SX}
+            >
+              <CloseIcon />
+            </IconButton>
+          )}
+        </FabricFlex>
       )}
 
       {dividers && <FabricDivider />}
