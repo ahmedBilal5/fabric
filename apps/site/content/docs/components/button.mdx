@@ -44,7 +44,7 @@ Low-emphasis. Use in dense rows, dialog headers, and inside cards where the butt
 
 `onClick` receives the standard React mouse event on the root `<button>` element. When the button also has a `menu`, `onClick` fires **before** the menu opens.
 
-```tsx
+```tsx snippet
 <FabricButton onClick={(event) => save(event)}>Save</FabricButton>
 ```
 
@@ -146,7 +146,7 @@ Related: [FabricMenu](?path=/docs/components-fabricmenu--overview) and [FabricMe
 
 `FabricDialog.actions` accepts a `FabricButtonProps[]` — you get the full `FabricButton` surface (loading, tooltip, menu, `data-cy`) on each dialog action without extra config.
 
-```tsx
+```tsx snippet
 <FabricDialog
   open={open}
   onClose={onClose}

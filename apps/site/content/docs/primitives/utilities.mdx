@@ -12,7 +12,7 @@ Four small primitives for the jobs the others leave: centring something, filling
 
 Centres its children horizontally and vertically. Give it a height.
 
-```tsx
+```tsx snippet
 <FabricCenter sx={{ height: 200 }}>
   <FabricCircularProgress />
 </FabricCenter>
@@ -24,7 +24,7 @@ Centres its children horizontally and vertically. Give it a height.
 
 Fills the space left in a flex row (`flex: 1` and `min-width: 0`), pushing its siblings to the edges. Long content inside it can truncate instead of overflowing.
 
-```tsx
+```tsx snippet
 <FabricFlex align="center">
   <Logo />
   <FabricGrow>{title}</FabricGrow>

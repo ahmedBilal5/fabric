@@ -40,7 +40,7 @@ import { FabricChatbot, readTextStream } from '@fabric-kit/chatbot';
 
 Many LLM APIs stream SSE. `readServerSentEvents` hands you each event's `data`; return `false` to stop.
 
-```tsx
+```tsx nocheck
 import { readServerSentEvents } from '@fabric-kit/chatbot';
 
 onSend={async (question, { signal, onToken }) => {
@@ -60,7 +60,7 @@ onSend={async (question, { signal, onToken }) => {
 
 Resolve with a string, or `{ content, sources }`.
 
-```tsx
+```tsx nocheck
 onSend={async (question, { signal }) => {
   const res = await fetch(`/api/answer?q=${encodeURIComponent(question)}`, { signal });
   const { answer, links } = await res.json();
@@ -106,6 +106,7 @@ Fabric doesn't bundle a Markdown parser. Bring your own:
 
 ```tsx
 import Markdown from 'react-markdown';
+import { FabricChatbot } from '@fabric-kit/chatbot';
 
 <FabricChatbot
   onSend={send}

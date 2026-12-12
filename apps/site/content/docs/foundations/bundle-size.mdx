@@ -33,9 +33,9 @@ import { FabricButton, FabricCard } from '@fabric-kit/components';
 
 **Icons are the exception.** Import each icon from its own path. The package root re-exports thousands of icons, which slows the dev server even though production builds drop the unused ones.
 
-```tsx
-import DeleteOutlined from '@fabric-kit/icons/DeleteOutlined'; // do
-import { DeleteOutlined } from '@fabric-kit/icons';            // avoid
+```tsx nocheck
+import Delete from '@fabric-kit/icons/Delete'; // do
+import { Delete } from '@fabric-kit/icons';    // avoid
 ```
 
 A misspelt icon path is a type error, so you find it before the build does.
@@ -46,6 +46,7 @@ Load each page only when it's opened. With Vite and any router, use `React.lazy`
 
 ```tsx
 import { lazy, Suspense } from 'react';
+import { FabricCircularProgress } from '@fabric-kit/components';
 
 const DashboardPage = lazy(() =>
   import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })),
@@ -67,7 +68,7 @@ Most routers can do this for you: React Router's `lazy` route option, TanStack R
 
 Within a page, a chart in a closed tab or a grid in a dialog can wait too:
 
-```tsx
+```tsx snippet
 const UsageChart = lazy(() => import('./UsageChart'));
 
 {tab === 'usage' && (

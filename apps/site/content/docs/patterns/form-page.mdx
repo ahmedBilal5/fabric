@@ -10,7 +10,7 @@ import * as Stories from "../../../../../packages/patterns/docs/FabricFormPage.s
 
 <Example of={Stories.ViewAndEdit} />
 
-```tsx
+```tsx snippet
 const form = useForm<CustomerInput, unknown, Customer>({ resolver: zodResolver(schema), defaultValues: customer });
 
 <FabricFormPage

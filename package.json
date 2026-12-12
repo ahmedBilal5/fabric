@@ -23,6 +23,7 @@
     "admin:build": "turbo build --filter=@fabric-kit/admin-example",
     "pages:build": "pnpm site:build && pnpm admin:build && pnpm storybook:build && node scripts/assemble-pages.mjs",
     "check:icons": "node scripts/check-icon-imports.mjs",
+    "check:samples": "node scripts/check-doc-samples.mjs",
     "audit:themes": "node scripts/theme-audit.mjs"
   },
   "devDependencies": {

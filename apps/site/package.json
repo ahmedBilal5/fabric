@@ -47,6 +47,7 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@fabric-kit/tree-view": "workspace:^",
     "@mdx-js/rollup": "^3.1.1",
     "@shikijs/rehype": "^4.6.0",
     "@types/mdx": "^2.0.14",

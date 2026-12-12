@@ -67,7 +67,7 @@ Set `readOnly` to hide everything except Preview, for example for viewers withou
 
 `renderPreview` returns any React node. A small component that fetches the version and shows a spinner works well, so the drawer doesn't need to know your document format:
 
-```tsx
+```tsx snippet
 function DocumentPreview({ versionId }: { versionId: string }) {
   const { data, isLoading } = useQuery(['version', versionId], () => api.getVersion(versionId));
   if (isLoading) return <FabricCircularProgress />;
@@ -79,7 +79,7 @@ function DocumentPreview({ versionId }: { versionId: string }) {
 
 Every string is in `labels`, including the autosave group heading:
 
-```tsx
+```tsx snippet
 <FabricVersionHistoryDrawer
   labels={{ title: 'Historique', autosaved: (n) => `${n} enregistrements automatiques` }}
   {...props}

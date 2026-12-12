@@ -24,7 +24,7 @@ An alert displays a short, important message in a way that attracts the user's a
 
 Pass `subVariant` (and optionally `variant`) plus children — they set the icon and colors.
 
-```tsx
+```tsx snippet
 <FabricAlert variant="standard" subVariant="criticalUrgent" title="Urgent">
   The import failed.
 </FabricAlert>
@@ -48,7 +48,7 @@ Pass `subVariant` (and optionally `variant`) plus children — they set the icon
 
 `FabricInformationBar` is a thin single-line bar: an icon, one line of text, an optional `action`, and a close button when `onClose` is passed. Its `variant` values are `default`, `information`, `success`, `warning`, `cancelled`, `urgent`. `urgent` renders with `role="alert"`; the others use `role="status"`.
 
-```tsx
+```tsx snippet
 <FabricInformationBar variant="warning" onClose={dismiss}>
   Schema drift detected on 3 sources.
 </FabricInformationBar>

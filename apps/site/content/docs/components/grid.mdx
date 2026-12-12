@@ -7,7 +7,7 @@ replaces: [components-fabricgrid--overview]
 
 import * as GridStories from "../../../../../packages/components/src/FabricGrid/FabricGrid.stories";
 
-Responsive 12-column layout — the design-system pass-through for MUI v9 `Grid` (the CSS Grid-based successor to `Grid2`). Every prop passes through unchanged.
+Responsive 12-column layout: a pass-through for MUI's `Grid` (formerly `Grid2`). Every prop passes through unchanged.
 
 **Use it for:**
 
@@ -24,7 +24,7 @@ Responsive 12-column layout — the design-system pass-through for MUI v9 `Grid`
 
 Reach for `FabricGrid` when breakpoint-responsive column arithmetic (`size={{ xs, sm, md, lg, xl }}`) actually earns its cost.
 
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricGrid/index.tsx) · [MUI v9 Grid docs](https://mui.com/material-ui/react-grid/)
+**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricGrid/index.tsx) · [MUI Grid docs](https://mui.com/material-ui/react-grid/)
 
 ## Default
 
@@ -34,7 +34,7 @@ Three equal columns via `size={4}` (out of the default 12). Same behavior as raw
 
 ## Responsive breakpoints
 
-The `size` prop accepts a responsive object: `size={{ xs, sm, md, lg, xl }}`. Coming from MUI v5's `<Grid item xs={12} sm={6}>`? Write `<FabricGrid size={{ xs: 12, sm: 6 }}>`.
+The `size` prop accepts a responsive object: `size={{ xs, sm, md, lg, xl }}`, for example `<FabricGrid size={{ xs: 12, sm: 6 }}>`.
 
 <Example of={GridStories.Responsive} />
 
@@ -64,7 +64,7 @@ Override the default 12 columns via the `columns` prop — handy for wide dashbo
 
 ## Nested grids
 
-Any `<FabricGrid size={n}>` can itself be a `container` — MUI's CSS Grid tracks nesting level via `unstable_level` so gaps compose without margin collapse.
+Any `<FabricGrid size={n}>` can itself be a `container`.
 
 <Example of={GridStories.NestedGrids} />
 
@@ -88,4 +88,4 @@ The grid only lays things out. Screen readers and the Tab key follow the order i
 
 ## Relation to MUI
 
-`FabricGrid` is MUI's `Grid` (the CSS grid-based one, formerly `Grid2`) with its full API: `container`, `size={{ xs, md }}`, `spacing`, `offset`.
+`FabricGrid` is MUI's `Grid` (formerly `Grid2`) with its full API: `container`, `size={{ xs, md }}`, `spacing`, `offset`.

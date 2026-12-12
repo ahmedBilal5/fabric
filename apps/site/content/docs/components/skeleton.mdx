@@ -125,7 +125,7 @@ A `Suspense` fallback while a code editor loads.
 
 Repeat a placeholder without writing a loop:
 
-```tsx
+```tsx snippet
 <FabricSkeleton variant="card" count={6} />
 ```
 
@@ -138,7 +138,7 @@ Fabric defaults to `animation="wave"`. Pass `animation="pulse"` for MUI's defaul
 <Example of={SkeletonStories.PulseAnimation} />
 <Example of={SkeletonStories.NoAnimation} />
 
-Animation is also disabled automatically for users with `prefers-reduced-motion: reduce` — inherited from MUI.
+Animation also stops for people who turn on reduced motion in their system settings: Fabric's theme sets MUI's `motion.reducedMotion` to `"system"`.
 
 ## Custom sizing
 
@@ -163,7 +163,7 @@ Every variant in one view — useful for verifying visual output before shipping
 - MUI Skeleton renders no ARIA role by default — it's a visual placeholder, not a semantic region. Screen readers ignore it during load.
 - Wrap the loading section in a region with `role="status"` and `aria-live="polite"` if the load state itself should be announced (e.g. "Loading products…"). Once real content arrives, the surrounding region announces the new content naturally.
 - For skeletons standing in for interactive controls (`variant="field"`, `variant="row"`), remove any keyboard focus interception on the skeleton — the placeholder should not appear in the `Tab` order.
-- `prefers-reduced-motion: reduce` respected automatically — the `wave` / `pulse` animation is disabled for vestibular-sensitive users.
+- With reduced motion turned on in the system settings (`prefers-reduced-motion: reduce`), the `wave` and `pulse` animations stop.
 - Do NOT wrap a skeleton in a `role="progressbar"` — Skeleton is qualitative feedback ("something is happening here"), not quantitative progress. Use [`FabricCircularProgress variant="determinate"`](?path=/docs/components-fabriccircularprogress--overview) for measurable progress.
 
 ## Anti-patterns

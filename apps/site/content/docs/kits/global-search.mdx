@@ -26,7 +26,7 @@ import { FabricGlobalSearch } from '@fabric-kit/global-search';
 
 <FabricGlobalSearch
   onSearch={async (query, { signal }) => {
-    const res = await fetch(\`/api/search?q=\${encodeURIComponent(query)}\`, { signal });
+    const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal });
     return res.json(); // { groups: [{ type, results, totalCount }], totalCount }
   }}
   config={{
@@ -34,10 +34,10 @@ import { FabricGlobalSearch } from '@fabric-kit/global-search';
       displayLabel: 'Customers',
       labelKey: 'name',
       descriptionKey: 'city',
-      onClickResult: (row) => navigate(\`/customers/\${row.id}\`),
+      onClickResult: (row) => navigate(`/customers/${row.id}`),
     },
   }}
-  onClickViewAll={(query) => navigate(\`/search?q=\${query}\`)}
+  onClickViewAll={(query) => navigate(`/search?q=${query}`)}
 />
 ```
 
@@ -67,7 +67,7 @@ import { FabricViewAllSearchResults } from '@fabric-kit/global-search';
   query={query}
   config={{ customer: { tabLabel: 'Customers', columns } }}
   onFetchPage={async ({ type, query, page, pageSize, sortModel, signal }) => {
-    const res = await fetch(\`/api/search/\${type}?q=\${query}&page=\${page}&size=\${pageSize}\`, { signal });
+    const res = await fetch(`/api/search/${type}?q=${query}&page=${page}&size=${pageSize}`, { signal });
     return res.json(); // { rows, totalCount }
   }}
 />

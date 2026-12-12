@@ -24,7 +24,7 @@ pnpm add @fabric-kit/patterns
 
 Use it for your router's catch-all route. Pass `onHome` to navigate with your router instead of a full page load.
 
-```tsx
+```tsx snippet
 <Route path="*" element={<FabricSystemPage kind="not-found" onHome={() => navigate('/')} />} />
 ```
 
@@ -40,7 +40,7 @@ Use it for your router's catch-all route. Pass `onHome` to navigate with your ro
 
 Use it in an error boundary. `onRetry` runs for "Try again" (the default reloads the page). `reference` shows an error or request ID that people can quote to support.
 
-```tsx
+```tsx snippet
 <ErrorBoundary
   fallbackRender={({ resetErrorBoundary }) => (
     <FabricSystemPage kind="server-error" onRetry={resetErrorBoundary} reference={requestId} />

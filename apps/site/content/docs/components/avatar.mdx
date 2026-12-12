@@ -96,7 +96,7 @@ When both a derived value and an explicit prop are set, **the explicit prop alwa
 
 - `alt` defaults to `name` when the avatar has an image but no explicit `alt`. Screen readers announce the user's name instead of "image".
 - Initials-only avatars render as text inside a `<div>` — announced as the initials, which is usually fine for dense grids. For a full-page profile header, pass an explicit `alt` (avatars ignore `alt` when there's no image, so use `aria-label` on a wrapper if the initials alone are ambiguous).
-- The derived HSL background is fixed at 55% saturation / 45% lightness for consistent contrast against white text. If you override the background, ensure the WCAG contrast ratio for your foreground color.
+- The derived HSL background is fixed at 50% saturation and 30% lightness, so white text on it has enough contrast. If you override the background, ensure the WCAG contrast ratio for your foreground color.
 
 ## Relation to MUI
 

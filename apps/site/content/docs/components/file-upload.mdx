@@ -17,7 +17,7 @@ A drop zone and a file list with progress, retry and remove.
 
 The component shows files and reports what people do. `useFileUpload` runs the uploads with your function, so any storage works: presigned S3 URLs, your own API, a CMS.
 
-```tsx
+```tsx snippet
 const uploads = useFileUpload({
   upload: async (file, { onProgress, signal }) => {
     const { url, id } = await api.createUpload(file.name, file.type);

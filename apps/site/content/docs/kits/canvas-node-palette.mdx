@@ -36,7 +36,7 @@ import {
 4. Render the panel inside a `position: relative` container, usually the canvas wrapper. Adjust offsets with `sx`.
 5. Wrap the tree in a react-dnd `DndProvider`.
 
-```tsx
+```tsx snippet
 const nodes: CanvasNodePaletteItem<MyDropItem>[] = [
   { id: 'source', label: 'Data Source', icon: <DatabaseIcon />, description: 'Read from a datasource.', dropItem: { type: 'source' } },
   {

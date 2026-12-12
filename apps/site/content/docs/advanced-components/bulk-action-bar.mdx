@@ -14,6 +14,7 @@ The bar that appears when rows are selected: how many are selected, what you can
 **Don't use it for:** actions on a single row (put those in the row's menu) or page-level actions such as "New invoice" (put those in `FabricPageHeader`).
 
 ```tsx
+import { FabricButton } from '@fabric-kit/components';
 import { emptySelection, FabricBulkActionBar, FabricDatagrid, getSelectedCount } from '@fabric-kit/datagrid';
 
 const [selection, setSelection] = useState(emptySelection);

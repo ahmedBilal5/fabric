@@ -11,7 +11,7 @@ import * as Stories from "../../../../../packages/forms/docs/Wizard.stories";
 
 <Example of={Stories.Default} />
 
-```tsx
+```tsx snippet
 const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues, mode: "onTouched" });
 
 <FabricWizard
@@ -42,7 +42,7 @@ const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues, mod
 
 Pass `step` and `onStepChange` to keep the step in the URL, so Back in the browser works:
 
-```tsx
+```tsx snippet
 const [step, setStep] = useStepParam(); // your router
 <FabricWizard step={step} onStepChange={setStep} … />
 ```

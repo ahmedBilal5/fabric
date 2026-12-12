@@ -16,7 +16,7 @@ pnpm add @fabric-kit/hooks
 
 Open state with stable `onOpen`, `onClose` and `onToggle` handlers, for dialogs, drawers and menus.
 
-```tsx
+```tsx snippet
 const dialog = useDisclosure();
 <FabricButton onClick={dialog.onOpen}>Open details</FabricButton>
 <FabricDialog open={dialog.open} onClose={dialog.onClose} />
@@ -28,7 +28,7 @@ const dialog = useDisclosure();
 
 `useDebounce(value, delay)` returns the value once it stops changing, so a search runs when typing pauses rather than on every key. `useDebouncedCallback(fn, delay)` returns a debounced function with `cancel()` and `flush()`, for autosave and similar side effects.
 
-```tsx
+```tsx snippet
 const debounced = useDebounce(query, 300);
 useEffect(() => { search(debounced); }, [debounced]);
 
@@ -41,7 +41,7 @@ const saveDraft = useDebouncedCallback((text: string) => api.saveDraft(text), 80
 
 Runs a handler for a key combination. `mod` is ⌘ on macOS and Ctrl elsewhere. Plain-key shortcuts such as `?` don't fire while the user types in a field; shortcuts with Ctrl, ⌘ or Alt do. `formatHotkey` turns a combination into display text ("⌘K" or "Ctrl+K").
 
-```tsx
+```tsx snippet
 useHotkeys('mod+k', palette.onOpen);
 useHotkeys(['shift+?', 'f1'], help.onOpen, { enabled: !help.open });
 
@@ -62,7 +62,7 @@ Options: `enabled`, `preventDefault` (default `true`), `enableInInputs`, and `ta
 
 `useState` that persists in `localStorage`, stays in sync across components and tabs, and falls back to memory when storage is blocked. Use it for preferences, not data that must not be lost.
 
-```tsx
+```tsx snippet
 const [compact, setCompact, reset] = useLocalStorage('grid-compact', false);
 ```
 
