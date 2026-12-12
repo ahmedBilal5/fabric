@@ -30,6 +30,8 @@ jobs:
         run: pnpm build
       - name: Check icon imports
         run: pnpm check:icons
+      - name: Public API lists match the build
+        run: pnpm api:check
       - name: Compile docs code samples
         run: pnpm check:samples
       - name: Typecheck packages

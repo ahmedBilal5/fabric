@@ -17,55 +17,7 @@ This file is the source of truth for scope. Issue state is the source of truth f
 | 4     | Example admin app, landing-page demo, starter template                                                              | #31–#33 |
 | 5     | Docs site: MDX pages, live examples, generated props tables, search                                                 | #52–#55 |
 | 6     | Docs moved from Storybook to the site; Storybook kept as the workshop                                               | #56–#58 |
-
-## Phase 7: Fixes
-
-Errors on the live site and in the packages today. None depends on a later phase and most are a few lines each, so they ship first, as a patch release.
-
-#78 also adds a CI check for the code samples in the docs. Phase 8 changes the imports in many samples, and the check catches any that are missed. In Phase 6, four samples lost their imports without anything failing.
-
-| Issue | Name                         | Package    | Size |
-| ----- | ---------------------------- | ---------- | ---- |
-| #77   | Docs corrections             | docs       | S    |
-| #78   | Code-sample check            | site, CI   | M    |
-| #79   | FabricDialog heading         | components | S    |
-| #80   | Landing page screens         | site       | S    |
-| #81   | Sample data and housekeeping | various    | S    |
-| #82   | Repository settings          | GitHub     | S    |
-
-**#77 Docs corrections.** Correct what is wrong. The full rewrite of each page comes in Phase 9.
-
-- Restore the import lines missing from the code samples on Icons, Detail page, Filter bar and List page.
-- Remove statements the code doesn't support: reduced-motion handling on Skeleton, the saturation and lightness values on Avatar (the code uses `hsl(hue, 50%, 30%)`), "CSS Grid-based" on Grid, and the statements on Design tokens that don't match the token files.
-- Remove the MUI v5 references on Grid and Tooltip.
-
-**#78 Code-sample check.** A test that extracts each `ts` and `tsx` block from the docs (128 blocks on 76 pages), compiles it against the built packages and fails CI on an error. A block that is deliberately incomplete opts out with a marker on its fence.
-
-**#79 FabricDialog heading.** The subtitle and close button render inside DialogTitle's `<h2>`, so the heading, and the dialog's accessible name, include the subtitle and the close button's label. Move them out of the heading. Patch changeset for `@fabric-kit/components`.
-
-**#80 Landing page screens.**
-
-- Admin console: the list page fills its sheet and the grid scrolls inside it. Today rows 7 to 10 are cut off.
-- Admin console: "Invite member" opens an invite dialog. Today it does nothing.
-- Check the other five screens (analytics dashboard, assistant, version history, workflow builder, workspace wizard) for cut-off content and controls that do nothing, and fix what turns up.
-
-**#81 Sample data and housekeeping.**
-
-- Replace company names taken from films and TV with plain names: Wayne Hardware, Stark Logistics and Umbrella Supplies in the invoice sample data, and Globex, Initech and Umbrella in the hooks stories.
-- Set the root `engines.node` to `^20.19.0 || >=22.12.0`, the versions Vite 7 supports. It says `>=18` today.
-- Add the Phase 6 entry to the site's what's-new list.
-
-**#82 Repository settings.** Chosen to keep `main` working and releasable, not to add process for contributors.
-
-- Turn on private vulnerability reporting. `SECURITY.md` tells reporters to use it, and it is off.
-- Turn on Dependabot security alerts. They notify the maintainer of known vulnerabilities in dependencies and open no pull requests. Version-update pull requests stay off.
-- Add a ruleset on `main`: changes arrive through a pull request, the CI `check` job must pass, and force-pushes and deletion are blocked. The repository admin can bypass it. A push to `main` deploys the site and can publish to npm, so `main` should only receive changes that passed CI. The Changesets "Version Packages" pull request runs no CI, because GitHub doesn't start workflows for pull requests opened with the default token, so it is merged with the bypass.
-- Delete branches after merge, and delete the merged branches that are left (22 branches exist today).
-- Turn off the wiki. The docs live on the site.
-
-**Release:** a patch release of `@fabric-kit/components` (#79). The other items change only the site, docs or repository.
-
-**Done when:** the code samples compile in CI, no statement found wrong in the audit remains, and the six landing screens show their full content with every visible control working.
+| 7     | Fixes: docs corrections, a CI check that compiles the docs code samples, dialog heading, landing screens, settings  | #77–#82 |
 
 ## Phase 8: Settle the public API
 

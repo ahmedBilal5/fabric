@@ -10,7 +10,7 @@ Think like a design-system maintainer: the goal is stable, well-documented packa
 
 - **Scope:** [`docs/ROADMAP.md`](docs/ROADMAP.md) lists every phase and item, with its issue number.
 - **Progress:** the pinned [Roadmap issue #42](https://github.com/ahmedBilal5/fabric/issues/42) and the issues it links. An item is done when its issue is closed.
-- **Done:** Phases 0 to 6 (#1–#33, #52–#58). **Next:** Phase 7 (fixes), then Phases 8 to 10 and the 1.0 release, in order. The unordered "Later" items (#34–#41, #49, #50) can be picked up any time; ask the maintainer first.
+- **Done:** Phases 0 to 7 (#1–#33, #52–#58, #77–#82). **Next:** Phase 8 (settle the public API), then Phases 9 and 10 and the 1.0 release, in order. The unordered "Later" items (#34–#41, #49, #50) can be picked up any time; ask the maintainer first.
 - One branch per phase (or per item), cut from `main`, e.g. `phase-2-forms`. Open the PR against `main` with `Closes #n` for each item, so the issues close on merge. Don't stack a PR on another unmerged branch: Phase 1 was once merged into its base branch instead of `main` by mistake.
 - When issues close, tick their boxes in #42.
 
@@ -102,6 +102,7 @@ Phases 0 and 1 set these conventions. Follow them so new work looks the same.
 - **Dependencies between packages:** add `workspace:*` to `package.json` and a reference in `tsconfig.json`. Keep to the layer order.
 - **Data stays with the app:** patterns take rows, values and callbacks. They never fetch.
 - **Accessibility:** use an explicit `aria-label` when a button's visible text is split up (e.g. "Status: 2 selected"), `aria-live="polite"` for counts that change, `role="toolbar"` / `role="search"` where they fit, `menuitemcheckbox` / `menuitemradio` in choice menus, Escape to dismiss, and respect reduced motion.
+- **Public API:** `api/<package>.md` lists every export of each published package, read from the built type declarations; an export that comes from another package says so. CI fails when a list doesn't match the build. After changing what a package exports, run `pnpm build && pnpm api:update` and commit the lists, so the change shows in the pull request.
 - **Changesets:** one per package per feature, `minor` for new features and `patch` for fixes (see the `phase-1-*` files in `.changeset/`).
 - **Docs:** when adding a package or pattern, update the package README, the package table in the root `README.md`, and the layers table on the Welcome page (`apps/site/content/docs/foundations/welcome.mdx`).
 

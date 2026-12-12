@@ -24,6 +24,8 @@
     "pages:build": "pnpm site:build && pnpm admin:build && pnpm storybook:build && node scripts/assemble-pages.mjs",
     "check:icons": "node scripts/check-icon-imports.mjs",
     "check:samples": "node scripts/check-doc-samples.mjs",
+    "api:update": "node scripts/api-report.mjs",
+    "api:check": "node scripts/api-report.mjs --check",
     "audit:themes": "node scripts/theme-audit.mjs"
   },
   "devDependencies": {
