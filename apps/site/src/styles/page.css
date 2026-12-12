@@ -428,6 +428,11 @@
   transform: translateZ(0);
   isolation: isolate;
 }
+/* The screens follow the Fabric theme's mode; the page around them stays light. */
+.dark .sheet__screen {
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-background-default);
+}
 .sheet--board {
   box-shadow:
     var(--edge-stock),

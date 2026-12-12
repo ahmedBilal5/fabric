@@ -3,8 +3,11 @@ import {
   FabricAvatar,
   FabricButton,
   FabricConfirmProvider,
+  FabricDialog,
+  FabricSelect,
   FabricStatus,
   FabricSwitch,
+  FabricTextField,
   FabricToastProvider,
   useConfirm,
   useToast,
@@ -98,6 +101,7 @@ function Team() {
   });
   const confirm = useConfirm();
   const toast = useToast();
+  const [inviting, setInviting] = useState(false);
 
   const update = (id: number, change: Partial<Member>) =>
     setMembers((list) => list.map((m) => (m.id === id ? { ...m, ...change } : m)));
@@ -171,9 +175,35 @@ function Team() {
       headerProps={{ titleComponent: "h3" }}
       description="Who can sign in to Acme, and what they can do."
       primaryAction={
-        <FabricButton variant="contained" startIcon={<PersonAddOutlined />}>
-          Invite member
-        </FabricButton>
+        <>
+          <FabricButton
+            variant="contained"
+            startIcon={<PersonAddOutlined />}
+            onClick={() => setInviting(true)}
+          >
+            Invite member
+          </FabricButton>
+          <InviteDialog
+            open={inviting}
+            onClose={() => setInviting(false)}
+            onInvite={(email, role) => {
+              setMembers((list) => [
+                ...list,
+                {
+                  id: Math.max(...list.map((m) => m.id)) + 1,
+                  name: email.split("@")[0],
+                  email,
+                  role,
+                  twoFactor: false,
+                  status: "Invited",
+                  lastActive: new Date(),
+                },
+              ]);
+              setInviting(false);
+              toast({ title: `Invited ${email}` });
+            }}
+          />
+        </>
       }
       filterBar={{
         filters: FILTERS,
@@ -211,9 +241,81 @@ function Team() {
           Suspend
         </FabricButton>
       )}
-      gridProps={{ rowHeight: 60, hideFooter: true }}
-      sx={{ p: 3 }}
+      gridProps={{ rowHeight: 60, hideFooter: true, sx: { height: "100%" } }}
+      // Fill the sheet and let the grid scroll inside it: the sheet has a fixed
+      // height, like an app window.
+      sx={{
+        p: 3,
+        height: "100%",
+        boxSizing: "border-box",
+        "& > :last-child": { flex: 1, minHeight: 0 },
+      }}
     />
+  );
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function InviteDialog({
+  open,
+  onClose,
+  onInvite,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onInvite: (email: string, role: Role) => void;
+}) {
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState<Role>("Editor");
+  const valid = EMAIL.test(email.trim());
+  const close = () => {
+    setEmail("");
+    setRole("Editor");
+    onClose();
+  };
+  return (
+    <FabricDialog
+      open={open}
+      onClose={close}
+      // Stay inside the sheet instead of covering the landing page.
+      disablePortal
+      fullWidth
+      maxWidth="xs"
+      title="Invite member"
+      subtitle="They can sign in once they accept."
+      actions={[
+        { label: "Cancel", variant: "outlined", onClick: close },
+        {
+          label: "Send invite",
+          variant: "contained",
+          disabled: !valid,
+          onClick: () => {
+            onInvite(email.trim(), role);
+            setEmail("");
+            setRole("Editor");
+          },
+        },
+      ]}
+    >
+      <FabricStack gap="md">
+        <FabricTextField
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          placeholder="name@acme.example"
+          autoFocus
+          fullWidth
+        />
+        <FabricSelect
+          label="Role"
+          value={role}
+          options={ROLES.filter((r) => r !== "Owner").map((r) => ({ value: r, label: r }))}
+          onValueChange={(value) => setRole(value as Role)}
+          fullWidth
+        />
+      </FabricStack>
+    </FabricDialog>
   );
 }
 
