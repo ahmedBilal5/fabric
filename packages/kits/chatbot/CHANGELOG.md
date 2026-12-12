@@ -1,5 +1,22 @@
 # @fabric-kit/chatbot
 
+## 0.3.0
+
+### Patch Changes
+
+- 086ab1f: List `@mui/material` as a peer dependency. The chatbot imports it directly; apps already have it installed for `@fabric-kit/components`.
+- Updated dependencies [5e2aad5]
+- Updated dependencies [5e2aad5]
+- Updated dependencies [87c124f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [87c124f]
+  - @fabric-kit/components@0.3.0
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/primitives@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+  - @fabric-kit/icons@0.3.0
+
 ## 0.1.3
 
 ### Patch Changes

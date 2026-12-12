@@ -1,5 +1,25 @@
 # @fabric-kit/datagrid
 
+## 0.3.0
+
+### Minor Changes
+
+- 086ab1f: **Breaking:** `@fabric-kit/datagrid` no longer re-exports `@mui/x-data-grid`. Import MUI X names from MUI X: `import type { GridColDef } from "@mui/x-data-grid"`. `FabricDatagrid`, `FabricBulkActionBar`, `FabricSavedViews`, `useSavedViews`, `emptySelection` and `getSelectedCount` stay in `@fabric-kit/datagrid`.
+
+### Patch Changes
+
+- Updated dependencies [5e2aad5]
+- Updated dependencies [5e2aad5]
+- Updated dependencies [87c124f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [87c124f]
+  - @fabric-kit/components@0.3.0
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/primitives@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+  - @fabric-kit/icons@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes

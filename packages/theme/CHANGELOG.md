@@ -1,5 +1,16 @@
 # @fabric-kit/theme
 
+## 0.3.0
+
+### Minor Changes
+
+- 5e2aad5: **Labels now show as written.** Buttons, menus, alerts, the action bar, steppers, tabs and dialog titles no longer apply `text-transform: capitalize`, which turned "Send to iPhone" into "Send To IPhone". Write labels in the case you want them shown; Fabric's examples use sentence case ("Invite member").
+- 086ab1f: **Breaking:** `@fabric-kit/theme` no longer re-exports MUI's `ThemeProvider`. Use `DesignSystemProvider`, or import `ThemeProvider` from `@mui/material/styles` and pass it Fabric's `theme`.
+
+### Patch Changes
+
+- @fabric-kit/design-tokens@0.3.0
+
 ## 0.2.3
 
 ### Patch Changes
