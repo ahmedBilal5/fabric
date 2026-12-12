@@ -119,7 +119,7 @@ const DS_LIST_SX: SxProps<Theme> = (theme) => ({
     fontWeight: fontWeight.semiBold,
     lineHeight: "20px",
     letterSpacing: "0.5px",
-    textTransform: "capitalize",
+    textTransform: "none",
     ...itemColors(false),
   },
   "& .MuiDivider-root": separatorColor(false),

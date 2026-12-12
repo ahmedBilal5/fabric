@@ -1,6 +1,6 @@
 /**
  * FabricButton — the design-system button. Wraps MUI `Button` with Fabric's
- * look (4px `standard` or 24px `round` corners, a semi-bold capitalized label,
+ * look (4px `standard` or 24px `round` corners, a semi-bold label,
  * no shadow, compact padding driven by `size`) and extensions:
  *
  * - **`shape`** — `standard` (4px, default) or `round` (24px) corners.
@@ -177,7 +177,7 @@ const MENU_ITEM_BASE_SX = {
   fontSize: fontSize.md,
   lineHeight: textVariant.uiLg.lineHeight,
   letterSpacing: letterSpacing.wide,
-  textTransform: "capitalize",
+  textTransform: "none",
   borderRadius: `${radii.md}px`,
   "&.Mui-disabled": { color: "text.disabled", opacity: 1 },
 } as const;

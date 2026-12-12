@@ -5,11 +5,11 @@ import { FabricFlex } from "@fabric-kit/primitives";
 import { useMemo, useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { FabricCheckbox } from "../FabricCheckbox";
-import { CheckboxGroup } from ".";
+import { FabricCheckboxGroup } from ".";
 
 const meta = {
   title: "Components/FabricCheckboxGroup",
-  component: CheckboxGroup,
+  component: FabricCheckboxGroup,
   tags: ["test"],
   parameters: {
     docs: {
@@ -43,7 +43,7 @@ export const Default: Story = {
   render: () => {
     const [values, setValues] = useState({ email: false, sms: true, push: false });
     return (
-      <CheckboxGroup label="Notification channels">
+      <FabricCheckboxGroup label="Notification channels">
         <FabricCheckbox
           label="Email"
           checked={values.email}
@@ -59,7 +59,7 @@ export const Default: Story = {
           checked={values.push}
           onCheckedChange={(v) => setValues({ ...values, push: v })}
         />
-      </CheckboxGroup>
+      </FabricCheckboxGroup>
     );
   },
   play: async ({ canvasElement }) => {
@@ -85,23 +85,23 @@ export const Horizontal: Story = {
     },
   },
   render: () => (
-    <CheckboxGroup label="Filters" row helperText="Choose one or more">
+    <FabricCheckboxGroup label="Filters" row helperText="Choose one or more">
       <FabricCheckbox label="Open" defaultChecked />
       <FabricCheckbox label="In Progress" />
       <FabricCheckbox label="Done" defaultChecked />
       <FabricCheckbox label="Archived" />
-    </CheckboxGroup>
+    </FabricCheckboxGroup>
   ),
 };
 
 export const HelperText: Story = {
   name: "Helper text",
   render: () => (
-    <CheckboxGroup label="Preferences" helperText="You can change these later">
+    <FabricCheckboxGroup label="Preferences" helperText="You can change these later">
       <FabricCheckbox label="Dark mode" defaultChecked />
       <FabricCheckbox label="Reduced motion" />
       <FabricCheckbox label="Compact layout" />
-    </CheckboxGroup>
+    </FabricCheckboxGroup>
   ),
 };
 
@@ -117,10 +117,10 @@ export const ErrorState: Story = {
     },
   },
   render: () => (
-    <CheckboxGroup label="Required agreements" error helperText="You must accept both to continue">
+    <FabricCheckboxGroup label="Required agreements" error helperText="You must accept both to continue">
       <FabricCheckbox label="Terms of service" />
       <FabricCheckbox label="Privacy policy" />
-    </CheckboxGroup>
+    </FabricCheckboxGroup>
   ),
 };
 
@@ -153,7 +153,7 @@ export const SelectAllPattern: Story = {
     );
 
     return (
-      <CheckboxGroup label="Sync scope" helperText={summary}>
+      <FabricCheckboxGroup label="Sync scope" helperText={summary}>
         <FabricCheckbox
           label="Select all"
           checked={allChecked}
@@ -170,7 +170,7 @@ export const SelectAllPattern: Story = {
             />
           ))}
         </FabricFlex>
-      </CheckboxGroup>
+      </FabricCheckboxGroup>
     );
   },
 };
@@ -186,11 +186,11 @@ export const DisabledGroup: Story = {
     },
   },
   render: () => (
-    <CheckboxGroup label="Locked settings" disabled helperText="Contact an admin to change these">
+    <FabricCheckboxGroup label="Locked settings" disabled helperText="Contact an admin to change these">
       <FabricCheckbox label="Auto-backup" defaultChecked />
       <FabricCheckbox label="Encryption at rest" defaultChecked />
       <FabricCheckbox label="Audit logging" defaultChecked />
-    </CheckboxGroup>
+    </FabricCheckboxGroup>
   ),
 };
 
@@ -207,7 +207,7 @@ export const KitchenSink: Story = {
       <Stack spacing={4}>
         <Stack spacing={1}>
           <Typography variant="overline">Vertical group</Typography>
-          <CheckboxGroup label="Notification channels" helperText="Choose one or more">
+          <FabricCheckboxGroup label="Notification channels" helperText="Choose one or more">
             <FabricCheckbox
               label="Email"
               checked={values.channels.email}
@@ -229,12 +229,12 @@ export const KitchenSink: Story = {
                 setValues({ ...values, channels: { ...values.channels, push: v } })
               }
             />
-          </CheckboxGroup>
+          </FabricCheckboxGroup>
         </Stack>
 
         <Stack spacing={1}>
           <Typography variant="overline">Horizontal group</Typography>
-          <CheckboxGroup label="Preferences" row>
+          <FabricCheckboxGroup label="Preferences" row>
             <FabricCheckbox
               label="Dark mode"
               checked={values.prefs.dark}
@@ -254,15 +254,15 @@ export const KitchenSink: Story = {
                 setValues({ ...values, prefs: { ...values.prefs, compact: v } })
               }
             />
-          </CheckboxGroup>
+          </FabricCheckboxGroup>
         </Stack>
 
         <Stack spacing={1}>
           <Typography variant="overline">Error state</Typography>
-          <CheckboxGroup label="Required agreements" error helperText="You must accept both">
+          <FabricCheckboxGroup label="Required agreements" error helperText="You must accept both">
             <FabricCheckbox label="Terms of service" />
             <FabricCheckbox label="Privacy policy" />
-          </CheckboxGroup>
+          </FabricCheckboxGroup>
         </Stack>
       </Stack>
     );

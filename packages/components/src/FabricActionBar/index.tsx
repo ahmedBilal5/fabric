@@ -70,12 +70,12 @@ export interface FabricActionBarProps {
   sx?: SxProps<Theme>;
 }
 
-// Page-title style: heading font 16/18 SemiBold, capitalized. Used when `heading.variant` is not set.
+// Page-title style: heading font 16/18 SemiBold. Used when `heading.variant` is not set.
 const PAGE_TITLE_SX: SxProps<Theme> = {
   ...textVariant.pageTitleLg,
   fontWeight: fontWeight.semiBold,
   lineHeight: 1.125,
-  textTransform: "capitalize",
+  textTransform: "none",
 };
 
 // Text buttons in the bar use the muted header label color.

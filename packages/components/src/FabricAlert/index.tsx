@@ -139,7 +139,7 @@ const StyledAlert = styled(Alert, {
     "& .MuiAlertTitle-root": {
       ...textVariant.headingXs,
       margin: `0 0 ${spacing.sm}px`,
-      textTransform: "capitalize",
+      textTransform: "none",
     },
     "& .MuiAlert-action": {
       alignItems: "flex-start",

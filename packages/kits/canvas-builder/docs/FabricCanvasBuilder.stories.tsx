@@ -58,9 +58,9 @@ const nodeConfig: CanvasNodeConfig<StoryNodeConfig, 'workflow-node'> = {
   config: {},
   connectors: {
     getHandles: (config) => {
-      const input = { id: 'input', type: 'target', position: Position.Left, name: 'input' } as const;
+      const input = { id: 'input', type: 'target', position: Position.Left, name: 'Input' } as const;
       const success = { id: 'default', type: 'source', position: Position.Right, name: 'default' } as const;
-      const error = { id: 'error', type: 'source', position: Position.Bottom, name: 'error' } as const;
+      const error = { id: 'error', type: 'source', position: Position.Bottom, name: 'Error' } as const;
       if (config.kind === 'source') return [success];
       if (config.kind === 'target') return [input];
       return [input, success, error];
@@ -306,7 +306,7 @@ const baseEdges: Edge<FabricCanvasEdgeData>[] = [
     target: 'target',
     targetHandle: 'input',
     type: 'workflowEdge',
-    data: { label: 'success' },
+    data: { label: 'Success' },
   },
 ];
 
@@ -318,7 +318,7 @@ const selectedStateNodes: Node<StoryNodeData>[] = baseNodes.map((node) => ({
 const selectedStateEdges: Edge<FabricCanvasEdgeData>[] = baseEdges.map((edge) => ({
   ...edge,
   selected: edge.id === 'transform-target',
-  data: edge.id === 'transform-target' ? { label: 'success' } : edge.data,
+  data: edge.id === 'transform-target' ? { label: 'Success' } : edge.data,
 }));
 
 const meta = {
@@ -484,7 +484,7 @@ export const DisabledNode: Story = {
         { id: 'tgt', type: 'workflow-node', position: { x: 720, y: 120 }, data: { label: 'Next step', config: { kind: 'target' } } },
       ]}
       edges={[
-        { id: 'd-1', source: 'off', sourceHandle: 'default', target: 'tgt', targetHandle: 'input', type: 'workflowEdge', data: { label: 'success' } },
+        { id: 'd-1', source: 'off', sourceHandle: 'default', target: 'tgt', targetHandle: 'input', type: 'workflowEdge', data: { label: 'Success' } },
       ]}
     />
   ),
@@ -506,11 +506,11 @@ export const SquareNodeShape: Story = {
       ]}
       edges={[
         { id: 'w-1', source: 'w-src', sourceHandle: 'default', target: 'w-mid', targetHandle: 'input', type: 'workflowEdge' },
-        { id: 'w-2', source: 'w-mid', sourceHandle: 'default', target: 'w-ok', targetHandle: 'input', type: 'workflowEdge', data: { label: 'success' } },
-        { id: 'w-3', source: 'w-mid', sourceHandle: 'error', target: 'w-err', targetHandle: 'input', type: 'workflowEdge', data: { label: 'error' } },
+        { id: 'w-2', source: 'w-mid', sourceHandle: 'default', target: 'w-ok', targetHandle: 'input', type: 'workflowEdge', data: { label: 'Success' } },
+        { id: 'w-3', source: 'w-mid', sourceHandle: 'error', target: 'w-err', targetHandle: 'input', type: 'workflowEdge', data: { label: 'Error' } },
         { id: 's-1', source: 's-src', sourceHandle: 'default', target: 's-mid', targetHandle: 'input', type: 'workflowEdge' },
-        { id: 's-2', source: 's-mid', sourceHandle: 'default', target: 's-ok', targetHandle: 'input', type: 'workflowEdge', data: { label: 'success' } },
-        { id: 's-3', source: 's-mid', sourceHandle: 'error', target: 's-err', targetHandle: 'input', type: 'workflowEdge', data: { label: 'error' } },
+        { id: 's-2', source: 's-mid', sourceHandle: 'default', target: 's-ok', targetHandle: 'input', type: 'workflowEdge', data: { label: 'Success' } },
+        { id: 's-3', source: 's-mid', sourceHandle: 'error', target: 's-err', targetHandle: 'input', type: 'workflowEdge', data: { label: 'Error' } },
       ]}
     />
   ),
@@ -528,9 +528,9 @@ export const EdgeLabelsOnCurvedEdges: Story = {
         { id: 'far', type: 'workflow-node', position: { x: 1020, y: 300 }, data: { label: 'Offset target', config: { kind: 'target' } } },
       ]}
       edges={[
-        { id: 'e-1', source: 'tx', sourceHandle: 'default', target: 'ok', targetHandle: 'input', type: 'workflowEdge', data: { label: 'success' } },
-        { id: 'e-2', source: 'tx', sourceHandle: 'error', target: 'err', targetHandle: 'input', type: 'workflowEdge', data: { label: 'error' } },
-        { id: 'e-3', source: 'tx2', sourceHandle: 'default', target: 'far', targetHandle: 'input', type: 'workflowEdge', data: { label: 'success' } },
+        { id: 'e-1', source: 'tx', sourceHandle: 'default', target: 'ok', targetHandle: 'input', type: 'workflowEdge', data: { label: 'Success' } },
+        { id: 'e-2', source: 'tx', sourceHandle: 'error', target: 'err', targetHandle: 'input', type: 'workflowEdge', data: { label: 'Error' } },
+        { id: 'e-3', source: 'tx2', sourceHandle: 'default', target: 'far', targetHandle: 'input', type: 'workflowEdge', data: { label: 'Success' } },
       ]}
     />
   ),
@@ -760,7 +760,7 @@ export const LoopEdgeState: Story = {
           target: 'loop-target',
           targetHandle: 'input',
           type: 'workflowEdge',
-          data: { label: 'loop', isLoop: true },
+          data: { label: 'Loop', isLoop: true },
           selected: true,
         },
       ]}

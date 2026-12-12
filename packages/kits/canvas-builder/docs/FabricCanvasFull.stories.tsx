@@ -56,9 +56,9 @@ const nodeConfig: CanvasNodeConfig<{ badge?: string }, 'workflow-node'> = {
   config: {},
   connectors: {
     handles: [
-      { id: 'input', type: 'target', position: Position.Left, name: 'input' },
+      { id: 'input', type: 'target', position: Position.Left, name: 'Input' },
       { id: 'default', type: 'source', position: Position.Right, name: 'default' },
-      { id: 'error', type: 'source', position: Position.Bottom, name: 'error' },
+      { id: 'error', type: 'source', position: Position.Bottom, name: 'Error' },
     ],
   },
   useBadge: (config) => (config.badge ? { label: config.badge, palette: 'purple' } : undefined),
@@ -202,7 +202,7 @@ const initialEdges: Edge<FabricCanvasEdgeData>[] = [
     target: 'notification',
     targetHandle: 'input',
     type: 'workflowEdge',
-    data: { label: 'success' },
+    data: { label: 'Success' },
   },
 ];
 
@@ -310,7 +310,7 @@ const FullCanvas = ({ initialMode }: { initialMode: CanvasMode }) => {
               Autosaved
             </FabricButton>
           }
-          modeLabels={{ edit: 'Edit Mode', view: 'Read Only' }}
+          modeLabels={{ edit: 'Edit mode', view: 'Read only' }}
         />
         <Box sx={{ flex: 1, minHeight: 0, display: 'flex' }}>
           <Box sx={{ flex: 1, minWidth: 0, position: 'relative' }}>

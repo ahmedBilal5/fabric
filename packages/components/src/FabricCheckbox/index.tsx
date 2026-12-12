@@ -5,7 +5,7 @@
  * the props level, and both MUI-standard `onChange(event, checked)` and the boolean
  * shorthand `onCheckedChange(checked)`. Renders bare `<Checkbox>` when no label is set
  * and wraps in `<FormControlLabel>` when a label is present. Multi-checkbox layouts
- * belong to `<CheckboxGroup>`, not to this component.
+ * belong to `<FabricCheckboxGroup>`, not to this component.
  *
  * `disabled` and `required` propagate to both the input and the label. `labelSx`
  * exposes label styling via `SxProps<Theme>`. `disableTypography` skips the wrap for

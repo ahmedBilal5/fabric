@@ -243,7 +243,7 @@ export interface FabricNotificationDrawerProps {
   hasMore?: boolean;
   /** Called when the user scrolls to the bottom and `hasMore` is true. */
   onLoadMore?: () => void;
-  /** Called when "Mark All As Read" is clicked in the header menu. */
+  /** Called when "Mark all as read" is clicked in the header menu. */
   onMarkAllRead?: () => void;
   /** Called when a notification is clicked (for navigation or marking read). */
   onItemClick?: (item: NotificationItem) => void;
@@ -257,9 +257,9 @@ export interface FabricNotificationDrawerProps {
   onSettings?: () => void;
   /** Called when a sender name/avatar is clicked. */
   onSenderClick?: (senderId: string) => void;
-  /** Called when "Sort By Unread" is selected. */
+  /** Called when "Sort by unread" is selected. */
   onSortByUnread?: () => void;
-  /** Called when "Sort By Date" is selected. */
+  /** Called when "Sort by date" is selected. */
   onSortByDate?: () => void;
   /** Drawer width. @default 420 on desktop, full-screen on mobile */
   width?: number | string;

@@ -25,8 +25,8 @@ const appShellColor = (
   key: "text" | "hover" | "press" | "toggleBg" | "toggleBgHover" | "toggleBgPress",
 ) => `var(--mui-palette-appShell-${key})`;
 
-/** Sidebar labels use `uiMd` (13px Medium), capitalized. */
-const ITEM_LABEL_SX = { textTransform: "capitalize" } as const;
+/** Sidebar labels use `uiMd` (13px Medium), shown as written. */
+const ITEM_LABEL_SX = { textTransform: "none" } as const;
 
 /** Sidebar item and toggle icons: 20px. */
 const SIDEBAR_ICON_SIZE = iconSize.lg;
@@ -385,7 +385,7 @@ export const FabricSidebar = React.forwardRef<HTMLDivElement, FabricSidebarProps
           ))}
         </FabricStack>
 
-        {/* Panel toggle: open shows "Close Menu" with arrow_menu_close; closed shows
+        {/* Panel toggle: open shows "Close menu" with arrow_menu_close; closed shows
             arrow_menu_open in a filled button. */}
         <FabricStack sx={{ mt: "auto", py: `${spacing.xs}px` }}>
           {open ? (
@@ -412,7 +412,7 @@ export const FabricSidebar = React.forwardRef<HTMLDivElement, FabricSidebarProps
                 textVariant="uiMd"
                 sx={{ color: appShellColor("text"), whiteSpace: "nowrap", ...ITEM_LABEL_SX }}
               >
-                Close Menu
+                Close menu
               </FabricText>
             </FabricIconButton>
           ) : (

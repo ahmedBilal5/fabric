@@ -55,8 +55,8 @@ export type { FabricCardRow, FabricCardRowsProps } from "./FabricCard/FabricCard
 export { FabricCardRows } from "./FabricCard/FabricCardRows";
 export type { FabricCheckboxProps } from "./FabricCheckbox";
 export { FabricCheckbox } from "./FabricCheckbox";
-export type { CheckboxGroupProps } from "./FabricCheckboxGroup";
-export { CheckboxGroup } from "./FabricCheckboxGroup";
+export type { FabricCheckboxGroupProps } from "./FabricCheckboxGroup";
+export { FabricCheckboxGroup } from "./FabricCheckboxGroup";
 export type { FabricChipProps } from "./FabricChip";
 export { FabricChip } from "./FabricChip";
 export type { FabricCircularProgressProps } from "./FabricCircularProgress";

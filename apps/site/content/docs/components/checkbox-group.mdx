@@ -7,7 +7,7 @@ replaces: [components-fabriccheckboxgroup--overview]
 
 import * as GroupStories from "../../../../../packages/components/src/FabricCheckboxGroup/FabricCheckboxGroup.stories";
 
-`CheckboxGroup` gives several checkboxes one label and one helper text. Note the name: it's exported as `CheckboxGroup`, without the `Fabric` prefix. Wraps children in MUI's `<FormControl>` + `<FormLabel>` + `<FormGroup>` + `<FormHelperText>` so screen readers read the group label and helper text properly. Standalone `FabricCheckbox`es don't add a group wrapper, so use this whenever several checkboxes answer one question.
+`FabricCheckboxGroup` gives several checkboxes one label and one helper text. It wraps children in MUI's `<FormControl>` + `<FormLabel>` + `<FormGroup>` + `<FormHelperText>` so screen readers read the group label and helper text properly. Standalone `FabricCheckbox`es don't add a group wrapper, so use this whenever several checkboxes answer one question.
 
 **Use it for:**
 - Notification channels ✓ Email ✓ SMS ✓ Push
@@ -16,12 +16,12 @@ import * as GroupStories from "../../../../../packages/components/src/FabricChec
 - Bulk-action headers with a "Select all" indeterminate parent
 
 ```tsx
-import { CheckboxGroup, FabricCheckbox } from "@fabric-kit/components";
+import { FabricCheckboxGroup, FabricCheckbox } from "@fabric-kit/components";
 
-<CheckboxGroup label="Notification channels" helperText="Choose at least one.">
+<FabricCheckboxGroup label="Notification channels" helperText="Choose at least one.">
   <FabricCheckbox label="Email" checked={email} onCheckedChange={setEmail} />
   <FabricCheckbox label="SMS" checked={sms} onCheckedChange={setSms} />
-</CheckboxGroup>
+</FabricCheckboxGroup>
 ```
 
 **Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricCheckboxGroup/index.tsx) · [WAI-ARIA group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) · [Material Design guidance](https://m2.material.io/components/selection-controls#checkboxes)
@@ -82,7 +82,7 @@ Radios are mutually exclusive and belong inside [FabricRadioGroup](?path=/docs/c
 
 ## API
 
-<PropsTable of="CheckboxGroup" />
+<PropsTable of="FabricCheckboxGroup" />
 
 ## See also
 
@@ -98,4 +98,4 @@ Radios are mutually exclusive and belong inside [FabricRadioGroup](?path=/docs/c
 
 ## Relation to MUI
 
-`CheckboxGroup` puts MUI's `FormControl`, `FormLabel`, `FormGroup` and `FormHelperText` together and wires their ids, which you would otherwise do by hand.
+`FabricCheckboxGroup` puts MUI's `FormControl`, `FormLabel`, `FormGroup` and `FormHelperText` together and wires their ids, which you would otherwise do by hand.

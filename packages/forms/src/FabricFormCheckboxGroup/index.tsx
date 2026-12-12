@@ -1,5 +1,5 @@
-import type { CheckboxGroupProps } from "@fabric-kit/components";
-import { CheckboxGroup, FabricCheckbox } from "@fabric-kit/components";
+import type { FabricCheckboxGroupProps } from "@fabric-kit/components";
+import { FabricCheckbox, FabricCheckboxGroup } from "@fabric-kit/components";
 import type { ReactNode } from "react";
 import type { FieldPath, FieldValues } from "react-hook-form";
 import type { FabricFieldProps } from "../FabricFormField";
@@ -22,7 +22,7 @@ export type FabricFormCheckboxGroupProps<
   N extends FieldPath<T> = FieldPath<T>,
   TOutput extends FieldValues = T,
 > = FabricFieldProps<T, N, TOutput> &
-  Omit<CheckboxGroupProps, "ref" | "children" | "error" | "onChange" | "defaultValue"> & {
+  Omit<FabricCheckboxGroupProps, "ref" | "children" | "error" | "onChange" | "defaultValue"> & {
     options: FabricFormCheckboxOption[];
   };
 
@@ -59,7 +59,12 @@ export function FabricFormCheckboxGroup<
       {({ field, error, helperText }) => {
         const values: unknown[] = Array.isArray(field.value) ? field.value : [];
         return (
-          <CheckboxGroup {...props} disabled={field.disabled} error={error} helperText={helperText}>
+          <FabricCheckboxGroup
+            {...props}
+            disabled={field.disabled}
+            error={error}
+            helperText={helperText}
+          >
             {options.map((option) => (
               <FabricCheckbox
                 key={option.value}
@@ -72,7 +77,7 @@ export function FabricFormCheckboxGroup<
                 }
               />
             ))}
-          </CheckboxGroup>
+          </FabricCheckboxGroup>
         );
       }}
     </FabricFormField>
