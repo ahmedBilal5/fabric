@@ -1,5 +1,11 @@
 # @fabric-kit/theme
 
+## 0.2.3
+
+### Patch Changes
+
+- 535a6d7: Animations and transitions now stop for people who turn on reduced motion in their system settings. The theme sets MUI's `motion.reducedMotion` to `"system"` (MUI's default is `"never"`); pass `motion: { reducedMotion: "never" }` to `createFabricTheme` to turn it off.
+
 ## 0.2.2
 
 ### Patch Changes
