@@ -30,6 +30,8 @@ jobs:
         run: pnpm build
       - name: Check icon imports
         run: pnpm check:icons
+      - name: Compile docs code samples
+        run: pnpm check:samples
       - name: Typecheck packages
         run: pnpm typecheck
       - name: Typecheck stories

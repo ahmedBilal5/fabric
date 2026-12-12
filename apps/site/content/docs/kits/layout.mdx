@@ -67,6 +67,7 @@ Each navigation item takes a `path` and an optional `onClick`. To render items a
 
 ```tsx
 import { Link } from 'react-router-dom';
+import { FabricAppShell } from '@fabric-kit/layout';
 
 <FabricAppShell sidebarProps={{ ...sidebar, linkComponent: Link }} {...rest} />
 ```
@@ -75,7 +76,7 @@ import { Link } from 'react-router-dom';
 
 Add your own icon buttons (help, feedback, a cart, a sandbox toggle) with `actions`. Each one can show a badge:
 
-```tsx
+```tsx nocheck
 topBarProps={{
   appTitle: 'Acme Store',
   actions: [
@@ -91,7 +92,7 @@ Pass `renderSearch` to put a search field in the bar (for example `FabricGlobalS
 
 ## Banners and footers
 
-```tsx
+```tsx snippet
 <FabricAppShell
   bannerSlot={
     <FabricBanner

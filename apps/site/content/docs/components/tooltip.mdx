@@ -96,13 +96,9 @@ When the tooltip's content matches the anchor's visible label, the tooltip acts 
 
 Tooltips fire on hover/focus; on touch devices they require a 700ms long-press (`enterTouchDelay`). For crucial info on touch-primary UIs, prefer inline labels or `Popover`.
 
-### `componentsProps` (v5) → `slotProps` (v9)
+### Styling the parts
 
-MUI renamed the API. Use `slotProps={{ tooltip: { sx }, arrow: { sx } }}` instead of `componentsProps`.
-
-### `PopperProps` (v5) → `slotProps.popper` (v9)
-
-Pass popper options through `slotProps.popper`.
+Style the tooltip and its arrow with `slotProps={{ tooltip: { sx }, arrow: { sx } }}`, and pass popper options through `slotProps.popper`.
 
 ## API
 

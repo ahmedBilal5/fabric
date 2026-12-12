@@ -15,11 +15,10 @@ A token is the smallest piece of a design system's visual language: a named cons
 ### Why tokens instead of raw values?
 
 - **Change once, update everywhere.** Rebrand from clay to blue? Change the theme once and every button, link and icon follows.
-- **Light and dark.** Dark mode, high contrast and future themes are alternative token sets mapped to the same names.
+- **Light and dark.** Dark mode is a second set of values under the same names.
 - **Shared vocabulary.** Designers and engineers use the same names. "Use `text.secondary`" means the same thing in design files, code and docs.
-- **Guardrails.** TypeScript rejects ad-hoc values: if it's not a token, it won't compile, so the UI stays consistent by default.
 - **Scale, not snowflakes.** Constrained scales (spacing, font size, radii) remove the one-off pixel values that erode consistency over time.
-- **Platform agnostic.** Tokens are plain data. Today they drive React and MUI; they could also generate iOS, Android or CSS custom properties.
+- **Plain data.** Tokens are TypeScript constants with no React or MUI dependency, so you can use them anywhere.
 
 ## How tokens fit into Fabric
 
@@ -38,19 +37,19 @@ Design tokens are the **foundation layer**: everything above depends on them, an
 
 | Group | Import | Purpose |
 | --- | --- | --- |
-| Brand | `brand` | Core identity colors: the clay primary, its lighter tint and the warm ink |
+| Brand | `brand` | Core identity colors: the clay primary and its lighter tint, a secondary, the warm ink (`navy`), yellow, info and two greys |
 | Text | `text` | Foreground colors by role: primary, secondary, medium, muted, disabled, inverse, heading |
 | Surface | `surface` | Background colors: page, card, panel, contextual highlights |
 | Border | `border` | Stroke colors for dividers, inputs and focus rings |
 | Status | `status` | Feedback colors: success, warning, error, info, published |
 | Status text | `statusText` | A darker shade of each status color (running, success, warning, cancelled, error), for text on the matching `surface` tint |
-| Action | `action` | Interactive state colors: default, hover, active, disabled, selected |
+| Action | `action` | Interactive colors: primary (with hover and active), secondary (with hover), disabled and selected |
 | Labels | `labels` | Categorical palette for tags, badges and chips |
 | Charts | `charts` | Data visualization series colors |
 | Dark mode | `dark` | The full dark-mode set: `dark.brand`, `dark.text`, `dark.surface` and so on |
 | Typography | `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `textVariant`, `fluidFontSize` | Font stacks, the weight and size scales, composite text presets, and `clamp()`-based fluid sizes for responsive headings |
 | Breakpoints | `breakpoints` | Six steps: `xs` (0), `sm` (600), `md` (900), `lg` (1200), `xl` (1440), `2xl` (1920) |
-| Spacing | `spacing` | A 4px-based scale, `xs` (4) to `4xl` (64) |
+| Spacing | `spacing` | Multiples of 4px, from `none` (0) through `xs` (4) to `massive` (120) |
 | Radii | `radii` | Border radius scale, sharp to fully rounded |
 | Shadows | `shadows` | Elevation from subtle (`xs`) to prominent (`panel`) |
 | Z-index | `zIndex` | Layering for overlays, dropdowns, modals and toasts |
@@ -115,8 +114,7 @@ Usually you don't import tokens at all: they flow through `@fabric-kit/theme`.
 ```tsx
 import { FabricButton } from '@fabric-kit/components';
 
-// The button already uses action.primary, text.inverse and spacing.md.
-// You never need to specify colors: the design system handles it.
+// The button's colors, spacing and type come from the theme.
 <FabricButton variant="contained">Save</FabricButton>
 ```
 
@@ -146,7 +144,7 @@ Changes flow one way: tokens → theme → components. A component never defines
 
 ### Flat objects over deep trees
 
-Tokens are flat objects (`text.primary`, `spacing.xl`) rather than deep structures (`tokens.color.text.primary.value`). That keeps imports simple, autocomplete fast and bundles small.
+Tokens are flat objects (`text.primary`, `spacing.xl`) rather than deep structures (`tokens.color.text.primary.value`), so imports and lookups stay short.
 
 ### Dark mode as a parallel token set
 

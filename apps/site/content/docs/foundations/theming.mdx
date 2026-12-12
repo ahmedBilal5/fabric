@@ -35,7 +35,7 @@ An overridden color replaces Fabric's whole color, so MUI derives matching `ligh
 
 A brand is more than its primary color. Set `text`, `background` and `divider` to move every surface, line and label to your neutrals:
 
-```ts
+```ts snippet
 const theme = createFabricTheme({
   colorSchemes: {
     light: {
@@ -68,7 +68,7 @@ Ocean and Forest are built with `createFabricTheme` exactly as above, and their 
 
 Use MUI's `components` key. Your overrides merge with Fabric's:
 
-```ts
+```ts snippet
 const theme = createFabricTheme({
   components: {
     MuiButton: {
@@ -83,7 +83,7 @@ const theme = createFabricTheme({
 
 Every Fabric component accepts `sx`. Use theme values and CSS variables rather than hex codes, so the style follows dark mode:
 
-```tsx
+```tsx snippet
 <FabricButton sx={{ px: 3, bgcolor: 'secondary.main' }}>Export</FabricButton>
 <FabricSurface sx={{ borderColor: 'var(--mui-palette-divider)' }} />
 ```

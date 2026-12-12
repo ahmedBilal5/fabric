@@ -11,7 +11,7 @@ Boxes for a one-time code: a 6-digit sign-in code, a verification code from a te
 
 **Use it** when the code has a fixed length. **Don't use it** for codes of varying length or passwords: use a text field.
 
-```tsx
+```tsx snippet
 <FabricOtpField label="Verification code" value={code} onChange={setCode} onComplete={verify} />
 ```
 

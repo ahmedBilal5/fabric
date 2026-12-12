@@ -19,6 +19,7 @@ Mount the provider once, inside the theme provider:
 
 ```tsx
 import { FabricToastProvider } from '@fabric-kit/components';
+import { DesignSystemProvider } from '@fabric-kit/theme';
 
 <DesignSystemProvider>
   <FabricToastProvider>
@@ -29,7 +30,7 @@ import { FabricToastProvider } from '@fabric-kit/components';
 
 ## Basic usage
 
-```tsx
+```tsx snippet
 const toast = useToast();
 
 toast.success('Invoice sent');

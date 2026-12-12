@@ -21,6 +21,8 @@ import * as ListStories from "../../../../../packages/patterns/docs/FabricListPa
 The page doesn't fetch or filter. Pass the rows to show and handle the callbacks, so it works with client-side filtering and with server-side search and paging alike.
 
 ```tsx
+import { FabricButton } from '@fabric-kit/components';
+import { FabricListPage, useFilterParams } from '@fabric-kit/patterns';
 
 const filters = useFilterParams(FILTERS); // search and filters live in the URL
 const rows = useInvoices(filters.values, filters.search); // your data hook
@@ -38,7 +40,7 @@ const rows = useInvoices(filters.values, filters.search); // your data hook
   }}
   rows={rows.data ?? []}
   loading={rows.isLoading}
-  error={rows.error && 'The invoices service didn't respond.'}
+  error={rows.error && "The invoices service didn't respond."}
   onRetry={rows.refetch}
   columns={columns}
   noun={['invoice', 'invoices']}

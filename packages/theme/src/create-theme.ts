@@ -463,6 +463,9 @@ const baseThemeOptions: ThemeOptions = {
   },
   spacing: (factor: number) => `${factor * spacing.xs}px`,
   shape: { borderRadius: radii.md },
+  // Turn off MUI's transitions and animations (Skeleton, progress, transitions)
+  // for people who ask their system for reduced motion. MUI's default is "never".
+  motion: { reducedMotion: "system" },
   shadows: [
     shadows.none,
     shadows.xs,

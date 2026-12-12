@@ -9,6 +9,7 @@ import * as FilterStories from "../../../../../packages/patterns/docs/FabricFilt
 `FabricFilterBar` sits above a list or grid: a search box, a button per filter, "Clear all" and the number of results.
 
 ```tsx
+import { FabricFilterBar, useFilterParams } from '@fabric-kit/patterns';
 
 const FILTERS = [
   { id: 'status', label: 'Status', multiple: true, options: [{ value: 'paid', label: 'Paid' }, …] },
@@ -42,7 +43,7 @@ Each filter is a button that opens a menu. With `multiple`, options are checkbox
 
 It uses the browser's address bar by default. With a router, pass its search params:
 
-```tsx
+```tsx snippet
 const [params, setParams] = useSearchParams(); // React Router
 const filters = useFilterParams(FILTERS, {
   adapter: { params, setParams: (p) => setParams(p, { replace: true }) },

@@ -51,7 +51,7 @@ apps/admin/src
 
 **Routing.** A 100-line hash router keeps the example free of extra dependencies and lets the build run from any folder. In your app, use the router you already have. Fabric only needs `href`s for links (or a `linkComponent` for the sidebar) and a way to read and write search params, which `useFilterParams` takes as an adapter:
 
-```tsx
+```tsx snippet
 // React Router
 const [params, setParams] = useSearchParams();
 const filters = useFilterParams(FILTERS, {
