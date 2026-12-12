@@ -1,7 +1,8 @@
-import { FabricBox, FabricChip, FabricTextField } from "@fabric-kit/components";
+import { FabricChip, FabricTextField } from "@fabric-kit/components";
 import { iconSize, radii, spacing } from "@fabric-kit/design-tokens";
 import WarningAmberIcon from "@fabric-kit/icons/WarningAmber";
 import { FabricText } from "@fabric-kit/primitives";
+import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { type Edge, Position, useEdges } from "@xyflow/react";
 import {
@@ -138,7 +139,7 @@ export const FabricCanvasNode = <
   };
 
   return (
-    <FabricBox
+    <Box
       sx={{
         display: "flex",
         alignItems: "center",
@@ -167,7 +168,7 @@ export const FabricCanvasNode = <
             onNodeConfigure={onNodeConfigure}
           />
         ))}
-      <FabricBox
+      <Box
         sx={{
           boxSizing: "border-box",
           width: `${shape === "square" ? NODE_SQUARE_WIDTH_PX : NODE_WIDTH_PX}px`,
@@ -202,7 +203,7 @@ export const FabricCanvasNode = <
           />
         )}
         {customNodeContent ?? (
-          <FabricBox
+          <Box
             sx={{
               width: `${NODE_ICON_CIRCLE_PX}px`,
               height: `${NODE_ICON_CIRCLE_PX}px`,
@@ -220,7 +221,7 @@ export const FabricCanvasNode = <
                 color: iconColor,
               }}
             />
-          </FabricBox>
+          </Box>
         )}
 
         {isEditing ? (
@@ -307,7 +308,7 @@ export const FabricCanvasNode = <
         )}
 
         {(renderNodeStatus || defaultStatusIcon) && (
-          <FabricBox
+          <Box
             sx={{
               position: "absolute",
               bottom: `${spacing.xs}px`,
@@ -322,9 +323,9 @@ export const FabricCanvasNode = <
                   validationStatus: resolvedValidationStatus,
                 })
               : defaultStatusIcon}
-          </FabricBox>
+          </Box>
         )}
-      </FabricBox>
-    </FabricBox>
+      </Box>
+    </Box>
   );
 };

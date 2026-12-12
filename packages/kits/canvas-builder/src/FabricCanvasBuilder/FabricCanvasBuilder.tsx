@@ -1,5 +1,5 @@
-import { FabricBox } from "@fabric-kit/components";
 import { duration, easing, radii } from "@fabric-kit/design-tokens";
+import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import {
   type Connection,
@@ -128,7 +128,7 @@ export const FabricCanvasBuilder = <
   );
 
   const canvas = (
-    <FabricBox
+    <Box
       className={className}
       sx={{
         "--xy-background-color": colors.paper,
@@ -198,7 +198,7 @@ export const FabricCanvasBuilder = <
           {!nodes.length && emptyState}
         </ReactFlow>
       </div>
-    </FabricBox>
+    </Box>
   );
 
   return (

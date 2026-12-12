@@ -3,7 +3,6 @@ import { useState, type ReactNode } from 'react';
 import { DndProvider, useDrop } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { FabricBox } from '@fabric-kit/components';
 import AltRoute from "@fabric-kit/icons/AltRoute";
 import Apps from "@fabric-kit/icons/Apps";
 import AssignmentInd from "@fabric-kit/icons/AssignmentInd";
@@ -16,6 +15,7 @@ import {
   type CanvasNodePaletteItem,
   type CanvasPaletteNode,
 } from '../src';
+import { Box } from "@mui/material";
 
 type DropItem = { type: string };
 
@@ -124,7 +124,7 @@ const Stage = ({
   }));
 
   return (
-    <FabricBox
+    <Box
       ref={dropRef}
       sx={{
         position: 'relative',
@@ -135,16 +135,16 @@ const Stage = ({
         overflow: 'hidden',
       }}
     >
-      <FabricBox sx={{ p: 2, ml: 14 }}>
+      <Box sx={{ p: 2, ml: 14 }}>
         <FabricText textVariant="bodySm" color="var(--mui-palette-text-secondary)">
           Drop nodes here. Dropped: {dropped.length ? dropped.join(', ') : 'none'}
         </FabricText>
         <FabricText textVariant="bodySm" color="var(--mui-palette-text-secondary)">
           {lastEvent}
         </FabricText>
-      </FabricBox>
+      </Box>
       {children({ lastEvent, setLastEvent })}
-    </FabricBox>
+    </Box>
   );
 };
 

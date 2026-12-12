@@ -1,6 +1,6 @@
-import { FabricBox } from "@fabric-kit/components";
 import { spacing } from "@fabric-kit/design-tokens";
 import { FabricFlex, FabricText } from "@fabric-kit/primitives";
+import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import type { Edge } from "@xyflow/react";
 import { Handle, Position } from "@xyflow/react";
@@ -108,7 +108,7 @@ export const FabricCanvasHandle = ({
       }}
       data-testid={`node-handle-${handle.type}-${nodeLabel}`}
     >
-      <FabricBox sx={{ position: "relative" }}>
+      <Box sx={{ position: "relative" }}>
         <FabricFlex
           align="center"
           justify="center"
@@ -124,7 +124,7 @@ export const FabricCanvasHandle = ({
           }}
         >
           {isConnected && (
-            <FabricBox
+            <Box
               sx={{
                 width: `${HANDLE_CENTER_DOT_PX}px`,
                 height: `${HANDLE_CENTER_DOT_PX}px`,
@@ -171,7 +171,7 @@ export const FabricCanvasHandle = ({
             {handle.name}
           </FabricText>
         )}
-      </FabricBox>
+      </Box>
     </FabricFlex>
   );
 };

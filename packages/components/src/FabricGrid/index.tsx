@@ -19,14 +19,6 @@ import { forwardRef, memo } from "react";
 
 export interface FabricGridProps extends GridProps {}
 
-export type {
-  GridDirection as FabricGridDirection,
-  GridOffset as FabricGridOffset,
-  GridSize as FabricGridSize,
-  GridSpacing as FabricGridSpacing,
-  GridWrap as FabricGridWrap,
-} from "@mui/material/Grid";
-
 const FabricGridImpl = forwardRef<HTMLDivElement, FabricGridProps>(function FabricGrid(props, ref) {
   return <Grid ref={ref} {...props} />;
 });

@@ -1,13 +1,8 @@
-import {
-  FabricBox,
-  FabricButton,
-  FabricChip,
-  FabricCircularProgress,
-} from "@fabric-kit/components";
+import { FabricButton, FabricChip, FabricCircularProgress } from "@fabric-kit/components";
 import ArrowBack from "@fabric-kit/icons/ArrowBack";
 import { FabricText } from "@fabric-kit/primitives";
+import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-
 import type {
   CanvasTopBarAction,
   CanvasTopBarActionSlot,
@@ -53,7 +48,7 @@ export const FabricCanvasWorkspaceTopBar = ({
   const orderedActions = getOrderedActions(actions);
 
   return (
-    <FabricBox
+    <Box
       {...boxProps}
       sx={{
         display: "flex",
@@ -70,8 +65,8 @@ export const FabricCanvasWorkspaceTopBar = ({
         ...boxProps.sx,
       }}
     >
-      <FabricBox sx={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-        <FabricBox sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
           {onBack && (
             <FabricButton
               variant="text"
@@ -109,7 +104,7 @@ export const FabricCanvasWorkspaceTopBar = ({
             </FabricButton>
           )}
           {titleSlot ?? (
-            <FabricBox sx={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
               {titleIcon}
               <FabricText
                 sx={{
@@ -124,17 +119,17 @@ export const FabricCanvasWorkspaceTopBar = ({
               >
                 {title}
               </FabricText>
-            </FabricBox>
+            </Box>
           )}
-        </FabricBox>
+        </Box>
 
-        <FabricBox sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
           {leftSlot}
           {statusSlot}
-        </FabricBox>
-      </FabricBox>
+        </Box>
+      </Box>
 
-      <FabricBox sx={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
         {rightSlot}
         {showModeChip && (
           <>
@@ -174,9 +169,9 @@ export const FabricCanvasWorkspaceTopBar = ({
         {orderedActions.map((action) => {
           if (action.content) {
             return (
-              <FabricBox key={action.id} data-testid={action.testId}>
+              <Box key={action.id} data-testid={action.testId}>
                 {action.content}
-              </FabricBox>
+              </Box>
             );
           }
 
@@ -226,8 +221,8 @@ export const FabricCanvasWorkspaceTopBar = ({
             </FabricButton>
           );
         })}
-      </FabricBox>
-    </FabricBox>
+      </Box>
+    </Box>
   );
 };
 

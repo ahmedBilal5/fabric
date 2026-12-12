@@ -5,7 +5,7 @@ MUI components with Fabric's defaults and extra props: loading buttons with menu
 Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source design system on top of MUI.
 
 ```bash
-pnpm add @fabric-kit/components @mui/material @mui/lab @mui/x-date-pickers @emotion/react @emotion/styled
+pnpm add @fabric-kit/components @mui/material @emotion/react @emotion/styled
 ```
 
 ```tsx

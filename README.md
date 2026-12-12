@@ -43,7 +43,7 @@ Or add Fabric to an existing app:
 
 ```bash
 pnpm add @fabric-kit/theme @fabric-kit/components @fabric-kit/icons \
-  @mui/material @mui/lab @mui/x-date-pickers @mui/icons-material \
+  @mui/material @mui/icons-material \
   @emotion/react @emotion/styled @fontsource/geist @fontsource/geist-mono
 ```
 

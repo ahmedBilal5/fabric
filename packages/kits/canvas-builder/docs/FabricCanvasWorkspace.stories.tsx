@@ -1,9 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  FabricBox,
-  FabricButton,
-} from '@fabric-kit/components';
+import { FabricButton } from "@fabric-kit/components";
 import Apps from "@fabric-kit/icons/Apps";
 import Link from "@fabric-kit/icons/Link";
 import Notifications from "@fabric-kit/icons/Notifications";
@@ -16,6 +13,7 @@ import {
   type CanvasValidationGroup,
   type CanvasTopBarAction,
 } from '../src';
+import { Box } from "@mui/material";
 
 const validationGroups: CanvasValidationGroup[] = [
   {
@@ -64,7 +62,7 @@ export const ValidationWidget: Story = {
   render: () => {
     const [activePopoverId, setActivePopoverId] = useState<string | null>(null);
     return (
-      <FabricBox sx={{ p: 2 }}>
+      <Box sx={{ p: 2 }}>
         <FabricCanvasValidationWidget
           popoverId="global-validation"
           activePopoverId={activePopoverId}
@@ -78,7 +76,7 @@ export const ValidationWidget: Story = {
             ) : null
           }
         />
-      </FabricBox>
+      </Box>
     );
   },
 };

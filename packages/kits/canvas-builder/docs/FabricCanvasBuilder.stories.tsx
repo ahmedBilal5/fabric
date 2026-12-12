@@ -19,7 +19,6 @@ import CloseIcon from "@fabric-kit/icons/Close";
 import DeleteIcon from "@fabric-kit/icons/Delete";
 import DoneIcon from "@fabric-kit/icons/Done";
 import SettingsIcon from "@fabric-kit/icons/Settings";
-import { FabricBox } from '@fabric-kit/components';
 import { FabricFlex, FabricText } from '@fabric-kit/primitives';
 import {
   FabricCanvasBuilder,
@@ -33,6 +32,7 @@ import {
   type FabricCanvasEdgeData,
   type FabricCanvasNodeToolbarProps,
 } from '../src';
+import { Box } from "@mui/material";
 
 type StoryNodeConfig = {
   badge?: string;
@@ -235,7 +235,7 @@ function CanvasScenario({
   };
 
   return (
-    <FabricBox sx={{ height: '75vh', minHeight: 540 }}>
+    <Box sx={{ height: '75vh', minHeight: 540 }}>
       <DndProvider backend={HTML5Backend}>
         <FabricCanvasBuilder
           mode={mode}
@@ -261,7 +261,7 @@ function CanvasScenario({
           }
         />
       </DndProvider>
-    </FabricBox>
+    </Box>
   );
 }
 
@@ -544,7 +544,7 @@ export const NodeCallbacksAndDeleteFlow: Story = {
       const [lastDeletedNodeId, setLastDeletedNodeId] = useState('none');
 
       return (
-        <FabricBox>
+        <Box>
           <CanvasScenario
             mode='edit'
             nodes={selectedStateNodes}
@@ -554,7 +554,7 @@ export const NodeCallbacksAndDeleteFlow: Story = {
           />
           <FabricText data-testid='last-configured-node'>{lastConfiguredNodeId}</FabricText>
           <FabricText data-testid='last-deleted-node'>{lastDeletedNodeId}</FabricText>
-        </FabricBox>
+        </Box>
       );
     };
 
@@ -629,7 +629,7 @@ export const LabelEditingKeyboardPath: Story = {
     const LabelEditHarness = () => {
       const [lastLabelChange, setLastLabelChange] = useState('none');
       return (
-        <FabricBox>
+        <Box>
           <CanvasScenario
             mode='edit'
             nodes={baseNodes}
@@ -637,7 +637,7 @@ export const LabelEditingKeyboardPath: Story = {
             onNodeLabelChange={(nodeId, label) => setLastLabelChange(`${nodeId}:${label}`)}
           />
           <FabricText data-testid='last-label-change'>{lastLabelChange}</FabricText>
-        </FabricBox>
+        </Box>
       );
     };
 
@@ -680,7 +680,7 @@ export const EdgeDeleteBehavior: Story = {
     const EdgeDeleteHarness = () => {
       const [lastDeletedEdgeId, setLastDeletedEdgeId] = useState('none');
       return (
-        <FabricBox>
+        <Box>
           <CanvasScenario
             mode='edit'
             nodes={selectedStateNodes}
@@ -688,7 +688,7 @@ export const EdgeDeleteBehavior: Story = {
             onEdgeDelete={(edgeId) => setLastDeletedEdgeId(edgeId)}
           />
           <FabricText data-testid='last-edge-delete'>{lastDeletedEdgeId}</FabricText>
-        </FabricBox>
+        </Box>
       );
     };
 
@@ -709,7 +709,7 @@ export const EdgeDeleteKeyboardPath: Story = {
     const EdgeDeleteKeyboardHarness = () => {
       const [lastDeletedEdgeId, setLastDeletedEdgeId] = useState('none');
       return (
-        <FabricBox>
+        <Box>
           <CanvasScenario
             mode='edit'
             nodes={selectedStateNodes}
@@ -717,7 +717,7 @@ export const EdgeDeleteKeyboardPath: Story = {
             onEdgeDelete={(edgeId) => setLastDeletedEdgeId(edgeId)}
           />
           <FabricText data-testid='last-edge-delete-keyboard'>{lastDeletedEdgeId}</FabricText>
-        </FabricBox>
+        </Box>
       );
     };
 

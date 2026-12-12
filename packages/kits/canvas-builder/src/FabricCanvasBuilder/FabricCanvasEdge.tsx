@@ -1,5 +1,6 @@
-import { FabricBox, FabricChip, FabricIconButton } from "@fabric-kit/components";
+import { FabricChip, FabricIconButton } from "@fabric-kit/components";
 import { duration, easing, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import {
   BaseEdge,
@@ -246,7 +247,7 @@ export const FabricCanvasEdge = ({
             />
           )}
           {selected && isEditMode && (
-            <FabricBox
+            <Box
               className="nodrag nopan"
               sx={{
                 position: "absolute",
@@ -254,7 +255,7 @@ export const FabricCanvasEdge = ({
                 pointerEvents: "all",
               }}
             >
-              <FabricBox
+              <Box
                 sx={{
                   transform: `translate(-50%, -100%) translate(0, ${EDGE_DELETE_CONTROL_Y_OFFSET_PX}px) scale(${1 / zoom})`,
                   transformOrigin: "center bottom",
@@ -273,8 +274,8 @@ export const FabricCanvasEdge = ({
                     <DeleteIcon sx={{ fontSize: `${iconSize.xs}px` }} />
                   </FabricIconButton>
                 )}
-              </FabricBox>
-            </FabricBox>
+              </Box>
+            </Box>
           )}
         </EdgeLabelRenderer>
       )}
