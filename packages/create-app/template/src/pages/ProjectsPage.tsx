@@ -1,7 +1,7 @@
 import { FabricButton, FabricStatus, useConfirm, useToast } from "@fabric-kit/components";
-import type { GridColDef } from "@fabric-kit/datagrid";
 import Add from "@fabric-kit/icons/Add";
 import { type FabricFilterDef, FabricListPage, useFilterParams } from "@fabric-kit/patterns";
+import type { GridColDef } from "@mui/x-data-grid";
 import { useMemo } from "react";
 import { OWNERS, type Project, type ProjectStatus, STATUS_LABELS, useProjects } from "../data";
 import { useRouter } from "../router";

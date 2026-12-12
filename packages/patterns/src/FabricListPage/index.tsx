@@ -32,18 +32,20 @@ import {
   FabricBulkActionBar,
   FabricDatagrid,
   type FabricDatagridProps,
-  type GridColDef,
-  type GridRowId,
-  type GridRowSelectionModel,
-  type GridValidRowModel,
   getSelectedCount,
-  useGridApiRef,
 } from "@fabric-kit/datagrid";
 import { radii, spacing } from "@fabric-kit/design-tokens";
 import Download from "@fabric-kit/icons/Download";
 import { FabricPageHeader, type FabricPageHeaderProps } from "@fabric-kit/layout";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
+import {
+  type GridColDef,
+  type GridRowId,
+  type GridRowSelectionModel,
+  type GridValidRowModel,
+  useGridApiRef,
+} from "@mui/x-data-grid";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { FabricFilterBar, type FabricFilterBarProps } from "../FabricFilterBar";
 

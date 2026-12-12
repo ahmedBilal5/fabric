@@ -1,6 +1,6 @@
 /** Sample invoices shared by the list and detail page stories. Fixed values, so screenshots are stable. */
 import { FabricStatus, type FabricStatusColor } from "@fabric-kit/components";
-import type { GridColDef } from "@fabric-kit/datagrid";
+import type { GridColDef } from "@mui/x-data-grid";
 import type { FabricFilterDef } from "../src";
 
 export type InvoiceStatus = "draft" | "sent" | "paid" | "overdue";

@@ -5,7 +5,7 @@ import {
   FabricStatCard,
 } from "@fabric-kit/charts";
 import { FabricEmptyState, FabricTag, FabricToastProvider, useToast } from "@fabric-kit/components";
-import { FabricDatagrid, type GridColDef } from "@fabric-kit/datagrid";
+import { FabricDatagrid } from "@fabric-kit/datagrid";
 import BarChartOutlined from "@fabric-kit/icons/BarChartOutlined";
 import Inventory2Outlined from "@fabric-kit/icons/Inventory2Outlined";
 import PeopleOutlined from "@fabric-kit/icons/PeopleOutlined";
@@ -25,6 +25,7 @@ import {
 } from "@fabric-kit/patterns";
 import { useBreakpoint } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
+import type { GridColDef } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
 
 const NAV: NavigationItem[] = [

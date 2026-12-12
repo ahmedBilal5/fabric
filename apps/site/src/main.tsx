@@ -4,7 +4,8 @@ import "@fontsource/geist/600.css";
 import "@fontsource/geist-mono/400.css";
 import "./styles/page.css";
 
-import { ThemeProvider, theme } from "@fabric-kit/theme";
+import { theme } from "@fabric-kit/theme";
+import { ThemeProvider } from "@mui/material/styles";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

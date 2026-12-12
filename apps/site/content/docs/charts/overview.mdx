@@ -68,4 +68,4 @@ const theme = createFabricTheme({
 
 ## Relation to MUI X
 
-Each chart takes the same `series`, `xAxis`, `yAxis` and `dataset` props as its MUI X counterpart, and passes every other prop through. Everything MUI X Charts exports is re-exported from `@fabric-kit/charts`, so you can compose your own charts with `ChartsContainer` when you need something the wrappers don't cover. Only the free, MIT-licensed charts are used; Pro features such as zoom and funnels are not.
+Each chart takes the same `series`, `xAxis`, `yAxis` and `dataset` props as its MUI X counterpart, and passes every other prop through. To compose a chart the wrappers don't cover, import `ChartsContainer` and the other building blocks from `@mui/x-charts`, which is installed as a peer dependency; they pick up the Fabric theme. Only the free, MIT-licensed charts are used; Pro features such as zoom and funnels are not.

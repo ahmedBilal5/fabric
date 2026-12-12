@@ -269,5 +269,3 @@ export {
   LocalizationProvider as FabricLocalizationProvider,
   TimePicker,
 } from "./mui/date-pickers";
-export * from "./mui/material";
-export * from "./mui/styles";

@@ -1,4 +1,3 @@
-export * from "@mui/x-charts";
 export type {
   ChartDelta,
   ChartTableData,

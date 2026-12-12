@@ -247,8 +247,8 @@ function App() {
       If you only need the theme object (e.g. in tests or utilities that don't need mode
       persistence), use ThemeProvider with the exported theme.
     </Desc>
-    <Code>{`import { ThemeProvider, theme } from '@fabric-kit/theme';
-import { CssBaseline } from '@mui/material';
+    <Code>{`import { theme } from '@fabric-kit/theme';
+import { CssBaseline, ThemeProvider } from '@mui/material';
 
 <ThemeProvider theme={theme}>
   <CssBaseline enableColorScheme />
@@ -1099,7 +1099,6 @@ const apiExports = [
     "ThemeOptions",
     "Raw options object passed to createTheme — extend for custom overrides",
   ],
-  ["ThemeProvider", "Component", "Re-export of MUI ThemeProvider"],
   [
     "DesignSystemProvider",
     "Component",
