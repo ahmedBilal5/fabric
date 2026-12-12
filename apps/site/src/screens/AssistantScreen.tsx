@@ -1,5 +1,6 @@
 import { FabricChatbot, type FabricChatbotSendHandler } from "@fabric-kit/chatbot";
 import { FabricBreadcrumbs, FabricDivider } from "@fabric-kit/components";
+import { spacing } from "@fabric-kit/design-tokens";
 import { FabricStack, FabricText } from "@fabric-kit/primitives";
 
 function wait(ms: number, signal: AbortSignal) {
@@ -65,6 +66,13 @@ export function AssistantScreen() {
         initialMessage="Hi Jane. Ask me anything about your store."
         suggestions={["How do I refund an order?", "Can I export a sales report?"]}
         onSend={sendDemo}
+        // The panel is sized to the browser window. Here the sheet is the window,
+        // so fit the panel to the sheet: full width on phones, full height always.
+        sx={{
+          top: `${spacing.lg}px`,
+          left: { xs: `${spacing.lg}px`, sm: "auto" },
+          "& > [role=dialog]": { width: { xs: "100%", sm: 400 }, height: "100%" },
+        }}
       />
     </FabricStack>
   );

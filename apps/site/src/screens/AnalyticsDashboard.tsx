@@ -4,7 +4,7 @@ import {
   FabricPieChart,
   FabricStatCard,
 } from "@fabric-kit/charts";
-import { FabricTag } from "@fabric-kit/components";
+import { FabricEmptyState, FabricTag, FabricToastProvider, useToast } from "@fabric-kit/components";
 import { FabricDatagrid, type GridColDef } from "@fabric-kit/datagrid";
 import BarChartOutlined from "@fabric-kit/icons/BarChartOutlined";
 import Inventory2Outlined from "@fabric-kit/icons/Inventory2Outlined";
@@ -12,13 +12,19 @@ import PeopleOutlined from "@fabric-kit/icons/PeopleOutlined";
 import ReceiptLongOutlined from "@fabric-kit/icons/ReceiptLongOutlined";
 import SettingsOutlined from "@fabric-kit/icons/SettingsOutlined";
 import SpaceDashboardOutlined from "@fabric-kit/icons/SpaceDashboardOutlined";
-import { FabricAppShell, type NavigationItem } from "@fabric-kit/layout";
+import {
+  FabricAppShell,
+  FabricNotificationDrawer,
+  type NavigationItem,
+  type NotificationItem,
+} from "@fabric-kit/layout";
 import {
   FabricDashboardGrid,
   FabricDashboardItem,
   FabricDashboardPage,
 } from "@fabric-kit/patterns";
 import { useBreakpoint } from "@fabric-kit/theme";
+import Box from "@mui/material/Box";
 import { useEffect, useState } from "react";
 
 const NAV: NavigationItem[] = [
@@ -102,9 +108,54 @@ const COLUMNS: GridColDef<OrderRow>[] = [
   },
 ];
 
+const HOUR = 3_600_000;
+const NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: 1,
+    sender: { name: "Northwind Traders" },
+    content: "Order #10482 was paid",
+    context: "$420.00",
+    url: "orders",
+    timestamp: new Date(Date.now() - 2 * HOUR),
+    isRead: false,
+    type: "readonly",
+  },
+  {
+    id: 2,
+    sender: { name: "Priya Shah" },
+    content: "Your weekly report is ready",
+    context: "Revenue",
+    url: "reports",
+    timestamp: new Date(Date.now() - 5 * HOUR),
+    isRead: false,
+    type: "readonly",
+  },
+  {
+    id: 3,
+    sender: { name: "Marcus Lee" },
+    content: "Order #10479 was refunded",
+    context: "$58.00",
+    url: "orders",
+    timestamp: new Date(Date.now() - 26 * HOUR),
+    isRead: false,
+    type: "readonly",
+  },
+];
+
 /** A store's analytics overview: FabricDashboardPage, stat cards, charts and the grid. */
 export function AnalyticsDashboard() {
+  return (
+    <FabricToastProvider>
+      <Dashboard />
+    </FabricToastProvider>
+  );
+}
+
+function Dashboard() {
+  const toast = useToast();
   const [selected, setSelected] = useState("overview");
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [notifications, setNotifications] = useState(NOTIFICATIONS);
   const [refreshing, setRefreshing] = useState(false);
   // On phones the shell's sidebar is a drawer over the whole page, so keep it closed
   // until someone opens it.
@@ -123,106 +174,158 @@ export function AnalyticsDashboard() {
   }, [refreshing]);
 
   const last = REVENUE.length - 1;
+  const ordersGrid = (
+    <FabricDatagrid
+      sx={{ "& .MuiDataGrid-topContainer": { position: "relative" } }}
+      rows={ORDERS}
+      columns={COLUMNS}
+      hideFooter
+      disableRowSelectionOnClick
+      density="compact"
+    />
+  );
+  const page = NAV.find((item) => item.key === selected) ?? NAV[0];
   return (
-    <FabricAppShell
-      sidebarOpen={isMobile ? mobileOpen : desktopOpen}
-      onSidebarOpenChange={isMobile ? setMobileOpen : setDesktopOpen}
-      sidebarProps={{
-        open: true,
-        onToggle: () => {},
-        items: NAV.map((item) => ({
-          ...item,
-          onClick: () => {
-            setSelected(item.key);
-            setMobileOpen(false);
-          },
-        })),
-        selectedKey: selected,
-      }}
-      topBarProps={{
-        appTitle: "Acme Analytics",
-        user: { firstName: "Jane", lastName: "Doe", email: "jane@acme.example" },
-        notificationCount: 3,
-        onNotificationClick: () => {},
-        onUserMenuAction: () => {},
+    <Box
+      // The shell fills the window in an app. Here it fills the sheet, and the
+      // page scrolls under the top bar.
+      sx={{
+        height: "100%",
+        "& > div": { height: "100%", minHeight: 0 },
+        "& > div > div, & main": { minHeight: 0 },
       }}
     >
-      <FabricDashboardPage
-        title="Overview"
-        titleComponent="h3"
-        description="Acme Store, last 12 weeks"
-        lastUpdated={updated}
-        onRefresh={() => setRefreshing(true)}
-        refreshing={refreshing}
-        sx={{ p: 3 }}
+      <FabricAppShell
+        sidebarOpen={isMobile ? mobileOpen : desktopOpen}
+        onSidebarOpenChange={isMobile ? setMobileOpen : setDesktopOpen}
+        sidebarProps={{
+          open: true,
+          onToggle: () => {},
+          items: NAV.map((item) => ({
+            ...item,
+            onClick: () => {
+              setSelected(item.key);
+              setMobileOpen(false);
+            },
+          })),
+          selectedKey: selected,
+        }}
+        topBarProps={{
+          appTitle: "Acme Analytics",
+          user: { firstName: "Jane", lastName: "Doe", email: "jane@acme.example" },
+          notificationCount: notifications.filter((n) => !n.isRead).length,
+          onNotificationClick: () => setNotificationsOpen(true),
+          onUserMenuAction: (action) => {
+            if (action === "profile") setSelected("settings");
+            else toast({ title: "This demo has no sign-in", severity: "info" });
+          },
+        }}
       >
-        <FabricDashboardGrid>
-          <FabricDashboardItem size="third">
-            <FabricStatCard
-              label="Revenue this week"
-              value={REVENUE[last]}
-              previousValue={REVENUE[last - 1]}
-              comparisonLabel="vs last week"
-              valueFormat={usd}
-              trend={REVENUE}
-            />
-          </FabricDashboardItem>
-          <FabricDashboardItem size="third">
-            <FabricStatCard
-              label="Orders this week"
-              value={ORDERS_PER_WEEK[last]}
-              previousValue={ORDERS_PER_WEEK[last - 1]}
-              comparisonLabel="vs last week"
-              trend={ORDERS_PER_WEEK}
-              trendType="bar"
-            />
-          </FabricDashboardItem>
-          <FabricDashboardItem size="third">
-            <FabricStatCard
-              label="Average order"
-              value={REVENUE[last] / ORDERS_PER_WEEK[last]}
-              previousValue={REVENUE[last - 1] / ORDERS_PER_WEEK[last - 1]}
-              comparisonLabel="vs last week"
-              valueFormat={{ style: "currency", currency: "USD" }}
-            />
-          </FabricDashboardItem>
+        {selected === "orders" ? (
+          <FabricDashboardPage
+            title="Orders"
+            titleComponent="h3"
+            description="Acme Store, this week"
+            sx={{ p: 3 }}
+          >
+            {ordersGrid}
+          </FabricDashboardPage>
+        ) : selected !== "overview" ? (
+          <FabricEmptyState
+            titleComponent="h3"
+            title={page.label}
+            description="This demo has only the Overview and Orders pages."
+            sx={{ m: "auto" }}
+          />
+        ) : (
+          <FabricDashboardPage
+            title="Overview"
+            titleComponent="h3"
+            description="Acme Store, last 12 weeks"
+            lastUpdated={updated}
+            onRefresh={() => setRefreshing(true)}
+            refreshing={refreshing}
+            sx={{ p: 3 }}
+          >
+            <FabricDashboardGrid>
+              <FabricDashboardItem size="third">
+                <FabricStatCard
+                  label="Revenue this week"
+                  value={REVENUE[last]}
+                  previousValue={REVENUE[last - 1]}
+                  comparisonLabel="vs last week"
+                  valueFormat={usd}
+                  trend={REVENUE}
+                />
+              </FabricDashboardItem>
+              <FabricDashboardItem size="third">
+                <FabricStatCard
+                  label="Orders this week"
+                  value={ORDERS_PER_WEEK[last]}
+                  previousValue={ORDERS_PER_WEEK[last - 1]}
+                  comparisonLabel="vs last week"
+                  trend={ORDERS_PER_WEEK}
+                  trendType="bar"
+                />
+              </FabricDashboardItem>
+              <FabricDashboardItem size="third">
+                <FabricStatCard
+                  label="Average order"
+                  value={REVENUE[last] / ORDERS_PER_WEEK[last]}
+                  previousValue={REVENUE[last - 1] / ORDERS_PER_WEEK[last - 1]}
+                  comparisonLabel="vs last week"
+                  valueFormat={{ style: "currency", currency: "USD" }}
+                />
+              </FabricDashboardItem>
 
-          <FabricDashboardItem size="twoThirds">
-            <FabricChartCard headingLevel="h4" title="Weekly revenue" description="USD">
-              <FabricAreaChart
-                loading={refreshing}
-                height={220}
-                valueFormat={usd}
-                xAxis={[{ data: WEEKS, scaleType: "point", valueFormatter: shortDate }]}
-                series={[{ label: "Revenue", data: REVENUE }]}
-              />
-            </FabricChartCard>
-          </FabricDashboardItem>
-          <FabricDashboardItem size="third">
-            <FabricChartCard headingLevel="h4" title="Orders by channel" description="This week">
-              <FabricPieChart
-                loading={refreshing}
-                data={CHANNELS}
-                centerLabel="Orders"
-                height={200}
-              />
-            </FabricChartCard>
-          </FabricDashboardItem>
+              <FabricDashboardItem size="twoThirds">
+                <FabricChartCard headingLevel="h4" title="Weekly revenue" description="USD">
+                  <FabricAreaChart
+                    loading={refreshing}
+                    height={220}
+                    valueFormat={usd}
+                    xAxis={[{ data: WEEKS, scaleType: "point", valueFormatter: shortDate }]}
+                    series={[{ label: "Revenue", data: REVENUE }]}
+                  />
+                </FabricChartCard>
+              </FabricDashboardItem>
+              <FabricDashboardItem size="third">
+                <FabricChartCard
+                  headingLevel="h4"
+                  title="Orders by channel"
+                  description="This week"
+                >
+                  <FabricPieChart
+                    loading={refreshing}
+                    data={CHANNELS}
+                    centerLabel="Orders"
+                    height={200}
+                  />
+                </FabricChartCard>
+              </FabricDashboardItem>
 
-          <FabricDashboardItem size="full">
-            <FabricChartCard headingLevel="h4" title="Recent orders" tableToggle={false}>
-              <FabricDatagrid
-                sx={{ "& .MuiDataGrid-topContainer": { position: "relative" } }}
-                rows={ORDERS}
-                columns={COLUMNS}
-                hideFooter
-                disableRowSelectionOnClick
-                density="compact"
-              />
-            </FabricChartCard>
-          </FabricDashboardItem>
-        </FabricDashboardGrid>
-      </FabricDashboardPage>
-    </FabricAppShell>
+              <FabricDashboardItem size="full">
+                <FabricChartCard headingLevel="h4" title="Recent orders" tableToggle={false}>
+                  {ordersGrid}
+                </FabricChartCard>
+              </FabricDashboardItem>
+            </FabricDashboardGrid>
+          </FabricDashboardPage>
+        )}
+      </FabricAppShell>
+      <FabricNotificationDrawer
+        open={notificationsOpen}
+        onClose={() => setNotificationsOpen(false)}
+        items={notifications}
+        onMarkAllRead={() => setNotifications((list) => list.map((n) => ({ ...n, isRead: true })))}
+        onItemClick={(item) => {
+          setNotifications((list) =>
+            list.map((n) => (n.id === item.id ? { ...n, isRead: true } : n)),
+          );
+          setNotificationsOpen(false);
+          if (item.url) setSelected(item.url);
+        }}
+      />
+    </Box>
   );
 }

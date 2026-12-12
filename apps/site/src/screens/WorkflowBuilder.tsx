@@ -7,6 +7,7 @@ import {
   FabricCanvasNodeToolbar,
 } from "@fabric-kit/canvas-builder";
 import CallSplitOutlined from "@fabric-kit/icons/CallSplitOutlined";
+import { useBreakpoint } from "@fabric-kit/theme";
 import {
   addEdge,
   applyEdgeChanges,
@@ -119,6 +120,8 @@ const EDGES: Edge<FabricCanvasEdgeData>[] = [
 
 /** Concept screen: an order-automation flow on the Fabric canvas. Drag nodes, connect handles. */
 export function WorkflowBuilder() {
+  // On a phone the minimap would cover a third of the canvas.
+  const isPhone = useBreakpoint("down", "sm");
   const [nodes, setNodes] = useState(NODES);
   const [edges, setEdges] = useState(EDGES);
 
@@ -171,6 +174,7 @@ export function WorkflowBuilder() {
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         showControls
+        showMiniMap={!isPhone}
         onNodesChange={(changes) => setNodes((list) => applyNodeChanges(changes, list))}
         onEdgesChange={(changes) => setEdges((list) => applyEdgeChanges(changes, list))}
         onConnect={(connection: Connection) =>
