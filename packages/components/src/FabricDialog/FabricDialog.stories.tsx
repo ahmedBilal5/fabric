@@ -132,7 +132,13 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /open dialog/i }));
     // Dialog is rendered in a Portal, so query the global screen.
-    await expect(await screen.findByRole("dialog", { name: /save changes/i })).toBeInTheDocument();
+    const dialog = await screen.findByRole("dialog", { name: "Save changes" });
+    // The name and the heading are the title alone; the subtitle describes the dialog.
+    await expect(dialog).toHaveAccessibleDescription("Review the pending edits before applying.");
+    await expect(
+      within(dialog).getByRole("heading", { level: 2, name: "Save changes" }),
+    ).toBeInTheDocument();
+    await expect(within(dialog).getByRole("button", { name: "close" })).toBeInTheDocument();
   },
 };
 
