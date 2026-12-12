@@ -55,7 +55,7 @@ Each layer may use the layers above it in that list, never below; `icons` and `h
 
 ## Adding a package
 
-Contributors add the package and a changeset in their pull request, like any other change. The maintainer then gets it onto npm, because npm only lets a workflow publish a package that already exists:
+Contributors add the package and a changeset in their pull request, like any other change, and add its name to the `fixed` group in `.changeset/config.json` so it shares the other packages' version. The maintainer then gets it onto npm, because npm only lets a workflow publish a package that already exists:
 
 1. Merge the pull request, then the "Version packages" pull request. CI publishes the existing packages; the new one fails because npm doesn't know it yet.
 2. Publish its first version by hand from `main`: `pnpm --filter @fabric-kit/<name> publish --access public`.
