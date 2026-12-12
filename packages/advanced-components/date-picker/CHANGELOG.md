@@ -1,5 +1,20 @@
 # @fabric-kit/date-picker
 
+## 0.3.0
+
+### Minor Changes
+
+- 086ab1f: **Breaking:** `@fabric-kit/date-picker` no longer re-exports `@mui/x-date-pickers`. Import MUI X names from `@mui/x-date-pickers`, and `AdapterDayjs` from `@mui/x-date-pickers/AdapterDayjs`. The Fabric pickers stay in `@fabric-kit/date-picker`.
+
+### Patch Changes
+
+- Updated dependencies [5e2aad5]
+- Updated dependencies [086ab1f]
+- Updated dependencies [87c124f]
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/primitives@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes

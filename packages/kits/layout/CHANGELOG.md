@@ -1,5 +1,27 @@
 # @fabric-kit/layout
 
+## 0.3.0
+
+### Minor Changes
+
+- 5e2aad5: **Labels now show as written.** The sidebar, the user menu and the canvas builder (handles, edge labels and the workspace top bar) no longer capitalise their text. `FabricCanvasEdge` no longer upper-cases the first letter of `data.label` either. Write labels in the case you want them shown; the "success" and "error" tones still match in any case.
+
+  Fabric's own labels now use sentence case: "View profile" and "Sign out" in the user menu, "Close menu" in the sidebar, "Mark all as read", "Sort by unread", "Sort by date" and "View all notifications" in the notification drawer, and "Edit mode" and "Read only" in the canvas workspace top bar.
+
+### Patch Changes
+
+- Updated dependencies [5e2aad5]
+- Updated dependencies [5e2aad5]
+- Updated dependencies [87c124f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [87c124f]
+  - @fabric-kit/components@0.3.0
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/primitives@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+  - @fabric-kit/icons@0.3.0
+
 ## 0.2.2
 
 ### Patch Changes

@@ -1,5 +1,20 @@
 # @fabric-kit/tree-view
 
+## 0.3.0
+
+### Minor Changes
+
+- 086ab1f: **Breaking:** `@fabric-kit/tree-view` no longer re-exports `@mui/x-tree-view`. Import MUI X names from `@mui/x-tree-view`, including `SimpleTreeView`, `TreeItem` and their props types, which were also exported by name. `FabricTreeView` stays in `@fabric-kit/tree-view`.
+
+### Patch Changes
+
+- Updated dependencies [5e2aad5]
+- Updated dependencies [086ab1f]
+- Updated dependencies [87c124f]
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/primitives@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+
 ## 0.1.2
 
 ### Patch Changes

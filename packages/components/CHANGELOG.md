@@ -1,5 +1,39 @@
 # @fabric-kit/components
 
+## 0.3.0
+
+### Minor Changes
+
+- 5e2aad5: **Breaking:** rename `CheckboxGroup` to `FabricCheckboxGroup`, and `CheckboxGroupProps` to `FabricCheckboxGroupProps`. Every public component now has the `Fabric` prefix.
+- 5e2aad5: **Labels now show as written.** Buttons, menus, alerts, the action bar, steppers, tabs and dialog titles no longer apply `text-transform: capitalize`, which turned "Send to iPhone" into "Send To IPhone". Write labels in the case you want them shown; Fabric's examples use sentence case ("Invite member").
+- 87c124f: **Breaking:** remove the MUI components exported under `Fabric` names, and the plain MUI date-picker exports. A `Fabric` name now always means a Fabric component. Import these from MUI instead:
+
+  | Removed                                                                                                                                                                                  | Import from MUI                                                                                                                                   |
+  | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `FabricBox`, `FabricList`, `FabricListItemText`, `FabricListItemAvatar`, `FabricRawListItem`, `FabricRawRadioGroup`, `FabricFormGroup`, `FabricFormControlLabel`, `FabricInputAdornment` | `Box`, `List`, `ListItemText`, `ListItemAvatar`, `ListItem`, `RadioGroup`, `FormGroup`, `FormControlLabel`, `InputAdornment` from `@mui/material` |
+  | `FabricTimeline`, `FabricTimelineConnector`, `FabricTimelineContent`, `FabricTimelineDot`, `FabricTimelineItem`, `FabricTimelineSeparator`                                               | `Timeline`, `TimelineConnector`, `TimelineContent`, `TimelineDot`, `TimelineItem`, `TimelineSeparator` from `@mui/lab`                            |
+  | `DatePicker`, `TimePicker`, `LocalizationProvider`, `FabricLocalizationProvider`                                                                                                         | `@mui/x-date-pickers`                                                                                                                             |
+  | `AdapterDayjs`                                                                                                                                                                           | `@mui/x-date-pickers/AdapterDayjs`                                                                                                                |
+
+  `@fabric-kit/components` no longer needs `@mui/lab`; remove it from your app unless you use the timeline or `@fabric-kit/versioning`. `FabricDatePicker` and the other Fabric pickers set up their own `LocalizationProvider`, so they need no change.
+
+  `@fabric-kit/components` also stops re-exporting the Fabric pickers: import `FabricDatePicker`, `FabricDateRangePicker`, `FabricTimePicker` and their types from `@fabric-kit/date-picker`. Components no longer depends on `@fabric-kit/date-picker`, so the core install no longer needs `@mui/x-date-pickers`; install it with `@fabric-kit/date-picker` or `@fabric-kit/forms`.
+
+  The `FabricGridDirection`, `FabricGridOffset`, `FabricGridSize`, `FabricGridSpacing` and `FabricGridWrap` types are removed too; import `GridDirection`, `GridOffset`, `GridSize`, `GridSpacing` and `GridWrap` from `@mui/material/Grid`.
+
+- 086ab1f: **Breaking:** `@fabric-kit/components` no longer re-exports `@mui/material` and `@mui/material/styles`. Import MUI components, hooks and helpers from MUI, which is already a peer dependency: `import { Box, Popover } from "@mui/material"` and `import { styled, useTheme } from "@mui/material/styles"`. Fabric's own exports are unchanged.
+
+### Patch Changes
+
+- Updated dependencies [5e2aad5]
+- Updated dependencies [086ab1f]
+- Updated dependencies [87c124f]
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/primitives@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+  - @fabric-kit/hooks@0.3.0
+  - @fabric-kit/icons@0.3.0
+
 ## 0.2.3
 
 ### Patch Changes

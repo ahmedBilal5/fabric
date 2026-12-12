@@ -1,5 +1,23 @@
 # @fabric-kit/charts
 
+## 0.3.0
+
+### Minor Changes
+
+- 086ab1f: **Breaking:** `@fabric-kit/charts` no longer re-exports `@mui/x-charts`. Import MUI X Charts names, such as `ChartsContainer`, from `@mui/x-charts`. The Fabric charts, chart cards and stat cards stay in `@fabric-kit/charts`.
+
+### Patch Changes
+
+- Updated dependencies [5e2aad5]
+- Updated dependencies [5e2aad5]
+- Updated dependencies [87c124f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [086ab1f]
+  - @fabric-kit/components@0.3.0
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+  - @fabric-kit/icons@0.3.0
+
 ## 0.1.1
 
 ### Patch Changes

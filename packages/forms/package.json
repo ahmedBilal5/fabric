@@ -1,6 +1,6 @@
 {
   "name": "@fabric-kit/forms",
-  "version": "0.1.3",
+  "version": "0.3.0",
   "description": "Typed React Hook Form bindings for Fabric inputs, with Zod validation.",
   "license": "MIT",
   "author": "Ahmed Bilal",

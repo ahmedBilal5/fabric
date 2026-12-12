@@ -1,5 +1,29 @@
 # @fabric-kit/patterns
 
+## 0.3.0
+
+### Patch Changes
+
+- Updated dependencies [5e2aad5]
+- Updated dependencies [87c124f]
+- Updated dependencies [5e2aad5]
+- Updated dependencies [5e2aad5]
+- Updated dependencies [87c124f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [87c124f]
+  - @fabric-kit/components@0.3.0
+  - @fabric-kit/forms@0.3.0
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/layout@0.3.0
+  - @fabric-kit/datagrid@0.3.0
+  - @fabric-kit/date-picker@0.3.0
+  - @fabric-kit/primitives@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+  - @fabric-kit/icons@0.3.0
+
 ## 0.1.1
 
 ### Patch Changes

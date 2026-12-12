@@ -1,6 +1,6 @@
 {
   "name": "@fabric-kit/components",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Fabric components: polished, accessible wrappers around MUI with consistent defaults.",
   "license": "MIT",
   "author": "Ahmed Bilal",
