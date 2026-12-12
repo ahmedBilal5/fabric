@@ -2,10 +2,35 @@
   "$schema": "https://unpkg.com/@changesets/config/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [],
+  "fixed": [
+    [
+      "@fabric-kit/canvas-builder",
+      "@fabric-kit/charts",
+      "@fabric-kit/chatbot",
+      "@fabric-kit/components",
+      "@fabric-kit/create-app",
+      "@fabric-kit/datagrid",
+      "@fabric-kit/date-picker",
+      "@fabric-kit/design-tokens",
+      "@fabric-kit/forms",
+      "@fabric-kit/global-search",
+      "@fabric-kit/hooks",
+      "@fabric-kit/icons",
+      "@fabric-kit/layout",
+      "@fabric-kit/patterns",
+      "@fabric-kit/primitives",
+      "@fabric-kit/theme",
+      "@fabric-kit/tree-view",
+      "@fabric-kit/versioning"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@fabric-kit/site", "@fabric-kit/admin-example", "fabric-app-template"]
+  "ignore": [
+    "@fabric-kit/site",
+    "@fabric-kit/admin-example",
+    "fabric-app-template"
+  ]
 }
