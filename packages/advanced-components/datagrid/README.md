@@ -1,6 +1,6 @@
 # @fabric-kit/datagrid
 
-The free, MIT-licensed MUI X Data Grid with Fabric styling. Re-exports the whole `@mui/x-data-grid` API.
+The free, MIT-licensed MUI X Data Grid with Fabric styling. Import MUI X types and helpers, such as `GridColDef`, from `@mui/x-data-grid`.
 
 Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source design system on top of MUI.
 
@@ -10,6 +10,9 @@ pnpm add @fabric-kit/datagrid @mui/x-data-grid @mui/material @emotion/react @emo
 
 ```tsx
 import { FabricDatagrid } from "@fabric-kit/datagrid";
+import type { GridColDef } from "@mui/x-data-grid";
+
+const columns: GridColDef[] = [{ field: "name", headerName: "Name", flex: 1 }];
 
 <FabricDatagrid rows={rows} columns={columns} />;
 ```

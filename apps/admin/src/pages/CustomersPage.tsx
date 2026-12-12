@@ -5,10 +5,10 @@ import {
   useConfirm,
   useToast,
 } from "@fabric-kit/components";
-import type { GridColDef } from "@fabric-kit/datagrid";
 import Add from "@fabric-kit/icons/Add";
 import Delete from "@fabric-kit/icons/Delete";
 import { type FabricFilterDef, FabricListPage, useFilterParams } from "@fabric-kit/patterns";
+import type { GridColDef } from "@mui/x-data-grid";
 import { useMemo } from "react";
 import {
   type Customer,

@@ -1,4 +1,4 @@
-import type { GridColDef } from "@fabric-kit/datagrid";
+import type { GridColDef } from "@mui/x-data-grid";
 import { FabricCenter, FabricText } from "@fabric-kit/primitives";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";

@@ -1,12 +1,12 @@
 import { FabricCircularProgress, FabricTabs } from "@fabric-kit/components";
+import { FabricDatagrid } from "@fabric-kit/datagrid";
+import { FabricCenter, FabricStack, FabricText } from "@fabric-kit/primitives";
 import type {
   GridFilterModel,
   GridPaginationModel,
   GridSortModel,
   GridValidRowModel,
-} from "@fabric-kit/datagrid";
-import { FabricDatagrid } from "@fabric-kit/datagrid";
-import { FabricCenter, FabricStack, FabricText } from "@fabric-kit/primitives";
+} from "@mui/x-data-grid";
 import type React from "react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type {

@@ -42,7 +42,6 @@ import {
   recomposeColor,
   type Theme,
   type ThemeOptions,
-  ThemeProvider,
 } from "@mui/material/styles";
 
 type StatusTokens = Record<
@@ -1460,4 +1459,4 @@ function mix(a: string, b: string, weight: number): string {
   } as Parameters<typeof recomposeColor>[0]);
 }
 
-export { baseThemeOptions, ThemeProvider };
+export { baseThemeOptions };

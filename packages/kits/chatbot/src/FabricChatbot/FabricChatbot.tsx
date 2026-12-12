@@ -1,9 +1,4 @@
-import {
-  FabricChip,
-  FabricIconButton,
-  Link as FabricLink,
-  FabricTextField,
-} from "@fabric-kit/components";
+import { FabricChip, FabricIconButton, FabricTextField } from "@fabric-kit/components";
 import {
   controlHeight,
   iconSize,
@@ -19,6 +14,7 @@ import MinimizeOutlined from "@fabric-kit/icons/MinimizeOutlined";
 import SmartToyOutlined from "@fabric-kit/icons/SmartToyOutlined";
 import StopRounded from "@fabric-kit/icons/StopRounded";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
+import { Link as FabricLink } from "@mui/material";
 import {
   forwardRef,
   memo,

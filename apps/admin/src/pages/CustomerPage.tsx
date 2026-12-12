@@ -9,12 +9,13 @@ import {
   useConfirm,
   useToast,
 } from "@fabric-kit/components";
-import { FabricDatagrid, type GridColDef } from "@fabric-kit/datagrid";
+import { FabricDatagrid } from "@fabric-kit/datagrid";
 import { spacing } from "@fabric-kit/design-tokens";
 import Edit from "@fabric-kit/icons/Edit";
 import { FabricDetailPage } from "@fabric-kit/patterns";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
+import type { GridColDef } from "@mui/x-data-grid";
 import { useMemo } from "react";
 import {
   type Customer,

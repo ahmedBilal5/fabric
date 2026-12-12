@@ -1,4 +1,3 @@
-export * from "@mui/x-data-grid";
 export type { FabricBulkActionBarProps } from "./FabricBulkActionBar";
 export { emptySelection, FabricBulkActionBar, getSelectedCount } from "./FabricBulkActionBar";
 export { FabricDatagrid } from "./FabricDatagrid";

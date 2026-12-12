@@ -12,7 +12,6 @@ import {
   useConfirm,
   useToast,
 } from "@fabric-kit/components";
-import type { GridColDef } from "@fabric-kit/datagrid";
 import PersonAddOutlined from "@fabric-kit/icons/PersonAddOutlined";
 import {
   FabricDetailPage,
@@ -22,6 +21,7 @@ import {
 } from "@fabric-kit/patterns";
 import { FabricInline, FabricStack, FabricText } from "@fabric-kit/primitives";
 import Link from "@mui/material/Link";
+import type { GridColDef } from "@mui/x-data-grid";
 import { useMemo, useState } from "react";
 
 type Role = "Owner" | "Admin" | "Editor" | "Viewer";

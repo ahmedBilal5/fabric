@@ -1,13 +1,9 @@
-import {
-  FabricBox,
-  FabricIconButton,
-  Popover as FabricPopover,
-  FabricTooltip,
-} from "@fabric-kit/components";
+import { FabricBox, FabricIconButton, FabricTooltip } from "@fabric-kit/components";
 import { fontSize, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
 import CloseIcon from "@fabric-kit/icons/Close";
 import DoneIcon from "@fabric-kit/icons/Done";
 import { FabricText } from "@fabric-kit/primitives";
+import { Popover as FabricPopover } from "@mui/material";
 import { NodeToolbar, Position } from "@xyflow/react";
 import { type MouseEvent, type ReactNode, useState } from "react";
 import { NodeDeleteIcon as DeleteIcon, NodeSettingsIcon as SettingsIcon } from "../icons/NodeIcons";

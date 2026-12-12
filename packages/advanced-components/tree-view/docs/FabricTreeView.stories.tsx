@@ -11,7 +11,8 @@ import Typography from "@mui/material/Typography";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import type { FabricTreeViewColumn, FabricTreeViewNode } from "../src";
-import { buildTreeViewNodes, FabricTreeView, fabricTreeViewStyles, TreeItem } from "../src";
+import { TreeItem } from "@mui/x-tree-view/TreeItem";
+import { buildTreeViewNodes, FabricTreeView, fabricTreeViewStyles } from "../src";
 
 // ─── Sample data ───────────────────────────────────────────────────────────────
 

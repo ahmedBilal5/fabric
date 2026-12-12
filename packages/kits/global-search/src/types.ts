@@ -4,7 +4,7 @@ import type {
   GridPaginationModel,
   GridSortModel,
   GridValidRowModel,
-} from "@fabric-kit/datagrid";
+} from "@mui/x-data-grid";
 import type React from "react";
 
 /** Context that moves one result type to the top of the grouped results, e.g. the current page's. */
