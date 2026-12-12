@@ -1,5 +1,13 @@
 # @fabric-kit/components
 
+## 0.2.3
+
+### Patch Changes
+
+- 47d4794: FabricDialog's `<h2>` now holds only the title. The subtitle and close button used to sit inside it, so screen readers read them as part of the heading and of the dialog's name.
+- Updated dependencies [535a6d7]
+  - @fabric-kit/theme@0.2.3
+
 ## 0.2.2
 
 ### Patch Changes
