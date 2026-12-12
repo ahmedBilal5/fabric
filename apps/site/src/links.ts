@@ -30,6 +30,6 @@ export function docsUrl(id?: string): string {
  * visitors see what changed.
  */
 export const WHATS_NEW = {
-  label: "New in Phase 5",
-  text: "A docs site with live examples, generated props tables and full-text search.",
+  label: "New in Phase 6",
+  text: "Every docs page now lives on the site. Storybook stays as the workshop for stories and tests.",
 };

@@ -105,10 +105,10 @@ export const Navigation: Story = {
     const heading = await canvas.findByRole("heading", { level: 1, name: "Customers" });
     await waitFor(() => expect(heading).toHaveFocus());
 
-    await userEvent.type(canvas.getByRole("textbox", { name: "Search customers" }), "initech logistics");
+    await userEvent.type(canvas.getByRole("textbox", { name: "Search customers" }), "granite logistics");
     await waitFor(() => expect(canvas.getByText("1 result")).toBeVisible());
-    await userEvent.click(canvas.getByRole("link", { name: "Initech Logistics" }));
-    await expect(await canvas.findByRole("heading", { level: 1, name: "Initech Logistics" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("link", { name: "Granite Logistics" }));
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Granite Logistics" })).toBeVisible();
 
     await userEvent.click(canvas.getByRole("tab", { name: "Usage" }));
     await expect(canvas.getByRole("meter", { name: /Seats in use/ })).toBeVisible();

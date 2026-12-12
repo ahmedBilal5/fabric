@@ -33,7 +33,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const CUSTOMERS = ["Acme", "Northwind", "Contoso", "Globex", "Initech", "Umbrella", "Hooli"];
+const CUSTOMERS = ["Acme", "Northwind", "Contoso", "Meadow", "Granite", "Riverside", "Harbor"];
 
 export const Disclosure: Story = {
   render: function Render() {

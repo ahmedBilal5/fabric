@@ -102,15 +102,15 @@ describe("filterCustomers", () => {
     make({ id: "c-1", name: "Acme Traders", status: "active", plan: "growth", owner: "Sam Lee" }),
     make({
       id: "c-2",
-      name: "Globex",
+      name: "Meadow Labs",
       status: "trial",
-      contact: { name: "Hugo Ito", email: "hugo@globex.example.com", phone: "" },
+      contact: { name: "Hugo Ito", email: "hugo@meadow.example.com", phone: "" },
     }),
     make({
       id: "c-3",
-      name: "Initech",
+      name: "Granite Systems",
       status: "churned",
-      contact: { name: "Eli Berg", email: "eli@initech.example.com", phone: "" },
+      contact: { name: "Eli Berg", email: "eli@granite.example.com", phone: "" },
     }),
   ];
 

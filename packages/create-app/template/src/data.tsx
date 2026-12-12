@@ -59,7 +59,7 @@ const SAMPLE: Project[] = [
   {
     id: "p-103",
     name: "Data warehouse",
-    client: "Globex",
+    client: "Meadow Foods",
     status: "planned",
     owner: "Priya Patel",
     budget: 90000,
@@ -70,7 +70,7 @@ const SAMPLE: Project[] = [
   {
     id: "p-104",
     name: "Support portal",
-    client: "Initech",
+    client: "Granite Systems",
     status: "done",
     owner: "Jane Doe",
     budget: 26000,
