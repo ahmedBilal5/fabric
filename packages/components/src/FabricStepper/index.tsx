@@ -201,13 +201,13 @@ function FabricStepIcon({ active, completed, error, icon, className }: StepIconP
   );
 }
 
-// Labels: heading/xs, capitalized, 4px under the icon. Steps get 8px padding, and the connector
+// Labels: heading/xs, 4px under the icon. Steps get 8px padding, and the connector
 // runs through the icon centers from one icon edge to the next. Vertical steppers center their
 // connector and content rail on the 32px icon.
 const stepperLayoutSx = {
   "& .MuiStepLabel-label": {
     ...textVariant.headingXs,
-    textTransform: "capitalize",
+    textTransform: "none",
     "&.Mui-active, &.Mui-completed": { fontWeight: fontWeight.semiBold },
     "&.MuiStepLabel-alternativeLabel": { marginTop: `${spacing.xs}px` },
   },

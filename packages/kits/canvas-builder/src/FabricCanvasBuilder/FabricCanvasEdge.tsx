@@ -48,11 +48,6 @@ const EDGE_LABEL_BORDER_PERCENT = 60;
 // FABRIC_TOKEN_MISS: share of text.primary mixed into the tone color so pill text reaches 4.5:1 contrast.
 const EDGE_LABEL_TEXT_DARKEN_PERCENT = 65;
 
-const capitalizeLabel = (value: string) => {
-  if (!value) return value;
-  return `${value.charAt(0).toUpperCase()}${value.slice(1)}`;
-};
-
 /** Additional edge metadata consumed by `FabricCanvasEdge`. */
 export type FabricCanvasEdgeData = {
   label?: string;
@@ -161,7 +156,7 @@ export const FabricCanvasEdge = ({
   const markerEndId = `${id}-arrow`;
   const strokeColor = selected ? resolvedSelectedColor : colors.textPrimary;
   const label = data?.label?.trim();
-  const displayLabel = label ? capitalizeLabel(label) : undefined;
+  const displayLabel = label || undefined;
   const hasVisibleLabel = !!displayLabel && displayLabel.toLowerCase() !== "default";
   const tone = resolveEdgeTone(label, data?.tone);
   const toneColor = {

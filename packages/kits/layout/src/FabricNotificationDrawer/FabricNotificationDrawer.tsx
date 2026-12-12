@@ -62,16 +62,16 @@ export function FabricNotificationDrawer({
 
   const sortMenuItems: FabricMenuItem[] = [
     ...(onSortByUnread
-      ? [{ label: "Sort By Unread", onClick: () => onSortByUnread() } as FabricMenuItem]
+      ? [{ label: "Sort by unread", onClick: () => onSortByUnread() } as FabricMenuItem]
       : []),
     ...(onSortByDate
-      ? [{ label: "Sort By Date", onClick: () => onSortByDate() } as FabricMenuItem]
+      ? [{ label: "Sort by date", onClick: () => onSortByDate() } as FabricMenuItem]
       : []),
   ];
 
   const optionsMenuItems: FabricMenuItem[] = [
     ...(onMarkAllRead
-      ? [{ label: "Mark All As Read", onClick: () => onMarkAllRead() } as FabricMenuItem]
+      ? [{ label: "Mark all as read", onClick: () => onMarkAllRead() } as FabricMenuItem]
       : []),
   ];
 
@@ -215,7 +215,7 @@ export function FabricNotificationDrawer({
                     "&:hover": { textDecoration: "underline" },
                   }}
                 >
-                  View All Notifications
+                  View all notifications
                 </FabricText>
               </FabricFlex>
             )}

@@ -163,7 +163,7 @@ export const FabricCanvasHandle = ({
               userSelect: "none",
               pointerEvents: "none",
               whiteSpace: "nowrap",
-              textTransform: "capitalize",
+              textTransform: "none",
               color: resolvedLabelColor,
               ...getLabelOffset(),
             }}

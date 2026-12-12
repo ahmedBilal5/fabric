@@ -162,7 +162,7 @@ export const WorkspaceTopBar: Story = {
             Autosaved
           </FabricButton>
         }
-        modeLabels={{ edit: 'Edit Mode', view: 'Read Only' }}
+        modeLabels={{ edit: 'Edit mode', view: 'Read only' }}
       />
     );
   },

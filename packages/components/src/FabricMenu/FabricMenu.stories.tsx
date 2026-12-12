@@ -123,7 +123,7 @@ export const AppShortcuts: Story = {
       description: {
         story:
           "An app-shortcuts menu: 232px wide, 8px radius, 32px icon slot, " +
-          "SemiBold 14/20 capitalized labels, and 1px separators (`divideAfter`) between groups.",
+          "SemiBold 14/20 labels, and 1px separators (`divideAfter`) between groups.",
       },
     },
   },

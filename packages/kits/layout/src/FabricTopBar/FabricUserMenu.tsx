@@ -55,7 +55,7 @@ export function FabricUserMenu({ user, onAction }: FabricUserMenuProps) {
         ]
       : []),
     {
-      label: "View Profile",
+      label: "View profile",
       icon: <PersonIcon fontSize="small" />,
       onClick: () => {
         onAction?.("profile");
@@ -63,7 +63,7 @@ export function FabricUserMenu({ user, onAction }: FabricUserMenuProps) {
       },
     },
     {
-      label: "Sign Out",
+      label: "Sign out",
       icon: <LogoutIcon fontSize="small" />,
       onClick: () => {
         onAction?.("signout");
@@ -119,7 +119,7 @@ export function FabricUserMenu({ user, onAction }: FabricUserMenuProps) {
               textVariant="pageTitleLg"
               sx={{
                 color: "var(--mui-palette-text-primary)",
-                textTransform: "capitalize",
+                textTransform: "none",
                 whiteSpace: "nowrap",
               }}
             >

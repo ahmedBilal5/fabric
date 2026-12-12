@@ -1,5 +1,5 @@
 /**
- * CheckboxGroup — the correct place for `<FormGroup>` semantics.
+ * FabricCheckboxGroup — the correct place for `<FormGroup>` semantics.
  *
  * A labelled group of checkboxes. Standalone `FabricCheckbox`es render without a
  * group wrapper; use this when several checkboxes answer one question, so screen
@@ -44,7 +44,7 @@ import {
 import type { SxProps, Theme } from "@mui/material/styles";
 import { forwardRef, memo, type ReactNode, useId } from "react";
 
-export interface CheckboxGroupProps extends Omit<FormControlProps, "children"> {
+export interface FabricCheckboxGroupProps extends Omit<FormControlProps, "children"> {
   /** Group label — rendered inside `<FormLabel>` and wired to the group via `aria-labelledby`. */
   label?: ReactNode;
   /** Helper or error text rendered below the group. Announced via `aria-describedby`. */
@@ -57,33 +57,35 @@ export interface CheckboxGroupProps extends Omit<FormControlProps, "children"> {
   children: ReactNode;
 }
 
-const CheckboxGroupImpl = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
-  { label, helperText, row, groupSx, children, error, ...formControlProps },
-  ref,
-) {
-  const labelId = useId();
-  const helperId = useId();
+const FabricCheckboxGroupImpl = forwardRef<HTMLDivElement, FabricCheckboxGroupProps>(
+  function FabricCheckboxGroup(
+    { label, helperText, row, groupSx, children, error, ...formControlProps },
+    ref,
+  ) {
+    const labelId = useId();
+    const helperId = useId();
 
-  return (
-    <FormControl ref={ref} error={error} {...formControlProps}>
-      {label !== undefined && <FormLabel id={labelId}>{label}</FormLabel>}
-      <FormGroup
-        row={row}
-        // FabricCheckbox has no hit-area padding, so the group supplies the spacing between items.
-        sx={[
-          { gap: `${spacing.sm}px ${spacing.xl}px` },
-          ...(Array.isArray(groupSx) ? groupSx : groupSx ? [groupSx] : []),
-        ]}
-        aria-labelledby={label !== undefined ? labelId : undefined}
-        aria-describedby={helperText !== undefined ? helperId : undefined}
-      >
-        {children}
-      </FormGroup>
-      {helperText !== undefined && <FormHelperText id={helperId}>{helperText}</FormHelperText>}
-    </FormControl>
-  );
-});
+    return (
+      <FormControl ref={ref} error={error} {...formControlProps}>
+        {label !== undefined && <FormLabel id={labelId}>{label}</FormLabel>}
+        <FormGroup
+          row={row}
+          // FabricCheckbox has no hit-area padding, so the group supplies the spacing between items.
+          sx={[
+            { gap: `${spacing.sm}px ${spacing.xl}px` },
+            ...(Array.isArray(groupSx) ? groupSx : groupSx ? [groupSx] : []),
+          ]}
+          aria-labelledby={label !== undefined ? labelId : undefined}
+          aria-describedby={helperText !== undefined ? helperId : undefined}
+        >
+          {children}
+        </FormGroup>
+        {helperText !== undefined && <FormHelperText id={helperId}>{helperText}</FormHelperText>}
+      </FormControl>
+    );
+  },
+);
 
-CheckboxGroupImpl.displayName = "CheckboxGroup";
+FabricCheckboxGroupImpl.displayName = "FabricCheckboxGroup";
 
-export const CheckboxGroup = memo(CheckboxGroupImpl);
+export const FabricCheckboxGroup = memo(FabricCheckboxGroupImpl);

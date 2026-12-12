@@ -263,7 +263,7 @@ export const Versions: Story = {
       <FabricChip label="Draft" color="warning" />
       <FabricChip label="V.01" color="unknown" />
       <FabricChip label="Draft Mode On" color="warning" />
-      <FabricChip label="Edit Mode" color="warning" />
+      <FabricChip label="Edit mode" color="warning" />
     </Stack>
   ),
 };

@@ -7,7 +7,7 @@ replaces: [components-fabricmenu--overview]
 
 import * as MenuStories from "../../../../../packages/components/src/FabricMenu/FabricMenu.stories";
 
-Headless anchored menu — a thin wrapper around MUI `Menu` that bakes in Fabric's menu look (8px radius, dropdown shadow, 232px min-width, SemiBold 14/20 capitalized labels, hover / press / active colors) and accepts a data-driven `items` prop OR arbitrary children. Extends MUI `Menu`.
+Headless anchored menu — a thin wrapper around MUI `Menu` that bakes in Fabric's menu look (8px radius, dropdown shadow, 232px min-width, SemiBold 14/20 labels, hover / press / active colors) and accepts a data-driven `items` prop OR arbitrary children. Extends MUI `Menu`.
 
 **Use it for:**
 - Row-action menus anchored to icon triggers
@@ -50,8 +50,6 @@ The default look: 232px wide, 8px radius, 32px icon slot, and 1px separators bet
 | disabled | `disabled: true` |
 
 <Example of={MenuStories.ActiveAndDisabled} />
-
-Labels are capitalized by default. Override with `slotProps.list.sx['& .MuiMenuItem-root'].textTransform = 'none'` when a menu needs sentence case.
 
 ## Custom anchor origin
 

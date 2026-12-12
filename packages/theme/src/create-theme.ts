@@ -600,7 +600,7 @@ const baseThemeOptions: ThemeOptions = {
       styleOverrides: {
         root: ({ theme, ownerState }) => ({
           borderRadius: radii.md,
-          textTransform: "capitalize",
+          textTransform: "none",
           fontFamily: fontFamily.body,
           fontWeight: fontWeight.semiBold,
           letterSpacing: letterSpacing.wide,
@@ -1132,7 +1132,7 @@ const baseThemeOptions: ThemeOptions = {
           fontSize: textVariant.headingXl.fontSize,
           fontWeight: fontWeight.medium,
           lineHeight: textVariant.headingXl.lineHeight,
-          textTransform: "capitalize",
+          textTransform: "none",
           color: text.heading,
           ...t.applyStyles("dark", { color: dark.text.heading }),
         }),

@@ -21,7 +21,7 @@ const meta = {
         component:
           "Extends MUI `Button` (the full `ButtonProps` surface) with Fabric's look: " +
           '4px `standard` corners (`shape="round"` for 24px), ' +
-          "a semi-bold capitalized label, compact padding and no elevation shadow. " +
+          "a semi-bold label, compact padding and no elevation shadow. " +
           "Font and state colors come from the theme; shape, size and padding from this component. " +
           "Adds `shape`, `loading` (spinner + disable), " +
           "`tooltip` (Tooltip-with-disabled-buttons via span wrap), " +
@@ -241,10 +241,12 @@ export const Loading: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // `loading` sets `disabled` and swaps children for the MUI spinner (role="progressbar").
+    // `loading` sets `disabled` and `aria-busy`, and swaps children for the MUI spinner,
+    // which is hidden from screen readers (aria-busy already announces the state).
     const button = canvas.getByRole("button");
     await expect(button).toBeDisabled();
-    await expect(canvas.getByRole("progressbar")).toBeInTheDocument();
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(canvas.getByRole("progressbar", { hidden: true })).toBeInTheDocument();
   },
 };
 

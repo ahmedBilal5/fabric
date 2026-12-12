@@ -4,7 +4,7 @@ import { Box, Chip, Stack, Typography } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useMemo, useState } from "react";
 import { expect, within } from "storybook/test";
-import { CheckboxGroup } from "../FabricCheckboxGroup";
+import { FabricCheckboxGroup } from "../FabricCheckboxGroup";
 import { FabricCheckbox } from ".";
 
 const meta = {
@@ -17,7 +17,7 @@ const meta = {
         component:
           "Extends MUI Checkbox with a `label` slot, uses " +
           "`onChange(event, checked)` for the MUI-standard signature (plus `onCheckedChange` " +
-          "as a boolean shorthand) and supports `indeterminate`. Pair with `<CheckboxGroup>` for " +
+          "as a boolean shorthand) and supports `indeterminate`. Pair with `<FabricCheckboxGroup>` for " +
           "multi-checkbox layouts.",
       },
     },
@@ -305,14 +305,14 @@ export const DisableTypography: Story = {
   ),
 };
 
-// ─── CheckboxGroup ──────────────────────────────────────────────────────────
+// ─── FabricCheckboxGroup ──────────────────────────────────────────────────────────
 
-export const Group_Vertical: StoryObj<typeof CheckboxGroup> = {
-  name: "CheckboxGroup — vertical",
+export const Group_Vertical: StoryObj<typeof FabricCheckboxGroup> = {
+  name: "FabricCheckboxGroup — vertical",
   render: () => {
     const [values, setValues] = useState({ a: false, b: true, c: false });
     return (
-      <CheckboxGroup label="Notification channels">
+      <FabricCheckboxGroup label="Notification channels">
         <FabricCheckbox
           label="Email"
           checked={values.a}
@@ -328,35 +328,35 @@ export const Group_Vertical: StoryObj<typeof CheckboxGroup> = {
           checked={values.c}
           onCheckedChange={(v) => setValues({ ...values, c: v })}
         />
-      </CheckboxGroup>
+      </FabricCheckboxGroup>
     );
   },
 };
 
-export const Group_Horizontal: StoryObj<typeof CheckboxGroup> = {
-  name: "CheckboxGroup — horizontal",
+export const Group_Horizontal: StoryObj<typeof FabricCheckboxGroup> = {
+  name: "FabricCheckboxGroup — horizontal",
   render: () => (
-    <CheckboxGroup label="Filters" row helperText="Choose one or more">
+    <FabricCheckboxGroup label="Filters" row helperText="Choose one or more">
       <FabricCheckbox label="Open" defaultChecked />
       <FabricCheckbox label="In Progress" />
       <FabricCheckbox label="Done" defaultChecked />
       <FabricCheckbox label="Archived" />
-    </CheckboxGroup>
+    </FabricCheckboxGroup>
   ),
 };
 
-export const Group_Error: StoryObj<typeof CheckboxGroup> = {
-  name: "CheckboxGroup — error state",
+export const Group_Error: StoryObj<typeof FabricCheckboxGroup> = {
+  name: "FabricCheckboxGroup — error state",
   render: () => (
-    <CheckboxGroup label="Required agreements" error helperText="You must accept both to continue">
+    <FabricCheckboxGroup label="Required agreements" error helperText="You must accept both to continue">
       <FabricCheckbox label="Terms of service" />
       <FabricCheckbox label="Privacy policy" />
-    </CheckboxGroup>
+    </FabricCheckboxGroup>
   ),
 };
 
-export const Group_SelectAll: StoryObj<typeof CheckboxGroup> = {
-  name: "CheckboxGroup — select-all pattern",
+export const Group_SelectAll: StoryObj<typeof FabricCheckboxGroup> = {
+  name: "FabricCheckboxGroup — select-all pattern",
   parameters: {
     docs: {
       description: {
@@ -382,7 +382,7 @@ export const Group_SelectAll: StoryObj<typeof CheckboxGroup> = {
     );
 
     return (
-      <CheckboxGroup label="Sync scope" helperText={summary}>
+      <FabricCheckboxGroup label="Sync scope" helperText={summary}>
         <FabricCheckbox
           label="Select all"
           checked={allChecked}
@@ -399,7 +399,7 @@ export const Group_SelectAll: StoryObj<typeof CheckboxGroup> = {
             />
           ))}
         </Box>
-      </CheckboxGroup>
+      </FabricCheckboxGroup>
     );
   },
 };
@@ -422,11 +422,11 @@ export const KitchenSink: Story = {
 
       <Stack spacing={1}>
         <Typography variant="overline">Grouped</Typography>
-        <CheckboxGroup label="Preferences" row>
+        <FabricCheckboxGroup label="Preferences" row>
           <FabricCheckbox label="Dark mode" defaultChecked />
           <FabricCheckbox label="Notifications" />
           <FabricCheckbox label="Analytics" defaultChecked />
-        </CheckboxGroup>
+        </FabricCheckboxGroup>
       </Stack>
     </Stack>
   ),

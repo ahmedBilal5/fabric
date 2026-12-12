@@ -39,9 +39,9 @@ const nodeConfig: CanvasNodeConfig<StepConfig, "step"> = {
         id: "input",
         type: "target",
         position: Position.Left,
-        name: "input",
+        name: "Input",
       } as const;
-      const next = { id: "next", type: "source", position: Position.Right, name: "next" } as const;
+      const next = { id: "next", type: "source", position: Position.Right, name: "Next" } as const;
       if (config.kind === "trigger") return [next];
       if (config.kind === "end") return [input];
       return [input, next];
@@ -114,7 +114,7 @@ const EDGES: Edge<FabricCanvasEdgeData>[] = [
     target: "d",
     targetHandle: "input",
     type: "step",
-    data: { label: "low risk" },
+    data: { label: "Low risk" },
   },
 ];
 

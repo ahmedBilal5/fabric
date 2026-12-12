@@ -21,8 +21,8 @@ const SLOT_ORDER: CanvasTopBarActionSlot[] = [
 ];
 
 const DEFAULT_MODE_LABELS = {
-  edit: "Edit Mode",
-  view: "Read Only",
+  edit: "Edit mode",
+  view: "Read only",
 };
 
 export const FabricCanvasWorkspaceTopBar = ({
@@ -36,7 +36,7 @@ export const FabricCanvasWorkspaceTopBar = ({
   leftSlot,
   rightSlot,
   readOnly = false,
-  readOnlyLabel = "Read Only",
+  readOnlyLabel = "Read only",
   modeLabels = DEFAULT_MODE_LABELS,
   showModeChip = true,
   statusSlot,
@@ -143,7 +143,7 @@ export const FabricCanvasWorkspaceTopBar = ({
                   background: "var(--mui-palette-semantic-running-bg)",
                   color: "var(--mui-palette-semantic-running-text)",
                   width: "100px",
-                  textTransform: "capitalize",
+                  textTransform: "none",
                   lineHeight: "16px",
                   fontSize: "11px",
                 }}
@@ -157,7 +157,7 @@ export const FabricCanvasWorkspaceTopBar = ({
                 background: `var(--mui-palette-semantic-${mode === "edit" ? "warning" : "success"}-bg)`,
                 color: `var(--mui-palette-semantic-${mode === "edit" ? "warning" : "success"}-text)`,
                 width: "100px",
-                textTransform: "capitalize",
+                textTransform: "none",
                 lineHeight: "16px",
                 fontSize: "11px",
                 fontWeight: 500,

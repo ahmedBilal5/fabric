@@ -200,7 +200,7 @@ const tabsSx = (appearance: FabricTabsAppearance) => (theme: Theme) => ({
   },
 });
 
-// Each tab: 28px, 4/8 padding, UI SemiBold 14/20 with 0.5px letter spacing, capitalized,
+// Each tab: 28px, 4/8 padding, UI SemiBold 14/20 with 0.5px letter spacing,
 // 4px top radius (fill_alt rounds all corners). Applied on the tab itself, before the item's
 // own `sx`, so per-tab `sx` overrides still win. With `borderBottom`, the strip's border is the
 // neutral line, so tabs don't draw a second one under themselves. Below `sm` the theme makes the
@@ -215,7 +215,7 @@ const tabSx = (appearance: FabricTabsAppearance, borderBottom: boolean) => (them
     ...textVariant.uiLg,
     fontWeight: fontWeight.semiBold,
     letterSpacing: "0.5px",
-    textTransform: "capitalize",
+    textTransform: "none",
     opacity: 1,
     borderRadius: appearance === "fillAlt" ? `${radii.md}px` : `${radii.md}px ${radii.md}px 0 0`,
     // Both pseudo-elements sit along the bottom; `::before` also stretches to the top for the
