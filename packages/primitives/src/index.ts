@@ -1,4 +1,3 @@
-export { spacing as spacingScale } from "@fabric-kit/design-tokens";
 export type { FabricCenterProps } from "./FabricCenter";
 export { FabricCenter } from "./FabricCenter";
 export type { FabricContainerProps } from "./FabricContainer";

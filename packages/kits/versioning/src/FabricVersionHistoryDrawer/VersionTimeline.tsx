@@ -1,21 +1,23 @@
 import {
   FabricAvatar,
-  FabricBox,
   FabricButton,
   FabricChip,
   FabricIconButton,
   FabricTextField,
-  FabricTimeline,
-  FabricTimelineConnector,
-  FabricTimelineContent,
-  FabricTimelineDot,
-  FabricTimelineItem,
-  FabricTimelineSeparator,
 } from "@fabric-kit/components";
 import CheckIcon from "@fabric-kit/icons/Check";
 import ExpandMoreIcon from "@fabric-kit/icons/ExpandMore";
 import MoreVertIcon from "@fabric-kit/icons/MoreVert";
 import { FabricInline, FabricStack, FabricText } from "@fabric-kit/primitives";
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineContent,
+  TimelineDot,
+  TimelineItem,
+  TimelineSeparator,
+} from "@mui/lab";
+import { Box } from "@mui/material";
 import { type MouseEvent, memo, useEffect, useRef, useState } from "react";
 import {
   TIMELINE_DOT_ICON_SIZE,
@@ -148,9 +150,9 @@ function PublishedRow({
   const name = version.label || labels.untitled;
 
   return (
-    <FabricTimelineItem sx={{ ...ITEM_SX, pb: 2 }}>
-      <FabricTimelineSeparator>
-        <FabricTimelineDot
+    <TimelineItem sx={{ ...ITEM_SX, pb: 2 }}>
+      <TimelineSeparator>
+        <TimelineDot
           variant="outlined"
           sx={{
             ...DOT_BASE_SX,
@@ -171,10 +173,10 @@ function PublishedRow({
           {current ? (
             <CheckIcon sx={{ fontSize: TIMELINE_DOT_ICON_SIZE, color: "primary.main" }} />
           ) : null}
-        </FabricTimelineDot>
-        {!last && <FabricTimelineConnector sx={{ backgroundColor: "divider" }} />}
-      </FabricTimelineSeparator>
-      <FabricTimelineContent sx={{ py: 0, pr: 0, minWidth: 0 }}>
+        </TimelineDot>
+        {!last && <TimelineConnector sx={{ backgroundColor: "divider" }} />}
+      </TimelineSeparator>
+      <TimelineContent sx={{ py: 0, pr: 0, minWidth: 0 }}>
         <FabricStack gap="sm">
           <FabricInline
             gap="sm"
@@ -203,8 +205,8 @@ function PublishedRow({
           </FabricInline>
           <Author version={version} labels={labels} />
         </FabricStack>
-      </FabricTimelineContent>
-    </FabricTimelineItem>
+      </TimelineContent>
+    </TimelineItem>
   );
 }
 
@@ -218,9 +220,9 @@ function DraftGroup({
   const [expanded, setExpanded] = useState(containsCurrent);
 
   return (
-    <FabricTimelineItem sx={{ ...ITEM_SX, pb: 2 }}>
-      <FabricTimelineSeparator>
-        <FabricTimelineDot
+    <TimelineItem sx={{ ...ITEM_SX, pb: 2 }}>
+      <TimelineSeparator>
+        <TimelineDot
           variant="outlined"
           sx={{
             ...DOT_BASE_SX,
@@ -237,10 +239,10 @@ function DraftGroup({
               transition: "transform 0.2s",
             }}
           />
-        </FabricTimelineDot>
-        {!last && <FabricTimelineConnector sx={{ backgroundColor: "divider" }} />}
-      </FabricTimelineSeparator>
-      <FabricTimelineContent sx={{ py: 0, pr: 0, minWidth: 0 }}>
+        </TimelineDot>
+        {!last && <TimelineConnector sx={{ backgroundColor: "divider" }} />}
+      </TimelineSeparator>
+      <TimelineContent sx={{ py: 0, pr: 0, minWidth: 0 }}>
         <FabricButton
           variant="text"
           size="small"
@@ -259,7 +261,7 @@ function DraftGroup({
         {expanded && (
           <FabricStack component="ul" gap="md" sx={{ listStyle: "none", m: 0, p: 0, pt: 1 }}>
             {group.versions.map((version) => (
-              <FabricBox component="li" key={version.id}>
+              <Box component="li" key={version.id}>
                 <FabricInline gap="sm" align="center" sx={{ justifyContent: "space-between" }}>
                   <Author version={version} labels={labels} />
                   {version.isCurrent ? (
@@ -275,18 +277,18 @@ function DraftGroup({
                     />
                   ) : null}
                 </FabricInline>
-              </FabricBox>
+              </Box>
             ))}
           </FabricStack>
         )}
-      </FabricTimelineContent>
-    </FabricTimelineItem>
+      </TimelineContent>
+    </TimelineItem>
   );
 }
 
 function VersionTimelineImpl({ groups, ...props }: VersionTimelineProps) {
   return (
-    <FabricTimeline sx={{ p: 0, m: 0 }}>
+    <Timeline sx={{ p: 0, m: 0 }}>
       {groups.map((group, index) => {
         const last = index === groups.length - 1;
         return group.status === "draft" ? (
@@ -300,7 +302,7 @@ function VersionTimelineImpl({ groups, ...props }: VersionTimelineProps) {
           />
         );
       })}
-    </FabricTimeline>
+    </Timeline>
   );
 }
 

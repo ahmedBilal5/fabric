@@ -1,41 +1,3 @@
-﻿// Full MUI surface — consumers import everything from this package
-
-export type {
-  FabricDatePickerProps,
-  FabricDatePickerValue,
-  FabricDateRange,
-  FabricDateRangePickerProps,
-  FabricTimePickerProps,
-  FabricTimePickerValue,
-} from "@fabric-kit/date-picker";
-export { FabricDatePicker, FabricDateRangePicker, FabricTimePicker } from "@fabric-kit/date-picker";
-// MUI Lab passthrough for Timeline family (no design-system wrapper yet).
-export {
-  Timeline as FabricTimeline,
-  TimelineConnector as FabricTimelineConnector,
-  TimelineContent as FabricTimelineContent,
-  TimelineDot as FabricTimelineDot,
-  TimelineItem as FabricTimelineItem,
-  TimelineSeparator as FabricTimelineSeparator,
-} from "@mui/lab";
-// Fabric-prefixed aliases for raw MUI shells. Kits and consumers should reach
-// for these instead of the bare MUI names so every symbol at a call site starts
-// with `Fabric`.
-export {
-  Box as FabricBox,
-  FormControlLabel as FabricFormControlLabel,
-  FormGroup as FabricFormGroup,
-  InputAdornment as FabricInputAdornment,
-  List as FabricList,
-  // Raw MUI ListItem passthrough — `FabricListItem` type name is owned by
-  // FabricListItemSimple's props interface.
-  ListItem as FabricRawListItem,
-  ListItemAvatar as FabricListItemAvatar,
-  ListItemText as FabricListItemText,
-  // Raw MUI RadioGroup passthrough for children-based composition; keeps the
-  // `FabricRadioGroup` name for the options-API design-system wrapper.
-  RadioGroup as FabricRawRadioGroup,
-} from "@mui/material";
 export type {
   FabricAccordionLeafProps,
   FabricAccordionLevel,
@@ -151,14 +113,7 @@ export {
   useFileUpload,
   validateFiles,
 } from "./FabricFileUpload";
-export type {
-  FabricGridDirection,
-  FabricGridOffset,
-  FabricGridProps,
-  FabricGridSize,
-  FabricGridSpacing,
-  FabricGridWrap,
-} from "./FabricGrid";
+export type { FabricGridProps } from "./FabricGrid";
 export { FabricGrid } from "./FabricGrid";
 export type {
   FabricIconButtonColor,
@@ -261,11 +216,3 @@ export type {
 export { FabricToggleButtonGroup } from "./FabricToggleButtonGroup";
 export type { FabricTooltipProps } from "./FabricTooltip";
 export { FabricTooltip } from "./FabricTooltip";
-// Raw @mui/x-date-pickers pieces for custom date/time inputs.
-export {
-  AdapterDayjs,
-  DatePicker,
-  LocalizationProvider,
-  LocalizationProvider as FabricLocalizationProvider,
-  TimePicker,
-} from "./mui/date-pickers";

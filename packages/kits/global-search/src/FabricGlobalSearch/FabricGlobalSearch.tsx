@@ -2,8 +2,6 @@ import {
   FabricAutocomplete,
   FabricButton,
   FabricCircularProgress,
-  FabricInputAdornment,
-  FabricList,
   FabricTextField,
 } from "@fabric-kit/components";
 import SearchIcon from "@fabric-kit/icons/Search";
@@ -16,6 +14,7 @@ import {
   FabricText,
 } from "@fabric-kit/primitives";
 import type { AutocompleteRenderGroupParams, PaperProps } from "@mui/material";
+import { InputAdornment, List } from "@mui/material";
 import type React from "react";
 import {
   createContext,
@@ -52,9 +51,9 @@ const ListboxSlot = forwardRef<HTMLUListElement, HTMLAttributes<HTMLElement>>(
     const { totalCount, onViewAll } = useContext(ViewAllContext);
     return (
       <FabricStack sx={{ width: "100%" }}>
-        <FabricList ref={ref} component="ul" {...rest} sx={{ minHeight: 300, width: "100%", p: 0 }}>
+        <List ref={ref} component="ul" {...rest} sx={{ minHeight: 300, width: "100%", p: 0 }}>
           {children}
-        </FabricList>
+        </List>
         {onViewAll && (
           <FabricCenter sx={{ mt: 2 }}>
             <FabricButton
@@ -253,9 +252,9 @@ function GlobalSearchImpl<Row extends FabricSearchResultRow>({
               input: {
                 ...params.slotProps.input,
                 startAdornment: (
-                  <FabricInputAdornment position="start">
+                  <InputAdornment position="start">
                     <SearchIcon sx={{ color: "text.secondary" }} />
-                  </FabricInputAdornment>
+                  </InputAdornment>
                 ),
                 endAdornment: null,
                 disableUnderline: true,

@@ -18,9 +18,6 @@
       "path": "../primitives"
     },
     {
-      "path": "../advanced-components/date-picker"
-    },
-    {
       "path": "../hooks"
     }
   ]

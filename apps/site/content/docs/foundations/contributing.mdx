@@ -35,7 +35,7 @@ Fabric is built in layers. Each layer may use the ones below it, never above. Pu
 
 Use existing Fabric layers before reaching for raw MUI or custom CSS.
 
-- Use the primitives for layout, and `FabricBox` (from `components`) for a plain box with `sx`.
+- Use the primitives for layout, and MUI's `Box` for a plain box with `sx`.
 - Use component-layer building blocks where they fit: `FabricButton`, `FabricIconButton`, `FabricMenu`, `FabricDrawer`, `FabricDialog`, `FabricAvatar`, `FabricBadge` and the form controls.
 - Import raw MUI only when Fabric doesn't already provide what you need.
 - Use MUI CSS variables for colors, for example `var(--mui-palette-text-primary)`, so dark mode works.

@@ -1,11 +1,11 @@
-import { FabricBox, FabricDivider, FabricTooltip } from "@fabric-kit/components";
+import { FabricDivider, FabricTooltip } from "@fabric-kit/components";
 import { iconSize, opacity, radii, spacing } from "@fabric-kit/design-tokens";
 import ArrowBack from "@fabric-kit/icons/ArrowBack";
 import ChevronRight from "@fabric-kit/icons/ChevronRight";
 import { FabricFlex, FabricText } from "@fabric-kit/primitives";
+import { Box } from "@mui/material";
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useDrag } from "react-dnd";
-
 import type {
   CanvasNodePaletteGroup,
   CanvasNodePaletteItem,
@@ -158,7 +158,7 @@ export const FabricCanvasNodePalette = <DropItem,>({
       sx={[{ flex: "0 1 auto", minHeight: 0 }, ...toSxArray(sx)]}
     >
       {activeGroup && (
-        <FabricBox sx={{ flexShrink: 0 }}>
+        <Box sx={{ flexShrink: 0 }}>
           <RailItem
             railKey={BACK_KEY}
             tabbable={tabbableKey === BACK_KEY}
@@ -170,7 +170,7 @@ export const FabricCanvasNodePalette = <DropItem,>({
             onActivate={() => setActiveGroupId(null)}
           />
           <FabricDivider sx={{ mb: `${spacing.xs}px` }} />
-        </FabricBox>
+        </Box>
       )}
 
       <FabricFlex
@@ -331,7 +331,7 @@ const GroupItem = <DropItem,>({
   renderNodeIcon?: (item: CanvasNodePaletteItem<DropItem>) => ReactNode;
   onOpen: () => void;
 }) => (
-  <FabricBox data-testid={group.testId ?? `node-group-${group.id}`}>
+  <Box data-testid={group.testId ?? `node-group-${group.id}`}>
     <RailItem
       railKey={itemKey(group.id)}
       tabbable={tabbable}
@@ -358,7 +358,7 @@ const GroupItem = <DropItem,>({
         />
       }
     />
-  </FabricBox>
+  </Box>
 );
 
 /** Rail entry that can be dragged onto the canvas (edit mode) or selected. */
@@ -399,7 +399,7 @@ const NodeItem = <DropItem,>({
   );
 
   return (
-    <FabricBox ref={dragRef} data-testid={node.testId ?? `node-drag-${node.id}`}>
+    <Box ref={dragRef} data-testid={node.testId ?? `node-drag-${node.id}`}>
       <RailItem
         railKey={itemKey(node.id)}
         tabbable={tabbable}
@@ -413,6 +413,6 @@ const NodeItem = <DropItem,>({
         tooltipPlacement={tooltipPlacement}
         onActivate={() => onNodeSelect?.(node)}
       />
-    </FabricBox>
+    </Box>
   );
 };

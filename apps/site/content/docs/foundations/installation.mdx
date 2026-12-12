@@ -34,21 +34,21 @@ The core is the theme, the components and the icons. Fabric packages declare Rea
 ```bash
 # pnpm
 pnpm add @fabric-kit/theme @fabric-kit/components @fabric-kit/icons \
-  @mui/material @mui/lab @mui/x-date-pickers @mui/icons-material \
+  @mui/material @mui/icons-material \
   @emotion/react @emotion/styled
 
 # npm
 npm install @fabric-kit/theme @fabric-kit/components @fabric-kit/icons \
-  @mui/material @mui/lab @mui/x-date-pickers @mui/icons-material \
+  @mui/material @mui/icons-material \
   @emotion/react @emotion/styled
 
 # yarn
 yarn add @fabric-kit/theme @fabric-kit/components @fabric-kit/icons \
-  @mui/material @mui/lab @mui/x-date-pickers @mui/icons-material \
+  @mui/material @mui/icons-material \
   @emotion/react @emotion/styled
 ```
 
-`@fabric-kit/components` includes the date and time pickers and the timeline, which is why it needs `@mui/x-date-pickers` and `@mui/lab`. The primitives, design tokens and hooks packages come with it.
+The primitives, design tokens and hooks packages come with `@fabric-kit/components`.
 
 ## 2. Load the fonts
 
@@ -114,15 +114,15 @@ Install only what you use. Each package lists the extra peer dependency it needs
 | --- | --- | --- |
 | `@fabric-kit/layout` | App shell, top bar, sidebar, banner, footer, notifications | none |
 | `@fabric-kit/datagrid` | Styled MUI X Data Grid (free tier) | `@mui/x-data-grid` |
-| `@fabric-kit/date-picker` | Date, time, date-time and date-range pickers (also re-exported by components) | none beyond the core |
+| `@fabric-kit/date-picker` | Date, time, date-time and date-range pickers | `@mui/x-date-pickers` |
 | `@fabric-kit/tree-view` | Styled MUI X Tree View | `@mui/x-tree-view` |
 | `@fabric-kit/charts` | Bar, line, area, pie and sparkline charts, chart cards and stat cards | `@mui/x-charts` |
-| `@fabric-kit/forms` | React Hook Form and Zod bindings for every input, form layout, a wizard | `react-hook-form`, `zod` |
+| `@fabric-kit/forms` | React Hook Form and Zod bindings for every input, form layout, a wizard | `react-hook-form`, `zod`, `@mui/x-date-pickers` |
 | `@fabric-kit/patterns` | Whole pages: list, detail, form, settings, dashboard and system pages | `@mui/x-data-grid`, plus the peers of `forms` |
 | `@fabric-kit/hooks` | Disclosure, debounce, hotkeys and clipboard hooks; date and number formatting | none |
 | `@fabric-kit/global-search` | Grouped search palette and a results page | `@mui/x-data-grid` |
 | `@fabric-kit/chatbot` | Floating AI assistant panel | none |
-| `@fabric-kit/versioning` | Version history drawer | none beyond the core |
+| `@fabric-kit/versioning` | Version history drawer | `@mui/lab` |
 | `@fabric-kit/canvas-builder` | Node-based workflow canvas | `@xyflow/react` |
 
 ```bash

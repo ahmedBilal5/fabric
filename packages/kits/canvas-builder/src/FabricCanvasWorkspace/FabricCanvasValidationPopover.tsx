@@ -1,4 +1,4 @@
-import { FabricAccordion, FabricBox, FabricChip } from "@fabric-kit/components";
+import { FabricAccordion, FabricChip } from "@fabric-kit/components";
 import ChevronRight from "@fabric-kit/icons/ChevronRight";
 import Close from "@fabric-kit/icons/Close";
 import DragIndicator from "@fabric-kit/icons/DragIndicator";
@@ -7,10 +7,10 @@ import Info from "@fabric-kit/icons/Info";
 import ReportGmailerrorred from "@fabric-kit/icons/ReportGmailerrorred";
 import Warning from "@fabric-kit/icons/Warning";
 import { FabricSurface, FabricText } from "@fabric-kit/primitives";
+import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-
 import type {
   CanvasValidationItem,
   CanvasValidationSeverity,
@@ -162,7 +162,7 @@ export const FabricCanvasValidationPopover = ({
           color: "var(--mui-palette-text-primary)",
         }}
       >
-        <FabricBox
+        <Box
           sx={{
             display: "flex",
             alignItems: "center",
@@ -181,7 +181,7 @@ export const FabricCanvasValidationPopover = ({
             };
           }}
         >
-          <FabricBox sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <DragIndicator
               sx={{
                 fontSize: "18px",
@@ -229,15 +229,15 @@ export const FabricCanvasValidationPopover = ({
                 </FabricText>
               </>
             ) : null}
-          </FabricBox>
+          </Box>
           <Close
             sx={{ fontSize: "16px", color: "var(--mui-palette-text-primary)", cursor: "pointer" }}
             onMouseDown={(event) => event.stopPropagation()}
             onClick={onClose}
           />
-        </FabricBox>
+        </Box>
 
-        <FabricBox
+        <Box
           {...boxProps}
           sx={{
             maxHeight: `${maxHeightPx}px`,
@@ -252,17 +252,17 @@ export const FabricCanvasValidationPopover = ({
 
             if (!isNodeLevel || disableAccordion) {
               return (
-                <FabricBox key={group.id} sx={{ px: 3, py: 2 }}>
+                <Box key={group.id} sx={{ px: 3, py: 2 }}>
                   {group.items.map((item) => (
-                    <FabricBox key={item.id} sx={{ py: 0.5 }}>
+                    <Box key={item.id} sx={{ py: 0.5 }}>
                       {renderValidationItem ? (
                         renderValidationItem(item)
                       ) : (
                         <DefaultValidationItem item={item} />
                       )}
-                    </FabricBox>
+                    </Box>
                   ))}
-                </FabricBox>
+                </Box>
               );
             }
 
@@ -274,13 +274,11 @@ export const FabricCanvasValidationPopover = ({
                 expandIcon={<ChevronRight />}
                 expandIconRotationDegrees={90}
                 summaryContent={
-                  <FabricBox sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                     {nodeIcon && (
-                      <FabricBox
-                        sx={{ color: "var(--mui-palette-text-secondary)", display: "flex" }}
-                      >
+                      <Box sx={{ color: "var(--mui-palette-text-secondary)", display: "flex" }}>
                         {nodeIcon}
-                      </FabricBox>
+                      </Box>
                     )}
 
                     <FabricText
@@ -316,7 +314,7 @@ export const FabricCanvasValidationPopover = ({
                         }}
                       />
                     )}
-                  </FabricBox>
+                  </Box>
                 }
                 summarySx={{
                   minHeight: "48px !important",
@@ -333,18 +331,18 @@ export const FabricCanvasValidationPopover = ({
                 }}
               >
                 {group.items.map((item) => (
-                  <FabricBox key={item.id} sx={{ py: 0.5 }}>
+                  <Box key={item.id} sx={{ py: 0.5 }}>
                     {renderValidationItem ? (
                       renderValidationItem(item)
                     ) : (
                       <DefaultValidationItem item={item} />
                     )}
-                  </FabricBox>
+                  </Box>
                 ))}
               </FabricAccordion>
             );
           })}
-        </FabricBox>
+        </Box>
       </FabricSurface>
     </div>,
     document.body,
@@ -357,7 +355,7 @@ const DefaultValidationItem = ({ item }: { item: CanvasValidationItem }) => {
   const backgroundColor = getBackgroundColor(item.severity, severityColors);
 
   return (
-    <FabricBox
+    <Box
       sx={{
         borderBottom: "1px solid",
         borderColor: "var(--mui-palette-divider)",
@@ -365,7 +363,7 @@ const DefaultValidationItem = ({ item }: { item: CanvasValidationItem }) => {
         backgroundColor,
       }}
     >
-      <FabricBox sx={{ display: "flex", alignItems: "center", gap: "8px", mb: "8px" }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: "8px", mb: "8px" }}>
         {item.severity === "error" ? (
           <ErrorIcon sx={{ fontSize: "18px", color: severityColor }} />
         ) : item.severity === "warning" ? (
@@ -376,22 +374,22 @@ const DefaultValidationItem = ({ item }: { item: CanvasValidationItem }) => {
         <FabricText sx={{ fontSize: "14px", fontWeight: 600, color: severityColor }}>
           {item.title ?? formatTitleFromCode(item.code, item.severity)}
         </FabricText>
-      </FabricBox>
+      </Box>
 
-      <FabricBox sx={{ mb: "8px" }}>
+      <Box sx={{ mb: "8px" }}>
         <FabricText sx={{ fontSize: "13px", color: "var(--mui-palette-text-primary)" }}>
           {item.message}
         </FabricText>
-      </FabricBox>
+      </Box>
 
       {item.context && (
-        <FabricBox sx={{ mb: "8px" }}>
+        <Box sx={{ mb: "8px" }}>
           <FabricText sx={{ fontSize: "11px", color: "var(--mui-palette-text-secondary)" }}>
             {item.context}
           </FabricText>
-        </FabricBox>
+        </Box>
       )}
-    </FabricBox>
+    </Box>
   );
 };
 

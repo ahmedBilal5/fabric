@@ -1,5 +1,5 @@
-import { FabricBox } from "@fabric-kit/components";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
+import { Box } from "@mui/material";
 import React from "react";
 import type { FabricFooterProps } from "../types";
 
@@ -88,7 +88,7 @@ export const FabricFooter = React.forwardRef<HTMLElement, FabricFooterProps>(fun
           {links.map((link, idx) => {
             const isExternal = link.href?.startsWith("http");
             return (
-              <FabricBox
+              <Box
                 key={link.label || idx}
                 component="a"
                 href={link.href}
@@ -117,7 +117,7 @@ export const FabricFooter = React.forwardRef<HTMLElement, FabricFooterProps>(fun
                 >
                   {link.label}
                 </FabricText>
-              </FabricBox>
+              </Box>
             );
           })}
 

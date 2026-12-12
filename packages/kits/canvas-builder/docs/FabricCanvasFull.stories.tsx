@@ -14,7 +14,7 @@ import {
   type Node,
   type NodeProps,
 } from '@xyflow/react';
-import { FabricBox, FabricButton } from '@fabric-kit/components';
+import { FabricButton } from "@fabric-kit/components";
 import AltRoute from "@fabric-kit/icons/AltRoute";
 import Apps from "@fabric-kit/icons/Apps";
 import Language from "@fabric-kit/icons/Language";
@@ -39,6 +39,7 @@ import {
   type CanvasValidationGroup,
   type FabricCanvasEdgeData,
 } from '../src';
+import { Box } from "@mui/material";
 
 type DropItem = { type: string };
 
@@ -286,7 +287,7 @@ const FullCanvas = ({ initialMode }: { initialMode: CanvasMode }) => {
 
   return (
     <DndProvider backend={HTML5Backend}>
-      <FabricBox
+      <Box
         sx={{
           height: '100vh',
           display: 'flex',
@@ -311,8 +312,8 @@ const FullCanvas = ({ initialMode }: { initialMode: CanvasMode }) => {
           }
           modeLabels={{ edit: 'Edit Mode', view: 'Read Only' }}
         />
-        <FabricBox sx={{ flex: 1, minHeight: 0, display: 'flex' }}>
-          <FabricBox sx={{ flex: 1, minWidth: 0, position: 'relative' }}>
+        <Box sx={{ flex: 1, minHeight: 0, display: 'flex' }}>
+          <Box sx={{ flex: 1, minWidth: 0, position: 'relative' }}>
             <FabricCanvasBuilder
               mode={mode}
               nodes={nodes}
@@ -336,11 +337,11 @@ const FullCanvas = ({ initialMode }: { initialMode: CanvasMode }) => {
                 )
               }
               emptyState={
-                <FabricBox sx={{ height: '100%', display: 'grid', placeItems: 'center' }}>
+                <Box sx={{ height: '100%', display: 'grid', placeItems: 'center' }}>
                   <FabricText color="text.secondary">
                     Click a node in the palette to add it to the workflow.
                   </FabricText>
-                </FabricBox>
+                </Box>
               }
             />
             <FabricCanvasNodePalettePanel
@@ -361,9 +362,9 @@ const FullCanvas = ({ initialMode }: { initialMode: CanvasMode }) => {
                 ])
               }
             />
-          </FabricBox>
-        </FabricBox>
-      </FabricBox>
+          </Box>
+        </Box>
+      </Box>
     </DndProvider>
   );
 };
