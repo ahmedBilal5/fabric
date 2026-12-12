@@ -117,8 +117,8 @@ export function seededRandom(seed: number): () => number {
 const PREFIXES = [
   "Acme",
   "Northwind",
-  "Globex",
-  "Initech",
+  "Meadow",
+  "Granite",
   "Contoso",
   "Fabrikam",
   "Tailspin",

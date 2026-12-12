@@ -18,11 +18,11 @@ export interface Invoice {
 const CUSTOMERS = [
   "Northwind Traders",
   "Acme Corporation",
-  "Globex",
-  "Initech",
-  "Umbrella Supplies",
-  "Stark Logistics",
-  "Wayne Hardware",
+  "Meadow Foods",
+  "Granite Systems",
+  "Riverside Supplies",
+  "Harbor Logistics",
+  "Juniper Hardware",
   "Contoso Ltd",
 ];
 const OWNERS = ["Jane Doe", "Sam Lee", "Priya Patel"];
