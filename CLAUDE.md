@@ -102,6 +102,7 @@ Phases 0 and 1 set these conventions. Follow them so new work looks the same.
 - **Dependencies between packages:** add `workspace:*` to `package.json` and a reference in `tsconfig.json`. Keep to the layer order.
 - **Data stays with the app:** patterns take rows, values and callbacks. They never fetch.
 - **Accessibility:** use an explicit `aria-label` when a button's visible text is split up (e.g. "Status: 2 selected"), `aria-live="polite"` for counts that change, `role="toolbar"` / `role="search"` where they fit, `menuitemcheckbox` / `menuitemradio` in choice menus, Escape to dismiss, and respect reduced motion.
+- **Public API:** `api/<package>.md` lists every export of each published package, read from the built type declarations; an export that comes from another package says so. CI fails when a list doesn't match the build. After changing what a package exports, run `pnpm build && pnpm api:update` and commit the lists, so the change shows in the pull request.
 - **Changesets:** one per package per feature, `minor` for new features and `patch` for fixes (see the `phase-1-*` files in `.changeset/`).
 - **Docs:** when adding a package or pattern, update the package README, the package table in the root `README.md`, and the layers table on the Welcome page (`apps/site/content/docs/foundations/welcome.mdx`).
 
