@@ -6,6 +6,8 @@ A grouped, command-palette style search box and a matching "View all results" pa
 pnpm add @fabric-kit/global-search @fabric-kit/components @fabric-kit/datagrid @mui/material @mui/x-data-grid @emotion/react @emotion/styled
 ```
 
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+
 ## Search box
 
 ```tsx
@@ -45,4 +47,4 @@ import { FabricViewAllSearchResults } from "@fabric-kit/global-search";
 />;
 ```
 
-See the [docs](https://ahmedbilal5.github.io/fabric/docs/) for every prop and live examples.
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/kits/global-search/](https://ahmedbilal5.github.io/fabric/docs/kits/global-search/)

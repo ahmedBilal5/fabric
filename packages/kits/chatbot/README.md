@@ -6,6 +6,8 @@ A floating assistant launcher and chat panel for React apps using [Fabric](https
 pnpm add @fabric-kit/chatbot @fabric-kit/theme @mui/material @emotion/react @emotion/styled
 ```
 
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+
 ```tsx
 import { FabricChatbot, readTextStream } from "@fabric-kit/chatbot";
 

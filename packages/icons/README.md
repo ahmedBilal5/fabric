@@ -3,7 +3,7 @@
 3,300+ [Material Symbols](https://fonts.google.com/icons) (Rounded, weight 300, 24px grid) as tree-shakeable React components. Each icon is an MUI `SvgIcon`, so it works exactly like `@mui/icons-material`, and every `@mui/icons-material` name is available too.
 
 ```bash
-pnpm add @fabric-kit/icons @mui/material @emotion/react @emotion/styled
+pnpm add @fabric-kit/icons @mui/icons-material @mui/material @emotion/react @emotion/styled
 ```
 
 ## Usage
@@ -24,9 +24,9 @@ import Description from "@fabric-kit/icons/Description";
 - Only the icons you import are bundled (about 0.4 KB gzipped each).
 - Every `@mui/icons-material/<Name>` path also exists as `@fabric-kit/icons/<Name>`. When a Fabric icon has the same name, the Fabric (weight 300) version wins.
 
-Browse and search every icon in the docs: **Foundations → Icons**.
+Browse and search every icon: [Icons](https://ahmedbilal5.github.io/fabric/docs/foundations/icons/).
 
-## Add an icon
+## Adding an icon (in this repository)
 
 1. Put a 24×24 SVG in `svg/<snake_name>.svg` with no fill colors.
 2. Add the name to a category in `icons.manifest.json`.

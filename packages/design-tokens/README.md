@@ -9,8 +9,13 @@ pnpm add @fabric-kit/design-tokens
 ```
 
 ```tsx
-import { spacing, radii, status } from "@fabric-kit/design-tokens";
+import { radii, spacing } from "@fabric-kit/design-tokens";
+import Box from "@mui/material/Box";
+
+<Box sx={{ p: `${spacing.md}px`, borderRadius: `${radii.lg}px` }}>…</Box>;
 ```
+
+Use colors through the theme's CSS variables (`var(--mui-palette-text-primary)`) rather than the raw values, so dark mode applies.
 
 Documentation: [https://ahmedbilal5.github.io/fabric/docs/foundations/design-tokens/](https://ahmedbilal5.github.io/fabric/docs/foundations/design-tokens/)
 

@@ -8,13 +8,15 @@ Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source des
 pnpm add @fabric-kit/date-picker @mui/x-date-pickers @mui/material @emotion/react @emotion/styled
 ```
 
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+
 ```tsx
 import { FabricDatePicker } from "@fabric-kit/date-picker";
 
 <FabricDatePicker label="Due date" value={date} onChange={setDate} />;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/](https://ahmedbilal5.github.io/fabric/docs/)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/advanced-components/date-picker/](https://ahmedbilal5.github.io/fabric/docs/advanced-components/date-picker/)
 
 ## License
 
