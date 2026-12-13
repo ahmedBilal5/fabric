@@ -44,10 +44,6 @@ Pass `previousValue` and the card works out the change, or pass `change` as a ra
 
 <Example of={Stories.Clickable} />
 
-## Props
-
-<PropsTable of="FabricStatCard" />
-
 ## Accessibility
 
 - The change is never color alone: an arrow and the words "Up", "Down" or "No change" go with it. Screen readers hear "Down 5.3%" rather than the arrow.
@@ -55,3 +51,9 @@ Pass `previousValue` and the card works out the change, or pass `change` as a ra
 - The value uses proportional figures, since it stands alone; the sparkline has its own spoken summary.
 
 <Example of={Stories.ScreenReaderText} />
+
+## API
+
+MUI X has no stat card. It's built on MUI `Box` and `ButtonBase`, with a [FabricSparkline](?path=/docs/charts-sparkline--overview).
+
+<PropsTable of="FabricStatCard" />

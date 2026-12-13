@@ -7,7 +7,7 @@ replaces: [charts-bar-chart--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/charts/docs/BarChart.stories";
 
-`FabricBarChart` compares amounts across categories: months, plans, channels, accounts. It wraps MUI X `BarChart` with Fabric's colors and defaults.
+`FabricBarChart` compares amounts across categories: months, plans, channels, accounts. It's MUI X `BarChart` with Fabric's colors and defaults, a data table and number formats. For change over time, use a [line chart](?path=/docs/charts-line-and-area-charts--overview); for parts of a whole, a [pie chart](?path=/docs/charts-pie-chart--overview).
 
 <Example of={Stories.Default} />
 
@@ -54,19 +54,6 @@ Pass `loading` while data is on its way, and the chart holds its space with a pl
 
 <Example of={Stories.LoadingAndEmpty} />
 
-## Props
-
-Every [MUI X `BarChart` prop](https://mui.com/x/api/charts/bar-chart/) works, plus:
-
-| Prop | Default | Description |
-| --- | --- | --- |
-| `title` | the card's title | What the chart shows. Names the figure and captions the table. |
-| `view` | `"chart"` | `"table"` shows the data as a table. |
-| `valueFormat` | | `Intl.NumberFormat` options for values. |
-| `locale` | the browser's | Locale for numbers. |
-| `categoryLabel` | the axis label, or "Category" | Heading of the table's first column. |
-| `height` | `300` | Plot height in px, not counting the legend. |
-
 ## Accessibility
 
 - The chart is a `<figure>` named by its `title`, or by the card around it.
@@ -74,6 +61,8 @@ Every [MUI X `BarChart` prop](https://mui.com/x/api/charts/bar-chart/) works, pl
 - The chart can be focused, and arrow keys move between bars; the tooltip follows.
 - Colors are never the only cue: two or more series always get a legend.
 
-## Relation to MUI X
+## API
 
-`FabricBarChart` wraps MUI X `BarChart` from the free, MIT-licensed tier. It takes the same `series`, `xAxis`, `yAxis` and `dataset` props and passes the rest through.
+Built on the free MUI X [`BarChart`](https://mui.com/x/api/charts/bar-chart/). It takes the same `series`, `xAxis`, `yAxis` and `dataset` props, and every other MUI X prop works.
+
+<PropsTable of="FabricBarChart" />

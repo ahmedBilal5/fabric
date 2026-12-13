@@ -45,28 +45,24 @@ For rates, pass percent `valueFormat` options; values are ratios, so 0.021 shows
 
 <Example of={Stories.Percentages} />
 
+## Series options
+
+`area`, `stacked` and `showMarks` set the matching option on every series. A setting on a series (`area`, `stack`, `curve`, `showMark`, `color`) wins over them.
+
 ## Compact ticks
 
 Once the value axis reaches 10,000, its ticks go compact ("$40K"). Tooltips and the table keep the full value ("$36,900").
 
 <Example of={Stories.CompactTicks} />
 
-## Props
-
-Every [MUI X `LineChart` prop](https://mui.com/x/api/charts/line-chart/) works, plus `title`, `view`, `valueFormat`, `locale`, `categoryLabel` and `height` (see the bar chart), and:
-
-| Prop | Default | Description |
-| --- | --- | --- |
-| `area` | `false` | Fill under every line. `FabricAreaChart` sets it. |
-| `stacked` | `false` | Stack every series on the last. |
-| `showMarks` | `false` | A dot at each point. |
-
-Settings on a series (`area`, `stack`, `curve`, `showMark`, `color`) win over these.
-
 ## Accessibility
 
 As for the [bar chart](?path=/docs/charts-bar-chart--overview): a named `<figure>`, a table of the data, a legend for two or more series, and arrow-key navigation between points.
 
-## Relation to MUI X
+## API
 
-Both charts wrap MUI X `LineChart` from the free tier and take its props. `area`, `stacked` and `showMarks` set the matching option on every series.
+Both are built on the free MUI X [`LineChart`](https://mui.com/x/api/charts/line-chart/) and take its props.
+
+<PropsTable of="FabricLineChart" />
+
+`FabricAreaChart` takes the same props, with `area` on.
