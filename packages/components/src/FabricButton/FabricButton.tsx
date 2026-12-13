@@ -40,7 +40,6 @@ import {
   brand,
   duration,
   easing,
-  fontFamily,
   fontSize,
   fontWeight,
   iconSize,
@@ -171,8 +170,8 @@ const menuItemStateSx = (c: MenuItemStateColors) => ({
 });
 
 // Menu rows: 14/20 body-font label; hover and press colors as the buttons.
+// The font comes from the theme (MUI's menu items use `body1`).
 const MENU_ITEM_BASE_SX = {
-  fontFamily: fontFamily.body,
   fontWeight: fontWeight.semiBold,
   fontSize: fontSize.md,
   lineHeight: textVariant.uiLg.lineHeight,

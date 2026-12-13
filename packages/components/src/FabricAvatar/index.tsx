@@ -26,7 +26,7 @@
  * ```
  */
 
-import { brand, dark, fontFamily, fontWeight, text } from "@fabric-kit/design-tokens";
+import { brand, dark, fontWeight, text } from "@fabric-kit/design-tokens";
 import Avatar, { type AvatarProps } from "@mui/material/Avatar";
 import type { Theme } from "@mui/material/styles";
 import type React from "react";
@@ -116,7 +116,7 @@ const APPEARANCE_COLORS = {
 //   border    → 1px grey border + 2px transparent gap; the fill and photo use the inner box
 const baseSx = (border: boolean) => (theme: Theme) => ({
   boxSizing: "border-box" as const,
-  fontFamily: fontFamily.body,
+  fontFamily: theme.typography.fontFamily,
   fontWeight: fontWeight.semiBold,
   letterSpacing: "0.5px",
   lineHeight: 1.4,

@@ -21,7 +21,7 @@
  * ```
  */
 
-import { fontFamily, fontWeight } from "@fabric-kit/design-tokens";
+import { fontWeight } from "@fabric-kit/design-tokens";
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
 import List from "@mui/material/List";
@@ -84,7 +84,11 @@ const FabricListItemSimpleInner = forwardRef<HTMLDivElement, FabricListItemSimpl
                   {/* Settings-list labels: heading font, Medium weight. */}
                   <Typography
                     variant="body2"
-                    sx={{ flex: 1, fontFamily: fontFamily.heading, fontWeight: fontWeight.medium }}
+                    sx={(theme) => ({
+                      flex: 1,
+                      fontFamily: theme.typography.h6.fontFamily,
+                      fontWeight: fontWeight.medium,
+                    })}
                   >
                     {item.label}
                   </Typography>

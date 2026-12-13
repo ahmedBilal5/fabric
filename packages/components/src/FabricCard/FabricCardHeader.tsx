@@ -1,4 +1,4 @@
-import { dark, fontFamily, fontSize, fontWeight, spacing, text } from "@fabric-kit/design-tokens";
+import { dark, fontSize, fontWeight, spacing, text } from "@fabric-kit/design-tokens";
 import { CardHeader, type CardHeaderProps } from "@mui/material";
 import type { Theme } from "@mui/material/styles";
 import { forwardRef, memo } from "react";
@@ -20,7 +20,7 @@ const baseSx = (theme: Theme) => ({
     "& .MuiSvgIcon-root": { fontSize: 24 },
   },
   "& .MuiCardHeader-title": {
-    fontFamily: fontFamily.heading,
+    fontFamily: theme.typography.h6.fontFamily,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.semiBold,
     lineHeight: "20px",
@@ -28,7 +28,7 @@ const baseSx = (theme: Theme) => ({
     ...theme.applyStyles("dark", { color: dark.text.heading }),
   },
   "& .MuiCardHeader-subheader": {
-    fontFamily: fontFamily.body,
+    fontFamily: theme.typography.fontFamily,
     fontSize: fontSize.sm,
     fontWeight: fontWeight.regular,
     lineHeight: "14px",
@@ -36,14 +36,14 @@ const baseSx = (theme: Theme) => ({
   },
 });
 
-const largeTitleSx = {
+const largeTitleSx = (theme: Theme) => ({
   "& .MuiCardHeader-title": {
-    fontFamily: fontFamily.heading,
+    fontFamily: theme.typography.h6.fontFamily,
     fontSize: fontSize["3xl"],
     fontWeight: fontWeight.medium,
     lineHeight: "32px",
   },
-} as const;
+});
 
 /**
  * FabricCardHeader — the standard card header: icon, title, description and

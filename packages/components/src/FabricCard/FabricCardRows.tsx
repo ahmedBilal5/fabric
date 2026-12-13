@@ -1,10 +1,4 @@
-import {
-  fontFamily,
-  fontSize,
-  fontWeight,
-  letterSpacing,
-  spacing,
-} from "@fabric-kit/design-tokens";
+import { fontSize, fontWeight, letterSpacing, spacing } from "@fabric-kit/design-tokens";
 import { Box, type BoxProps } from "@mui/material";
 import { forwardRef, memo, type ReactNode } from "react";
 
@@ -58,7 +52,7 @@ const FabricCardRowsImpl = forwardRef<HTMLDListElement, FabricCardRowsProps>(
         ref={ref}
         component="dl"
         sx={[
-          (_theme) => ({
+          (theme) => ({
             display: "flex",
             flexDirection: "column",
             gap: `${spacing.sm}px`,
@@ -69,7 +63,7 @@ const FabricCardRowsImpl = forwardRef<HTMLDListElement, FabricCardRowsProps>(
               alignItems: "baseline",
               justifyContent: "space-between",
               gap: `${compact ? spacing.xs : spacing.lg}px`,
-              fontFamily: fontFamily.body,
+              fontFamily: theme.typography.fontFamily,
               fontSize: compact ? fontSize.sm : fontSize.md,
               fontWeight: compact ? fontWeight.regular : fontWeight.semiBold,
               lineHeight: compact ? "14px" : "20px",
@@ -77,7 +71,7 @@ const FabricCardRowsImpl = forwardRef<HTMLDListElement, FabricCardRowsProps>(
               color: "var(--mui-palette-control-label)",
             },
             "& .FabricCardRows-row--emphasized": {
-              fontFamily: fontFamily.heading,
+              fontFamily: theme.typography.h6.fontFamily,
               fontSize: fontSize.lg,
               letterSpacing: "normal",
               color: "var(--mui-palette-text-primary)",

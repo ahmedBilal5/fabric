@@ -5,6 +5,7 @@ import {
   textVariant,
 } from "@fabric-kit/design-tokens";
 import { Typography, type TypographyProps } from "@mui/material";
+import type { Theme } from "@mui/material/styles";
 import React from "react";
 import type { ResponsiveValue } from "./system";
 
@@ -24,6 +25,9 @@ const truncateSx = {
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
 } as const;
+
+/** Text styles set in the heading font: display, page title and heading styles. */
+const HEADING_VARIANT = /^(display|pageTitle|heading)/;
 
 function resolveSize(
   size: ResponsiveValue<keyof FontSize> | undefined,
@@ -53,6 +57,14 @@ export const FabricText = React.forwardRef<HTMLElement, FabricTextProps>(functio
 ) {
   const resolvedSize = resolveSize(size);
   const variantSx = tv ? textVariant[tv] : undefined;
+  // The text styles name Fabric's font; use the theme's, so `typography.fontFamily` applies.
+  const fontSx = tv
+    ? (theme: Theme) => ({
+        fontFamily: HEADING_VARIANT.test(tv)
+          ? theme.typography.h6.fontFamily
+          : theme.typography.fontFamily,
+      })
+    : undefined;
   const baseSx = {
     ...(variantSx as object),
     ...(resolvedSize && typeof resolvedSize === "string" ? { fontSize: resolvedSize } : undefined),
@@ -61,6 +73,10 @@ export const FabricText = React.forwardRef<HTMLElement, FabricTextProps>(functio
     ...(color ? { color } : undefined),
   };
   return (
-    <Typography ref={ref} sx={[baseSx, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]} {...rest} />
+    <Typography
+      ref={ref}
+      sx={[baseSx, fontSx ?? {}, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
+      {...rest}
+    />
   );
 });
