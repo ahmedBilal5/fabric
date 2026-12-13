@@ -52,21 +52,28 @@ export const FabricCanvasWorkspaceTopBar = ({
       {...boxProps}
       sx={{
         display: "flex",
+        // When the title side and the actions don't fit on one row, the actions wrap below.
+        flexWrap: "wrap",
+        columnGap: "16px",
+        rowGap: "8px",
+        boxSizing: "border-box",
         width: "100%",
         alignItems: "center",
         justifyContent: "space-between",
-        height: "48px",
         minHeight: "48px",
         px: "14px",
-        py: "10px",
+        py: "8px",
         borderBottom: "1px solid",
         borderColor: "var(--mui-palette-divider)",
         backgroundColor: "var(--mui-palette-background-paper)",
         ...boxProps.sx,
       }}
     >
-      <Box sx={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
+      <Box
+        sx={{ display: "flex", flex: "1 1 auto", alignItems: "center", gap: "8px", minWidth: 0 }}
+      >
+        {/* The title shortens with an ellipsis before anything else gives way. */}
+        <Box sx={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
           {onBack && (
             <FabricButton
               variant="text"
@@ -98,6 +105,7 @@ export const FabricCanvasWorkspaceTopBar = ({
                   ml: 0,
                   mr: "8px",
                 },
+                flexShrink: 0,
               }}
             >
               {backLabel}
@@ -105,7 +113,7 @@ export const FabricCanvasWorkspaceTopBar = ({
           )}
           {titleSlot ?? (
             <Box sx={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
-              {titleIcon}
+              <Box sx={{ display: "flex", flexShrink: 0 }}>{titleIcon}</Box>
               <FabricText
                 sx={{
                   color: "var(--mui-palette-text-primary)",
@@ -123,13 +131,23 @@ export const FabricCanvasWorkspaceTopBar = ({
           )}
         </Box>
 
-        <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
           {leftSlot}
           {statusSlot}
         </Box>
       </Box>
 
-      <Box sx={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "flex-end",
+          alignItems: "center",
+          gap: "8px",
+          minWidth: 0,
+          marginInlineStart: "auto",
+        }}
+      >
         {rightSlot}
         {showModeChip && (
           <>

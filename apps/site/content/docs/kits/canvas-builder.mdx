@@ -21,7 +21,7 @@ The kit also has the pieces around the canvas: a top bar, a [node palette](?path
 | Piece | What it does |
 | --- | --- |
 | `FabricCanvasBuilder` | The canvas: React Flow with zoom controls, a minimap, and dropping nodes from the palette. |
-| `FabricCanvasNode` | A node card: icon, label, subtitle, badge, validation border and handles. Double-click the label to rename it. |
+| `FabricCanvasNode` | A node card: icon, label, subtitle, badge, validation border and handles. Double-click the label, or use Rename in the node toolbar, to rename it. |
 | `FabricCanvasNodeToolbar` | Configure and Delete buttons above the selected node. Delete asks for confirmation. |
 | `FabricCanvasEdge` | A curved connection, with an optional label, an arrow and a Delete button when selected. |
 | `FabricCanvasHandle` | A connection point, filled once something is connected, with an optional label. |
@@ -105,13 +105,13 @@ Pass `emptyState` to tell people what to do first, such as dragging a node from 
 
 ## Accessibility
 
-- The node toolbar's Configure and Delete buttons and the connection's Delete button have accessible names and work with Enter and Space.
-- A node's label is text, not an icon. Renaming starts with a double-click, and Enter saves.
+- The node toolbar's Configure, Rename and Delete buttons and the connection's Delete button have accessible names and work with Enter and Space.
+- To rename a node from the keyboard, select it, Tab to Rename in its toolbar and press Enter. Enter saves the new label and Escape cancels. A double-click on the label also starts renaming.
+- When `FabricCanvasWorkspaceTopBar` is too narrow for one row, the title shortens with an ellipsis and the actions wrap onto another row.
 - Connections have a wider invisible hit area than the line, so they're easier to select with a pointer.
 
 ## Limitations
 
-- **Renaming needs a pointer.** There's no keyboard way to start renaming a node, so offer a Rename field in your settings dialog too.
 - **Building needs a pointer.** Dragging nodes and drawing connections have no keyboard equivalent. For people who can't drag, offer another way to build the same graph, such as a form or a list of steps.
 
 ## API

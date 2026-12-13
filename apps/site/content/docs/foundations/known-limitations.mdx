@@ -18,11 +18,3 @@ This page lists what Fabric doesn't do, or does only in part. Each entry links t
 ## MUI X
 
 - **Only the free MUI X features.** Fabric uses only the MIT-licensed MUI X packages, so features that need MUI X Pro or Premium aren't available. See MUI's [licensing page](https://mui.com/x/introduction/licensing/) for which features each plan includes. Fabric's date-range picker is built from two free date pickers, not MUI X Pro's range picker.
-
-## Accessibility and layout
-
-These are tracked in [#97](https://github.com/ahmedBilal5/fabric/issues/97).
-
-- **Date-range picker helper text isn't announced.** `FabricDateRangePicker`'s helper text isn't linked to its inputs with `aria-describedby`, so screen readers don't read it with the field.
-- **Renaming a canvas node needs a pointer.** The canvas builder has no keyboard path to rename a node.
-- **Canvas top bar overlaps at narrow widths.** `FabricCanvasWorkspaceTopBar`'s items overlap at widths around 620px.
