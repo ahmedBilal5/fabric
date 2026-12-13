@@ -9,11 +9,7 @@ import * as TimePickerStories from "../../../../../packages/advanced-components/
 
 `FabricTimePicker` picks a time of day, by typing or from hour, minute and second columns. It's the date and time picker's time panel on its own.
 
-**Use it for** a time without a date: a daily cutoff, opening hours, a reminder time.
-
-**Use something else for** a date and a time together ([FabricDateTimePicker](?path=/docs/advanced-components-fabricdatetimepicker--overview)) or a duration such as "2 hours 30 minutes" (two `FabricNumberField`s).
-
-**Links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/advanced-components/date-picker/src/FabricTimePicker/index.tsx) · [MUI X Time Picker](https://mui.com/x/react-date-pickers/time-picker/)
+Use it for a time without a date: a daily cutoff, opening hours, a reminder time. Use something else for a date and a time together ([FabricDateTimePicker](?path=/docs/advanced-components-fabricdatetimepicker--overview)) or a duration such as "2 hours 30 minutes" (two `FabricNumberField`s).
 
 <Example of={TimePickerStories.Default} />
 
@@ -33,16 +29,14 @@ import * as TimePickerStories from "../../../../../packages/advanced-components/
 
 <Example of={TimePickerStories.States} />
 
-## API
-
-<PropsTable of="FabricTimePicker" />
-
 ## Accessibility
 
 - The field is a group of time sections named by its label. Type into each, or change it with the up and down arrows.
 - The popup's columns are lists: arrow keys move through them, and Escape closes the popup.
 - `helperText` is linked with `aria-describedby`, and `error` sets `aria-invalid`.
 
-## Relation to MUI X
+## API
 
-It's the free MUI X `TimePicker` with the same panel as `FabricDateTimePicker`, and no Cancel or OK: picks apply straight away.
+Built on the free MUI X [`TimePicker`](https://mui.com/x/api/date-pickers/time-picker/), with the same panel as `FabricDateTimePicker` and no Cancel or OK: picks apply straight away. Every MUI X prop works, except that `value` and `onChange` use plain dates.
+
+<PropsTable of="FabricTimePicker" />

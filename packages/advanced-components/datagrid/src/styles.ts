@@ -85,13 +85,16 @@ export const fabricGridStyles: SxProps<Theme> = {
     color: "var(--mui-palette-text-secondary)",
   },
 
+  // Unchecked row checkboxes show on hover and keyboard focus, and always on touch screens,
+  // which have no hover.
   "& .MuiDataGrid-row, & .MuiDataGrid-columnHeader": {
     "& .MuiCheckbox-root": {
       transform: "scale(0.75)",
       opacity: 0,
-      "&.Mui-checked": { opacity: 1 },
+      "&.Mui-checked, &.MuiCheckbox-indeterminate": { opacity: 1 },
+      "@media (hover: none)": { opacity: 1 },
     },
-    "&:hover .MuiCheckbox-root": { opacity: 1 },
+    "&:hover .MuiCheckbox-root, &:focus-within .MuiCheckbox-root": { opacity: 1 },
   },
 };
 

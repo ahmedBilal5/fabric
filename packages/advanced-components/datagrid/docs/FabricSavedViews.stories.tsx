@@ -61,7 +61,11 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Views: Furniture under $300" }));
     const menu = await within(document.body).findByRole("menu");
-    await userEvent.click(within(menu).getByRole("menuitem", { name: "Cheapest first" }));
+    // Views are radio items; the active one is checked.
+    await expect(
+      within(menu).getByRole("menuitemradio", { name: "Furniture under $300" }),
+    ).toHaveAttribute("aria-checked", "true");
+    await userEvent.click(within(menu).getByRole("menuitemradio", { name: "Cheapest first" }));
     await expect(args.onSelect).toHaveBeenCalledWith("cheapest");
   },
 };
@@ -161,7 +165,7 @@ export const WithGrid: Story = {
 
     // Switch to a built-in view: the grid follows.
     await userEvent.click(trigger());
-    await userEvent.click(await body.findByRole("menuitem", { name: "Cheapest first" }));
+    await userEvent.click(await body.findByRole("menuitemradio", { name: "Cheapest first" }));
     await waitFor(() => expect(canvas.getAllByRole("row")[1]).toHaveTextContent("Dark chocolate bar"));
 
     // Save it as the user's own view, then rename it.

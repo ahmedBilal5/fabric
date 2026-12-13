@@ -37,7 +37,7 @@ function RowActions({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => 
 
 ## Items
 
-Each item in `items` takes a `label` and `onClick`, and optionally `icon`, `disabled`, `selected`, `sx` and `testId`. Choosing an item doesn't close the menu; close it in the handler, as above.
+Each item in `items` takes a `label` and `onClick`, and optionally `icon`, `disabled`, `selected`, `checked`, `sx` and `testId`. Choosing an item doesn't close the menu; close it in the handler, as above.
 
 `divideAfter` draws a line after an item, to group items. Icons sit in a 32px slot, which fits app icons.
 
@@ -52,6 +52,8 @@ For items that `items` can't describe, pass MUI `MenuItem`s as children instead,
 ## Item states
 
 Hover and keyboard focus color the label. `selected` marks the current item, and `disabled` grays it out.
+
+In a menu that chooses one of several options, such as a view or a sort order, set `checked` on each option: it becomes a `menuitemradio`, and screen readers announce whether it's checked. Show the choice visually too, with `selected` or a check icon.
 
 <Example of={MenuStories.ActiveAndDisabled} />
 

@@ -59,6 +59,11 @@ export interface FabricMenuItem {
   disabled?: boolean;
   /** Active state: highlights the item as the current one. */
   selected?: boolean;
+  /**
+   * For a menu that chooses one of several options: the item becomes a `menuitemradio`, and
+   * `checked` says whether it's the chosen one. Leave it out on action items.
+   */
+  checked?: boolean;
   testId?: string;
   /** Renders a separator line after this item. Ignored on the last item. */
   divideAfter?: boolean;
@@ -171,6 +176,9 @@ function FabricMenuImpl({
                 onClick={item.onClick}
                 disabled={item.disabled}
                 selected={item.selected}
+                {...(item.checked !== undefined
+                  ? { role: "menuitemradio", "aria-checked": item.checked }
+                  : null)}
                 data-testid={item.testId}
                 sx={item.sx}
               >

@@ -7,7 +7,7 @@ replaces: [advanced-components-fabricsavedviews--overview]
 
 import * as ViewStories from "../../../../../packages/advanced-components/datagrid/docs/FabricSavedViews.stories";
 
-Named grid views: "All invoices", "Overdue", and the ones people save themselves. Switch views, save changes, save as a new view, rename and delete.
+`FabricSavedViews` gives a data grid named views: "All invoices", "Overdue", and the ones people save themselves. People switch views, save changes, save as a new view, rename and delete.
 
 Two pieces work together:
 
@@ -82,11 +82,11 @@ The name dialog trims spaces and rejects empty names and names already in use, i
 ## Accessibility
 
 - The trigger's accessible name includes the active view and "edited", for example "Views: Overdue, edited".
-- The menu is a standard MUI menu: arrow keys move, Enter picks, Escape closes. The active view is marked selected.
+- Arrow keys move through the menu, Enter picks and Escape closes. Views are radio items, and the active one is checked (`aria-checked`).
 - Deleting is immediate. Pair `onDelete` with an undo toast (`useToast` from `@fabric-kit/components`) or a confirm.
 
-## Relation to MUI
+## API
 
-Saved views are a paid feature in some grids. This is built only on the free MUI X `DataGrid` and works with any state your grid can export and restore.
+Built only on the free MUI X `DataGrid`: it works with any state your grid can export and restore. The menu is a [FabricMenu](?path=/docs/components-fabricmenu--overview).
 
 <PropsTable of="FabricSavedViews" />

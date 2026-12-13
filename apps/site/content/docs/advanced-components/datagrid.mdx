@@ -7,7 +7,7 @@ replaces: [advanced-components-fabricdatagrid--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/datagrid/docs/FabricDatagrid.stories";
 
-A data table for lists people scan, sort and act on: orders, users, products, audit logs. `FabricDatagrid` is the free, MIT-licensed MUI X `DataGrid` with Fabric's styling and denser defaults. Every `DataGrid` prop works, and colors come from the theme, so it follows dark mode and your brand.
+`FabricDatagrid` is a data table for lists people scan, sort and act on: orders, users, products, audit logs. It's the free, MIT-licensed MUI X `DataGrid` with Fabric's styling and denser defaults. Every `DataGrid` prop works, and colors come from the theme, so it follows dark mode and your brand.
 
 ```bash
 pnpm add @fabric-kit/datagrid @mui/x-data-grid
@@ -40,7 +40,7 @@ const columns: GridColDef[] = [
 | Header height | 56px | 36px (32px below 600px wide) |
 | Cell borders | Off | On (`showCellBorders`) |
 | Header | Plain | Tinted with the brand color (`headerColor`) |
-| Row checkboxes | Always visible | Shown on hover or when checked |
+| Row checkboxes | Always visible | Shown on hover, focus or when checked; always on touch screens |
 | Colors | MUI defaults | Fabric theme variables, dark-mode ready |
 
 Pass `rowHeight` or `columnHeaderHeight` to override the sizes, and `responsiveDensity={false}` to keep them fixed on small screens.
@@ -65,7 +65,11 @@ const actions: GridActionsColDef = {
 
 ## Selection
 
-`checkboxSelection` adds a checkbox column. Fabric hides unchecked boxes until you hover a row, which keeps dense tables calm; the story below shows how to keep them visible.
+`checkboxSelection` adds a checkbox column. Fabric shows an unchecked box only on hover or keyboard focus, which keeps dense tables calm; on touch screens they always show. For selection with actions, add a [FabricBulkActionBar](?path=/docs/advanced-components-fabricbulkactionbar--overview).
+
+<Example of={Stories.CheckboxSelection} />
+
+To keep the boxes visible, set their opacity in `sx`:
 
 <Example of={Stories.Multiselect} />
 
@@ -79,18 +83,18 @@ The footer shows the row count and pagination. Hide it with `hideFooter` for sho
 
 <Example of={Stories.WithoutFooter} />
 
-## Props
-
-Fabric adds three props. Everything else is MUI X [`DataGridProps`](https://mui.com/x/api/data-grid/data-grid/).
-
-<PropsTable of="FabricDatagrid" />
-
 ## Accessibility
 
 - The grid uses the ARIA `grid` pattern: arrow keys move between cells, Enter starts editing, and Space toggles row selection.
 - Give icon-only actions a `label`; MUI X uses it as the accessible name and the tooltip.
 - Sort state is announced through `aria-sort` on column headers.
 
-## Limits of the free grid
+## Limitations
 
-Column pinning, row grouping, tree data, Excel export and more than 100 rows per page are MUI X Pro or Premium features. Fabric never uses them. For hierarchies, see [FabricTreeView](?path=/docs/advanced-components-fabrictreeview--docs).
+- **The free grid only.** Column pinning, row grouping, tree data, Excel export and more than 100 rows per page are MUI X Pro or Premium features, and Fabric never uses them. For hierarchies, see [FabricTreeView](?path=/docs/advanced-components-fabrictreeview--docs).
+
+## API
+
+Built on the free MUI X [`DataGrid`](https://mui.com/x/api/data-grid/data-grid/); every `DataGrid` prop works. Fabric adds `showCellBorders`, `headerColor` and `responsiveDensity`.
+
+<PropsTable of="FabricDatagrid" />
