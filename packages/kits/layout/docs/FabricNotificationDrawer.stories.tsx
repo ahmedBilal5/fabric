@@ -235,8 +235,6 @@ export const WithAppShell: Story = {
       <>
         <FabricAppShell
           sidebarProps={{
-            open: true,
-            onToggle: () => {},
             items: navItems.map((item) => ({
               ...item,
               onClick: () => setSelected(item.key),

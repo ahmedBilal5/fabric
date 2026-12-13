@@ -202,8 +202,6 @@ function Dashboard() {
         sidebarOpen={isMobile ? mobileOpen : desktopOpen}
         onSidebarOpenChange={isMobile ? setMobileOpen : setDesktopOpen}
         sidebarProps={{
-          open: true,
-          onToggle: () => {},
           items: NAV.map((item) => ({
             ...item,
             onClick: () => {

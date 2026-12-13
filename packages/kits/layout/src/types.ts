@@ -152,8 +152,12 @@ export interface FabricTopBarProps {
 /* ------------------------------------------------------------------ */
 
 export interface FabricAppShellProps {
-  /** Sidebar props (rendered via FabricSidebar). */
-  sidebarProps: FabricSidebarProps;
+  /**
+   * Sidebar props (rendered via FabricSidebar). The shell owns `open`, `onToggle` and
+   * `bannerOffset`; use `sidebarOpen` and `onSidebarOpenChange` to control the sidebar.
+   */
+  sidebarProps: Omit<FabricSidebarProps, "open" | "onToggle" | "bannerOffset"> &
+    Partial<Pick<FabricSidebarProps, "open" | "onToggle">>;
   /** Top bar props (rendered via FabricTopBar). */
   topBarProps: Omit<FabricTopBarProps, "onSidebarToggle">;
   /** Page content. */

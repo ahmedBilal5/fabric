@@ -97,12 +97,12 @@ For settings and long forms on wide screens, `layout="split"` puts each section'
 - Sections are `<section>`s named by their heading, so screen-reader users can jump between them.
 - Bindings keep each input's own keyboard behavior.
 
-## Relation to MUI and React Hook Form
+## Validation is React Hook Form's
 
-The bindings render the same Fabric inputs you use elsewhere, so they look identical outside forms. Validation, touched state, resets and field arrays are React Hook Form's: see [Recipes](?path=/docs/forms-recipes--docs) for transforms, field arrays and composite fields.
+The bindings render the same Fabric inputs you use elsewhere, so they look the same outside forms. Validation, touched state, resets and field arrays come from React Hook Form: see [Recipes](?path=/docs/forms-recipes--docs) for transforms, field arrays and composite fields.
 
 ## API
 
-### FabricForm
+`FabricForm` renders a `form` element and React Hook Form's `FormProvider`; MUI has no form component.
 
 <PropsTable of="FabricForm" />

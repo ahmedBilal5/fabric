@@ -89,7 +89,7 @@ export const InsideAppShell: Story = {
 
     return (
       <FabricAppShell
-        sidebarProps={{ open: true, onToggle: () => {}, items: navItems, selectedKey: selected }}
+        sidebarProps={{ items: navItems, selectedKey: selected }}
         topBarProps={{
           appTitle: "Acme Console",
           user: { firstName: "Jane", lastName: "Cooper", email: "jane.cooper@example.com" },

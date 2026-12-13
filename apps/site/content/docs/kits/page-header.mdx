@@ -6,11 +6,7 @@ nav: Kits/Layout/FabricPageHeader
 
 import * as HeaderStories from "../../../../../packages/kits/layout/docs/FabricPageHeader.stories";
 
-The top of a page: where you are, what the page is, its status and what you can do here. Nearly every screen in a business app starts with one, so using the same header everywhere makes pages feel related.
-
-**Use it for:** list pages, record pages, settings pages and forms, at the top of `FabricAppShell`'s content area.
-
-**Don't use it for:** the app-wide bar with the logo and user menu (that's `FabricTopBar`), or headings inside a page (use `FabricText`).
+`FabricPageHeader` is the top of a page: where you are, what the page is, its status and what you can do here. Use it on list, record, settings and form pages, at the top of `FabricAppShell`'s content area. The app-wide bar with the logo and user menu is `FabricTopBar`, in the [Layout kit](?path=/docs/kits-layout-overview--docs); for headings inside a page, use `FabricText`.
 
 ## List page
 
@@ -77,8 +73,8 @@ Long titles wrap. When the row is too narrow, the actions move under the title.
 - The back button and the overflow menu have accessible names (`backLabel`, `moreActionsLabel`); change them when you translate the app.
 - Breadcrumbs render as a `nav` landmark with the current page marked.
 
-## Relation to MUI
+## API
 
-MUI has no page header. `FabricPageHeader` composes `FabricBreadcrumbs`, `FabricMenuButton` and `FabricTabs`, so each part behaves as it does on its own.
+MUI has no page header. It's built from [FabricBreadcrumbs](?path=/docs/components-fabricbreadcrumbs--overview), [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview) and [FabricTabs](?path=/docs/components-fabrictabs--overview), so each part behaves as it does on its own.
 
 <PropsTable of="FabricPageHeader" />
