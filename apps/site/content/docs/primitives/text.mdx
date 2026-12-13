@@ -21,7 +21,7 @@ import * as Stories from "../../../../../packages/primitives/docs/FabricText.sto
 
 ## Text variants
 
-`textVariant` applies a named style from the design tokens, such as `heading.md` or `body.sm`: size, weight and line height together.
+`textVariant` applies a named style from the design tokens, such as `headingMd` or `bodySm`: size, weight, line height and letter spacing together.
 
 <Example of={Stories.TextVariants} />
 
@@ -41,15 +41,13 @@ Every MUI `Typography` prop still works, such as `color` and `fontWeight`.
 
 <Example of={Stories.WithMUIProps} />
 
-## API
-
-<PropsTable of="primitives/FabricText" />
-
 ## Accessibility
 
 - A text variant changes how text looks, not what it is. For a heading, render a heading element, for example with MUI `Typography`'s `component="h2"`.
-- Keep text colours from the theme, so contrast holds in light and dark mode.
+- Take text colors from the theme, so contrast holds in light and dark mode.
 
-## Relation to MUI
+## API
 
-`FabricText` wraps MUI `Typography`, adding token-based `size`, `textVariant` and `truncate`.
+Wraps MUI [`Typography`](https://mui.com/material-ui/api/typography/); every Typography prop works.
+
+<PropsTable of="primitives/FabricText" />

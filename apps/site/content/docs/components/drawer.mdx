@@ -7,61 +7,40 @@ replaces: [components-fabricdrawer--overview]
 
 import * as DrawerStories from "../../../../../packages/components/src/FabricDrawer/FabricDrawer.stories";
 
-Navigation drawers provide ergonomic access to destinations in a site or app functionality such as switching accounts. Extends MUI `Drawer` with `anchor` defaulting to `"right"`.
-
-**Use it in:**
-- Filter panels (right-anchored, non-modal)
-- Settings / detail side-sheets
-- Function-list panels in data-flow editors
-- Preview drawers (bottom-anchored)
-
-**Do not use for:** dialogs requiring confirmation (use [FabricDialog](?path=/docs/components-fabricdialog--overview)) · permanent app-shell sidebars (use styled MUI Drawer directly).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricDrawer/index.tsx) · [MUI Drawer](https://mui.com/material-ui/react-drawer/) · [Material Design navigation drawer](https://m2.material.io/components/navigation-drawer)
-
-## Temporary drawer
-
-Temporary navigation drawers can toggle open or closed. Closed by default, the drawer opens temporarily above all other content until a section is selected. The Drawer can be cancelled by clicking the overlay or pressing Escape.
+`FabricDrawer` is a panel that slides in from the edge of the screen, for a record's details, filters or settings. It's MUI's `Drawer`, opening from the right by default, with no light overlay on its panel in dark mode. For a decision the reader must make, use [FabricDialog](?path=/docs/components-fabricdialog--overview). For an app's sidebar, use `FabricSidebar` from the [layout kit](?path=/docs/kits-layout-overview--docs).
 
 <Example of={DrawerStories.Default} />
 
-## Anchor
+## Over the page
 
-Use the `anchor` prop to specify which side of the screen the Drawer originates from. The default is `"right"`, the usual place for detail and filter panels. Use `"bottom"` for preview and query-builder panels.
+By default (`variant="temporary"`) the drawer opens over the page with a backdrop. A click on the backdrop or Escape calls `onClose`.
+
+## Side
+
+`anchor` is `right` (the default), `left`, `top` or `bottom`. A bottom drawer suits previews.
 
 <Example of={DrawerStories.BottomAnchor} />
 
-## Persistent drawer (non-modal panel)
+## Beside the page
 
-The most common pattern in the codebase — a persistent side panel that doesn't block interaction with the main content. Use `variant="persistent"` with relative positioning.
+`variant="persistent"` opens the drawer beside the content, with no backdrop, so the page stays usable. Put it in a positioned container.
 
 <Example of={DrawerStories.NonModalPanel} />
 
-## Custom width
+## Width
 
-Control width via `PaperProps.sx` or the `sx` prop.
+The drawer is as wide as its content. Set a width on the content, or with `slotProps={{ paper: { sx: { width: 360 } } }}`.
 
 <Example of={DrawerStories.CustomWidth} />
 
 ## Accessibility
 
-- The drawer renders as a MUI `Modal` in temporary mode — focus is trapped inside and restored on close.
-- Pressing Escape closes the drawer (via `onClose` with `reason: 'escapeKeyDown'`).
-- Persistent drawers don't trap focus — they coexist with page content.
+- A temporary drawer keeps focus inside it while open, and returns focus to what opened it when it closes.
+- A persistent drawer doesn't hold focus; it's part of the page. Give it a heading, or `role="region"` with an `aria-label`.
+- Give the drawer's close button an `aria-label`.
 
 ## API
 
-Extends `DrawerProps` from MUI directly. No custom props beyond `anchor` defaulting to `"right"`.
+Built on MUI [`Drawer`](https://mui.com/material-ui/api/drawer/); every MUI prop works.
 
 <PropsTable of="FabricDrawer" />
-
-## See also
-
-- **[FabricDialog](?path=/docs/components-fabricdialog--overview)** — modal requiring user decision.
-- **[FabricListItemSimple](?path=/docs/components-fabriclistitemsimple--overview)** — sidebar list often rendered inside a drawer.
-- **[FabricMenu](?path=/docs/components-fabricmenu--overview)** — popup menu for contextual actions.
-| All other MUI Drawer props | — | Passed through directly |
-
-## Relation to MUI
-
-`FabricDrawer` wraps MUI `Drawer` with its whole API, and opens from the right by default, where detail and filter panels usually go.

@@ -5,7 +5,7 @@ import HomeIcon from "@fabric-kit/icons/Home";
 import { Box } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import { FabricBreadcrumbs, type FabricBreadcrumbsProps } from ".";
 
 const meta: Meta<FabricBreadcrumbsProps> = {
@@ -46,19 +46,33 @@ export const Default: Story = {
 };
 
 export const WithClickHandlers: Story = {
-  name: "With onClick (SPA nav)",
-  render: () => (
-    <Box sx={{ p: 2 }}>
-      <FabricBreadcrumbs
-        items={[
-          { label: "Home", onClick: () => alert("go home") },
-          { label: "Projects", onClick: () => alert("go to projects") },
-          { label: "Apollo", onClick: () => alert("go to Apollo") },
-          { label: "Settings" },
-        ]}
-      />
-    </Box>
-  ),
+  name: "With onClick (in-app navigation)",
+  render: function Render() {
+    const [page, setPage] = React.useState("Settings");
+    return (
+      <Box sx={{ p: 2 }}>
+        <FabricBreadcrumbs
+          items={[
+            { label: "Home", onClick: () => setPage("Home") },
+            { label: "Projects", onClick: () => setPage("Projects") },
+            { label: "Apollo", onClick: () => setPage("Apollo") },
+            { label: "Settings" },
+          ]}
+        />
+        <Box component="p" aria-live="polite">
+          Navigated to: {page}
+        </Box>
+      </Box>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.tab();
+    const home = canvas.getByRole("button", { name: "Home" });
+    await expect(home).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByText("Navigated to: Home")).toBeInTheDocument();
+  },
 };
 
 export const WithIcons: Story = {

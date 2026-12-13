@@ -7,88 +7,61 @@ replaces: [components-fabricavatargroup--overview]
 
 import * as AvatarGroupStories from "../../../../../packages/components/src/FabricAvatarGroup/FabricAvatarGroup.stories";
 
-Stacked avatars for "shared with N users" data-grid columns. Extends MUI `AvatarGroup` with a declarative `list` of `FabricAvatarItem` objects — each auto-derives initials + deterministic background color from `name` via the underlying `FabricAvatar`. The surplus `+N` chip shows the names of hidden users in a tooltip.
-
-**Use it for:**
-- "SHARED" grid columns
-- "ASSIGNED TO" workflow cells
-- Compact team-roster badges
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricAvatarGroup/index.tsx) · [Material Design guidance](https://m2.material.io/design/communication/avatar.html)
-
-## Basic
-
-<Example of={AvatarGroupStories.Default} />
-
-Every item's `name` drives its initials, background color, and tooltip. No manual `.map(user → { icon, fallback, tooltip })` needed anymore.
-
-## No surplus
-
-When `list.length <= max`, all avatars render and no `+N` chip is shown.
-
-<Example of={AvatarGroupStories.NoSurplus} />
-
-## With surplus
-
-Once `list.length > max`, MUI collapses the extras into a `+N` chip. Hover it to see the hidden users' names.
-
-<Example of={AvatarGroupStories.WithSurplus} />
-
-The tooltip is auto-populated from each hidden item's `tooltip` (or `name` fallback). Empty items are filtered out.
-
-## Long surplus lists
-
-Beyond `surplusTooltipLimit` hidden names (default `10`), the tooltip appends an overflow line.
-
-<Example of={AvatarGroupStories.LargeSurplus} />
-
-Tune the cap with `surplusTooltipLimit` — useful for dense tables where a very long tooltip would push out of the viewport.
-
-<Example of={AvatarGroupStories.SurplusLimit} />
-
-Customize the overflow copy with `surplusOverflowText`.
-
-<Example of={AvatarGroupStories.SurplusOverflowText} />
-
-## Content modes
-
-Items with an `image` render the image; items without fall back to initials.
-
-<Example of={AvatarGroupStories.MixedImagesAndInitials} />
-
-## Custom tooltips
-
-`tooltip` on an item overrides the auto-tooltip derived from `name`. Show role, permission, or any ReactNode.
-
-<Example of={AvatarGroupStories.CustomTooltip} />
-
-## Example: "Shared with" column
-
-A common table cell: who has access to a record.
-
-<Example of={AvatarGroupStories.SharedWithColumn} />
+`FabricAvatarGroup` shows a few people as overlapping avatars and counts the rest, for "shared with" and "assigned to" columns. It's MUI's `AvatarGroup` with a `list` of people in place of children, and a tooltip on the count that names the people it hides. Each avatar is a [FabricAvatar](?path=/docs/components-fabricavatar--overview), so its initials and color come from the `name`.
 
 ```tsx
-import { FabricAvatarGroup } from '@fabric-kit/components';
+import { FabricAvatarGroup } from "@fabric-kit/components";
 
 <FabricAvatarGroup
+  max={5}
   list={sharedWith.map((user) => ({
-    name: `${user.firstName} ${user.lastName}`,
+    name: user.name,
     image: user.photoUrl ? <img src={user.photoUrl} alt="" /> : undefined,
   }))}
-  max={5}
 />
 ```
 
-## API
+<Example of={AvatarGroupStories.Default} />
 
-<PropsTable of="FabricAvatarGroup" />
+## The count
+
+`max` (5 by default) is the most avatars shown, counting the "+N" avatar. When the list fits, every avatar shows and there's no count.
+
+<Example of={AvatarGroupStories.NoSurplus} />
+
+When it doesn't, the "+N" avatar's tooltip lists the hidden people, by each item's `tooltip` or `name`.
+
+<Example of={AvatarGroupStories.WithSurplus} />
+
+The tooltip lists up to `surplusTooltipLimit` names (10 by default), then a line such as "4 more users…". `surplusOverflowText` sets that line.
+
+<Example of={AvatarGroupStories.LargeSurplus} />
+<Example of={AvatarGroupStories.SurplusLimit} />
+<Example of={AvatarGroupStories.SurplusOverflowText} />
+
+## Pictures and initials
+
+An item's `image` (an `img` or an icon) replaces its initials. `initials` sets the initials yourself.
+
+<Example of={AvatarGroupStories.MixedImagesAndInitials} />
+
+## Tooltips
+
+Each avatar has a tooltip with its `name`. An item's `tooltip` replaces it with any content, such as a role or a permission.
+
+<Example of={AvatarGroupStories.CustomTooltip} />
+
+## In a table
+
+<Example of={AvatarGroupStories.SharedWithColumn} />
 
 ## Accessibility
 
-- Each avatar is named by its person's `name`, as for [FabricAvatar](?path=/docs/components-fabricavatar--overview).
-- The `+N` avatar lists the hidden names in a tooltip, which appears on hover. Where the names matter, also show them somewhere keyboard and screen-reader users can reach, such as the record's sharing settings.
+- Each avatar is named by its item's `alt`, or its `name`.
+- The hidden names are only in the "+N" tooltip, which shows on hover. Where they matter, show them somewhere keyboard and screen-reader users can reach too, such as the record's sharing settings.
 
-## Relation to MUI
+## API
 
-`FabricAvatarGroup` extends MUI `AvatarGroup`, so `max`, `spacing` and `total` work. Fabric adds `list`, so you pass data instead of children, and a `+N` tooltip that names the hidden people.
+Built on MUI [`AvatarGroup`](https://mui.com/material-ui/api/avatar-group/); every MUI prop works except `children` and `renderSurplus`, which `list` replaces.
+
+<PropsTable of="FabricAvatarGroup" />

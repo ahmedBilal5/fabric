@@ -1,7 +1,6 @@
 import PersonIcon from "@fabric-kit/icons/Person";
 import { Box, Chip, ListSubheader } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { Key } from "react";
 import { useState } from "react";
 import { expect, screen, userEvent, within } from "storybook/test";
 import { FabricAutocomplete } from ".";
@@ -221,25 +220,21 @@ export const WithChips: Story = {
           isOptionEqualToValue={(a, b) => a.id === b.id}
           label="Assignees"
           placeholder="Add people"
-          {...({
-            renderTags: (
-              tags: Person[],
-              getTagProps: (params: { index: number }) => { key?: Key },
-            ) =>
-            tags.map((option, index: number) => {
-              const { key, ...rest } = getTagProps({ index });
+          renderValue={(selected, getItemProps) =>
+            selected.map((option, index) => {
+              const { key, ...itemProps } = getItemProps({ index });
               return (
                 <Chip
-                  key={option.id}
-                  {...rest}
+                  key={key}
+                  {...itemProps}
                   label={option.name}
                   size="small"
                   color="primary"
                   variant="outlined"
                 />
               );
-            }),
-          } as any)}
+            })
+          }
         />
       </Box>
     );

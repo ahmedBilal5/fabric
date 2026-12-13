@@ -204,6 +204,15 @@ export const EditableHeadingStory: Story = {
       />
     );
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Edit title" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("textbox")).toHaveValue("Draft product template");
+    await userEvent.keyboard("{Escape}");
+    await expect(canvas.getByText("Draft product template")).toBeInTheDocument();
+  },
 };
 
 export const LongTitleEllipsis: Story = {

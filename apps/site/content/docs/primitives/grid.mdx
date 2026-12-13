@@ -43,14 +43,12 @@ Give `columns` and `gap` breakpoints, such as one column on phones and three fro
 <Example of={Stories.ResponsiveGap} />
 <Example of={Stories.DashboardLayout} />
 
-## API
-
-<PropsTable of="primitives/FabricGrid" />
-
 ## Accessibility
 
-The grid only lays things out. Screen readers and Tab follow the order in the code, not the visual placement, so don't move items far from their place in the markup.
+Screen readers and the Tab key follow the order in the code, not where the grid places items. Keep the markup in the order the items are read.
 
-## Relation to MUI
+## API
 
-It's built on MUI `Box` with `display: grid`, not on MUI's `Grid`.
+Built on MUI [`Box`](https://mui.com/material-ui/api/box/) with `display: grid`, not on MUI's `Grid`.
+
+<PropsTable of="primitives/FabricGrid" />

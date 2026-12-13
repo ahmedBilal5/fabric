@@ -75,6 +75,8 @@ const FabricCheckboxGroupImpl = forwardRef<HTMLDivElement, FabricCheckboxGroupPr
             { gap: `${spacing.sm}px ${spacing.xl}px` },
             ...(Array.isArray(groupSx) ? groupSx : groupSx ? [groupSx] : []),
           ]}
+          // MUI's FormGroup has no role, and the label and description only count on a group.
+          role="group"
           aria-labelledby={label !== undefined ? labelId : undefined}
           aria-describedby={helperText !== undefined ? helperId : undefined}
         >
