@@ -11,7 +11,7 @@ Fabric ships one theme: warm neutrals, a clay brand color, Geist type, and full 
 `createFabricTheme` deep-merges your options over Fabric's, so you only write what changes. Pass the result to the provider:
 
 ```tsx
-import { createFabricTheme, DesignSystemProvider } from '@fabric-kit/theme';
+import { createFabricTheme, FabricDesignSystemProvider } from '@fabric-kit/theme';
 
 const theme = createFabricTheme({
   colorSchemes: {
@@ -22,9 +22,9 @@ const theme = createFabricTheme({
   shape: { borderRadius: 6 },
 });
 
-<DesignSystemProvider theme={theme}>
+<FabricDesignSystemProvider theme={theme}>
   <App />
-</DesignSystemProvider>;
+</FabricDesignSystemProvider>;
 ```
 
 Set both color schemes when you change a palette color, so dark mode stays legible. Pick colors that reach 4.5:1 against their `contrastText` (Fabric's theme uses `contrastThreshold: 4.5`, so MUI picks accessible text automatically when you leave `contrastText` out).

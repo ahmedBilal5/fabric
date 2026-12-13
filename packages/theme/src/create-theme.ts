@@ -1353,7 +1353,7 @@ export const theme = createTheme(baseThemeOptions);
 /**
  * Builds a Fabric theme with your overrides deep-merged over Fabric's options.
  * Use it to change the brand color, fonts, radii or any component override,
- * then pass the result to `DesignSystemProvider`'s `theme` prop.
+ * then pass the result to `FabricDesignSystemProvider`'s `theme` prop.
  *
  * @example
  * ```ts

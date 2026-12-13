@@ -1,8 +1,8 @@
-import { FabricDivider, FabricTooltip } from "@fabric-kit/components";
+import { FabricTooltip } from "@fabric-kit/components";
 import { iconSize, opacity, radii, spacing } from "@fabric-kit/design-tokens";
 import ArrowBack from "@fabric-kit/icons/ArrowBack";
 import ChevronRight from "@fabric-kit/icons/ChevronRight";
-import { FabricFlex, FabricText } from "@fabric-kit/primitives";
+import { FabricDivider, FabricFlex, FabricText } from "@fabric-kit/primitives";
 import { Box } from "@mui/material";
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useDrag } from "react-dnd";

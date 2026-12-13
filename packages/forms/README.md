@@ -8,7 +8,7 @@ React Hook Form bindings for Fabric inputs, with Zod validation. Each binding co
 pnpm add @fabric-kit/forms react-hook-form zod @mui/x-date-pickers
 ```
 
-Use Fabric's usual MUI, Emotion and React peer dependencies and mount `DesignSystemProvider` at the app root. Import React Hook Form APIs from `react-hook-form`; this package exports `zodResolver` from `@hookform/resolvers/zod`.
+Use Fabric's usual MUI, Emotion and React peer dependencies and mount `FabricDesignSystemProvider` at the app root. Import React Hook Form APIs from `react-hook-form`; this package exports `zodResolver` from `@hookform/resolvers/zod`.
 
 ## Basic usage
 

@@ -1,12 +1,13 @@
 ---
-title: Divider (primitive)
+title: Divider
 description: A themed rule with spacing above and below from the spacing scale.
 nav: Primitives/FabricDivider
+replaces: [primitives-fabricdivider--docs, components-fabricdivider--overview]
 ---
 
 import * as Stories from "../../../../../packages/primitives/docs/FabricDivider.stories";
 
-`FabricDivider` from `@fabric-kit/primitives` draws a themed rule with space around it. It's a different component from the [FabricDivider in components](?path=/docs/components-fabricdivider--overview), which passes everything to MUI's `Divider`.
+`FabricDivider` draws a themed rule with space around it. It takes every prop of MUI's `Divider`, plus `spacing` for the space above and below.
 
 ```tsx
 import { FabricDivider } from "@fabric-kit/primitives";

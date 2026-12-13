@@ -70,18 +70,18 @@ Prefer another font? Change it in the theme (see [Theming](?path=/docs/foundatio
 
 ## 3. Add the provider
 
-`DesignSystemProvider` applies the theme, MUI's `CssBaseline`, and light/dark mode (following the operating system by default, and remembering the user's choice).
+`FabricDesignSystemProvider` applies the theme, MUI's `CssBaseline`, and light/dark mode (following the operating system by default, and remembering the user's choice).
 
 ```tsx
 // main.tsx
 import { createRoot } from 'react-dom/client';
-import { DesignSystemProvider } from '@fabric-kit/theme';
+import { FabricDesignSystemProvider } from '@fabric-kit/theme';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
-  <DesignSystemProvider>
+  <FabricDesignSystemProvider>
     <App />
-  </DesignSystemProvider>,
+  </FabricDesignSystemProvider>,
 );
 ```
 
@@ -159,10 +159,10 @@ pnpm add @mui/material-nextjs @emotion/cache
 ```tsx
 // app/providers.tsx
 'use client';
-import { DesignSystemProvider } from '@fabric-kit/theme';
+import { FabricDesignSystemProvider } from '@fabric-kit/theme';
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return <DesignSystemProvider>{children}</DesignSystemProvider>;
+  return <FabricDesignSystemProvider>{children}</FabricDesignSystemProvider>;
 }
 ```
 
@@ -192,18 +192,18 @@ Fabric's interactive components use hooks, so render them from Client Components
 
 ### Create React App, Remix and others
 
-Follow MUI's setup for your framework, then add `DesignSystemProvider` as in step 3.
+Follow MUI's setup for your framework, then add `FabricDesignSystemProvider` as in step 3.
 
 ## Dark mode
 
 Mode follows the operating system until the user picks one. Read or change it with the `useThemeMode` hook, or drop in the ready-made switcher:
 
 ```tsx
-import { ThemeModeSwitcher, useThemeMode } from '@fabric-kit/theme';
+import { FabricThemeModeSwitcher, useThemeMode } from '@fabric-kit/theme';
 
 function Settings() {
   const { mode, setMode } = useThemeMode(); // 'light' | 'dark' | 'system'
-  return <ThemeModeSwitcher />;
+  return <FabricThemeModeSwitcher />;
 }
 ```
 
@@ -213,7 +213,7 @@ To start in a fixed mode, pass `defaultMode="light"` or `"dark"` to the provider
 
 | Symptom | Fix |
 | --- | --- |
-| Components look like plain MUI | Make sure they render inside `DesignSystemProvider`. |
+| Components look like plain MUI | Make sure they render inside `FabricDesignSystemProvider`. |
 | Text falls back to a system font | Load the Geist fonts (step 2) or set your own font in the theme. |
 | "Invalid hook call" or two copies of React or MUI | Your bundler resolved two versions. Install the peers in your app (step 1) and dedupe (`pnpm dedupe`, `npm dedupe`). |
 | A flash of light theme on load (SSR) | Add `InitColorSchemeScript` as shown in the Next.js notes. |

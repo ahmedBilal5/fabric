@@ -1,7 +1,6 @@
 import {
   FabricButton,
   FabricDialog,
-  FabricDivider,
   FabricDrawer,
   FabricMenu,
   type FabricMenuItem,
@@ -13,7 +12,13 @@ import EditIcon from "@fabric-kit/icons/Edit";
 import HistoryIcon from "@fabric-kit/icons/History";
 import RestoreIcon from "@fabric-kit/icons/Restore";
 import VisibilityIcon from "@fabric-kit/icons/Visibility";
-import { FabricCenter, FabricInline, FabricStack, FabricText } from "@fabric-kit/primitives";
+import {
+  FabricCenter,
+  FabricDivider,
+  FabricInline,
+  FabricStack,
+  FabricText,
+} from "@fabric-kit/primitives";
 import { forwardRef, type MouseEvent, memo, useCallback, useMemo, useRef, useState } from "react";
 import { groupVersions } from "../helpers";
 import type {

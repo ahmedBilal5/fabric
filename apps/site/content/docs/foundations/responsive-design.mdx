@@ -103,25 +103,25 @@ function MyComponent() {
 
 ## Showing and hiding components
 
-`Show` and `Hide` show or hide their children at breakpoints with CSS (`display: none`): no JavaScript and no layout shift.
+`FabricShow` and `FabricHide` show or hide their children at breakpoints with CSS (`display: none`): no JavaScript and no layout shift.
 
 ```tsx
-import { Show, Hide } from '@fabric-kit/primitives';
+import { FabricShow, FabricHide } from '@fabric-kit/primitives';
 
 // The sidebar only on desktops
-<Show above="md">
+<FabricShow above="md">
   <Sidebar />
-</Show>
+</FabricShow>
 
 // The menu button only on phones
-<Show below="md">
+<FabricShow below="md">
   <HamburgerButton />
-</Show>
+</FabricShow>
 
 // Hide advanced filters on small screens
-<Hide below="sm">
+<FabricHide below="sm">
   <AdvancedFilters />
-</Hide>
+</FabricHide>
 ```
 
 | Prop | Type | Effect |

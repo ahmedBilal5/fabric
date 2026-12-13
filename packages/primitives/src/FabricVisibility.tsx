@@ -2,7 +2,7 @@ import { Box, type BoxProps } from "@mui/material";
 import React from "react";
 import type { Breakpoint } from "./system";
 
-export interface ShowProps extends Omit<BoxProps, "display"> {
+export interface FabricShowProps extends Omit<BoxProps, "display"> {
   /** Show children at this breakpoint and above. */
   above?: Breakpoint;
   /** Show children at this breakpoint and below. */
@@ -13,10 +13,10 @@ export interface ShowProps extends Omit<BoxProps, "display"> {
  * Conditionally renders children via CSS `display` at breakpoints. No JS — no layout shift.
  *
  * @example
- * <Show above="md"><DesktopSidebar /></Show>
- * <Show below="md"><MobileDrawer /></Show>
+ * <FabricShow above="md"><DesktopSidebar /></FabricShow>
+ * <FabricShow below="md"><MobileDrawer /></FabricShow>
  */
-export const Show = React.forwardRef<HTMLDivElement, ShowProps>(function Show(
+export const FabricShow = React.forwardRef<HTMLDivElement, FabricShowProps>(function FabricShow(
   { above, below, sx, ...rest },
   ref,
 ) {
@@ -24,7 +24,7 @@ export const Show = React.forwardRef<HTMLDivElement, ShowProps>(function Show(
   return <Box ref={ref} sx={[displaySx, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]} {...rest} />;
 });
 
-export interface HideProps extends Omit<BoxProps, "display"> {
+export interface FabricHideProps extends Omit<BoxProps, "display"> {
   /** Hide children at this breakpoint and above. */
   above?: Breakpoint;
   /** Hide children at this breakpoint and below. */
@@ -35,10 +35,10 @@ export interface HideProps extends Omit<BoxProps, "display"> {
  * Hides children via CSS `display: none` at breakpoints. No JS — no layout shift.
  *
  * @example
- * <Hide below="md"><WideContent /></Hide>
- * <Hide above="lg"><CompactContent /></Hide>
+ * <FabricHide below="md"><WideContent /></FabricHide>
+ * <FabricHide above="lg"><CompactContent /></FabricHide>
  */
-export const Hide = React.forwardRef<HTMLDivElement, HideProps>(function Hide(
+export const FabricHide = React.forwardRef<HTMLDivElement, FabricHideProps>(function FabricHide(
   { above, below, sx, ...rest },
   ref,
 ) {

@@ -1,30 +1,30 @@
 ---
-title: Show and Hide
+title: FabricShow and FabricHide
 description: Show or hide content at a breakpoint, in CSS only, with no layout shift.
 nav: Primitives/FabricVisibility
 ---
 
 import * as Stories from "../../../../../packages/primitives/docs/FabricVisibility.stories";
 
-`Show` and `Hide` render their children only above or below a breakpoint. They use CSS media queries, so there's no JavaScript, no flash on load and no layout shift.
+`FabricShow` and `FabricHide` render their children only above or below a breakpoint. They use CSS media queries, so there's no JavaScript, no flash on load and no layout shift.
 
 ```tsx
-import { Hide, Show } from "@fabric-kit/primitives";
+import { FabricHide, FabricShow } from "@fabric-kit/primitives";
 
-<Show above="md"><DesktopSidebar /></Show>
-<Hide above="md"><MobileMenuButton /></Hide>
+<FabricShow above="md"><DesktopSidebar /></FabricShow>
+<FabricHide above="md"><MobileMenuButton /></FabricHide>
 ```
 
-## Show
+## FabricShow
 
 `above="md"` shows the content from `md` up; `below="sm"` shows it up to `sm`.
 
 <Example of={Stories.ShowAbove} />
 <Example of={Stories.ShowBelow} />
 
-## Hide
+## FabricHide
 
-`Hide` is the opposite.
+`FabricHide` is the opposite.
 
 <Example of={Stories.HideAbove} />
 <Example of={Stories.HideBelow} />
@@ -39,13 +39,13 @@ A common use: one version for phones and another for desktops.
 
 ## API
 
-### Show
+### FabricShow
 
-<PropsTable of="primitives/Show" />
+<PropsTable of="primitives/FabricShow" />
 
-### Hide
+### FabricHide
 
-<PropsTable of="primitives/Hide" />
+<PropsTable of="primitives/FabricHide" />
 
 ## Accessibility
 

@@ -8,7 +8,7 @@ import GitHub from "@fabric-kit/icons/GitHub";
 import HomeOutlined from "@fabric-kit/icons/HomeOutlined";
 import MenuBookOutlined from "@fabric-kit/icons/MenuBookOutlined";
 import { FabricBanner } from "@fabric-kit/layout";
-import { DesignSystemProvider } from "@fabric-kit/theme";
+import { FabricDesignSystemProvider } from "@fabric-kit/theme";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AdminApp } from "./AdminApp";
@@ -42,13 +42,13 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrandProvider>
       {(theme) => (
-        <DesignSystemProvider theme={theme}>
+        <FabricDesignSystemProvider theme={theme}>
           <DataProvider>
             <RouterProvider>
               <AdminApp banner={BANNER} appSwitcherItems={LINKS} />
             </RouterProvider>
           </DataProvider>
-        </DesignSystemProvider>
+        </FabricDesignSystemProvider>
       )}
     </BrandProvider>
   </StrictMode>,

@@ -17,7 +17,7 @@ const STORAGE_KEY = "fabric-theme-mode";
 
 const DesignSystemContext = createContext<DesignSystemContextValue | undefined>(undefined);
 
-export interface DesignSystemProviderProps {
+export interface FabricDesignSystemProviderProps {
   children: ReactNode;
   /** Initial color mode when the user hasn't picked one. @default 'system' */
   defaultMode?: ThemeMode;
@@ -48,11 +48,11 @@ function DesignSystemModeProvider({ children }: { children: ReactNode }) {
   return <DesignSystemContext.Provider value={value}>{children}</DesignSystemContext.Provider>;
 }
 
-export function DesignSystemProvider({
+export function FabricDesignSystemProvider({
   children,
   defaultMode = "system",
   theme = fabricTheme,
-}: DesignSystemProviderProps) {
+}: FabricDesignSystemProviderProps) {
   return (
     <ThemeProvider theme={theme} defaultMode={defaultMode} modeStorageKey={STORAGE_KEY}>
       <CssBaseline enableColorScheme />
@@ -63,7 +63,7 @@ export function DesignSystemProvider({
 
 export function useThemeMode() {
   const ctx = useContext(DesignSystemContext);
-  if (!ctx) throw new Error("useThemeMode must be used within <DesignSystemProvider>");
+  if (!ctx) throw new Error("useThemeMode must be used within <FabricDesignSystemProvider>");
   return ctx;
 }
 

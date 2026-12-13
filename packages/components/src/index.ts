@@ -85,8 +85,6 @@ export type {
 export { FabricConfirmProvider, useConfirm, useMaybeConfirm } from "./FabricConfirm";
 export type { FabricDialogAction, FabricDialogProps } from "./FabricDialog/FabricDialog";
 export { FabricDialog } from "./FabricDialog/FabricDialog";
-export type { FabricDividerProps } from "./FabricDivider";
-export { FabricDivider } from "./FabricDivider";
 export type { FabricDrawerProps } from "./FabricDrawer";
 export { FabricDrawer } from "./FabricDrawer";
 export type {
@@ -113,8 +111,6 @@ export {
   useFileUpload,
   validateFiles,
 } from "./FabricFileUpload";
-export type { FabricGridProps } from "./FabricGrid";
-export { FabricGrid } from "./FabricGrid";
 export type {
   FabricIconButtonColor,
   FabricIconButtonProps,

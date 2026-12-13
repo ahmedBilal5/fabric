@@ -38,7 +38,7 @@ Around every page: `FabricAppShell` (sidebar, top bar, user menu), `FabricNotifi
 
 ```
 apps/admin/src
-├── main.tsx          DesignSystemProvider, brand, data and router providers
+├── main.tsx          FabricDesignSystemProvider, brand, data and router providers
 ├── AdminApp.tsx      the app shell, navigation and one page per route
 ├── routes.ts         paths ⇄ pages (pure functions, unit-tested)
 ├── router.tsx        a tiny hash router
@@ -59,7 +59,7 @@ const filters = useFilterParams(FILTERS, {
 });
 ```
 
-**Brands.** Each brand is a theme from `createFabricTheme`, passed to `DesignSystemProvider`. Every page follows the brand and light or dark mode, with no colors of its own.
+**Brands.** Each brand is a theme from `createFabricTheme`, passed to `FabricDesignSystemProvider`. Every page follows the brand and light or dark mode, with no colors of its own.
 
 <Example of={Stories.Settings} />
 

@@ -1,7 +1,7 @@
 import { FabricChatbot, type FabricChatbotSendHandler } from "@fabric-kit/chatbot";
-import { FabricBreadcrumbs, FabricDivider } from "@fabric-kit/components";
+import { FabricBreadcrumbs } from "@fabric-kit/components";
 import { spacing } from "@fabric-kit/design-tokens";
-import { FabricStack, FabricText } from "@fabric-kit/primitives";
+import { FabricDivider, FabricStack, FabricText } from "@fabric-kit/primitives";
 
 function wait(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
