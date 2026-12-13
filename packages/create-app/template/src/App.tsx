@@ -112,8 +112,6 @@ export function App({ showThemeToggle = true }: AppProps) {
             sidebarOpen={isMobile ? mobileOpen : desktopOpen}
             onSidebarOpenChange={isMobile ? setMobileOpen : setDesktopOpen}
             sidebarProps={{
-              open: true,
-              onToggle: () => {},
               items: NAV,
               selectedKey: navKey(route),
             }}

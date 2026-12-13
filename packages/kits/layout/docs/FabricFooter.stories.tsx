@@ -94,8 +94,6 @@ export const InsideAppShell: Story = {
     <Box sx={{ height: "100vh", width: "100%" }}>
       <FabricAppShell
         sidebarProps={{
-          open: true,
-          onToggle: () => {},
           items: sampleNavItems,
           selectedKey: "home",
         }}

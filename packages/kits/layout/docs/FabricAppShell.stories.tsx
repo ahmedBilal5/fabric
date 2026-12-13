@@ -98,8 +98,6 @@ export const Default: Story = {
     return (
       <FabricAppShell
         sidebarProps={{
-          open: true,
-          onToggle: () => {},
           items: navItems.map((item) => ({
             ...item,
             onClick: () => setSelected(item.key),
@@ -152,8 +150,6 @@ export const WithSearchAndWorkspaces: Story = {
       <>
         <FabricAppShell
           sidebarProps={{
-            open: true,
-            onToggle: () => {},
             items: navItems.map((item) => ({
               ...item,
               onClick: () => setSelected(item.key),
@@ -230,8 +226,6 @@ export const WithBanner: Story = {
     return (
       <FabricAppShell
         sidebarProps={{
-          open: true,
-          onToggle: () => {},
           items: navItems.map((item) => ({
             ...item,
             onClick: () => setSelected(item.key),

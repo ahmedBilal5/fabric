@@ -124,7 +124,7 @@ function Shell({
         sidebarOpen={isMobile ? mobileOpen : desktopOpen}
         onSidebarOpenChange={isMobile ? setMobileOpen : setDesktopOpen}
         bannerSlot={banner}
-        sidebarProps={{ open: true, onToggle: () => {}, items: NAV, selectedKey: navKeyFor(route) }}
+        sidebarProps={{ items: NAV, selectedKey: navKeyFor(route) }}
         topBarProps={{
           appTitle: APP_NAME,
           user: { firstName: "Jane", lastName: "Doe", email: "jane@acme.example.com" },

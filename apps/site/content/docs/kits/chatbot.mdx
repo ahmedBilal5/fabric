@@ -83,22 +83,9 @@ onSend={async (question, { signal }) => {
 
 Only one question is in flight at a time.
 
-## Props
+## Translation
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `onSend` | `(question, { signal, onToken, history }) => Promise<Reply \| string \| void>` | required | Calls your backend. |
-| `initialMessage` | `string` | `"Hi! How can I help you today?"` | First assistant message. `""` for none. |
-| `suggestions` | `string[]` | `[]` | Starter questions, shown until the user asks something. |
-| `defaultOpen` | `boolean` | `false` | Open on mount. |
-| `open`, `onOpenChange` | `boolean`, `(open) => void` | | Control the panel yourself, e.g. from a "Help" menu item. |
-| `hideable` | `boolean` | `true` | Lets users tuck the launcher into a small edge tab. |
-| `icon` | `ReactNode` | robot icon | Launcher and header icon. |
-| `renderMessageContent` | `(message) => ReactNode` | plain text | Render Markdown or rich content. |
-| `labels` | `FabricChatbotLabels` | English | Every user-facing string, for translation or rebranding. |
-| `onError` | `(error) => void` | | Report failures to your logging. Not called when the user stops an answer. |
-
-All other `div` props, `sx` and `ref` go to the fixed-position root.
+Every string, including the first message, the error message and the button names, is in `labels`.
 
 ## Rendering Markdown
 
@@ -116,12 +103,14 @@ import { FabricChatbot } from '@fabric-kit/chatbot';
 
 ## Accessibility
 
-- The launcher is a labelled button with `aria-expanded` and `aria-controls`.
-- The panel is a labelled dialog; <kbd>Esc</kbd> minimizes it and returns focus to the launcher.
+- The launcher is a labeled button with `aria-expanded` and `aria-controls`.
+- The panel is a labeled dialog; <kbd>Esc</kbd> minimizes it and returns focus to the launcher.
 - The message list is an `aria-live="polite"` log, so screen readers announce answers.
 - The composer is a form: <kbd>Enter</kbd> sends.
 - The typing animation respects `prefers-reduced-motion`.
 
-## Relation to MUI
+## API
 
-The chatbot is composed from Fabric primitives and components (`FabricIconButton`, `FabricTextField`, `FabricChip`), so it follows your theme, including dark mode.
+MUI has no chat component. It's built from Fabric components (`FabricIconButton`, `FabricTextField`, `FabricChip`), so it follows the theme and dark mode. Other `div` props, `sx` and a ref go to the fixed-position root.
+
+<PropsTable of="FabricChatbot" />

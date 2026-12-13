@@ -6,7 +6,7 @@ nav: Kits/Layout/Overview
 
 import * as AppShellStories from "../../../../../packages/kits/layout/docs/FabricAppShell.stories";
 
-`@fabric-kit/layout` gives you a complete application frame: a collapsible sidebar, a top bar, an optional banner and footer, and a notification drawer. Drop your page inside `FabricAppShell` and you get a responsive, dark-mode-ready shell in a few lines.
+`@fabric-kit/layout` gives you a complete application frame: a collapsible sidebar, a top bar, an optional banner and footer, and a notification drawer. Put your page inside `FabricAppShell` for a responsive shell that follows dark mode. For the top of each page, use [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs).
 
 ```bash
 pnpm add @fabric-kit/layout @fabric-kit/theme @mui/material @emotion/react @emotion/styled
@@ -44,7 +44,7 @@ export function App() {
 
   return (
     <FabricAppShell
-      sidebarProps={{ open: true, onToggle: () => {}, items: nav, selectedKey: 'dashboard' }}
+      sidebarProps={{ items: nav, selectedKey: 'dashboard' }}
       topBarProps={{
         appTitle: 'Acme Analytics',
         user: { firstName: 'Jane', lastName: 'Doe', email: 'jane@example.com' },
@@ -59,7 +59,7 @@ export function App() {
 }
 ```
 
-`sidebarProps.open` and `onToggle` are required by the type but ignored by `FabricAppShell`, which owns the sidebar state unless you pass `sidebarOpen` and `onSidebarOpenChange`.
+`FabricAppShell` keeps the sidebar's open state. To control it, pass `sidebarOpen` and `onSidebarOpenChange`.
 
 ## Routing
 
@@ -123,6 +123,8 @@ Inside the shell, pass `fixed={false}`: the shell measures the banner and pushes
 - Every icon button in the top bar has an accessible label; custom `actions` use their `label`.
 - The banner uses `role="alert"` for warnings and errors and `role="status"` otherwise.
 
-## Relation to MUI
+## API
 
-The shell is built from Fabric components and MUI layout pieces (the sidebar is an MUI `Drawer`), themed from the tokens. It has no MUI counterpart: MUI leaves the app frame to you.
+MUI has no app shell. It's built from Fabric components and MUI layout pieces (the sidebar is an MUI `Drawer`). The top bar, sidebar, banner, footer and drawer each take the props listed under `FabricAppShell`'s `topBarProps` and `sidebarProps`, or can be used on their own.
+
+<PropsTable of="FabricAppShell" />

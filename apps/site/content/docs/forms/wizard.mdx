@@ -51,12 +51,10 @@ const [step, setStep] = useStepParam(); // your router
 
 - Each step is a `<section>` named by its heading, which reads "Step 2 of 4: Plan".
 - Focus moves to the new step's heading, so keyboard and screen-reader users start at the top.
-- The stepper's buttons are only enabled for steps already reached.
-
-## Relation to MUI
-
-The header is `FabricStepper` (MUI `Stepper`). The wizard adds validation, navigation and focus handling on top.
+- The stepper marks the current step (`aria-current="step"`), and its buttons are only enabled for steps already reached.
 
 ## API
+
+The header is [FabricStepper](?path=/docs/components-fabricstepper--overview) (MUI `Stepper`); the wizard adds validation, navigation and focus handling.
 
 <PropsTable of="FabricWizard" />

@@ -16,8 +16,8 @@ Four pieces give every form the same rhythm: `FabricForm` around everything, `Fa
   <FabricFormSection title="Billing address" description="Shown on invoices.">
     <FabricFormTextField<Address> name="line1" label="Street address" />
     <FabricFormRow columns={[2, 1]}>
-      <FabricFormTextField<Address> name="city" label="Town or city" />
-      <FabricFormTextField<Address> name="postcode" label="Postcode" />
+      <FabricFormTextField<Address> name="city" label="City" />
+      <FabricFormTextField<Address> name="postalCode" label="Postal code" />
     </FabricFormRow>
   </FabricFormSection>
   <FabricFormActions onCancel={close} submitLabel="Save address" />
@@ -26,9 +26,9 @@ Four pieces give every form the same rhythm: `FabricForm` around everything, `Fa
 
 ## When to use what
 
-- **One column by default.** People scan a single column fastest. Put fields side by side only when they're filled in together: first and last name, city and postcode.
+- **One column by default.** People scan a single column fastest. Put fields side by side only when they're filled in together: first and last name, city and postal code.
 - **Sections of three to six fields** with a short heading. Add a description when the section needs context, not to repeat the heading.
-- **One primary button**, labelled with what it does ("Add customer", not "Submit"), last in the bar.
+- **One primary button**, labeled with what it does ("Add customer", not "Submit"), last in the bar.
 - **Optional, not required.** Mark the few optional fields ("Optional" as the hint) instead of starring every required one.
 
 ## Sections
@@ -69,11 +69,9 @@ Turn the summary off with `errorSummary={false}` on short forms (one to three fi
 - The summary is `role="alert"`, so it's announced when it appears. `focusOnShow` moves focus to it on long forms.
 - Rows are visual only; reading order follows the code order.
 
-## Relation to MUI
-
-MUI has no form layout components. These are built with `Box` and Fabric tokens, and only add layout: the inputs inside are your usual Fabric (MUI) inputs.
-
 ## API
+
+MUI has no form layout components. These are built with `Box` and Fabric tokens, and only add layout: the inputs inside are your usual Fabric inputs.
 
 ### FabricFormSection
 

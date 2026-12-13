@@ -79,13 +79,13 @@ const nodeTypes = { step: StepNode };
 
 ## Validation
 
-A node with errors or warnings gets a coloured border and a status icon, and the validation widget lists every problem in the workflow.
+A node with errors or warnings gets a colored border and a status icon, and the validation widget lists every problem in the workflow.
 
 <Example of={Stories.ValidationStates} />
 
 ## Node shapes and states
 
-`shape` sets a node's proportions: `"wide"` (the default, 128×88) or `"square"` (112×96). Pick one per app. `disabled` greys out the whole card, including its handles.
+`shape` sets a node's proportions: `"wide"` (the default, 128×88) or `"square"` (112×96). Pick one per app. `disabled` grays out the whole card, including its handles.
 
 <Example of={Stories.SquareNodeShape} />
 <Example of={Stories.DisabledNode} />
@@ -103,17 +103,19 @@ Pass `emptyState` to tell people what to do first, such as dragging a node from 
 
 <Example of={Stories.EmptyState} />
 
-## API
-
-<PropsTable of="FabricCanvasBuilder" />
-
 ## Accessibility
 
 - The node toolbar's Configure and Delete buttons and the connection's Delete button have accessible names and work with Enter and Space.
-- A node's label is text, not an icon. Renaming starts with a double-click, and Enter saves. There's no keyboard way to start renaming yet, so offer a Rename field in your settings dialog too.
+- A node's label is text, not an icon. Renaming starts with a double-click, and Enter saves.
 - Connections have a wider invisible hit area than the line, so they're easier to select with a pointer.
-- Dragging nodes and drawing connections need a pointer. For people who can't drag, offer another way to build the same graph, such as a form or a list of steps.
 
-## Relation to React Flow
+## Limitations
 
-Every React Flow concept works as usual: node and edge types, change handlers, `fitView` and the rest. Fabric supplies the look (nodes, connections, handles, controls and minimap themed from the tokens, in light and dark) and the editing actions.
+- **Renaming needs a pointer.** There's no keyboard way to start renaming a node, so offer a Rename field in your settings dialog too.
+- **Building needs a pointer.** Dragging nodes and drawing connections have no keyboard equivalent. For people who can't drag, offer another way to build the same graph, such as a form or a list of steps.
+
+## API
+
+Built on [React Flow](https://reactflow.dev): node and edge types, change handlers, `fitView` and the rest work as usual. Fabric supplies the look (nodes, connections, handles, controls and minimap, in light and dark) and the editing actions.
+
+<PropsTable of="FabricCanvasBuilder" />

@@ -41,22 +41,13 @@ import { FabricGlobalSearch } from '@fabric-kit/global-search';
 />
 ```
 
-### Key props
-
-| Prop | What it does |
-| --- | --- |
-| `onSearch` | `(query, { signal }) => Promise<{ groups, totalCount }>`. Called after the user stops typing. |
-| `config` | Per result type: `displayLabel`, `labelKey`, `descriptionKey`, optional `icon` or `imageKey`, and `onClickResult`. |
-| `onClickViewAll` | Shows a "View all results" button. Omit it to hide the button. |
-| `context` | `{ label, type }` moves one type to the top, e.g. orders while you're on the orders page. |
-| `debounceMs` | Wait before searching. Default `300`. |
-| `onError` | Called when `onSearch` rejects. Aborted requests are ignored. |
+`context` (`{ label, type }`) moves one type to the top, such as orders while you're on the orders page. `debounceMs` (300 by default) sets how long to wait after typing stops, and `onError` is called when `onSearch` fails; aborted requests are ignored.
 
 <Example of={SearchStories.WithContext} />
 
 ## The results page
 
-`FabricViewAllSearchResults` shows every match in a <a href="../docs/advanced-components/datagrid/" target="_top">FabricDatagrid</a>, one tab per type. Sorting, filtering and paging run on your server through `onFetchPage`.
+`FabricViewAllSearchResults` shows every match in a [FabricDatagrid](?path=/docs/advanced-components-fabricdatagrid--overview), one tab per type. Sorting, filtering and paging run on your server through `onFetchPage`.
 
 <Example of={ResultsStories.Default} />
 
@@ -81,6 +72,14 @@ Pass `counts` (for example the totals from the last `onSearch` response) to show
 - Group headings label each group of options.
 - Errors leave the box usable; report them through `onError`, for example with a [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview).
 
-## Relation to MUI
+## API
 
-The search box is a `FabricAutocomplete` (MUI `Autocomplete`) with grouped results, and the results page is a `FabricDatagrid` per type, inside `FabricTabs`. Both take their colors and spacing from the theme.
+The search box is built on [FabricAutocomplete](?path=/docs/components-fabricautocomplete--overview) (MUI `Autocomplete`) with grouped results. The results page is a `FabricDatagrid` per type, inside `FabricTabs`.
+
+### FabricGlobalSearch
+
+<PropsTable of="FabricGlobalSearch" />
+
+### FabricViewAllSearchResults
+
+<PropsTable of="FabricViewAllSearchResults" />

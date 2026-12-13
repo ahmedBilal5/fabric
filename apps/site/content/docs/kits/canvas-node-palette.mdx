@@ -10,27 +10,17 @@ import * as Stories from "../../../../../packages/kits/canvas-builder/docs/Fabri
 
 <Example of={Stories.Flat} />
 
-## Usage
-
-```ts
-import {
-  FabricCanvasNodePalette,
-  FabricCanvasNodePalettePanel,
-  type CanvasNodePaletteItem,
-} from '@fabric-kit/canvas-builder';
-```
-
 ## Anatomy
 
-- **Panel** (`FabricCanvasNodePalettePanel`) – floating surface: background, shadow, left pin, vertical centering, max-height.
-- **Palette** (`FabricCanvasNodePalette`) – the list itself; usable standalone inside any container.
+- **Panel** (`FabricCanvasNodePalettePanel`) – a floating surface: background, shadow, left pin, vertical centering, max-height.
+- **Palette** (`FabricCanvasNodePalette`) – the list itself, usable inside any container.
 - **Node item** – icon over label. Draggable in `edit` mode, selectable with click, Enter, or Space.
 - **Group item** – same look plus a chevron. Opens a drilled-down list of its child nodes.
 - **Back header** – shown inside a group; returns to the main list.
 
 ## Setting it up
 
-1. Build `nodes` in the consumer app. Names, descriptions, icons, and drop payloads stay local to the app.
+1. Build `nodes` in your app: names, descriptions, icons and drop payloads.
 2. A node has a `dropItem`; a group has `children` (one level only, groups cannot nest).
 3. Keep `dragItemType` equal to the canvas `dropItemType` (both default to `"node"`).
 4. Render the panel inside a `position: relative` container, usually the canvas wrapper. Adjust offsets with `sx`.
@@ -58,14 +48,12 @@ A group opens a list of its nodes, with a back button at the top. Use groups to 
 
 <Example of={Stories.WithGroups} />
 
-### Where things come from
-
-- **Icons**: supplied per node by the consumer. The palette only sizes them and colors them from the theme.
-- **Labels and descriptions**: supplied by the consumer. Labels use the `bodySm` text variant; descriptions show in a tooltip.
-- **Chevron and back arrow**: built in from `@fabric-kit/icons`.
-- **Colors, radius, shadow, spacing**: Fabric tokens and theme CSS variables, so light and dark mode work without extra code.
+Keep labels short and put detail in `description`, which shows in a tooltip. Icons are colored from the theme: draw custom icons with `currentColor`, so dark mode and disabled states apply.
 
 ## Sizing
+
+On phones the panel sits closer to the edge; items keep their size, so touch targets stay usable.
+
 
 - Width has a minimum (compact look) and a maximum; long labels truncate instead of widening the rail.
 - Height fits the content up to the container height minus a margin, then the list scrolls. A drilled-in group scrolls the same way, with the back header kept visible.
@@ -81,10 +69,6 @@ A disabled item stays visible, dimmed, and can't be dragged. In `view` mode noth
 <Example of={Stories.DisabledItems} />
 <Example of={Stories.ViewModeShown} />
 
-## API
-
-<PropsTable of="FabricCanvasNodePalettePanel" />
-
 ## Accessibility
 
 - The list is a labeled `group`; every item is a `button` with a visible focus ring.
@@ -95,14 +79,8 @@ A disabled item stays visible, dimmed, and can't be dragged. In `view` mode noth
 - Disabled items stay in the DOM with `aria-disabled` and are skipped by Tab and the arrow keys.
 - The default accessible names ("Available nodes", "Back to all nodes from …") can be replaced with `aria-label` and `backAriaLabel` for localization.
 
-## On small screens
+## API
 
-On phones the panel sits closer to the edge. Items keep their size, so touch targets stay usable.
+MUI has no node palette. It's built from Fabric primitives and MUI `Box`, with react-dnd for dragging. `FabricCanvasNodePalettePanel` takes the palette's props.
 
-## Do and don't
-
-- Do keep labels short; put detail in `description`.
-- Do use groups to keep the main rail short.
-- Don't nest groups.
-- Don't put app-specific logic in the palette; pass it through `nodes` and callbacks.
-- Don't hard-code colors in custom icons; use `currentColor` so theme and disabled states apply.
+<PropsTable of="FabricCanvasNodePalettePanel" />
