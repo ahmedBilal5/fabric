@@ -51,20 +51,25 @@ const rows = useInvoices(filters.values, filters.search); // your data hook
 />
 ```
 
-## Key props
+## Header and filters
 
-| Prop | What it does |
-| --- | --- |
-| `title`, `description`, `primaryAction`, `headerProps` | The page header. `headerProps` takes any other `FabricPageHeader` prop. |
-| `filterBar` | `FabricFilterBar` props, minus the count, which the page adds. |
-| `rows`, `columns`, `loading`, `gridProps` | The grid. `gridProps` takes any other `FabricDatagrid` prop: paging, `onRowClick`, row height. |
-| `noun` | Words for one and several rows, used in counts and empty states. |
-| `bulkActions`, `bulkMoreActions` | Actions for selected rows. Each receives the selected ids and a `clear` function. Adds row checkboxes. |
-| `totalCount`, `onSelectAll` | For server-side paging: the full count, and "Select all N". |
-| `exportable`, `exportFileName` | Adds an Export button. `true` uses the grid's CSV export; a function handles it yourself. |
-| `emptyState`, `noResultsState`, `error`, `onRetry` | Replace the default states. |
+`title`, `description` and `primaryAction` fill the page header; `headerProps` takes any other [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs) prop. `filterBar` takes [FabricFilterBar](?path=/docs/patterns-filter-bar--docs) props except the count, which the page adds.
+
+## Grid
+
+`rows`, `columns` and `loading` fill the grid; `gridProps` takes any other [FabricDatagrid](?path=/docs/advanced-components-fabricdatagrid--overview) prop, such as paging, `onRowClick` or row height. `noun` gives the words for one row and several (`['invoice', 'invoices']`), used in counts and empty states.
+
+## Bulk actions
+
+`bulkActions` adds row checkboxes and renders actions for the selected rows; `bulkMoreActions` adds a menu. Each receives the selected ids and a `clear` function. For server-side paging, pass `totalCount` and `onSelectAll` to offer "Select all N".
+
+## Export
+
+`exportable` adds an Export button. `true` downloads the visible rows as CSV, named by `exportFileName`; a function handles the export yourself, for example on the server.
 
 ## States
+
+`emptyState`, `noResultsState` and `error` with `onRetry` replace the defaults.
 
 <Example of={ListStories.NoResults} />
 

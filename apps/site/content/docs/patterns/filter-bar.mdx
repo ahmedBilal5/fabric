@@ -6,7 +6,7 @@ nav: Patterns/Filter bar
 
 import * as FilterStories from "../../../../../packages/patterns/docs/FabricFilterBar.stories";
 
-`FabricFilterBar` sits above a list or grid: a search box, a button per filter, "Clear all" and the number of results.
+`FabricFilterBar` sits above a list or grid: a search box, a button per filter, "Clear all" and the number of results. [FabricListPage](?path=/docs/patterns-list-page--docs) includes one.
 
 ```tsx
 import { FabricFilterBar, useFilterParams } from '@fabric-kit/patterns';
@@ -73,10 +73,8 @@ Filters wrap, and the search box takes the full width on phones.
 - The result count is a polite live region: "3 results" is announced as filters change.
 - Buttons are named with their state, for example "Status: 2 selected".
 
-## Relation to MUI
-
-Built from `FabricTextField`, `FabricButton` and `FabricMenu`. The MUI X grid has its own filter panel; this bar is for the common filters people use all the time, and works for any list, not only grids.
-
 ## API
+
+Built from `FabricTextField`, `FabricButton` and `FabricMenu`. The MUI X grid has its own filter panel; this bar is for the filters people use all the time, and works for any list, not only grids.
 
 <PropsTable of="FabricFilterBar" />

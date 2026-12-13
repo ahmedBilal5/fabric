@@ -35,18 +35,21 @@ import { FabricDetailPage } from '@fabric-kit/patterns';
 />
 ```
 
-## Key props
+## Header
 
-| Prop | What it does |
-| --- | --- |
-| Header props | `title`, `status`, `meta`, `breadcrumbs` or `onBack`, `actions`, `moreActions`: as on `FabricPageHeader`. |
-| `summary`, `summaryProps` | Key facts in a card, as a two-column `FabricKeyValueList`. |
-| `sections` | Tabs in the header; only the selected tab's content renders. Control it with `section` and `onSectionChange`, for example to keep the tab in the URL. |
-| `children` | The body when there are no sections, or extra content under them. |
-| `aside`, `asideTitle`, `asideWidth` | The side panel. 360px wide from the `md` breakpoint; below it, the panel moves under the main content. |
-| `loading` | Placeholders while the record loads. The title and breadcrumbs stay, so the page doesn't jump. |
+`title`, `status`, `meta`, `breadcrumbs` or `onBack`, `actions` and `moreActions` work as on [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs).
 
-## Variants
+## Summary and sections
+
+`summary` shows key facts in a card, as a two-column [FabricKeyValueList](?path=/docs/components-fabrickeyvaluelist--overview); `summaryProps` passes it other props. `sections` adds tabs to the header, and only the selected tab's content renders. Control the tab with `section` and `onSectionChange`, for example to keep it in the URL. Without sections, `children` is the body; with them, it shows under the tabs.
+
+## Side panel
+
+`aside` adds a panel, titled by `asideTitle`, 360px wide (`asideWidth`) from the `md` breakpoint. Below it, the panel moves under the main content.
+
+## States
+
+`loading` shows placeholders while the record loads. The title and breadcrumbs stay, so the page doesn't jump.
 
 <Example of={DetailStories.Loading} />
 
