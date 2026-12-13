@@ -1,14 +1,14 @@
 ---
 title: Installation
-description: Add Fabric to a React app, or start a new one with a single command.
+description: Add Fabric to a React app, or start a new app with the starter.
 nav: Foundations/Installation
 ---
 
-You install the Fabric packages you need plus their peer dependencies (React, MUI and Emotion), wrap your app in one provider, and start using components.
+Install the Fabric packages you need and their peer dependencies (React, MUI and Emotion), then wrap your app in `FabricDesignSystemProvider`.
 
-## Starting a new app?
+## Start a new app
 
-`@fabric-kit/create-app` sets everything below up for you, with the app shell and a page of each kind:
+The starter does every step on this page for you, and adds the app shell, a home page, a list page with its detail and form pages, and a settings page:
 
 ```bash
 npm create @fabric-kit/app@latest my-app
@@ -25,11 +25,11 @@ See [Starter app](?path=/docs/examples-starter-app--overview) for what it includ
 | Emotion | 11 |
 | TypeScript (optional) | 5.5 or newer |
 
-Fabric uses only free, MIT-licensed MUI packages. You never need an MUI X license key.
+Fabric uses only the free, MIT-licensed MUI packages, so it needs no MUI X license key.
 
 ## 1. Install the core
 
-The core is the theme, the components and the icons. Fabric packages declare React, MUI and Emotion as **peer dependencies**, so your app owns those versions and you install them alongside:
+The core is the theme, the components and the icons. React, MUI and Emotion are **peer dependencies**: your app installs them and chooses their versions.
 
 ```bash
 # pnpm
@@ -48,7 +48,7 @@ yarn add @fabric-kit/theme @fabric-kit/components @fabric-kit/icons \
   @emotion/react @emotion/styled
 ```
 
-The primitives, design tokens and hooks packages come with `@fabric-kit/components`.
+`@fabric-kit/components` installs the primitives, design tokens and hooks packages with it.
 
 ## 2. Load the fonts
 
@@ -66,11 +66,11 @@ import '@fontsource/geist/600.css';
 import '@fontsource/geist-mono/400.css';
 ```
 
-Prefer another font? Change it in the theme (see [Theming](?path=/docs/foundations-theming--docs)) and skip this step.
+To use another font, set it in the theme (see [Theming](?path=/docs/foundations-theming--docs)) and skip this step.
 
 ## 3. Add the provider
 
-`FabricDesignSystemProvider` applies the theme, MUI's `CssBaseline`, and light/dark mode (following the operating system by default, and remembering the user's choice).
+`FabricDesignSystemProvider` applies the theme and MUI's `CssBaseline`, and manages light and dark mode. The mode follows the operating system until the user chooses one, and the browser keeps the choice.
 
 ```tsx
 // main.tsx
@@ -104,11 +104,11 @@ export function App() {
 }
 ```
 
-Fabric components accept every prop of the MUI component they wrap, including `sx`. You can also use plain MUI components next to them; they pick up the same theme.
+A Fabric component built on an MUI component takes that component's props, including `sx`. Plain MUI components work next to Fabric's and pick up the same theme.
 
 ## Add more packages
 
-Install only what you use. Each package lists the extra peer dependency it needs.
+Install only the packages you use. The table lists the peer dependencies each one needs beyond the core.
 
 | Package | What it adds | Extra peers |
 | --- | --- | --- |
@@ -117,13 +117,13 @@ Install only what you use. Each package lists the extra peer dependency it needs
 | `@fabric-kit/date-picker` | Date, time, date-time and date-range pickers | `@mui/x-date-pickers` |
 | `@fabric-kit/tree-view` | Styled MUI X Tree View | `@mui/x-tree-view` |
 | `@fabric-kit/charts` | Bar, line, area, pie and sparkline charts, chart cards and stat cards | `@mui/x-charts` |
-| `@fabric-kit/forms` | React Hook Form and Zod bindings for every input, form layout, a wizard | `react-hook-form`, `zod`, `@mui/x-date-pickers` |
-| `@fabric-kit/patterns` | Whole pages: list, detail, form, settings, dashboard and system pages | `@mui/x-data-grid`, plus the peers of `forms` |
-| `@fabric-kit/hooks` | Disclosure, debounce, hotkeys and clipboard hooks; date and number formatting | none |
+| `@fabric-kit/forms` | React Hook Form bindings for every input, form layout, a wizard | `react-hook-form`, `zod`, `@mui/x-date-pickers` |
+| `@fabric-kit/patterns` | Whole pages: list, detail, form, settings, dashboard and system pages | `@mui/x-data-grid`, `@mui/x-date-pickers`, `react-hook-form`, `zod` |
+| `@fabric-kit/hooks` | Disclosure, debounce, hotkey, clipboard and local-storage hooks; date, number and file-size formatting | none |
 | `@fabric-kit/global-search` | Grouped search palette and a results page | `@mui/x-data-grid` |
-| `@fabric-kit/chatbot` | Floating AI assistant panel | none |
+| `@fabric-kit/chatbot` | A chat panel that streams replies from your backend | none |
 | `@fabric-kit/versioning` | Version history drawer | `@mui/lab` |
-| `@fabric-kit/canvas-builder` | Node-based workflow canvas | `@xyflow/react` |
+| `@fabric-kit/canvas-builder` | Node-based workflow canvas | `@xyflow/react`, `react-dnd` |
 
 ```bash
 pnpm add @fabric-kit/layout @fabric-kit/datagrid @mui/x-data-grid
@@ -140,17 +140,17 @@ import Bookmark from '@fabric-kit/icons/Bookmark';
 import DeleteOutlined from '@fabric-kit/icons/DeleteOutlined';
 ```
 
-Every `@mui/icons-material` name works under `@fabric-kit/icons/` too, so you can switch an import path without renaming anything.
+Every `@mui/icons-material` name also exists under `@fabric-kit/icons/`, so you can change an import path without renaming the icon. Where Fabric has its own icon with that name, you get Fabric's.
 
 ## Framework notes
 
 ### Vite
 
-Nothing extra. The steps above are a complete Vite setup.
+The steps above are a complete Vite setup.
 
 ### Next.js (App Router)
 
-MUI needs Emotion's cache to be wired into the App Router so styles render on the server. Install MUI's Next.js integration and wrap the provider with it in your root layout:
+For styles to render on the server, MUI's Emotion cache has to be connected to the App Router. Install MUI's Next.js integration and wrap the provider with it in your root layout:
 
 ```bash
 pnpm add @mui/material-nextjs @emotion/cache
@@ -190,20 +190,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 Fabric's interactive components use hooks, so render them from Client Components (files with `'use client'`).
 
-### Create React App, Remix and others
+### Other frameworks
 
 Follow MUI's setup for your framework, then add `FabricDesignSystemProvider` as in step 3.
 
 ## Dark mode
 
-Mode follows the operating system until the user picks one. Read or change it with the `useThemeMode` hook, or drop in the ready-made switcher:
+The mode follows the operating system until the user chooses one. `useThemeMode()` returns the chosen `mode` (`'light'`, `'dark'` or `'system'`), the `resolvedMode` shown (`'light'` or `'dark'`) and `setMode`. `FabricThemeModeSwitcher` is an icon button that moves through light, dark and system.
 
 ```tsx
 import { FabricThemeModeSwitcher, useThemeMode } from '@fabric-kit/theme';
 
-function Settings() {
-  const { mode, setMode } = useThemeMode(); // 'light' | 'dark' | 'system'
-  return <FabricThemeModeSwitcher />;
+function ModeControls() {
+  const { mode, setMode } = useThemeMode();
+  return (
+    <>
+      <FabricThemeModeSwitcher />
+      <button type="button" onClick={() => setMode('system')} disabled={mode === 'system'}>
+        Follow the system
+      </button>
+    </>
+  );
 }
 ```
 

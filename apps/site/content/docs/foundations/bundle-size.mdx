@@ -4,41 +4,42 @@ description: Where a Fabric app's size comes from, and how to keep the first dow
 nav: Foundations/Bundle Size
 ---
 
-A Fabric app is a React and MUI app, so most of its size is React, MUI and the MUI X libraries you choose. Fabric's own packages add little on top. This page shows where the size comes from and how to keep the first download small.
+A Fabric app is a React and MUI app, so most of its size is React, MUI and the MUI X libraries it uses. This page shows where the size comes from and how to keep the first download small.
 
-The starter (`npm create @fabric-kit/app@latest`) already follows every recipe here, so you can copy it.
+The starter (`npm create @fabric-kit/app@latest`) follows every step here, so you can copy its setup.
 
 ## Where the size comes from
 
-Measured on the starter app with Vite 7, minified and gzipped:
+Measured on the starter app with Fabric 0.3.0 and Vite 7, minified and gzipped:
 
 | Part | Gzipped | Loads |
 | --- | --- | --- |
-| React and React DOM | ~46 KB | On every page |
-| MUI core, Emotion and Fabric's theme | ~125 KB | On every page |
-| App shell and your code | ~30 KB | On every page |
-| Charts (`@mui/x-charts`, `@fabric-kit/charts`) | ~100 KB | With the first page that has a chart |
-| Data grid (`@mui/x-data-grid`, `@fabric-kit/datagrid`) | ~120 KB | With the first page that has a table |
-| Forms (`react-hook-form`, `zod`, date pickers) | ~95 KB | With the first page that has a form |
+| React and React DOM | 46 KB | On every page |
+| MUI core, Emotion and Fabric's theme | 125 KB | On every page |
+| App shell and the app's own code | 29 KB | On every page |
+| Charts (`@mui/x-charts`, `@fabric-kit/charts`) | 96 KB | With the first page that has a chart |
+| Data grid (`@mui/x-data-grid`, `@fabric-kit/datagrid`) | 122 KB | With the first page that has a table |
+| Date pickers (`@mui/x-date-pickers`, `@fabric-kit/date-picker`) | 51 KB | With the first page that has a date input |
+| Form bindings (`react-hook-form`, `zod`, `@fabric-kit/forms`) | 43 KB | With the first page that has a form |
 
-So a first visit costs about 200 KB, and each heavy library loads only when someone opens a page that uses it. Without page splitting, the same app downloads all of it up front: about 545 KB.
+Every page loads the first three rows, about 200 KB. Each page then adds the libraries it uses. The starter's home page is a dashboard with a chart and a date-range picker, so a first visit to it loads about 360 KB. Without page splitting, the whole app downloads on the first visit: about 555 KB.
 
 ## 1. Import what you use
 
-Every Fabric package is ES modules and marked `"sideEffects": false`, so bundlers drop anything you don't import. Importing from a package's root is fine:
+Every Fabric package is published as ES modules and marked `"sideEffects": false`, so bundlers drop the exports you don't import. Importing from a package's root is fine:
 
 ```tsx
 import { FabricButton, FabricCard } from '@fabric-kit/components';
 ```
 
-**Icons are the exception.** Import each icon from its own path. The package root re-exports thousands of icons, which slows the dev server even though production builds drop the unused ones.
+**Icons are the exception.** Import each icon from its own path. The package root re-exports over 3,300 icons, which slows the dev server, although production builds drop the unused ones.
 
 ```tsx nocheck
 import Delete from '@fabric-kit/icons/Delete'; // do
 import { Delete } from '@fabric-kit/icons';    // avoid
 ```
 
-A misspelt icon path is a type error, so you find it before the build does.
+A misspelled icon path is a type error, so you find it before the build does.
 
 ## 2. Split by page
 
@@ -62,11 +63,11 @@ const CustomersPage = lazy(() =>
 
 Most routers can do this for you: React Router's `lazy` route option, TanStack Router's `lazyRouteComponent`, and the Next.js App Router splits every route automatically.
 
-**Keep page changes accessible.** After a navigation, apps usually move focus to the new page's heading. With lazy pages that heading doesn't exist until the code has loaded, so run the focus step from inside the `Suspense` boundary. The starter's `src/PageSuspense.tsx` shows one way to do it.
+**Keep page changes accessible.** After a navigation, an app usually moves focus to the new page's heading. With lazy pages that heading doesn't exist until the code has loaded, so run the focus step from inside the `Suspense` boundary. The starter's `src/PageSuspense.tsx` shows one way to do it.
 
 ## 3. Load heavy widgets when they're needed
 
-Within a page, a chart in a closed tab or a grid in a dialog can wait too:
+Within a page, a chart in a closed tab or a grid in a dialog can load when it's shown:
 
 ```tsx snippet
 const UsageChart = lazy(() => import('./UsageChart'));
@@ -141,8 +142,8 @@ When Vite warns that a chunk is over 500 KB, find out what's in it before raisin
 ## Checklist
 
 - Icons imported by path, one per import.
-- Pages loaded with `React.lazy` (or your router's equivalent).
-- Charts, data grids and date pickers kept off the first page, or loaded with it on purpose.
+- Pages loaded with `React.lazy` or your router's equivalent.
+- Charts, data grids and date pickers loaded only by the pages that use them.
 - React and MUI in their own chunks.
 - Only the font weights and date locales you use.
 - No chunk-size warning hidden by raising the limit.

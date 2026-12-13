@@ -1,0 +1,28 @@
+---
+title: Known limitations
+description: What Fabric doesn't do, or does only in part, with the issue that tracks each.
+nav: Foundations/Known limitations
+---
+
+This page lists what Fabric doesn't do, or does only in part. Each entry links the issue that tracks it. When a limitation is fixed, it comes off this page.
+
+## Language and direction
+
+- **Some built-in text is English only.** Most labels are props, but a few kits have text with no prop, such as the sidebar's "Close menu" button and the notification drawer's "Mark all as read". Tracked in [#39](https://github.com/ahmedBilal5/fabric/issues/39).
+- **No right-to-left layout.** Fabric's components and kits are built and checked left to right only. Tracked in [#39](https://github.com/ahmedBilal5/fabric/issues/39).
+
+## Theme
+
+- **No high-contrast theme.** The theme has light and dark modes and sample brands, but no high-contrast mode. Tracked in [#38](https://github.com/ahmedBilal5/fabric/issues/38).
+
+## MUI X
+
+- **Only the free MUI X features.** Fabric uses only the MIT-licensed MUI X packages, so features that need MUI X Pro or Premium aren't available. See MUI's [licensing page](https://mui.com/x/introduction/licensing/) for which features each plan includes. Fabric's date-range picker is built from two free date pickers, not MUI X Pro's range picker.
+
+## Accessibility and layout
+
+These are tracked in [#97](https://github.com/ahmedBilal5/fabric/issues/97).
+
+- **Date-range picker helper text isn't announced.** `FabricDateRangePicker`'s helper text isn't linked to its inputs with `aria-describedby`, so screen readers don't read it with the field.
+- **Renaming a canvas node needs a pointer.** The canvas builder has no keyboard path to rename a node.
+- **Canvas top bar overlaps at narrow widths.** `FabricCanvasWorkspaceTopBar`'s items overlap at widths around 620px.

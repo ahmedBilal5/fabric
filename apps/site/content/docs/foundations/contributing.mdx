@@ -68,7 +68,7 @@ Every public component needs enough documentation for someone to use it without 
 - Include long labels, missing optional data and large item counts when they're realistic.
 - Tag stories with `test` so they run as browser tests, and use `play` functions for interactions.
 
-Docs pages, guides and component pages alike, live on this site in `apps/site/content/docs/<section>/<page>.mdx`. Show the stories as live examples with `<Example of={Stories.Default} />`, and add `<PropsTable of="FabricButton" />` for the props, which are read from the component's types and JSDoc. Storybook is the workshop: stories, controls, viewports, the accessibility panel and browser tests, with no docs pages. The [writing rules](https://github.com/ahmedBilal5/fabric/blob/main/docs/WRITING.md) have a template for each kind of page.
+Every docs page, guide or component page, lives on this site in `apps/site/content/docs/<section>/<page>.mdx`. Show the stories as live examples with `<Example of={Stories.Default} />`, and add `<PropsTable of="FabricButton" />` for the props, which are read from the component's types and JSDoc. Storybook is the workshop: stories, controls, viewports, the accessibility panel and browser tests, with no docs pages. The [writing rules](https://github.com/ahmedBilal5/fabric/blob/main/docs/WRITING.md) have a template for each kind of page.
 
 ## Before you open a pull request
 
@@ -104,6 +104,6 @@ Check Storybook's `fabricMobile` (375 × 812), `fabricTablet` (900 × 1024), `fa
 
 ## Versions and releases
 
-Don't change package versions yourself. If your change touches a package, run `pnpm changeset` and commit the file it creates: `minor` for a new feature, `patch` for a fix.
+Don't change package versions yourself. If your change touches a package, run `pnpm changeset` and commit the file it creates: `minor` for a new feature, `patch` for a fix. Before 1.0, a breaking change is also `minor`: start its text with **Breaking:** and say what to use instead. All packages share one version number, so a release bumps every package.
 
 When your pull request merges, the release workflow opens or updates a "Version packages" pull request with the new versions and changelogs. Merging that one publishes the packages to npm.
