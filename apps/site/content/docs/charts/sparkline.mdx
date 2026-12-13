@@ -7,7 +7,7 @@ replaces: [charts-sparkline--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/charts/docs/Sparkline.stories";
 
-`FabricSparkline` is a small trend with no axes. Put it beside a number (a stat card does this for you) or in a table row, where the shape of the trend matters more than exact values. It wraps MUI X `SparkLineChart`.
+`FabricSparkline` is a small trend with no axes. Put it beside a number (a stat card does this for you) or in a table row, where the shape of the trend matters more than exact values. It's MUI X `SparkLineChart` with a written summary for screen readers.
 
 <Example of={Stories.Default} />
 
@@ -27,22 +27,14 @@ One sparkline per row shows each row's trend at a glance. Give each a `title` so
 
 <Example of={Stories.InATable} />
 
-## Props
-
-| Prop | Default | Description |
-| --- | --- | --- |
-| `data` | | Values, oldest first. |
-| `labels` | | Labels for each value (e.g. dates), shown on hover. |
-| `title` | | What the values are. Starts the screen-reader summary. |
-| `plotType` | `"line"` | `"bar"` for one bar per value. |
-| `area` | `true` | Fill under the line. |
-| `color` | the primary color | Line or bar color. |
-| `height`, `width` | `40`, the container's | Size in px. |
-| `valueFormat`, `locale` | | Number format for the tooltip and summary. |
-| `showTooltip` | `true` | Show the value under the pointer. |
-
 ## Accessibility
 
-A sparkline is an image with a written summary: the first and last values, the change and the range, e.g. "Signups: From 120 to 134, up 11.7%. Low 98, high 140."
+- A sparkline is an image with a written summary: the first and last values, the change and the range, e.g. "Signups: From 120 to 134, up 11.7%. Low 98, high 140."
 
 <Example of={Stories.ScreenReaderSummary} />
+
+## API
+
+Built on the free MUI X [`SparkLineChart`](https://mui.com/x/api/charts/spark-line-chart/).
+
+<PropsTable of="FabricSparkline" />
