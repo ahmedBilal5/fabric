@@ -10,7 +10,7 @@ Think like a design-system maintainer: the goal is stable, well-documented packa
 
 - **Scope:** [`docs/ROADMAP.md`](docs/ROADMAP.md) lists every phase and item, with its issue number.
 - **Progress:** the pinned [Roadmap issue #42](https://github.com/ahmedBilal5/fabric/issues/42) and the issues it links. An item is done when its issue is closed.
-- **Done:** Phases 0 to 7 (#1–#33, #52–#58, #77–#82). **Next:** Phase 8 (settle the public API), then Phases 9 and 10 and the 1.0 release, in order. The unordered "Later" items (#34–#41, #49, #50) can be picked up any time; ask the maintainer first.
+- **Done:** Phases 0 to 8 (#1–#33, #52–#58, #77–#88). **Next:** Phase 9 (docs), then Phase 10 and the 1.0 release, in order. The unordered "Later" items (#34–#41, #49, #50) can be picked up any time; ask the maintainer first.
 - One branch per phase (or per item), cut from `main`, e.g. `phase-2-forms`. Open the PR against `main` with `Closes #n` for each item, so the issues close on merge. Don't stack a PR on another unmerged branch: Phase 1 was once merged into its base branch instead of `main` by mistake.
 - When issues close, tick their boxes in #42.
 
@@ -54,7 +54,9 @@ Reuse lower layers instead of rebuilding them. A kit that needs a table uses `@f
 
 ## Component quality bar
 
-- Public components are prefixed `Fabric`.
+- Public components are prefixed `Fabric`, and a `Fabric` name always means a Fabric component, with behaviour or styling of its own. Don't export a plain MUI component under a `Fabric` name.
+- A Fabric package exports only what Fabric defines. MUI names come from MUI: apps and Fabric's own packages import `Box`, `GridColDef` or `useTheme` from `@mui/*`, not through a Fabric package, and no package has an `export *` from MUI. The one exception is `zodResolver` in `@fabric-kit/forms`. `api/<package>.md` marks anything exported from another package, so a new one shows in review.
+- One name, one component: two packages don't export a component under the same name.
 - Props are typed and intentional. No `any`.
 - Support `className`, `sx`, refs, disabled/loading/error states and accessibility where they apply.
 - Use `ReactNode` for labels and content where realistic.
