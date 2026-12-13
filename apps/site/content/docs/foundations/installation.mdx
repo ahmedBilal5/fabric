@@ -22,10 +22,20 @@ See [Starter app](?path=/docs/examples-starter-app--overview) for what it includ
 | --- | --- |
 | React | 18.2 or 19 |
 | MUI (`@mui/material`) | 9 |
+| MUI X (only the packages you use) | 9 |
 | Emotion | 11 |
 | TypeScript (optional) | 5.5 or newer |
 
 Fabric uses only the free, MIT-licensed MUI packages, so it needs no MUI X license key. For what Fabric doesn't do yet, see [Known limitations](?path=/docs/foundations-known-limitations--docs).
+
+## Version policy
+
+- Fabric supports one MUI major version at a time. Today that's MUI 9 and MUI X 9, with React 18.2 or 19.
+- Support for a new MUI major ships as a new Fabric major. Only the latest Fabric major gets fixes.
+- All `@fabric-kit` packages share one version number, and every release moves all of them, changed or not. Install the same version of each.
+- Before 1.0, a minor release (0.4 to 0.5) can contain breaking changes, and its changelog says what to change. A range such as `^0.4.0` installs only 0.4 releases, so a breaking minor arrives only when you upgrade. From 1.0, breaking changes come only in a major release.
+- Each package's changes are in its `CHANGELOG.md` and on the [releases page](https://github.com/ahmedBilal5/fabric/releases).
+- An app on MUI 5, 6 or 7 upgrades to MUI 9 first, one major at a time, with MUI's [migration guides](https://mui.com/material-ui/migration/upgrade-to-v9/), then adds Fabric.
 
 ## 1. Install the core
 
