@@ -62,13 +62,13 @@ Use existing Fabric layers before reaching for raw MUI or custom CSS.
 
 Every public component needs enough documentation for someone to use it without reading the source.
 
-- Write a docs page covering what it is and when to use it, usage, key props, variants and states, accessibility, and how it relates to the MUI component it wraps.
+- Write a docs page that follows the [writing rules](https://github.com/ahmedBilal5/fabric/blob/main/docs/WRITING.md): what it is and when to use something else, an example, a section per feature or state, and the props table.
 - Add stories for the default, common variants, and the disabled, loading, empty, error, selected and overflow states that apply.
 - Show controlled and uncontrolled use when both are supported.
 - Include long labels, missing optional data and large item counts when they're realistic.
 - Tag stories with `test` so they run as browser tests, and use `play` functions for interactions.
 
-Docs pages, guides and component pages alike, live on this site in `apps/site/content/docs/<section>/<page>.mdx`. Show the stories as live examples with `<Example of={Stories.Default} />`, and add `<PropsTable of="FabricButton" />` for the props, which are read from the component's types and JSDoc. Storybook is the workshop: stories, controls, viewports, the accessibility panel and browser tests, with no docs pages. [Button](?path=/docs/components-fabricbutton--overview) is a good page to copy.
+Docs pages, guides and component pages alike, live on this site in `apps/site/content/docs/<section>/<page>.mdx`. Show the stories as live examples with `<Example of={Stories.Default} />`, and add `<PropsTable of="FabricButton" />` for the props, which are read from the component's types and JSDoc. Storybook is the workshop: stories, controls, viewports, the accessibility panel and browser tests, with no docs pages. The [writing rules](https://github.com/ahmedBilal5/fabric/blob/main/docs/WRITING.md) have a template for each kind of page.
 
 ## Before you open a pull request
 
