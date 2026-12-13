@@ -84,6 +84,8 @@ const buildSemantic = (s: StatusTokens, bg: SurfaceTokens, t: StatusTextTokens) 
 });
 
 type ChipStatusKey = keyof StatusTokens;
+/** Dark text colors for the statuses that have one; the rest use their status color. */
+const darkStatusText: Partial<Record<ChipStatusKey, string>> = dark.statusText;
 interface ChipTone {
   bg: string;
   text: string;
@@ -109,7 +111,7 @@ const chipTone = (scheme: "light" | "dark", color: string, disabled: boolean) =>
   const key = color as ChipStatusKey;
   return {
     bg: surfaces[key === "warning" ? "warningBg" : key],
-    text: isDark ? dark.status[key] : chip.text[key],
+    text: isDark ? (darkStatusText[key] ?? dark.status[key]) : chip.text[key],
     border: key === "suspended" ? surfaces.suspended : statuses[key],
     solid: statuses[key],
     onSolid,
@@ -209,9 +211,7 @@ const darkPalette = {
   warning: { main: dark.status.warning },
   success: { main: dark.status.success },
   info: { main: dark.status.info, light: dark.status.infoLight },
-  // The design has no dark semantic text colors; the (already light) dark status colors are legible on
-  // the translucent dark surface tints, so they double as the dark text colors.
-  semantic: buildSemantic(dark.status, dark.surface, dark.status),
+  semantic: buildSemantic(dark.status, dark.surface, dark.statusText),
   chart: { categorical: [...dark.chart.categorical] },
   appShell: {
     text: dark.appShell.text,
