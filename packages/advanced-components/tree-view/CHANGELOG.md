@@ -1,5 +1,15 @@
 # @fabric-kit/tree-view
 
+## 0.4.0
+
+### Patch Changes
+
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+  - @fabric-kit/primitives@0.4.0
+  - @fabric-kit/design-tokens@0.4.0
+  - @fabric-kit/theme@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

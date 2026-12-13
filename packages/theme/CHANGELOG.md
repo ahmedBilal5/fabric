@@ -1,5 +1,11 @@
 # @fabric-kit/theme
 
+## 0.4.0
+
+### Patch Changes
+
+- @fabric-kit/design-tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

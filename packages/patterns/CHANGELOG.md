@@ -1,5 +1,40 @@
 # @fabric-kit/patterns
 
+## 0.4.0
+
+### Patch Changes
+
+- 3f2dfa6: `FabricTextField` with `search` is now a search landmark (`role="search"`), and its input has a name: the `label`, or the placeholder when there's no label. Before, it had no name of its own, only placeholder text. Pass `slotProps.htmlInput["aria-label"]` to name it yourself.
+
+  `FabricSnackbar`'s icon now follows `alertProps.color`, as its colors do. Before, `color` changed the colors but kept the `severity`'s icon.
+
+  `FabricFilterBar` turns off the inner landmark, because the bar is already one.
+
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [fb85265]
+- Updated dependencies [fb85265]
+- Updated dependencies [ad1121b]
+- Updated dependencies [ad1121b]
+- Updated dependencies [fb85265]
+- Updated dependencies [ad1121b]
+- Updated dependencies [ad1121b]
+- Updated dependencies [3f2dfa6]
+- Updated dependencies [3f2dfa6]
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+  - @fabric-kit/components@0.4.0
+  - @fabric-kit/datagrid@0.4.0
+  - @fabric-kit/date-picker@0.4.0
+  - @fabric-kit/primitives@0.4.0
+  - @fabric-kit/forms@0.4.0
+  - @fabric-kit/layout@0.4.0
+  - @fabric-kit/design-tokens@0.4.0
+  - @fabric-kit/icons@0.4.0
+  - @fabric-kit/theme@0.4.0
+
 ## 0.3.0
 
 ### Patch Changes

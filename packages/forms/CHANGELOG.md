@@ -1,5 +1,26 @@
 # @fabric-kit/forms
 
+## 0.4.0
+
+### Patch Changes
+
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [fb85265]
+- Updated dependencies [ad1121b]
+- Updated dependencies [ad1121b]
+- Updated dependencies [fb85265]
+- Updated dependencies [ad1121b]
+- Updated dependencies [ad1121b]
+- Updated dependencies [3f2dfa6]
+- Updated dependencies [3f2dfa6]
+  - @fabric-kit/components@0.4.0
+  - @fabric-kit/date-picker@0.4.0
+  - @fabric-kit/design-tokens@0.4.0
+  - @fabric-kit/icons@0.4.0
+
 ## 0.3.0
 
 ### Patch Changes
