@@ -4,7 +4,7 @@ description: What Fabric doesn't do, or does only in part, with the issue that t
 nav: Foundations/Known limitations
 ---
 
-This page lists what Fabric doesn't do, or does only in part. Each entry links the issue that tracks it. When a limitation is fixed, it comes off this page.
+This page lists what Fabric doesn't do, or does only in part. Each entry links the issue that tracks it, except the few under "By design". When a limitation is fixed, it comes off this page. A component's page also lists what that component leaves out on purpose, such as a select with one value.
 
 ## Language and direction
 
@@ -14,7 +14,17 @@ This page lists what Fabric doesn't do, or does only in part. Each entry links t
 ## Theme
 
 - **No high-contrast theme.** The theme has light and dark modes and sample brands, but no high-contrast mode. Tracked in [#38](https://github.com/ahmedBilal5/fabric/issues/38).
+- **Components don't follow `shape.borderRadius`.** Corner radii come from the `radii` tokens, so setting `shape.borderRadius` changes only the MUI components Fabric doesn't style. Tracked in [#96](https://github.com/ahmedBilal5/fabric/issues/96).
 
-## MUI X
+## Accessibility
 
-- **Only the free MUI X features.** Fabric uses only the MIT-licensed MUI X packages, so features that need MUI X Pro or Premium aren't available. See MUI's [licensing page](https://mui.com/x/introduction/licensing/) for which features each plan includes. Fabric's date-range picker is built from two free date pickers, not MUI X Pro's range picker.
+- **Tree view columns are read as part of the name.** In `FabricTreeView` with `columns`, the header row isn't linked to the cells, so a screen reader reads each item's column values as part of its name. Keep column values short, or leave out `columns` where they matter. Tracked in [#139](https://github.com/ahmedBilal5/fabric/issues/139).
+- **Building a canvas needs a pointer.** In `FabricCanvasBuilder`, selected nodes move with the arrow keys, but adding a node from the palette and drawing a connection are drags. Offer another way to build the same graph, such as a form or a list of steps. Tracked in [#140](https://github.com/ahmedBilal5/fabric/issues/140).
+- **Three chart colors are below 3:1 on white.** Aqua, yellow and pink in the categorical palette are below the 3:1 contrast WCAG asks of graphics. Multi-series charts always have a legend and a table, so the data can still be read. Tracked in [#141](https://github.com/ahmedBilal5/fabric/issues/141).
+- **The bulk action bar has no arrow keys.** `FabricBulkActionBar` has `role="toolbar"`, but each action is its own Tab stop and the arrow keys don't move between them. Tracked in [#142](https://github.com/ahmedBilal5/fabric/issues/142).
+
+## By design
+
+These follow from what Fabric is, so no issue tracks them.
+
+- **Only the free MUI X features.** Fabric uses only the MIT-licensed MUI X packages, so features that need MUI X Pro or Premium aren't available: column pinning, row grouping and Excel export in the data grid, drag-and-drop and lazy loading in the tree view, and the single-field range picker. See MUI's [licensing page](https://mui.com/x/introduction/licensing/) for which features each plan includes. Fabric's date-range picker is built from two free date pickers.
