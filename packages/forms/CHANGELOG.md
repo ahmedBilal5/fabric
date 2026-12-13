@@ -1,5 +1,22 @@
 # @fabric-kit/forms
 
+## 0.3.0
+
+### Patch Changes
+
+- 87c124f: List `@mui/x-date-pickers` as a peer dependency. The date and time bindings use `@fabric-kit/date-picker`, which needs it; it used to come with the core install.
+- Updated dependencies [5e2aad5]
+- Updated dependencies [5e2aad5]
+- Updated dependencies [8c68853]
+- Updated dependencies [87c124f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [086ab1f]
+- Updated dependencies [4cf7cd8]
+  - @fabric-kit/components@0.3.0
+  - @fabric-kit/date-picker@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+  - @fabric-kit/icons@0.3.0
+
 ## 0.1.3
 
 ### Patch Changes
