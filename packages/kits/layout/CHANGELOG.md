@@ -1,5 +1,28 @@
 # @fabric-kit/layout
 
+## 0.5.0
+
+### Patch Changes
+
+- 9b1f01a: `FabricAppShell`'s `sidebarProps` no longer requires `open` and `onToggle`. The shell keeps the sidebar's state (or takes `sidebarOpen` and `onSidebarOpenChange`) and ignored both, so apps had to pass placeholders. Passing them still compiles.
+- 5f80a08: Fabric's text styles now take the theme's font everywhere, finishing the `typography.fontFamily` fix.
+
+  - **theme:** New `textVariantStyle(theme, name)`, which returns a `textVariant` text style with the theme's font: the heading font for display, page title and heading styles, and the body font for the rest. Use it instead of spreading `textVariant`.
+  - **primitives:** `FabricText` uses `textVariantStyle`.
+  - **components:** Alerts and information bars, tabs, tooltips, steppers, checkbox, radio and switch labels, and the action bar title use `textVariantStyle`. Before, they set Fabric's font even when the theme had another.
+  - **layout:** The top bar's badge count uses `textVariantStyle`.
+
+  With Fabric's default theme nothing changes.
+
+- Updated dependencies [7c04dc4]
+- Updated dependencies [5f80a08]
+- Updated dependencies [41b506b]
+  - @fabric-kit/design-tokens@0.5.0
+  - @fabric-kit/theme@0.5.0
+  - @fabric-kit/primitives@0.5.0
+  - @fabric-kit/components@0.5.0
+  - @fabric-kit/icons@0.5.0
+
 ## 0.4.0
 
 ### Patch Changes

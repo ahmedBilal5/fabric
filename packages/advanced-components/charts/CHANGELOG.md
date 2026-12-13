@@ -1,5 +1,17 @@
 # @fabric-kit/charts
 
+## 0.5.0
+
+### Patch Changes
+
+- Updated dependencies [7c04dc4]
+- Updated dependencies [5f80a08]
+- Updated dependencies [41b506b]
+  - @fabric-kit/design-tokens@0.5.0
+  - @fabric-kit/theme@0.5.0
+  - @fabric-kit/components@0.5.0
+  - @fabric-kit/icons@0.5.0
+
 ## 0.4.0
 
 ### Patch Changes
