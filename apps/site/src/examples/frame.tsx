@@ -1,7 +1,8 @@
 /**
  * The example frame (`example.html?story=<id>`): renders one story, by itself, inside
  * an iframe on a docs page. The frame keeps the page's CSS out of the example and the
- * example's out of the page, and gives each example its own light/dark scheme and brand.
+ * example's out of the page. It shows the mode and brand chosen in the site header,
+ * which it reads from the same storage as the page (see `appearance.ts`).
  *
  * The example is the same story Storybook shows and tests, composed the same way
  * (see `compose.tsx`).
@@ -14,43 +15,13 @@ import "@fontsource/geist/700.css";
 import "@fontsource/geist-mono/400.css";
 
 import { files, stories } from "virtual:examples";
-import { createFabricTheme, theme as fabricTheme } from "@fabric-kit/theme";
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { type Theme, useColorScheme } from "@mui/material/styles";
-import { type ComponentType, useEffect, useLayoutEffect, useState } from "react";
+import { type ComponentType, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  BRAND_PALETTES,
-  type BrandName,
-  isBrand,
-  schemePalette,
-} from "../../../../.storybook/brand-palettes";
+import { useAppearance, useScheme } from "../appearance";
+import { brandTheme, SyncScheme } from "../themes";
 import { composeStory, type MetaAnnotations, type StoryAnnotations } from "./compose";
-import {
-  type FrameMessage,
-  type FrameSize,
-  frameSize,
-  isThemeMessage,
-  type Scheme,
-} from "./messages";
-
-/** The sample brands from Storybook's toolbar, built the way an app builds its theme. */
-const themes = new Map<BrandName, Theme>();
-function brandTheme(brand: string): Theme {
-  if (!isBrand(brand) || brand === "fabric") return fabricTheme;
-  let theme = themes.get(brand);
-  if (!theme) {
-    const p = BRAND_PALETTES[brand];
-    theme = createFabricTheme({
-      colorSchemes: {
-        light: { palette: schemePalette(p.light, "light") },
-        dark: { palette: schemePalette(p.dark, "dark") },
-      },
-    });
-    themes.set(brand, theme);
-  }
-  return theme;
-}
+import { type FrameMessage, type FrameSize, frameSize } from "./messages";
 
 function post(message: FrameMessage) {
   if (window.parent !== window) window.parent.postMessage(message, window.location.origin);
@@ -70,26 +41,9 @@ function contentHeight(root: HTMLElement): number {
   return Math.ceil(bottom + window.scrollY);
 }
 
-function SyncScheme({ scheme }: { scheme: Scheme }) {
-  const { setMode } = useColorScheme();
-  useEffect(() => setMode(scheme), [scheme, setMode]);
-  return null;
-}
-
 function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
-  const [theme, setTheme] = useState<{ scheme: Scheme; brand: string }>({
-    scheme: "light",
-    brand: "fabric",
-  });
-
-  useEffect(() => {
-    const onMessage = (event: MessageEvent) => {
-      if (event.origin !== window.location.origin || !isThemeMessage(event.data)) return;
-      setTheme({ scheme: event.data.scheme, brand: event.data.brand });
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, []);
+  const { brand } = useAppearance();
+  const scheme = useScheme();
 
   // Report the height whenever the story or an open popover changes size.
   useLayoutEffect(() => {
@@ -126,14 +80,14 @@ function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
 
   return (
     <ThemeProvider
-      theme={brandTheme(theme.brand)}
-      defaultMode={theme.scheme}
-      // Each example has its own scheme: don't share it through localStorage.
+      theme={brandTheme(brand)}
+      defaultMode={scheme}
+      // The site's own setting decides the scheme, not MUI's storage.
       storageManager={null}
       disableTransitionOnChange
     >
       <CssBaseline enableColorScheme />
-      <SyncScheme scheme={theme.scheme} />
+      <SyncScheme scheme={scheme} />
       <Story />
     </ThemeProvider>
   );

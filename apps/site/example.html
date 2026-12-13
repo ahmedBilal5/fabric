@@ -8,6 +8,9 @@
     <style>
       /* The page sizes the frame to its content, so the frame never scrolls. */
       html, body { margin: 0; overflow: hidden; }
+      /* The head script sets light or dark before the story loads, so the frame isn't white in dark mode. */
+      .light { color-scheme: light; }
+      .dark { color-scheme: dark; }
       #root { padding: 24px; }
       /* A full-screen story (an app, a whole page) fills a fixed-height frame instead. */
       .fullscreen, .fullscreen body { height: 100%; overflow: auto; }

@@ -87,3 +87,36 @@
   --tracking-display: -0.03em;
   --display-weight: 600;
 }
+
+/* Dark mode: the `dark` class on <html>, set by the appearance control (src/appearance.ts)
+ * and before the first paint by the head script (appearance-head.ts). Warm greys that
+ * match Fabric's own dark theme; accents are lighter so text and focus rings keep 4.5:1. */
+:root.dark {
+  color-scheme: dark;
+  --color-error: oklch(72% 0.15 27);
+  --color-success: oklch(74% 0.12 150);
+  --color-paper: oklch(19.5% 0.008 50);
+  --color-paper-2: oklch(23.5% 0.009 50);
+  --color-paper-3: oklch(27.5% 0.01 50);
+  --color-ink: oklch(94% 0.006 70);
+  --color-ink-2: oklch(86% 0.008 65);
+  --color-muted: oklch(72% 0.012 55);
+  --color-rule: oklch(31% 0.01 50);
+  --color-rule-2: oklch(39% 0.012 50);
+  --color-accent: oklch(74% 0.125 30);
+  --color-accent-ink: oklch(21% 0.012 38);
+  --color-accent-2: oklch(72% 0.14 30);
+  --color-focus: oklch(76% 0.14 30);
+  --color-cotton: oklch(23% 0.008 55);
+  --color-desk: oklch(17% 0.008 50);
+  --color-print: oklch(93% 0.006 70);
+  --color-board: oklch(14% 0.008 45);
+  --color-board-type: oklch(94% 0.006 70);
+  --color-paid: oklch(72% 0.14 33);
+  --tex-cotton: none;
+  --tex-desk: none;
+  --shade: 4% 0.01 40;
+  --lit: 34% 0.01 55;
+  --deep: 3% 0.01 40;
+  --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.4);
+}
