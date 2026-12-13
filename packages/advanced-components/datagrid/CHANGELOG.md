@@ -1,5 +1,30 @@
 # @fabric-kit/datagrid
 
+## 0.4.0
+
+### Patch Changes
+
+- fb85265: `FabricDatagrid`'s row checkboxes now show when they have keyboard focus, and always on touch screens. Before, an unchecked checkbox showed only on hover, so keyboard and touch users couldn't see it. The header checkbox also stays visible while some rows are selected.
+- fb85265: `FabricMenu` items take `checked`, for a menu that chooses one of several options: the item becomes a `menuitemradio` with `aria-checked`. `FabricSavedViews` uses it, so screen readers announce which view is active. Before, only a check icon showed it.
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+- Updated dependencies [ad1121b]
+- Updated dependencies [ad1121b]
+- Updated dependencies [fb85265]
+- Updated dependencies [ad1121b]
+- Updated dependencies [ad1121b]
+- Updated dependencies [3f2dfa6]
+- Updated dependencies [3f2dfa6]
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+  - @fabric-kit/components@0.4.0
+  - @fabric-kit/primitives@0.4.0
+  - @fabric-kit/design-tokens@0.4.0
+  - @fabric-kit/icons@0.4.0
+  - @fabric-kit/theme@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

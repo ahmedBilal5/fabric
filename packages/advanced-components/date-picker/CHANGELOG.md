@@ -1,5 +1,16 @@
 # @fabric-kit/date-picker
 
+## 0.4.0
+
+### Patch Changes
+
+- fb85265: `FabricDateRangePicker`'s `helperText` now describes both fields (`aria-describedby`), so screen readers announce it. Before, it was only shown.
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+  - @fabric-kit/primitives@0.4.0
+  - @fabric-kit/design-tokens@0.4.0
+  - @fabric-kit/theme@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

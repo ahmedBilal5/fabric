@@ -1,5 +1,14 @@
 # @fabric-kit/primitives
 
+## 0.4.0
+
+### Patch Changes
+
+- 2bc2914: `FabricSurface variant="secondary"` now looks different from `primary`: the page's background tint with no shadow, unless `elevation` is set. Before, the variant was accepted but ignored.
+- 2bc2914: `FabricShow` and `FabricHide` with both `above` and `below` now treat `below` as they do on its own: up to, not including, that breakpoint. `<FabricShow above="sm" below="lg">` shows from `sm` to just under `lg`; before, it also showed at `lg`.
+  - @fabric-kit/design-tokens@0.4.0
+  - @fabric-kit/theme@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

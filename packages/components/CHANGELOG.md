@@ -1,5 +1,48 @@
 # @fabric-kit/components
 
+## 0.4.0
+
+### Minor Changes
+
+- fb85265: `FabricMenu` items take `checked`, for a menu that chooses one of several options: the item becomes a `menuitemradio` with `aria-checked`. `FabricSavedViews` uses it, so screen readers announce which view is active. Before, only a check icon showed it.
+
+### Patch Changes
+
+- 2bc2914: `FabricActionBar`'s edit button is now a button: it's reachable with Tab, shows on focus, and is named "Edit title" (change it with `heading.editLabel`). A heading with `onClick` is a button too, run with Enter or Space. Before, both worked only with a pointer.
+- 2bc2914: Each avatar in `FabricAvatarGroup` is now named by its item's `alt`, or its `name`, for screen readers. Before, `alt` was ignored and an avatar with a custom `tooltip` was read as its initials.
+- 2bc2914: A `FabricBreadcrumbs` item with `onClick` and no `href` now renders as a button, so it can be reached with Tab. Before, it was a link with no `href`, which keyboards skip.
+- 2bc2914: `FabricCheckboxGroup` now has `role="group"`, so screen readers read its label and helper text when focus enters it. Before, they were set on an element with no role and weren't read.
+- ad1121b: `FabricCheckboxGroup` and `FabricRadioGroup` pass `aria-label` and `aria-labelledby` to the group, so a group without a visible `label` can be named. Before, they went to the outer wrapper.
+- ad1121b: `FabricMenuButton` fixes:
+
+  - Each menu button has its own menu id. Before, every instance used `fabric-menu`, so `aria-controls` could point at the wrong menu.
+  - A controlled menu opens beside its trigger. Before, opening it with `open` alone placed it in the corner of the page.
+  - `tooltip` names the default icon button. Before, the tooltip sat on a wrapper `span` and the button had no name.
+  - Choosing an item from `items` closes the menu, unless `open` is controlled. Before, the menu stayed open after an action, for example in `FabricBulkActionBar` and `FabricPageHeader`.
+
+- ad1121b: `FabricPagination` fixes for keyboard and screen-reader users:
+
+  - The current page is marked with `aria-current="page"` and stays focusable. Before, it was a disabled button.
+  - The rows-per-page select is named "Rows per page" (change it with `rowsPerPageLabel`). Before, it had no name.
+  - Focus stays on the button you pressed after a page change. Before, the page buttons were recreated on every change and focus was lost.
+
+- ad1121b: - `FabricProgressChip` now announces every change of state. Before, only `loading` was announced, so screen readers missed "Saved" and "Save failed".
+  - `FabricListItemSimple` marks the selected item with `aria-current`, and each row is now a list item. Before, the selection was only visual, and the buttons sat directly in the list.
+- 3f2dfa6: `FabricTextField` with `search` is now a search landmark (`role="search"`), and its input has a name: the `label`, or the placeholder when there's no label. Before, it had no name of its own, only placeholder text. Pass `slotProps.htmlInput["aria-label"]` to name it yourself.
+
+  `FabricSnackbar`'s icon now follows `alertProps.color`, as its colors do. Before, `color` changed the colors but kept the `severity`'s icon.
+
+  `FabricFilterBar` turns off the inner landmark, because the bar is already one.
+
+- 3f2dfa6: `FabricStepper` marks the active step with `aria-current="step"`, so screen readers announce which step is current. Before, only the icon showed it.
+- Updated dependencies [2bc2914]
+- Updated dependencies [2bc2914]
+  - @fabric-kit/primitives@0.4.0
+  - @fabric-kit/design-tokens@0.4.0
+  - @fabric-kit/hooks@0.4.0
+  - @fabric-kit/icons@0.4.0
+  - @fabric-kit/theme@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes
