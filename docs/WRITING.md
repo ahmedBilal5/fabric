@@ -122,7 +122,7 @@ The README is the package's page on npm.
 - Say what doesn't work or works only in part, plainly: "Renaming a node has no keyboard shortcut."
 - Link the issue that tracks it. No apology and no promised date.
 - If there is a workaround, give it.
-- Add it to the Known limitations page (#98) too, so every limitation is listed in one place.
+- If it's a gap Fabric means to close, it has an issue: add it to the [Known limitations](../apps/site/content/docs/foundations/known-limitations.mdx) page too, so every gap is listed in one place. What a component leaves out on purpose (one value, one line) stays on its own page.
 
 ## Changesets and JSDoc
 
