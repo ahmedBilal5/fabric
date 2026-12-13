@@ -255,6 +255,14 @@ export const dark = {
     unknown: "rgba(150, 140, 130, 0.16)",
   },
   border: { default: "#4A423B", light: "#3A332E", strong: "#6E655D", focus: "#EB8E74" },
+  /** Text on the dark status tints. Error is lighter than `status.error` to reach 4.5:1 on its tint. */
+  statusText: {
+    running: "#67d4f1",
+    success: "#4ade80",
+    warning: "#fbbf24",
+    cancelled: "#f0915e",
+    error: "#fa8a8a",
+  },
   status: {
     success: "#4ade80",
     warning: "#fbbf24",
