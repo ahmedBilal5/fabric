@@ -31,7 +31,8 @@ const meta = {
   title: "Patterns/Settings page",
   component: FabricSettingsPage,
   tags: ["test"],
-  parameters: { layout: "padded" },
+  // A whole page: the docs draw it at a desktop width.
+  parameters: { layout: "padded", example: { width: "desktop" } },
   decorators: [
     (Story) => (
       <FabricConfirmProvider>

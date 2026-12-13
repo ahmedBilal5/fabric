@@ -4,8 +4,10 @@
 export interface FrameMessage {
   type: "fabric-example:ready" | "fabric-example:height";
   height: number;
-  /** The frame's width in px, for a story shown at a phone or tablet size. */
+  /** The width the story renders at, in px: a phone, tablet or desktop width. */
   width?: number;
+  /** A full-screen story (an app shell, a whole page). */
+  fullscreen?: boolean;
 }
 
 /** Storybook's viewports that stories use, in px. */
@@ -15,12 +17,22 @@ export const VIEWPORTS: Record<string, { width: number; height: number }> = {
   tablet: { width: 834, height: 1112 },
 };
 
-/** The tallest a full-screen story's frame gets, so a whole app fits on the page. */
-export const SCREEN_HEIGHT = 640;
+/**
+ * The width a full-screen story renders at: a desktop width above MUI's `lg` breakpoint,
+ * so app shells and pages show their desktop layout. The page scales the frame to fit.
+ */
+export const DESKTOP_WIDTH = 1280;
+
+/** The height of a full-screen story's frame, before scaling (16:10 at the desktop width). */
+export const SCREEN_HEIGHT = 800;
 
 /** How a story's frame is sized. */
 export interface FrameSize {
-  /** A phone or tablet width from the story's viewport; full width when undefined. */
+  /**
+   * The width to render at: the story's phone or tablet viewport, or the desktop width for
+   * a full-screen story or a page (`example: { width: "desktop" }`). The page's width when
+   * undefined.
+   */
   width?: number;
   /**
    * A fixed height for a full-screen story (`layout: "fullscreen"`), which fills the
@@ -42,8 +54,11 @@ export function frameSize(
     ?.defaultViewport;
   const viewport = VIEWPORTS[String(fromGlobals ?? fromParameters ?? "")];
   const fullscreen = parameters.layout === "fullscreen";
+  // A whole page that sizes to its content asks for the desktop width with
+  // `parameters: { example: { width: "desktop" } }`.
+  const desktop = (parameters.example as { width?: unknown } | undefined)?.width === "desktop";
   return {
-    width: viewport?.width,
+    width: viewport?.width ?? (fullscreen || desktop ? DESKTOP_WIDTH : undefined),
     height: fullscreen ? Math.min(viewport?.height ?? SCREEN_HEIGHT, SCREEN_HEIGHT) : undefined,
     fullscreen,
   };

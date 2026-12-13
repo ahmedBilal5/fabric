@@ -57,6 +57,7 @@ function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
           type: "fabric-example:height",
           height: size.height ?? contentHeight(root),
           width: size.width,
+          fullscreen: size.fullscreen,
         }),
       );
     };
@@ -69,6 +70,7 @@ function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
       type: "fabric-example:ready",
       height: size.height ?? contentHeight(root),
       width: size.width,
+      fullscreen: size.fullscreen,
     });
     return () => {
       resize.disconnect();

@@ -22,41 +22,67 @@ export interface ExampleProps {
  */
 export function Example({ id, name, height, children }: ExampleProps) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const reserved = Number(height) || 120;
   const [frameHeight, setFrameHeight] = useState(reserved);
-  const [frameWidth, setFrameWidth] = useState<number | undefined>(undefined);
+  // The width the story renders at (phone, tablet or desktop), and whether it is a whole
+  // screen. Both come from the frame once it loads.
+  const [renderWidth, setRenderWidth] = useState<number | undefined>(undefined);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [available, setAvailable] = useState<number | undefined>(undefined);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow || !isFrameMessage(event.data)) return;
       setFrameHeight(Math.max(event.data.height, 48));
-      setFrameWidth(event.data.width);
+      setRenderWidth(event.data.width);
+      setFullscreen(Boolean(event.data.fullscreen));
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, []);
 
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) => setAvailable(entry.contentRect.width));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // A story wider than the column (a desktop screen, a tablet) is drawn at its own width
+  // and scaled down to fit, so it keeps that width's layout.
+  const scale = renderWidth && available && renderWidth > available ? available / renderWidth : 1;
+  const src = `${base}example.html?story=${encodeURIComponent(id)}`;
+
   return (
     <figure className="example">
       <div className="example__bar" data-pagefind-ignore>
-        <a className="example__storybook" href={`${base}storybook/?path=/story/${id}`}>
+        {fullscreen && (
+          <a className="example__link" href={src}>
+            Open full size
+            <span className="visually-hidden">: {name}</span>
+          </a>
+        )}
+        <a className="example__link" href={`${base}storybook/?path=/story/${id}`}>
           Open in Storybook
           <span className="visually-hidden">: {name}</span>
         </a>
       </div>
-      <iframe
-        ref={frame}
-        className={`example__frame${frameWidth ? " example__frame--device" : ""}`}
-        title={`Example: ${name}`}
-        src={`${base}example.html?story=${encodeURIComponent(id)}`}
-        loading="lazy"
-        // A story shown at a phone or tablet size gets a frame that wide, so its
-        // breakpoints apply.
-        style={{
-          height: frameHeight,
-          width: frameWidth ? `min(100%, ${frameWidth}px)` : undefined,
-        }}
-      />
+      <div ref={stage} className="example__stage" style={{ height: frameHeight * scale }}>
+        <iframe
+          ref={frame}
+          className={`example__frame${renderWidth ? " example__frame--sized" : ""}`}
+          title={`Example: ${name}`}
+          src={src}
+          loading="lazy"
+          style={{
+            height: frameHeight,
+            width: renderWidth,
+            transform: scale < 1 ? `scale(${scale})` : undefined,
+          }}
+        />
+      </div>
       {children && (
         <details className="example__code">
           <summary data-pagefind-ignore>Show code</summary>
