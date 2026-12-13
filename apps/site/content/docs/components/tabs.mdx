@@ -7,98 +7,64 @@ replaces: [components-fabrictabs--overview]
 
 import * as TabsStories from "../../../../../packages/components/src/FabricTabs/FabricTabs.stories";
 
-Tabs make it easy to explore and switch between different views. They organize and allow navigation between groups of content that are related and at the same level of hierarchy. Extends MUI `Tabs` with a declarative `tabs` array.
+`FabricTabs` switches between views at the same level of a page: a record's Overview, Activity and Settings. It's MUI's `Tabs` with a `tabs` list and six looks. It draws only the tab strip; you render the panel. For sections that open and close, use [FabricAccordion](?path=/docs/components-fabricaccordion--overview); for a choice that filters or changes a view, [FabricToggleButtonGroup](?path=/docs/components-fabrictogglebuttongroup--overview).
 
-**Use it in:**
-- Filter drawers with "Saved" / "Shared" / "All" tab strips
-- Workspace layouts with feature tab headers (dataManager, dataModel, dataObject)
-- Node-settings modals with config tab strips (Workflow builder)
-- Any view with 2–12 switchable sections
-
-**Do not use for:** navigation bars (use a router-linked nav) · accordion sections (use [FabricAccordion](?path=/docs/components-fabricaccordion--overview)) · single-toggle views (use [FabricSwitch](?path=/docs/components-fabricswitch--overview)) · pagination (use [FabricPagination](?path=/docs/components-fabricpagination--overview)).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricTabs/index.tsx) · [WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) · [MUI Tabs](https://mui.com/material-ui/react-tabs/) · [Material Design tabs](https://m2.material.io/components/tabs)
-
-## Basic usage
-
-Pass `tabs` (array of `{ value, label }`), `value`, and `onChange`. Always provide a meaningful `aria-label`.
+```tsx snippet
+<FabricTabs
+  aria-label="Project sections"
+  value={tab}
+  onChange={(_event, next) => setTab(next)}
+  tabs={[
+    { value: "overview", label: "Overview" },
+    { value: "activity", label: "Activity" },
+  ]}
+/>
+```
 
 <Example of={TabsStories.Default} />
 
-## Appearance
+## Panels
 
-`appearance` sets the tab style: `underline` (default), `underlineAlt`, `fill`, `fillAlt`, `fillAlt2` or `border`. It works together with MUI's `variant`, which still controls layout.
-
-<Example of={TabsStories.Appearances} />
-
-## Border bottom
-
-`borderBottom` adds a `1px solid` separator using the design-system `border.default` token.
-
-<Example of={TabsStories.WithBorderBottom} />
-
-## Scrollable tabs
-
-Use `variant="scrollable"` and `scrollButtons="auto"` to display scroll arrows for long tab strips. FabricTabs inherits the full MUI `Tabs` surface.
-
-<Example of={TabsStories.Scrollable} />
-
-Labels do not wrap, so long labels also need `variant="scrollable"`:
-
-<Example of={TabsStories.LongLabels} />
-
-## Centered
-
-The `centered` prop centers tabs when the strip is narrower than the container.
-
-<Example of={TabsStories.Centered} />
-
-## Disabled tab
-
-Individual tabs can be disabled via `{ disabled: true }` in the tabs array.
-
-<Example of={TabsStories.WithDisabledTab} />
-
-## Icon tabs
-
-Each tab item extends MUI `TabProps` — `icon` and `iconPosition` are first-class fields. Place icons at `start`, `end`, `top`, or `bottom`.
-
-<Example of={TabsStories.WithIcons} />
-
-## Panel content (consumer pattern)
-
-FabricTabs is a pure tab strip — it does not render panels. Render the active panel yourself with conditional rendering.
+Render the active tab's panel yourself. Give each tab an `id` and `aria-controls`, and the panel `role="tabpanel"` and `aria-labelledby`, so screen readers connect them.
 
 <Example of={TabsStories.WithPanelContent} />
 
-## Container styling
+## Appearance
 
-`containerSx` (typed `SxProps<Theme>`) styles the outer `Box`, for when you need `flexGrow`, fixed height, or other layout tweaks on the outer `Box`.
+`appearance` is `underline` (the default), `underlineAlt`, `fill`, `fillAlt`, `fillAlt2` or `border`. `borderBottom` adds a line under the strip.
+
+<Example of={TabsStories.Appearances} />
+<Example of={TabsStories.WithBorderBottom} />
+
+## Tabs
+
+Each item in `tabs` takes MUI `Tab` props: `disabled`, `icon` with `iconPosition`, and `sx`.
+
+<Example of={TabsStories.WithDisabledTab} />
+<Example of={TabsStories.WithIcons} />
+<Example of={TabsStories.TabLevelSx} />
+
+## Many tabs
+
+Labels don't wrap. When the tabs don't fit, use `variant="scrollable"` with `scrollButtons="auto"`. `centered` centers a short strip.
+
+<Example of={TabsStories.Scrollable} />
+<Example of={TabsStories.LongLabels} />
+<Example of={TabsStories.Centered} />
+
+## Layout
+
+`containerSx` styles the box around the strip, for `flexGrow` or a fixed height.
 
 <Example of={TabsStories.WithContainerSx} />
 
-## Per-tab styling
-
-Individual tabs accept `sx` for one-off visual overrides (highlight color, compact width, bold weight).
-
-<Example of={TabsStories.TabLevelSx} />
-
 ## Accessibility
 
-- Label `Tabs` via `aria-label` or `aria-labelledby`. Name the strip for what it switches, e.g. `aria-label="Project sections"`.
-- **Keyboard:** Arrow keys move focus between tabs. Enter/Space selects. Home/End jump to first/last tab.
-- By default, tabs use "manual activation" — focus moves independently of selection. Pass `selectionFollowsFocus` if selection should follow focus automatically.
+- Name the strip with `aria-label` or `aria-labelledby`, for what it switches.
+- Tab moves into the strip, to the selected tab. Arrow keys move between tabs, Home and End go to the first and last, and Enter or Space selects. Pass `selectionFollowsFocus` to select as focus moves.
 
 ## API
 
+Built on MUI [`Tabs`](https://mui.com/material-ui/api/tabs/); every MUI prop works. MUI's `variant` (`standard`, `scrollable`, `fullWidth`) still sets the layout.
+
 <PropsTable of="FabricTabs" />
-
-## See also
-
-- **[FabricToggleButtonGroup](?path=/docs/components-fabrictogglebuttongroup--overview)** — for mutually-exclusive binary options (not navigation).
-- **[FabricAccordion](?path=/docs/components-fabricaccordion--overview)** — for expandable content sections.
-- **[FabricListItemSimple](?path=/docs/components-fabriclistitemsimple--overview)** — for sidebar navigation lists.
-
-## Relation to MUI
-
-`FabricTabs` extends MUI `Tabs` with a `tabs` list and six `appearance` styles. MUI's `variant` keeps its meaning (`standard`, `scrollable`, `fullWidth`). It renders only the tab strip: render the panel yourself.

@@ -1,17 +1,15 @@
 ---
 title: Toast
-description: Show brief notifications from anywhere with useToast, stacked and dismissible.
+description: Show brief notifications from anywhere with useToast, queued and dismissible.
 nav: Components/useToast/Overview
 replaces: [components-usetoast--overview]
 ---
 
 import * as ToastStories from "../../../../../packages/components/src/FabricToast/FabricToast.stories";
 
-Show a toast with one call. `useToast()` returns `toast(options)` with `success`, `info`, `warning` and `error` shortcuts, and `dismiss`. Toasts queue and show one at a time. Each is a [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview), so it matches the alerts in light and dark mode.
+`useToast` shows a brief message from anywhere in the app with one call. `useToast()` returns `toast(options)` with `success`, `info`, `warning` and `error` shortcuts, and `dismiss`. Toasts queue and show one at a time. Each is a [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview), so it matches the alerts in light and dark mode.
 
-**Use it for:** confirming that something happened ("Invoice sent"), background events ("Import finished"), and undo after a destructive action.
-
-**Don't use it for:** questions (use [useConfirm](?path=/docs/components-useconfirm--overview)), errors the user must fix before going on (show them inline), or anything they need to read later.
+Use it to confirm that something happened ("Invoice sent"), for background events ("Import finished") and for Undo. For a question, use [useConfirm](?path=/docs/components-useconfirm--overview); for an error people must fix before going on, show it inline.
 
 ## Setup
 
@@ -87,10 +85,8 @@ The provider places toasts at the bottom center by default. Set `vertical` and `
 - Every toast has a Close button, and clicking elsewhere on the page doesn't dismiss it.
 - Give people time to read: 5 seconds by default, 10 with an action. Use `duration: null` for long messages ([WCAG 2.2.1 Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)).
 
-## Relation to MUI
-
-MUI's `Snackbar` shows one message whose open state you manage. `useToast` adds the state, the queue, the action button and the close button on top of `FabricSnackbar`.
-
 ## API
+
+Built on [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview) (MUI `Snackbar`). MUI's `Snackbar` shows one message whose open state you manage; `useToast` adds the state, the queue, the action and the close button.
 
 <PropsTable of="FabricToastProvider" />

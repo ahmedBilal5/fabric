@@ -127,7 +127,7 @@ const FabricSnackbarImpl = forwardRef<HTMLDivElement, FabricSnackbarProps>(funct
       <FabricAlert
         variant="standardAlt"
         subVariant={SEVERITY_SUB_VARIANT[resolvedSeverity]}
-        icon={iconMapping?.[severity ?? "success"]}
+        icon={iconMapping?.[resolvedSeverity]}
         // MUI has no close-button reason. Report Escape's, a deliberate dismissal, so handlers
         // that ignore "clickaway" (as the docs suggest) still close on the X.
         onClose={onClose ? (event) => onClose(event, "escapeKeyDown") : undefined}

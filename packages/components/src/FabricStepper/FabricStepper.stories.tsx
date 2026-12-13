@@ -49,6 +49,10 @@ export const Default: Story = {
     await expect(canvas.getByText("Select source")).toBeInTheDocument();
     await expect(canvas.getByText("Configure schema")).toBeInTheDocument();
     await expect(canvas.getByText("Review and submit")).toBeInTheDocument();
+    // activeStep is 1: only that step is marked current.
+    const current = canvasElement.querySelectorAll('[aria-current="step"]');
+    await expect(current).toHaveLength(1);
+    await expect(current[0]).toHaveTextContent("Configure schema");
   },
 };
 

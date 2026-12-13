@@ -72,7 +72,10 @@ export interface FabricTextFieldProps extends Omit<TextFieldProps, "variant"> {
   search?: boolean;
   /** Fixed input height. Defaults to `40px`, `32px` with `size="small"`, `36px` for `variant="standard"` (underline), `35px` in search mode. Ignored when `multiline`. */
   height?: string;
-  /** Props for the search-mode container (only used with `search`). */
+  /**
+   * Props for the search-mode container (only used with `search`). It's a `form` with
+   * `role="search"`; pass `role: undefined` when it sits inside your own search landmark.
+   */
   searchPaperProps?: PaperProps;
   /** Search mode: called by the clear (×) button. Without it, `onChange` fires with an empty value. */
   onClear?: () => void;
@@ -230,6 +233,13 @@ const FabricTextFieldImpl = forwardRef<HTMLDivElement, FabricTextFieldProps>(
         | React.InputHTMLAttributes<HTMLInputElement>
         | undefined;
 
+      // The placeholder isn't a name: give the input one, from `label` or the placeholder.
+      const searchText = placeholder ?? (typeof label === "string" ? label : "Search");
+      const searchName = typeof label === "string" ? label : searchText;
+      const hasOwnName =
+        htmlInputProps?.["aria-label"] !== undefined ||
+        htmlInputProps?.["aria-labelledby"] !== undefined;
+
       const isControlled = value !== undefined;
       const searchValue = String((isControlled ? value : uncontrolledSearch) ?? "");
       const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -252,6 +262,7 @@ const FabricTextFieldImpl = forwardRef<HTMLDivElement, FabricTextFieldProps>(
           ref={ref as React.Ref<HTMLDivElement>}
           variant="outlined"
           component="form"
+          role="search"
           onSubmit={
             (consumerOnSubmit ?? preventFormSubmit) as React.FormEventHandler<HTMLDivElement>
           }
@@ -272,10 +283,11 @@ const FabricTextFieldImpl = forwardRef<HTMLDivElement, FabricTextFieldProps>(
               sx={{ flex: 1, color: "inherit", fontSize: 16, lineHeight: "24px" }}
               value={searchValue}
               onChange={handleSearchChange}
-              placeholder={
-                (placeholder ?? (typeof label === "string" ? label : "Search")) as string
-              }
-              inputProps={htmlInputProps}
+              placeholder={searchText as string}
+              inputProps={{
+                ...(hasOwnName ? null : { "aria-label": searchName as string }),
+                ...htmlInputProps,
+              }}
               inputRef={setInputRef}
               disabled={disabled}
             />

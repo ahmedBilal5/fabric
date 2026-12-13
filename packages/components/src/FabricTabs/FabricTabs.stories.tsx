@@ -280,33 +280,58 @@ export const WithIcons: Story = {
 
 // -- With panel content (consumer pattern) --
 
+const SETTINGS_PANELS = [
+  { value: "general", label: "General", body: "General settings panel content." },
+  { value: "advanced", label: "Advanced", body: "Advanced configuration options." },
+  { value: "permissions", label: "Permissions", body: "Role-based access controls." },
+];
+
 export const WithPanelContent: Story = {
   name: "With panel content (consumer pattern)",
   parameters: {
     docs: {
       description: {
         story:
-          "FabricTabs is a pure tab strip. Render the active panel below it with conditional rendering.",
+          "FabricTabs is a tab strip. Render the active panel below it, and link each tab and " +
+          "panel with `id`, `aria-controls` and `aria-labelledby`.",
       },
     },
   },
   render: () => {
     const [value, setValue] = useState("general");
+    const active = SETTINGS_PANELS.find((panel) => panel.value === value);
     return (
       <Box>
         <FabricTabs
-          tabs={BASIC_TABS}
+          tabs={SETTINGS_PANELS.map((panel) => ({
+            value: panel.value,
+            label: panel.label,
+            id: `settings-tab-${panel.value}`,
+            "aria-controls": `settings-panel-${panel.value}`,
+          }))}
           value={value}
           onChange={(_, v) => setValue(v)}
           borderBottom
-          aria-label="Settings tabs"
+          aria-label="Settings"
         />
-        <Box sx={{ p: 2 }}>
-          {value === "general" && <Typography>General settings panel content.</Typography>}
-          {value === "advanced" && <Typography>Advanced configuration options.</Typography>}
-          {value === "permissions" && <Typography>Role-based access controls.</Typography>}
-        </Box>
+        {active && (
+          <Box
+            role="tabpanel"
+            id={`settings-panel-${active.value}`}
+            aria-labelledby={`settings-tab-${active.value}`}
+            sx={{ p: 2 }}
+          >
+            <Typography>{active.body}</Typography>
+          </Box>
+        )}
       </Box>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("tab", { name: "Advanced" }));
+    await expect(canvas.getByRole("tabpanel", { name: "Advanced" })).toHaveTextContent(
+      "Advanced configuration options.",
     );
   },
 };

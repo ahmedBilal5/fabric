@@ -1,3 +1,4 @@
+import CloudDoneIcon from "@mui/icons-material/CloudDone";
 import { Button, Stack } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
@@ -222,6 +223,25 @@ export const TopOffset: Story = {
     autoHideDuration: 5000,
   },
   render: (args) => <SnackbarWithTrigger {...args} buttonLabel="Open with topOffset" />,
+};
+
+/** `iconMapping` replaces the icon for a severity; the colors stay. */
+export const CustomIcons: Story = {
+  name: "Custom icons",
+  render: () => (
+    <SnackbarWithTrigger
+      buttonLabel="Sync"
+      severity="success"
+      title="Synced to the cloud"
+      autoHideDuration={6000}
+      iconMapping={{ success: <CloudDoneIcon data-testid="cloud-done" /> }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Sync" }));
+    const alert = await screen.findByRole("alert");
+    await expect(within(alert).getByTestId("cloud-done")).toBeInTheDocument();
+  },
 };
 
 // ─── Consumer overrides ─────────────────────────────────────────────────────

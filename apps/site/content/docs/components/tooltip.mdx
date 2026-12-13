@@ -7,114 +7,63 @@ replaces: [components-fabrictooltip--overview]
 
 import * as TooltipStories from "../../../../../packages/components/src/FabricTooltip/FabricTooltip.stories";
 
-Informative hover / focus text for compact controls. Use it on icon buttons, truncated labels and abbreviations. Extends MUI `Tooltip`, accepts any `ReactNode` as `title`, and applies Fabric's tooltip look (typography, padding, radius, shadow) from `@fabric-kit/design-tokens`. The default `dark` variant is navy; `variant="light"` is white.
+`FabricTooltip` shows a short label or hint when the pointer rests on an element or it takes focus: the name of an icon button, the full text of a truncated label, a keyboard shortcut. It's MUI's `Tooltip` with Fabric's look, a `light` variant and an arrow by default. For longer content or anything interactive, use MUI's `Popover`.
 
-**Use it for:**
-- Icon-button labels (Delete, Archive, Share)
-- Truncated text ("... expand")
-- Abbreviation / jargon explanations ("MDM", "PIM")
-- Keyboard shortcut hints on toolbar buttons
-
-**Do not use for:** critical information the user must see (make it visible) · long-form content (use a Popover) · touch-only devices (tooltips don't fire on touch by default).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricTooltip/index.tsx) · [WAI-ARIA tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) · [Material Design guidance](https://m2.material.io/components/tooltips)
-
-## Basic tooltip
-
-Wraps any anchor child. Defaults to `arrow={true}`.
+```tsx snippet
+<FabricTooltip title="Archive">
+  <FabricIconButton aria-label="Archive">
+    <ArchiveIcon />
+  </FabricIconButton>
+</FabricTooltip>
+```
 
 <Example of={TooltipStories.Default} />
 
-## Placements
-
-12 placement choices via the `placement` prop.
-
-<Example of={TooltipStories.AllPlacements} />
-
 ## Variants
 
-`variant="dark"` (default, navy) and `variant="light"` (white).
-
-Both follow the theme mode:
-
-| Variant | Light mode | Dark mode |
-|---|---|---|
-| `dark` | `brand.navy` fill, `text.inverse` text | `dark.brand.navy` fill, `dark.text.inverse` text (lighter, so it stands out) |
-| `light` | `surface.primary` fill, `text.medium` text | `dark.surface.primary` fill, `dark.text.medium` text |
+`variant` is `dark` (the default, navy) or `light` (white). Both follow the theme mode.
 
 <Example of={TooltipStories.Variants} />
 
-## Without arrow
+## Placement and arrow
 
-Pass `arrow={false}` to drop the arrow — a lighter look for chip-adjacent tooltips.
+`placement` takes 12 positions, such as `top`, `bottom-start` and `right-end`. `arrow={false}` removes the arrow. `followCursor` moves the tooltip with the pointer, for charts and images.
 
+<Example of={TooltipStories.AllPlacements} />
 <Example of={TooltipStories.WithoutArrow} />
+<Example of={TooltipStories.FollowCursor} />
 
-## Rich content
+## Content
 
-`title` is a `ReactNode`: compose icons + labels, formatted spans, keyboard hints.
+`title` takes any content, such as an icon and a keyboard shortcut.
 
 <Example of={TooltipStories.RichContent} />
 
-## Delayed show / hide
+## Timing
 
-`enterDelay` and `leaveDelay` control the appearance timing. Long enter delay + short leave prevents accidental tooltips during mouse-flyover.
+`enterDelay` and `leaveDelay` set how long, in milliseconds, before it shows and hides. A longer enter delay avoids tooltips while the pointer passes over.
 
 <Example of={TooltipStories.Delayed} />
 
-## Follow cursor
+## Styling
 
-`followCursor={true}` — the tooltip tracks the cursor position. Useful for chart hover labels and image annotations.
-
-<Example of={TooltipStories.FollowCursor} />
-
-## Consumer sx override
-
-`slotProps.tooltip.sx` and `slotProps.arrow.sx` merge into the DS defaults — consumer keys win on collisions.
+`slotProps.tooltip.sx` and `slotProps.arrow.sx` add to Fabric's styles, and win where they overlap.
 
 <Example of={TooltipStories.ConsumerSxOverride} />
 
-## Kitchen sink
+## Accessibility
 
-<Example of={TooltipStories.KitchenSink} />
+- A text `title` becomes the element's name (`aria-label`). On an element that already has visible text, pass `describeChild`, so the tooltip is its description instead.
+- It shows on keyboard focus too, and Escape closes it.
+- It only works on elements that can take focus. A disabled button can't, so `FabricButton`'s `tooltip` shows on hover only; explain why an action is unavailable in visible text where it matters.
+- Touch screens show it only after a long press. Don't put the only copy of important information in a tooltip.
 
 ## Limitations
 
-### Custom child elements must forward refs
-
-Tooltip attaches DOM event listeners to its child. Custom React components must forward refs to the underlying DOM node — otherwise the tooltip won't fire. Wrap non-forwardRef components in a `<span>`.
-
-### Disabled buttons need a `<span>` wrapper
-
-Native `<button disabled>` doesn't fire pointer events. Wrap it in a `<span>` (Fabric [FabricButton](?path=/docs/components-fabricbutton--overview) already does this internally when the `tooltip` prop is set).
-
-### `describeChild` matters for accessibility
-
-When the tooltip's content matches the anchor's visible label, the tooltip acts as description (not a duplicate label). Pass `describeChild` — screen readers announce the anchor's own label plus the tooltip as extra info. When the anchor has no visible text (icon-only buttons), leave `describeChild` off so the tooltip becomes the accessible name.
-
-### Touch triggers require long-press
-
-Tooltips fire on hover/focus; on touch devices they require a 700ms long-press (`enterTouchDelay`). For crucial info on touch-primary UIs, prefer inline labels or `Popover`.
-
-### Styling the parts
-
-Style the tooltip and its arrow with `slotProps={{ tooltip: { sx }, arrow: { sx } }}`, and pass popper options through `slotProps.popper`.
+- **The child must hold a ref.** A custom component must forward its ref to a DOM element, or the tooltip won't open. Otherwise wrap it in a `span`.
 
 ## API
 
+Built on MUI [`Tooltip`](https://mui.com/material-ui/api/tooltip/); every MUI prop works.
+
 <PropsTable of="FabricTooltip" />
-
-## See also
-
-- **[FabricButton](?path=/docs/components-fabricbutton--overview)** — passes `tooltip` prop to wrap the button (works on disabled).
-- **[FabricMenuButton](?path=/docs/components-fabricmenubutton--overview)** — trigger tooltip.
-
-## Accessibility
-
-- The tooltip shows on hover and keyboard focus, and names or describes the element it's on.
-- It only appears on things that can take focus. To explain a disabled button, use `FabricButton`'s `tooltip`, which works on disabled buttons.
-- Keep it short and never put the only copy of important information in it: touch screens have no hover.
-
-## Relation to MUI
-
-`FabricTooltip` extends MUI `Tooltip` with Fabric's look (a dark or `light` variant) and `arrow` on by default. Every MUI prop works.

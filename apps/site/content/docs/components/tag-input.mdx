@@ -7,9 +7,7 @@ replaces: [components-fabrictaginput--overview]
 
 import * as Stories from "../../../../../packages/components/src/FabricTagInput/FabricTagInput.stories";
 
-A text box that turns what people type into removable tags: labels, keywords, a list of email addresses.
-
-**Use it for** short free-form values. **Use `FabricAutocomplete` with `multiple`** instead when people must choose from a fixed list.
+`FabricTagInput` turns what people type into removable tags: labels, keywords, a list of email addresses. It's [FabricAutocomplete](?path=/docs/components-fabricautocomplete--overview) with `multiple` and `freeSolo`, plus separators, paste splitting, validation and a limit. When people must choose from a fixed list, use `FabricAutocomplete` with `multiple`.
 
 ```tsx snippet
 <FabricTagInput label="Labels" value={labels} onChange={setLabels} suggestions={["Priority", "EMEA"]} />
@@ -50,8 +48,8 @@ A text box that turns what people type into removable tags: labels, keywords, a 
 - Each tag is a chip with a remove action; Backspace and Delete remove the focused chip.
 - Refusal messages appear in the helper text, linked to the input.
 
-## Relation to MUI
+## API
 
-Built on `FabricAutocomplete` (MUI `Autocomplete` with `multiple` and `freeSolo`), adding separators, paste splitting, validation and limits.
+Built on `FabricAutocomplete` (MUI [`Autocomplete`](https://mui.com/material-ui/api/autocomplete/)).
 
 <PropsTable of="FabricTagInput" />

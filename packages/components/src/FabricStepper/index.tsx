@@ -238,7 +238,7 @@ const stepperColorSx = (theme: Theme) => ({
 });
 
 const FabricStepperImpl = forwardRef<HTMLDivElement, FabricStepperProps>(function FabricStepper(
-  { steps, onStepClick, orientation = "horizontal", alternativeLabel, sx, ...rest },
+  { steps, onStepClick, orientation = "horizontal", alternativeLabel, activeStep, sx, ...rest },
   ref,
 ) {
   const isVertical = orientation === "vertical";
@@ -247,14 +247,18 @@ const FabricStepperImpl = forwardRef<HTMLDivElement, FabricStepperProps>(functio
       ref={ref}
       orientation={orientation}
       alternativeLabel={alternativeLabel ?? !isVertical}
+      activeStep={activeStep}
       sx={[stepperLayoutSx, stepperColorSx, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
       {...rest}
     >
       {steps.map((step, index) => {
         const key = step.key ?? index;
         const iconProp = step.icon ? { icon: step.icon } : {};
+        // The icons show the state only visually; mark the current step for screen readers.
+        const current = index === activeStep ? ("step" as const) : undefined;
         const label = (
           <StepLabel
+            aria-current={onStepClick ? undefined : current}
             error={step.error}
             optional={step.description}
             slots={{ stepIcon: step.StepIconComponent ?? FabricStepIcon }}
@@ -268,6 +272,7 @@ const FabricStepperImpl = forwardRef<HTMLDivElement, FabricStepperProps>(functio
           <Step key={key} completed={step.completed} disabled={step.disabled}>
             {onStepClick ? (
               <StepButton
+                aria-current={current}
                 onClick={() => onStepClick(index)}
                 optional={step.description}
                 icon={step.icon}

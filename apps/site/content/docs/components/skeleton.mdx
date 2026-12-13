@@ -7,175 +7,67 @@ replaces: [components-fabricskeleton--overview]
 
 import * as SkeletonStories from "../../../../../packages/components/src/FabricSkeleton/FabricSkeleton.stories";
 
-A loading placeholder for the moment between "component mounted" and "data arrived". Extends MUI `Skeleton` with six ready-made layouts (`card`, `row`, `listItem`, `tableRow`, `field`, `editor`), so you name what is loading instead of stacking raw `<Skeleton>`s by hand.
+`FabricSkeleton` stands in for content that is loading, in its shape: cards, rows, form fields. It's MUI's `Skeleton` with six ready-made layouts and `count` to repeat them. For progress you can measure, use [FabricCircularProgress](?path=/docs/components-fabriccircularprogress--overview); for a busy button, `FabricButton`'s `loading`.
 
-`variant` defaults to `"card"`, so `<FabricSkeleton count={6} />` is a complete card-grid placeholder. `animation` defaults to `"wave"`. `count` repeats the variant inside a `<FabricStack gap="md">`.
-
-**Use it for:**
-- Product / entity card grids while listings hydrate (`variant="card"` + `count`)
-- Cart / order tables while line items load (`variant="row"` + `count`)
-- Tree navigators and side panels while they load (`variant="listItem"` + `count`)
-- Datagrid infinite-scroll next-page sentinel rows (`variant="tableRow"` + `count`)
-- Form / checkout fields while remote config resolves (`variant="field"` + `count`)
-- Code or rich-text editors as a `Suspense` fallback (`variant="editor"`)
-- Anywhere the raw MUI shape is what you want (`variant="text" | "rectangular" | "rounded" | "circular"` pass through untouched)
-
-**Do not use for:** actual determinate progress (use [`FabricCircularProgress`](?path=/docs/components-fabriccircularprogress--overview)) · transient "saving…" spinners inside buttons (`loading` prop on [`FabricButton`](?path=/docs/components-fabricbutton--overview)) · error / empty states (render the real error / empty UI, not a placeholder — a skeleton that never resolves reads as "the app is hung").
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricSkeleton/index.tsx) · [MUI Skeleton](https://mui.com/material-ui/react-skeleton/) · [WAI-ARIA `role="status"`](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)
-
-## Basic usage
-
-With no props it renders a single `card` layout with `animation="wave"`.
+```tsx snippet
+{isLoading ? <FabricSkeleton variant="row" count={4} /> : <OrderLines lines={lines} />}
+```
 
 <Example of={SkeletonStories.Default} />
 
-Pass `count={n}` to repeat the variant inside a `<FabricStack gap="md">`:
+## Layouts
 
-<Example of={SkeletonStories.WithCount} />
+`variant` picks the shape. Choose the one that matches what will appear.
 
-## Composed variants
-
-Six ready-made layouts. Pick the one that matches what will render once data arrives — never a generic MUI shape when a semantic variant fits.
-
-### `variant="card"` (default)
-
-Rectangular image top + title + subtitle + chip row + full-width action button. For product, project or template cards.
+| `variant` | Shape | For |
+| --- | --- | --- |
+| `card` (default) | Image, title, subtitle, chips and a button | Product and project cards |
+| `row` | Thumbnail, two lines of text, a trailing value and action | Cart lines, files, orders |
+| `listItem` | A circle and one line | Navigation trees, menus |
+| `tableRow` | Four cells | Table rows, rows added while scrolling |
+| `field` | An input-height box (40px) | Form fields |
+| `editor` | A tall box (400px) | Code and rich-text editors |
 
 <Example of={SkeletonStories.CardVariant} />
-
-### `variant="row"`
-
-Thumbnail + 2-line text stack + trailing text + trailing action. For cart lines, order items or file lists.
-
 <Example of={SkeletonStories.RowVariant} />
-
-### `variant="listItem"`
-
-Circle + single text line. For tree navigators, menus and option lists.
-
 <Example of={SkeletonStories.ListItemVariant} />
-
-### `variant="tableRow"`
-
-Four horizontal text cells. For tables and for rows appended during infinite scroll.
-
 <Example of={SkeletonStories.TableRowVariant} />
-
-### `variant="field"`
-
-Rounded rect at input height (40 px). For forms whose fields depend on remote configuration.
-
 <Example of={SkeletonStories.FieldVariant} />
-
-### `variant="editor"`
-
-Tall rounded rect (400 px). A `Suspense` fallback for lazily loaded code or rich-text editors.
-
 <Example of={SkeletonStories.EditorVariant} />
 
-## MUI passthrough variants
-
-The four MUI variants pass through untouched — `FabricSkeleton` behaves identically to raw MUI Skeleton for these. Use them when you need a specific shape that doesn't fit a composed semantic variant.
+MUI's own `text`, `rectangular`, `rounded` and `circular` work unchanged, with `width` and `height`.
 
 <Example of={SkeletonStories.TextVariant} />
-<Example of={SkeletonStories.RectangularVariant} />
-<Example of={SkeletonStories.RoundedVariant} />
 <Example of={SkeletonStories.CircularVariant} />
 
-## Examples
+## Repeating
 
-### Product grid
+`count` repeats the layout in a column with a 12px gap. For a grid, render several in your own layout.
 
-Six `variant="card"` instances in a CSS grid.
-
+<Example of={SkeletonStories.WithCount} />
 <Example of={SkeletonStories.ProductGrid} />
-
-### Cart table
-
-`<FabricSkeleton variant="row" count={4} />`.
-
-<Example of={SkeletonStories.CartTable} />
-
-### Checkout form
-
-`<FabricSkeleton variant="field" count={5} />`.
-
 <Example of={SkeletonStories.CheckoutForm} />
-
-### Tree list
-
-`<FabricSkeleton variant="listItem" count={8} />` for a side panel.
-
-<Example of={SkeletonStories.TreeLoading} />
-
-### Editor fallback
-
-A `Suspense` fallback while a code editor loads.
-
-<Example of={SkeletonStories.EditorLoading} />
-
-### Data table
-
-`<FabricSkeleton variant="tableRow" count={6} />`.
-
-<Example of={SkeletonStories.DataGrid} />
-
-## The `count` prop
-
-Repeat a placeholder without writing a loop:
-
-```tsx snippet
-<FabricSkeleton variant="card" count={6} />
-```
-
-`count > 1` wraps the output in a `<FabricStack gap="md">` (spacing.md = 12 px). For custom gaps between repeated placeholders, wrap in your own layout primitive and pass `count={1}` per instance.
 
 ## Animation
 
-Fabric defaults to `animation="wave"`. Pass `animation="pulse"` for MUI's default look, or `false` to turn animation off.
+`animation` is `wave` (the default), `pulse` or `false`. With reduced motion turned on, it doesn't animate.
 
 <Example of={SkeletonStories.PulseAnimation} />
 <Example of={SkeletonStories.NoAnimation} />
 
-Animation also stops for people who turn on reduced motion in their system settings: Fabric's theme sets MUI's `motion.reducedMotion` to `"system"`.
+## Size
 
-## Custom sizing
-
-Composed variants have opinionated inner dimensions. Your `sx` merges onto the **outer wrapper** — use it to constrain the placeholder's size, add spacing to surrounding content, or apply a border while previewing the layout.
+On the six layouts, `sx` styles the outer wrapper, so use it to limit the width.
 
 <Example of={SkeletonStories.CustomSx} />
 
-For MUI passthrough variants (`text` / `rectangular` / `rounded` / `circular`), `width` and `height` pass through to the underlying `<Skeleton>` root as-is.
+## Accessibility
 
-## Kitchen sink
-
-Every variant in one view — useful for verifying visual output before shipping a change.
-
-<Example of={SkeletonStories.KitchenSink} />
+- A skeleton has no role and no text, so screen readers skip it.
+- To announce loading, set `aria-busy="true"` on the region that is loading, or show "Loading…" in a `role="status"` element.
 
 ## API
 
+Built on MUI [`Skeleton`](https://mui.com/material-ui/api/skeleton/); every MUI prop works.
+
 <PropsTable of="FabricSkeleton" />
-
-## Accessibility
-
-- MUI Skeleton renders no ARIA role by default — it's a visual placeholder, not a semantic region. Screen readers ignore it during load.
-- Wrap the loading section in a region with `role="status"` and `aria-live="polite"` if the load state itself should be announced (e.g. "Loading products…"). Once real content arrives, the surrounding region announces the new content naturally.
-- For skeletons standing in for interactive controls (`variant="field"`, `variant="row"`), remove any keyboard focus interception on the skeleton — the placeholder should not appear in the `Tab` order.
-- With reduced motion turned on in the system settings (`prefers-reduced-motion: reduce`), the `wave` and `pulse` animations stop.
-- Do NOT wrap a skeleton in a `role="progressbar"` — Skeleton is qualitative feedback ("something is happening here"), not quantitative progress. Use [`FabricCircularProgress variant="determinate"`](?path=/docs/components-fabriccircularprogress--overview) for measurable progress.
-
-## Anti-patterns
-
-Do **not** use `FabricSkeleton` for:
-
-- **Determinate progress with a known percentage.** Use [`FabricCircularProgress variant="determinate" value={n}`](?path=/docs/components-fabriccircularprogress--overview) — a skeleton implies "unknown duration".
-- **Button loading states.** Use the `loading` prop on [`FabricButton`](?path=/docs/components-fabricbutton--overview) — the button owns the spinner slot and disables interaction correctly.
-- **Empty / error states.** Render the actual empty-state or error message. A skeleton that never resolves reads as "the app is hung" to the user.
-- **Instantaneous loads** (under ~200 ms). The skeleton flash creates unnecessary visual noise; skip the placeholder and render the real content directly.
-- **Very long loads** (over ~5 s). Users lose confidence in a placeholder that never resolves — surface a determinate progress indicator or a "still loading…" affordance instead.
-
-## Relation to MUI
-
-`FabricSkeleton` extends MUI `Skeleton`: its four variants (`text`, `rectangular`, `rounded`, `circular`) work unchanged. Fabric adds composed variants for common shapes (`card`, `row`, `field`, `editor` and more), and `count` to repeat them.

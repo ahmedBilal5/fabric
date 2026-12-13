@@ -1,94 +1,74 @@
 ---
 title: Text field
-description: A labelled input for text, with helper text, errors and adornments.
+description: A labeled input for text, with helper text, errors and adornments.
 nav: Components/FabricTextField/Overview
 replaces: [components-fabrictextfield--overview]
 ---
 
 import * as TextFieldStories from "../../../../../packages/components/src/FabricTextField/FabricTextField.stories";
 
-The design-system text field. It extends MUI `TextField`, widens `label` to `ReactNode`, and adds a search mode. All styling comes from the theme (`MuiOutlinedInput`, `MuiInputLabel`, `MuiFormHelperText`), so plain MUI `TextField`, `FabricSelect`, `FabricAutocomplete` and the pickers match it.
+`FabricTextField` is the input for text: names, email addresses, notes, numbers and search. It's MUI's `TextField` with a `label` that takes any content, a search mode and a stepper for numbers. Its styles come from the theme, so plain MUI `TextField`, [FabricSelect](?path=/docs/components-fabricselect--overview) and the pickers match it. For a fixed list of answers, use `FabricSelect`; for passwords, phone numbers and codes, the fields under Components.
 
-**Use it for:**
-- Form fields (name, email, description)
-- Search and filter bars (`search`)
-- Small number entry (`type="number"`)
-- Multi-line notes (`multiline`)
-
-**Do not use for:** finite options (use [FabricSelect](?path=/docs/components-fabricselect--overview)) or rich text.
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricTextField/FabricTextField.tsx)
-
-## Input
-
-40px high (32px with `size="small"`), 8px corners and a 1px border. The 14px SemiBold label rests inside the box and floats onto the top border on focus or when filled. Focus shows a primary-colored border.
+```tsx snippet
+<FabricTextField label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+```
 
 <Example of={TextFieldStories.Default} />
 
 ## States
 
-Default, filled, required, help text, disabled and error. Error turns the border and help text red; the label stays dark.
+`required` adds an asterisk, `helperText` shows under the field, and `error` turns the border and helper text red. `disabled` and read-only fields are dimmed.
 
 <Example of={TextFieldStories.States} />
 
-## Leading icon
+## Icons
 
-Pass a `startAdornment` in `slotProps.input`. The icon is 24px and follows the label color.
+Pass a `startAdornment` or `endAdornment` in `slotProps.input`. An icon button at the end, such as a clear button, needs an `aria-label`.
 
 <Example of={TextFieldStories.LeadingIcon} />
-
-## Trailing icon
-
-Pass an `IconButton` (`p: 4px`, 18px icon) as the `endAdornment`.
-
 <Example of={TextFieldStories.TrailingIcon} />
 
 ## Search
 
-`search` renders a compact box with a search icon and no label. A clear (×) button shows once the field has a value; it calls `onClear`, or `onChange` with an empty value. The box is a `<form>` and Enter does not submit the page; pass `searchPaperProps.onSubmit` to handle it.
+`search` draws a compact search box with a search button and no floating label. It's a search landmark, and its input is named by `label`, or by the placeholder when there's no label. A clear button shows once there is a value; it calls `onClear`, or `onChange` with an empty value. Enter doesn't submit the page: handle it with `searchPaperProps.onSubmit`. Inside a search landmark of your own, pass `searchPaperProps={{ role: undefined }}` so there aren't two.
 
 <Example of={TextFieldStories.Search} />
 
-## Numeric
+## Numbers
 
-`type="number"` hides the native spinners and adds an up/down stepper. The stepper respects `min`, `max` and `step` from `slotProps.htmlInput`. It is skipped if you pass your own `endAdornment`.
+`type="number"` replaces the browser's spinner with an up and down stepper that follows `min`, `max` and `step` from `slotProps.htmlInput`. The stepper buttons are skipped by Tab; the arrow keys change the value. Passing your own `endAdornment` removes the stepper.
 
 <Example of={TextFieldStories.Numeric} />
 
 ## Text area
 
-`multiline` with `rows`. The `height` prop is ignored and the box can be resized vertically. An end adornment sits at the top right. Put `FabricChip`s in a start adornment: they wrap, and the label stays floated.
+`multiline` with `rows` makes a text area that can be resized taller. Chips in a start adornment wrap, and the label stays above them.
 
 <Example of={TextFieldStories.TextArea} />
 
 ## Underlined
 
-`variant="standard"`: 36px, bottom stroke only.
+`variant="standard"` shows only a bottom line.
 
 <Example of={TextFieldStories.Underline} />
 
-## Limitations
+## Size
 
-- The label floats on focus or when filled, not on hover. Hover only darkens the label.
-- Read-only fields get a dimmed fill.
-- The text area uses the browser's native resize handle.
-- `height` sets a fixed input height; it is ignored for `multiline` fields.
-- MUI's change events are `ChangeEvent<HTMLInputElement | HTMLTextAreaElement>`; widen narrow handler types.
-
-## API
-
-<PropsTable of="FabricTextField" />
-
-## See also
-
-- **[FabricSelect](?path=/docs/components-fabricselect--overview)**: finite-option pickers.
+`size="small"` is 32px high instead of 40px. `height` sets another fixed height; text areas ignore it.
 
 ## Accessibility
 
-- The `label` is a real `<label>` linked to the input, with an id unique to each field, and `helperText` is linked with `aria-describedby`.
-- With `error`, the input has `aria-invalid` and the helper text turns red. Write the message as an instruction: "Enter an email address like name@example.com."
-- Use `autoComplete` values such as `email` and `name`, so browsers and password managers can fill the field.
+- The `label` is a real `label`, linked to the input by an id unique to each field. `helperText` is linked with `aria-describedby`.
+- With `error`, the input has `aria-invalid`. Write the message as what to do: "Enter an email address like name@example.com."
+- Set `autoComplete` (`email`, `name`, `tel`) so browsers and password managers can fill the field.
 
-## Relation to MUI
+## Limitations
 
-`FabricTextField` extends MUI `TextField`, so `multiline`, `select`, `slotProps` and adornments work. Fabric gives each field a unique id, lets `label` be any node, and styles the error state from the tokens.
+- **The label floats on focus or with a value**, not on hover.
+- **Change events** are typed `ChangeEvent<HTMLInputElement | HTMLTextAreaElement>`, as in MUI. A handler typed for inputs only needs widening.
+
+## API
+
+Built on MUI [`TextField`](https://mui.com/material-ui/api/text-field/); every MUI prop works.
+
+<PropsTable of="FabricTextField" />
