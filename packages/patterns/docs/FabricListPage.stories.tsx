@@ -94,7 +94,8 @@ const meta = {
   title: "Patterns/List page",
   component: FabricListPage,
   tags: ["test"],
-  parameters: { layout: "padded" },
+  // A whole page: the docs draw it at a desktop width.
+  parameters: { layout: "padded", example: { width: "desktop" } },
   decorators: [
     (Story) => (
       <FabricToastProvider>

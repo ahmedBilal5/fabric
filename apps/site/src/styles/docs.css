@@ -136,7 +136,12 @@
 }
 
 /* ---------- The page ---------- */
+/* Examples, code and tables use the main column's full width; text keeps a readable
+ * measure. */
 .prose {
+  max-width: none;
+}
+.prose > :where(p, ul, ol, blockquote, dl, h1) {
   max-width: 46rem;
 }
 .prose h1 {
@@ -270,22 +275,28 @@
   background: var(--color-paper-2);
   font-size: var(--text-xs);
 }
-.prose .example__storybook {
-  margin-left: auto;
+.example__bar {
+  justify-content: flex-end;
+}
+.prose .example__link {
   padding: var(--space-2xs) var(--space-xs);
   color: var(--color-ink-2);
   text-decoration-color: var(--color-accent-2);
+}
+.example__stage {
+  overflow: hidden;
 }
 .example__frame {
   display: block;
   width: 100%;
   border: 0;
   background: var(--color-paper);
+  /* A frame wider than the column is scaled down from its top-left corner. */
+  transform-origin: top left;
 }
-/* A story shown at a phone or tablet width, centred in the example. */
-.example__frame--device {
+/* A story drawn at a phone, tablet or desktop width. Narrower than the column, it's centered. */
+.example__frame--sized {
   margin-inline: auto;
-  border-inline: var(--rule-hair) solid var(--color-rule);
 }
 .example__code {
   border-top: var(--rule-hair) solid var(--color-rule);

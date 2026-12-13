@@ -84,7 +84,8 @@ const meta = {
   title: "Patterns/Detail page",
   component: FabricDetailPage,
   tags: ["test"],
-  parameters: { layout: "padded" },
+  // A whole page: the docs draw it at a desktop width.
+  parameters: { layout: "padded", example: { width: "desktop" } },
   args: {
     title: invoice.id,
     status: <FabricStatus status={STATUS_META.paid.color} label="Paid" />,
