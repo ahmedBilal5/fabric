@@ -4,26 +4,13 @@
  * page can't drift from the code.
  */
 import { fontSize, radii, shadows, spacing, textVariant } from "@fabric-kit/design-tokens";
-import { decomposeColor, getContrastRatio, type Palette } from "@mui/material/styles";
+import { getContrastRatio, type Palette } from "@mui/material/styles";
 import type { CSSProperties, ReactNode } from "react";
 import { BRAND_PALETTES, type BrandName } from "../../../../.storybook/brand-palettes";
 import { brandTheme } from "../themes";
+import { flatten } from "./contrast";
 
 type Mode = "light" | "dark";
-
-/** A color as an opaque hex value, with any transparency blended over `under`. */
-function flatten(color: string, under: string): string {
-  const { values, type } = decomposeColor(color);
-  const [r, g, b] = values as number[];
-  const a = type === "rgba" || type === "hsla" ? (values[3] ?? 1) : 1;
-  if (a >= 1) return toHex([r, g, b]);
-  const base = decomposeColor(under).values as number[];
-  return toHex([r, g, b].map((c, i) => c * a + base[i] * (1 - a)));
-}
-
-function toHex(rgb: number[]): string {
-  return `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
-}
 
 interface Swatch {
   /** The fill. */

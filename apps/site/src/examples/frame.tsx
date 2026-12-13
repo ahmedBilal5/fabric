@@ -4,6 +4,9 @@
  * example's out of the page. It shows the mode and brand chosen in the site header,
  * which it reads from the same storage as the page (see `appearance.ts`).
  *
+ * Two query parameters change that, for the theme builder: `mode=light|dark` fixes the mode,
+ * and `theme=custom` waits for the page to send `createFabricTheme` options (`ThemeMessage`).
+ *
  * The example is the same story Storybook shows and tests, composed the same way
  * (see `compose.tsx`).
  */
@@ -15,13 +18,36 @@ import "@fontsource/geist/700.css";
 import "@fontsource/geist-mono/400.css";
 
 import { files, stories } from "virtual:examples";
-import { CssBaseline, ThemeProvider } from "@mui/material";
-import { type ComponentType, useLayoutEffect } from "react";
+import { createFabricTheme } from "@fabric-kit/theme";
+import { CssBaseline, type Theme, ThemeProvider } from "@mui/material";
+import { type ComponentType, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { useAppearance, useScheme } from "../appearance";
+import { type Scheme, useAppearance, useScheme } from "../appearance";
 import { brandTheme, SyncScheme } from "../themes";
 import { composeStory, type MetaAnnotations, type StoryAnnotations } from "./compose";
-import { type FrameMessage, type FrameSize, frameSize } from "./messages";
+import { type FrameMessage, type FrameSize, frameSize, isThemeMessage } from "./messages";
+
+const params = new URLSearchParams(window.location.search);
+const modeParam = params.get("mode");
+const FIXED_MODE: Scheme | undefined =
+  modeParam === "light" || modeParam === "dark" ? modeParam : undefined;
+const CUSTOM_THEME = params.get("theme") === "custom";
+
+/** The theme the page sends (`ThemeMessage`), when the frame was opened with `theme=custom`. */
+function useCustomTheme(): Theme | undefined {
+  const [theme, setTheme] = useState<Theme>();
+  // A layout effect, so it listens before the frame posts "ready" and the page replies.
+  useLayoutEffect(() => {
+    if (!CUSTOM_THEME) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== window.parent || event.origin !== window.location.origin) return;
+      if (isThemeMessage(event.data)) setTheme(createFabricTheme(event.data.options));
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+  return theme;
+}
 
 function post(message: FrameMessage) {
   if (window.parent !== window) window.parent.postMessage(message, window.location.origin);
@@ -43,7 +69,9 @@ function contentHeight(root: HTMLElement): number {
 
 function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
   const { brand } = useAppearance();
-  const scheme = useScheme();
+  const siteScheme = useScheme();
+  const scheme = FIXED_MODE ?? siteScheme;
+  const custom = useCustomTheme();
 
   // Report the height whenever the story or an open popover changes size.
   useLayoutEffect(() => {
@@ -82,7 +110,7 @@ function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
 
   return (
     <ThemeProvider
-      theme={brandTheme(brand)}
+      theme={custom ?? brandTheme(brand)}
       defaultMode={scheme}
       // The site's own setting decides the scheme, not MUI's storage.
       storageManager={null}
