@@ -49,7 +49,7 @@ function SystemModeIcon() {
   );
 }
 
-export function ThemeModeSwitcher() {
+export function FabricThemeModeSwitcher() {
   const { mode, setMode } = useThemeMode();
 
   const nextMode = mode === "light" ? "dark" : mode === "dark" ? "system" : "light";

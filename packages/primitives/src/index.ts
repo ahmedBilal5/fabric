@@ -21,7 +21,7 @@ export type { FabricSurfaceProps } from "./FabricSurface";
 export { FabricSurface } from "./FabricSurface";
 export type { FabricTextProps } from "./FabricText";
 export { FabricText } from "./FabricText";
-export type { HideProps, ShowProps } from "./FabricVisibility";
-export { Hide, Show } from "./FabricVisibility";
+export type { FabricHideProps, FabricShowProps } from "./FabricVisibility";
+export { FabricHide, FabricShow } from "./FabricVisibility";
 
 export type { Breakpoint, ResponsiveValue, Space } from "./system";

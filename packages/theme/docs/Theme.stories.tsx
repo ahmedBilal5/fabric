@@ -16,7 +16,7 @@ import {
   text as textTokens,
 } from "@fabric-kit/design-tokens";
 import type React from "react";
-import { DesignSystemProvider, ThemeModeSwitcher, useThemeMode } from "../src";
+import { FabricDesignSystemProvider, FabricThemeModeSwitcher, useThemeMode } from "../src";
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
@@ -227,18 +227,18 @@ const Header = () => {
 const GettingStarted = () => (
   <>
     <H2>Getting Started</H2>
-    <H3>With DesignSystemProvider (recommended)</H3>
+    <H3>With FabricDesignSystemProvider (recommended)</H3>
     <Desc>
       Wrap your app root once. The provider injects the MUI theme, applies CssBaseline, persists the
       user's mode choice to localStorage, and watches for OS-level preference changes.
     </Desc>
-    <Code>{`import { DesignSystemProvider } from '@fabric-kit/theme';
+    <Code>{`import { FabricDesignSystemProvider } from '@fabric-kit/theme';
 
 function App() {
   return (
-    <DesignSystemProvider defaultMode="light">
+    <FabricDesignSystemProvider defaultMode="light">
       <YourApp />
-    </DesignSystemProvider>
+    </FabricDesignSystemProvider>
   );
 }`}</Code>
 
@@ -266,7 +266,7 @@ const ModeDemo = () => {
   const p = useP();
   return (
     <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-      <ThemeModeSwitcher />
+      <FabricThemeModeSwitcher />
       <div style={{ fontSize: 13, color: p.text.secondary }}>
         mode: <strong style={{ color: p.text.primary }}>{mode}</strong>
         {" · "}resolved: <strong style={{ color: p.text.primary }}>{resolvedMode}</strong>
@@ -341,21 +341,21 @@ const DarkModeSection = () => {
         ))}
       </div>
 
-      <H3>ThemeModeSwitcher</H3>
+      <H3>FabricThemeModeSwitcher</H3>
       <Desc>
         Drop-in button that cycles <strong>light → dark → system</strong>. Place it anywhere inside
-        a DesignSystemProvider.
+        a FabricDesignSystemProvider.
       </Desc>
       <Card label="Live demo (self-contained provider)">
-        <DesignSystemProvider defaultMode="light">
+        <FabricDesignSystemProvider defaultMode="light">
           <ModeDemo />
-        </DesignSystemProvider>
+        </FabricDesignSystemProvider>
       </Card>
 
       <H3>useThemeMode hook</H3>
       <Desc>
         Access the current mode and setter programmatically. Must be called inside a
-        DesignSystemProvider.
+        FabricDesignSystemProvider.
       </Desc>
       <Code>{`import { useThemeMode } from '@fabric-kit/theme';
 
@@ -1100,12 +1100,12 @@ const apiExports = [
     "Raw options object passed to createTheme — extend for custom overrides",
   ],
   [
-    "DesignSystemProvider",
+    "FabricDesignSystemProvider",
     "Component",
     "Full provider: ThemeProvider + CssBaseline + mode persistence + OS detection",
   ],
   ["useThemeMode", "Hook", "Access { mode, setMode, resolvedMode } from the design system context"],
-  ["ThemeModeSwitcher", "Component", "Icon button cycling light → dark → system"],
+  ["FabricThemeModeSwitcher", "Component", "Icon button cycling light → dark → system"],
 ];
 
 const ApiSection = () => {

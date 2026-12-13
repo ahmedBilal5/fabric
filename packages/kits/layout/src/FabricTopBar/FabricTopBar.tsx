@@ -4,7 +4,7 @@ import DarkModeOutlinedIcon from "@fabric-kit/icons/DarkModeOutlined";
 import LightModeOutlinedIcon from "@fabric-kit/icons/LightModeOutlined";
 import MenuIcon from "@fabric-kit/icons/Menu";
 import Notifications from "@fabric-kit/icons/Notifications";
-import { FabricFlex, FabricText, Hide } from "@fabric-kit/primitives";
+import { FabricFlex, FabricHide, FabricText } from "@fabric-kit/primitives";
 import { useBreakpoint, useSafeThemeMode } from "@fabric-kit/theme";
 import { Tooltip } from "@mui/material";
 import React, { useState } from "react";
@@ -168,11 +168,11 @@ export const FabricTopBar = React.forwardRef<HTMLDivElement, FabricTopBarProps>(
             {appTitle}
           </FabricText>
 
-          <Hide below="md">
+          <FabricHide below="md">
             {renderSearch && (
               <FabricFlex sx={{ flex: 1, maxWidth: 600, mx: 2 }}>{renderSearch()}</FabricFlex>
             )}
-          </Hide>
+          </FabricHide>
         </FabricFlex>
 
         {/* Right section — action icons */}
