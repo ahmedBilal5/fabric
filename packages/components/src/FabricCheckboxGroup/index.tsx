@@ -59,7 +59,17 @@ export interface FabricCheckboxGroupProps extends Omit<FormControlProps, "childr
 
 const FabricCheckboxGroupImpl = forwardRef<HTMLDivElement, FabricCheckboxGroupProps>(
   function FabricCheckboxGroup(
-    { label, helperText, row, groupSx, children, error, ...formControlProps },
+    {
+      label,
+      helperText,
+      row,
+      groupSx,
+      children,
+      error,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
+      ...formControlProps
+    },
     ref,
   ) {
     const labelId = useId();
@@ -77,7 +87,8 @@ const FabricCheckboxGroupImpl = forwardRef<HTMLDivElement, FabricCheckboxGroupPr
           ]}
           // MUI's FormGroup has no role, and the label and description only count on a group.
           role="group"
-          aria-labelledby={label !== undefined ? labelId : undefined}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy ?? (label !== undefined ? labelId : undefined)}
           aria-describedby={helperText !== undefined ? helperId : undefined}
         >
           {children}

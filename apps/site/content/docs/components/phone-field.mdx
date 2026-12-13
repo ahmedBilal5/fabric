@@ -7,7 +7,7 @@ replaces: [components-fabricphonefield--overview]
 
 import * as Stories from "../../../../../packages/components/src/FabricPhoneField/FabricPhoneField.stories";
 
-A phone number box with a country picker in front. People pick their country and dialling code, then type the number the way they know it.
+`FabricPhoneField` is a phone number field with a country picker in front. People pick their country and dialing code, then type the number the way they know it.
 
 ```tsx snippet
 <FabricPhoneField label="Mobile number" value={phone} onChange={setPhone} defaultCountry="GB" />
@@ -45,8 +45,8 @@ Country names come from the browser (`Intl.DisplayNames`), in `locale`. `preferr
 - The number field has `inputMode="tel"` and `autoComplete="tel-national"`.
 - The label always floats above, since the picker fills the start of the box.
 
-## Relation to MUI
+## API
 
-Built on `FabricTextField` (MUI `TextField`) with an MUI `Select` in the start adornment.
+Built on [FabricTextField](?path=/docs/components-fabrictextfield--overview) (MUI `TextField`), with an MUI `Select` at the start.
 
 <PropsTable of="FabricPhoneField" />

@@ -7,94 +7,57 @@ replaces: [components-fabricmenubutton--overview]
 
 import * as MenuButtonStories from "../../../../../packages/components/src/FabricMenuButton/FabricMenuButton.stories";
 
-`IconButton` trigger + `FabricMenu` compound in one component. A `MoreVert` (or custom icon) button that opens an anchored menu of items. Manages its own open state; controlled mode available.
+`FabricMenuButton` is an icon button that opens a [FabricMenu](?path=/docs/components-fabricmenu--overview), such as the ⋮ "More actions" button on a row or card. It keeps track of whether the menu is open. For a button with a text label and a menu, use [FabricButton](?path=/docs/components-fabricbutton--overview)'s `menu`.
 
-**Use it for:**
-- Row-action overflow menus (⋮ Edit / Duplicate / Delete)
-- Toolbar overflow ("More options")
-- Card-corner action lists (share, export, archive)
-- Any tap-target-then-menu pattern where the trigger is a small icon
-
-**Do not use for:** wide triggers (whole buttons that open a menu) — use [FabricButton](?path=/docs/components-fabricbutton--overview) with the `menu` prop for split-buttons, or compose `IconButton` + [FabricMenu](?path=/docs/components-fabricmenu--overview) manually for custom anchors.
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricMenuButton/index.tsx) · [WAI-ARIA menu-button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)
-
-## Basic
-
-Trigger renders a `MoreVertIcon` inside an `IconButton`. Click opens the menu. `items` is the data-driven API — each item accepts `label`, `icon`, `onClick`, `disabled`, `divider`.
+```tsx snippet
+<FabricMenuButton
+  tooltip="More actions"
+  items={[
+    { label: "Edit", onClick: edit },
+    { label: "Delete", onClick: remove },
+  ]}
+/>
+```
 
 <Example of={MenuButtonStories.Default} />
 
-## Custom icon
+## Items
 
-Replace the trigger icon by passing `icon` — Settings gear, Filter icon, three-dots-horizontal, whatever fits.
-
-<Example of={MenuButtonStories.CustomIcon} />
-
-## Without tooltip
-
-Trigger tooltip defaults to `"Options"`. Pass `noTooltip` for cases where the icon speaks for itself or the wrapping row already labels it.
-
-<Example of={MenuButtonStories.NoTooltip} />
-
-## Item dividers
-
-Each item accepts `divider: true` — renders a bottom border below that item to visually group related actions.
+`items` takes the menu's items, as in [FabricMenu](?path=/docs/components-fabricmenu--overview): `label`, `icon`, `onClick`, `disabled`, `selected` and `divideAfter`, which draws a line after the item. Choosing an item closes the menu.
 
 <Example of={MenuButtonStories.WithDividers} />
 
-## Custom children
-
-Pass menu children directly (custom `<MenuItem>` rendering with icons + secondary text + shortcut keys) instead of the `items` array.
+For items `items` can't describe, pass MUI `MenuItem`s as children. Then close the menu yourself, with a controlled `open`.
 
 <Example of={MenuButtonStories.CustomChildren} />
 
-## Controlled open state
+## Icon and name
 
-For programmatic open/close (keyboard shortcuts, external triggers, analytics gating), pass `open` + `onOpenChange`.
+The button shows ⋮; `icon` replaces it. `tooltip` shows on hover and also names the button. Without a tooltip, name it with `triggerButtonProps={{ "aria-label": "…" }}`.
 
-<Example of={MenuButtonStories.Controlled} />
+<Example of={MenuButtonStories.CustomIcon} />
+<Example of={MenuButtonStories.NoTooltip} />
 
-## Custom trigger
+## Your own trigger
 
-Replace the entire `IconButton` with a custom trigger element via `trigger` render prop. Useful when the trigger needs to be a `<Chip>`, a text button, or a custom shape.
+`trigger` replaces the icon button with your own element, such as a chip. Make it something that can be focused and pressed, such as a button.
 
 <Example of={MenuButtonStories.CustomTrigger} />
 
-## Kitchen sink
+## Controlled
 
-<Example of={MenuButtonStories.KitchenSink} />
+Pass `open` and `onClose` to open and close the menu from your own state, for example from a keyboard shortcut. `onOpen` runs when the trigger is clicked. The menu still opens beside the trigger. Close it in the items' handlers.
 
-## Limitations
-
-### Trigger is an `IconButton` by default
-
-If you need the trigger to be a real button (variant + color + label), use [FabricButton](?path=/docs/components-fabricbutton--overview) with the `menu` prop instead — it renders a proper split-button. `FabricMenuButton` is specifically for icon-only triggers.
-
-### Menu closes on any item click
-
-Every `item.onClick` closes the menu after firing. If you need a menu that stays open (multi-select filters, toggleable filters), use [FabricMenu](?path=/docs/components-fabricmenu--overview) directly and manage `open` state yourself.
-
-### Tooltip and menu don't stack cleanly on the same trigger
-
-When the tooltip is open and the user clicks to open the menu, the tooltip hides first then the menu opens — brief flicker. Not ideal but tolerable; use `noTooltip` for high-frequency triggers.
-
-## API
-
-<PropsTable of="FabricMenuButton" />
-
-## See also
-
-- **[FabricMenu](?path=/docs/components-fabricmenu--overview)** — headless menu primitive used internally.
-- **[FabricButton](?path=/docs/components-fabricbutton--overview)** — for label + caret split-buttons via the `menu` prop.
-- **[FabricTooltip](?path=/docs/components-fabrictooltip--overview)** — the trigger tooltip.
+<Example of={MenuButtonStories.Controlled} />
 
 ## Accessibility
 
-- The trigger has `aria-haspopup`, and `aria-expanded` and `aria-controls` while the menu is open.
-- An icon-only trigger needs a name: pass `aria-label` (or `tooltip`), such as "More actions for Northwind".
-- The menu itself behaves as described in [FabricMenu](?path=/docs/components-fabricmenu--overview).
+- The button has `aria-haspopup`, and while the menu is open, `aria-expanded` and `aria-controls` pointing to it.
+- Name the button with `tooltip` or an `aria-label` that says what it acts on, such as "Actions for Northwind".
+- The menu works as described in [FabricMenu](?path=/docs/components-fabricmenu--overview), and focus returns to the button when it closes.
 
-## Relation to MUI
+## API
 
-MUI has no menu button. `FabricMenuButton` puts a `FabricIconButton` (or your own trigger) and a `FabricMenu` together and manages the open state for you.
+MUI has no menu button. `FabricMenuButton` is an MUI `IconButton` (or your `trigger`) and a `FabricMenu`; it takes `FabricMenu`'s props.
+
+<PropsTable of="FabricMenuButton" />

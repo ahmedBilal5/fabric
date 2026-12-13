@@ -112,6 +112,8 @@ const FabricRadioGroupImpl = forwardRef<HTMLDivElement, FabricRadioGroupProps>(
       controlComponent,
       error,
       disabled,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
       ...formControlProps
     },
     ref,
@@ -138,7 +140,8 @@ const FabricRadioGroupImpl = forwardRef<HTMLDivElement, FabricRadioGroupProps>(
           value={value ?? ""}
           onChange={handleChange}
           row={row}
-          aria-labelledby={label !== undefined ? labelId : undefined}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy ?? (label !== undefined ? labelId : undefined)}
           aria-describedby={helperText !== undefined ? helperId : undefined}
           sx={radioGroupSx}
         >

@@ -59,6 +59,13 @@ export const Default: Story = {
     await expect(canvas.getByText("General")).toBeInTheDocument();
     await expect(canvas.getByText("Permissions")).toBeInTheDocument();
     await userEvent.click(canvas.getByText("Permissions"));
+    // The chosen item is marked current, and every row is a list item.
+    await expect(canvas.getByRole("button", { name: "Permissions" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    const list = canvas.getByRole("list", { name: "Settings sections" });
+    await expect(within(list).getAllByRole("listitem").length).toBeGreaterThan(1);
   },
 };
 

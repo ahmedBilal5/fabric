@@ -7,36 +7,31 @@ replaces: [components-fabriciconbutton--overview]
 
 import * as IconButtonStories from "../../../../../packages/components/src/FabricIconButton/FabricIconButton.stories";
 
-An icon-only button. `FabricIconButton` wraps MUI `IconButton` with Fabric's button look at a fixed 26px square. It sits next to [FabricButton](?path=/docs/components-fabricbutton--overview) and takes the same `variant` and `shape` props.
+`FabricIconButton` is a 26px button with only an icon, for toolbars, rows and close buttons. It's MUI's `IconButton` with [FabricButton](?path=/docs/components-fabricbutton--overview)'s look, the same `variant` and `shape` props, and a required `aria-label`. For an action with a text label, use `FabricButton`; for an icon that opens a menu, [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview).
 
-**Props added to MUI `IconButton`:**
-- `variant`: `text` (default), `outlined` or `contained`.
-- `shape`: `standard` (4px corners, default) or `round` (24px corners, a circle at 26px).
-- `color`: `primary` (default), or `error`, `info`, `success`, `warning`. The semantic colors reuse the semantic `FabricButton` states (for example a red delete button).
-- `aria-label`: **required**. An icon-only control has no visible name, so screen readers need one.
-
-Both MUI `size` values render at 26px. The icon slot is 18px in the `round` shape and 16px in the `standard` one. The `outlined` variant has a grey stroke that darkens on hover; the icon turns blue. The rest of the MUI `IconButton` surface (`disabled`, `href`, `component`, handlers, `sx`) is unchanged. The MUI `color` prop is not accepted; colors follow the button states.
-
-**Use it for:** toolbar actions, close / delete / edit buttons, and menu triggers that show only an icon.
-
-**Do not use for:** actions with a text label (use [FabricButton](?path=/docs/components-fabricbutton--overview)).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricIconButton/FabricIconButton.tsx) · [MUI IconButton](https://mui.com/material-ui/react-button/#icon-buttons)
-
-## Playground
+```tsx snippet
+<FabricIconButton aria-label="Delete" color="error" onClick={remove}>
+  <Delete />
+</FabricIconButton>
+```
 
 <Example of={IconButtonStories.Default} />
-<PropsTable of="FabricIconButton" />
 
 ## Variants
+
+`variant` is `text` (the default), `outlined` or `contained`. The outlined button's gray border darkens on hover, and its icon turns to the primary color.
 
 <Example of={IconButtonStories.Variants} />
 
 ## Shapes
 
+`shape` is `standard` (4px corners; the default) or `round` (a circle). The icon is 16px in a standard button and 18px in a round one.
+
 <Example of={IconButtonStories.Shapes} />
 
 ## Colors
+
+`color` is `primary` (the default), `error`, `info`, `success` or `warning`, with the same states as `FabricButton`'s colors. MUI's other `color` values aren't accepted.
 
 <Example of={IconButtonStories.Colors} />
 
@@ -44,20 +39,16 @@ Both MUI `size` values render at 26px. The icon slot is 18px in the `round` shap
 
 <Example of={IconButtonStories.Disabled} />
 
-## Dark mode
-
-Dark mode uses the dark-scheme tokens. The right button below sits in a `.dark` wrapper.
-
-<Example of={IconButtonStories.DarkMode} />
-
 ## Accessibility
 
-- `aria-label` is required, since the button has no visible name.
-- It is a native `button`: Tab focuses it, and Enter and Space activate it.
-- At 26px the touch target is small. For touch-first screens, set a larger `width` and `height` in `sx`.
+- `aria-label` is required: the button has no visible text to name it.
+- It's a native button: Tab reaches it, and Enter or Space runs it.
+- At 26px it's a small target. On touch screens, make it larger with `sx`.
 
 <Example of={IconButtonStories.Keyboard} />
 
-## Relation to MUI
+## API
 
-`FabricIconButton` wraps MUI `IconButton` with Fabric's button look in the same `variant`s and `shape`s as `FabricButton`, at a fixed 26px. It requires `aria-label`, which MUI leaves optional.
+Built on MUI [`IconButton`](https://mui.com/material-ui/api/icon-button/); every MUI prop works except `color`, which takes Fabric's colors. Both MUI `size` values render at 26px.
+
+<PropsTable of="FabricIconButton" />

@@ -25,6 +25,7 @@ import { fontFamily, fontWeight } from "@fabric-kit/design-tokens";
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
 import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -67,25 +68,28 @@ const FabricListItemSimpleInner = forwardRef<HTMLDivElement, FabricListItemSimpl
         <List disablePadding aria-label={ariaLabel}>
           {items.map((item, index) => (
             <React.Fragment key={item.id}>
-              <ListItemButton
-                selected={item.id === value}
-                disabled={item.disabled}
-                onClick={() => {
-                  onChange?.(item.id);
-                  item.onClick?.();
-                }}
-              >
-                {item.icon != null && (
-                  <ListItemIcon sx={{ minWidth: 32 }}>{item.icon}</ListItemIcon>
-                )}
-                {/* Settings-list labels: heading font, Medium weight. */}
-                <Typography
-                  variant="body2"
-                  sx={{ flex: 1, fontFamily: fontFamily.heading, fontWeight: fontWeight.medium }}
+              <ListItem disablePadding>
+                <ListItemButton
+                  selected={item.id === value}
+                  aria-current={item.id === value ? "true" : undefined}
+                  disabled={item.disabled}
+                  onClick={() => {
+                    onChange?.(item.id);
+                    item.onClick?.();
+                  }}
                 >
-                  {item.label}
-                </Typography>
-              </ListItemButton>
+                  {item.icon != null && (
+                    <ListItemIcon sx={{ minWidth: 32 }}>{item.icon}</ListItemIcon>
+                  )}
+                  {/* Settings-list labels: heading font, Medium weight. */}
+                  <Typography
+                    variant="body2"
+                    sx={{ flex: 1, fontFamily: fontFamily.heading, fontWeight: fontWeight.medium }}
+                  >
+                    {item.label}
+                  </Typography>
+                </ListItemButton>
+              </ListItem>
               {index < items.length - 1 && <Divider component="li" />}
             </React.Fragment>
           ))}

@@ -7,9 +7,7 @@ replaces: [components-fabricfileupload--overview]
 
 import * as Stories from "../../../../../packages/components/src/FabricFileUpload/FabricFileUpload.stories";
 
-A drop zone and a file list with progress, retry and remove.
-
-**Use it for** attachments, documents and imports. For a single profile picture with a preview, build on `useFileUpload` with your own trigger.
+`FabricFileUpload` is a drop zone and a list of files with progress, retry and remove, for attachments, documents and imports. For a single profile picture with a preview, build on `useFileUpload` with your own trigger.
 
 <Example of={Stories.Default} />
 
@@ -70,8 +68,8 @@ Each file shows its size and state: a progress bar while uploading, a check when
 - Finished and failed uploads are announced; progress isn't, to avoid noise. Refusals are announced as an alert.
 - Each file's buttons are named with the file: "Remove report.pdf", "Retry report.pdf", "Cancel upload of report.pdf".
 
-## Relation to MUI
+## API
 
-MUI has no upload component. This uses MUI `LinearProgress`, `IconButton` and theme variables, and a hidden native `<input type="file">`.
+MUI has no upload component. `FabricFileUpload` is built from MUI `LinearProgress` and `IconButton` and a hidden native file input.
 
 <PropsTable of="FabricFileUpload" />

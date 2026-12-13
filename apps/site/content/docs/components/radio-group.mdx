@@ -7,112 +7,78 @@ replaces: [components-fabricradiogroup--overview]
 
 import * as GroupStories from "../../../../../packages/components/src/FabricRadioGroup/FabricRadioGroup.stories";
 
-Data-driven radio group with a first-class `options` API. Wraps MUI's `<FormControl>` + `<FormLabel>` + `<RadioGroup>` + `<FormHelperText>` and generates a unique `name` per instance so multiple groups on one page don't interfere. Semantic `variant="warning"` for high-attention selections.
+`FabricRadioGroup` asks for one choice from a short list, with every option visible: a payment method, a priority, a layout. It's MUI's `RadioGroup` with an `options` list, a `label`, `helperText` and `error`, and `onValueChange`. For more than about six options, use [FabricSelect](?path=/docs/components-fabricselect--overview); for several choices, [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview).
 
-**Use it for:**
-- Payment method / Shipping option / Priority level pickers
-- Yes/No/Maybe forms (single mutually-exclusive choice)
-- Sort direction / Layout mode / Theme mode selectors
-- Any small enum picker where the user must see all options
-
-**Do not use for:** ≥7 options (use [FabricSelect](?path=/docs/components-fabricselect--overview)) · multi-select (use [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricRadioGroup/index.tsx) · [WAI-ARIA radio pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
-
-## Basic group
-
-Pass `options` as an array — each item is `{ value, label, disabled? }`. Group label above, helper text below, both auto-wired to `aria-labelledby` / `aria-describedby`.
+```tsx snippet
+<FabricRadioGroup
+  label="Priority"
+  value={priority}
+  onValueChange={setPriority}
+  options={[
+    { value: "low", label: "Low" },
+    { value: "normal", label: "Normal" },
+    { value: "high", label: "High" },
+  ]}
+/>
+```
 
 <Example of={GroupStories.Default} />
 
-## Row layout
+## Options
 
-`row` lays options horizontally. Good for compact enum pickers (Layout: List / Grid / Kanban).
+Each option has a `value`, a `label` and an optional `disabled`. A label can be any content, such as an icon with a description.
 
-<Example of={GroupStories.RowLayout} />
+<Example of={GroupStories.DisabledOptions} />
+<Example of={GroupStories.RichLabels} />
 
-## No group label
+## Handling changes
 
-Omit `label` when the group's meaning comes from surrounding context (e.g. a column header). ARIA linkage falls back to the parent — pass `aria-labelledby` explicitly if a screen reader label is needed.
-
-<Example of={GroupStories.NoGroupLabel} />
-
-## Sizes
-
-`size="small" | "medium"` propagates to every radio in the group.
-
-<Example of={GroupStories.SizeVariants} />
-
-## Multiple groups on one page
-
-Each group generates a unique `name` via `useId()` — you can render multiple groups side by side without them interfering.
-
-<Example of={GroupStories.MultipleGroupsIndependent} />
-
-## Controlled — event vs. shorthand
-
-`onChange(event, value)` is MUI-standard; `onValueChange(value)` is the shorthand for consumers who only need the string.
+`onValueChange(value)` receives the chosen value. `onChange(event, value)` receives the event too.
 
 <Example of={GroupStories.OnChangeWithEvent} />
 
-## Helper text and error
+## Layout and size
 
-`helperText` renders below; `error` lights up the group label and helper text in `error.main`.
+`row` lays the options out side by side. `size` (`medium` or `small`) applies to every radio.
+
+<Example of={GroupStories.RowLayout} />
+<Example of={GroupStories.SizeVariants} />
+
+## Helper text and errors
+
+`helperText` shows under the options. `error` turns the label and helper text red.
 
 <Example of={GroupStories.HelperTextAndError} />
 
-## Warning variant
+## Warning
 
-`variant="warning"` gives the selected option a `warning.main` ~20%-alpha background. Use for "this choice has consequences" pickers (Delete all data / Reset workspace).
+`variant="warning"` tints the chosen option with the warning color, for a choice with consequences.
 
 <Example of={GroupStories.WarningVariant} />
 
-## Disabled options
+## Without a label
 
-Per-option `disabled: true` — disables the specific choice without disabling the group.
+A group without `label` needs a name for screen readers: pass `aria-label`, or `aria-labelledby` with a heading's id.
 
-<Example of={GroupStories.DisabledOptions} />
+<Example of={GroupStories.NoGroupLabel} />
 
-## Rich labels
+## Several groups
 
-Each option's `label` is `ReactNode` — compose icons + text + descriptions inline.
+Each group gets its own `name`, so groups on one page keep separate choices.
 
-<Example of={GroupStories.RichLabels} />
-
-## Kitchen sink
-
-<Example of={GroupStories.KitchenSink} />
-
-## Limitations
-
-### Options are data, children are not accepted
-
-Unlike [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview), `FabricRadioGroup` requires the `options` array — passing `children` won't render radios. This is intentional: the data-driven API guarantees every radio shares the group's `name`.
-
-### Custom control per option
-
-If a specific option needs a custom control (e.g. a colored radio), pass `controlComponent` — replaces the underlying radio input for every option. Per-option custom controls aren't supported; use standalone [FabricRadio](?path=/docs/components-fabricradio--overview) instances inside a custom layout for that case.
-
-### `size` set globally on the group
-
-Passing `size` on the group applies to every option. To vary sizes per option, use standalone `FabricRadio` instances instead.
-
-## API
-
-<PropsTable of="FabricRadioGroup" />
-
-## See also
-
-- **[FabricRadio](?path=/docs/components-fabricradio--overview)** — the individual radio.
-- **[FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview)** — multi-select equivalent.
-- **[FabricSelect](?path=/docs/components-fabricselect--overview)** — for long option lists.
+<Example of={GroupStories.MultipleGroupsIndependent} />
 
 ## Accessibility
 
-- The group is named by its `label` (`aria-labelledby`) and described by its `helperText` (`aria-describedby`).
-- Tab moves into the group, to the selected radio (or the first one); arrow keys move the selection; Tab leaves.
-- Every group gets its own `name`, so several groups on a page keep separate selections.
+- It's a `radiogroup`, named by its `label` and described by its `helperText`.
+- Tab moves to the chosen radio (or the first), arrow keys change the choice, and Tab leaves the group.
 
-## Relation to MUI
+## Limitations
 
-`FabricRadioGroup` extends MUI `RadioGroup` with an `options` list, `label`, `error`, `helperText` and an `onValueChange` shorthand, and wires the ids for you.
+- **One control for every option.** `controlComponent` replaces the radio for all options. For a different control per option, build the layout from [FabricRadio](?path=/docs/components-fabricradio--overview)s.
+
+## API
+
+Built from MUI [`RadioGroup`](https://mui.com/material-ui/api/radio-group/), `FormControl`, `FormLabel` and `FormHelperText`; it takes `FormControl`'s props.
+
+<PropsTable of="FabricRadioGroup" />

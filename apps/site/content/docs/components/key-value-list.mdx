@@ -7,11 +7,7 @@ replaces: [components-fabrickeyvaluelist--overview]
 
 import * as KVStories from "../../../../../packages/components/src/FabricKeyValueList/FabricKeyValueList.stories";
 
-Label and value pairs that summarize a record: an invoice's customer, amount and due date, or a server's region and IP address.
-
-**Use it for:** summary panels on detail pages, side panels, "Details" cards and confirmation screens.
-
-**Don't use it for:** editable forms (use form fields) or data people compare across many records (use a table).
+`FabricKeyValueList` shows label and value pairs that summarize a record: an invoice's customer, amount and due date, or a server's region and IP address. Use it in detail pages, side panels and confirmation screens. For values people edit, use form fields; for values compared across many records, a table.
 
 ```tsx snippet
 <FabricKeyValueList
@@ -39,6 +35,8 @@ Label and value pairs that summarize a record: an invoice's customer, amount and
 
 ## Dividers and dense rows
 
+`dividers` adds a line between rows, and `dense` makes the rows shorter, for cards and side panels.
+
 <Example of={KVStories.WithDividers} />
 <Example of={KVStories.InACard} />
 
@@ -58,12 +56,11 @@ Labels and values wrap, including long unbroken strings such as keys and URLs.
 
 ## Accessibility
 
-- Renders a description list (`<dl>`, `<dt>`, `<dd>`), so screen readers pair each label with its value.
+- It's a description list (`dl`, `dt` and `dd`), so screen readers pair each label with its value.
 - Copy buttons are named `Copy {label}` and change to `{label} copied` after a copy.
-- Values can be any node, including `FabricStatus` and `FabricRelativeTime`.
 
-## Relation to MUI
+## API
 
-MUI has no description-list component. `FabricKeyValueList` is built with `Box` and theme variables; labels use the same color as field labels.
+MUI has no description-list component. `FabricKeyValueList` is built from MUI `Box`. Values can be any content, such as a `FabricStatus` or a `FabricRelativeTime`.
 
 <PropsTable of="FabricKeyValueList" />

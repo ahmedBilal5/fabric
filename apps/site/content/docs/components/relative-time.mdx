@@ -7,11 +7,7 @@ replaces: [components-fabricrelativetime--overview]
 
 import * as TimeStories from "../../../../../packages/components/src/FabricRelativeTime/FabricRelativeTime.stories";
 
-"3 minutes ago" text that keeps itself current, inside a real `<time>` element. Hover or focus it to see the exact date and time.
-
-**Use it for:** when something was created, updated, sent or last seen, in feeds, comments, tables and headers.
-
-**Don't use it for:** dates people plan around, such as due dates and meetings. Show those as dates with `formatDate` from `@fabric-kit/hooks`.
+`FabricRelativeTime` shows a time as "3 minutes ago" and keeps it current, in a `time` element; hover or focus shows the exact date and time. Use it for when something was created, updated, sent or last seen. Show dates people plan around, such as due dates and meetings, as dates with `formatDate` from [`@fabric-kit/hooks`](?path=/docs/foundations-hooks-and-formatting--docs).
 
 ```tsx snippet
 <FabricRelativeTime date={comment.createdAt} />
@@ -42,11 +38,11 @@ The text re-renders every 10 seconds for times under a minute, every 30 seconds 
 
 ## Accessibility
 
-- Renders `<time dateTime="…">` with the ISO date, which assistive tech and search engines understand.
+- It's a `time` element with the ISO date in `dateTime`.
 - With the tooltip on, the element is focusable and its accessible name includes the exact date, so keyboard and screen-reader users get it too.
 
-## Relation to the hooks package
+## API
 
-`FabricRelativeTime` is `useRelativeTime` from `@fabric-kit/hooks` plus a `<time>` element and a `FabricTooltip`. Use the hook directly when you need the string elsewhere.
+MUI has no relative-time component. `FabricRelativeTime` is `useRelativeTime` from `@fabric-kit/hooks` in a `time` element with a [FabricTooltip](?path=/docs/components-fabrictooltip--overview). Use the hook when you need the text elsewhere.
 
 <PropsTable of="FabricRelativeTime" />

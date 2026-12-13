@@ -43,9 +43,21 @@ export interface FabricPaginationProps {
   rowsPerPageOptions?: number[];
   /** Hide the sliding-window page number buttons (show only a current-page indicator). */
   hidePageNumbers?: boolean;
+  /** Accessible name of the rows-per-page select. It isn't shown. @default "Rows per page" */
+  rowsPerPageLabel?: string;
   /** Sx overrides for the root `TablePagination`. */
   sx?: SxProps<Theme>;
 }
+
+/** Hides text visually but keeps it for screen readers. */
+const visuallyHidden = {
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+} as const;
 
 // -- Constants --
 
@@ -87,6 +99,8 @@ const CURRENT_PAGE_SX = {
   fontWeight: "bold",
   backgroundColor: "var(--mui-palette-primary-main)",
   color: "var(--mui-palette-primary-contrastText)",
+  cursor: "default",
+  "&:hover": { backgroundColor: "var(--mui-palette-primary-main)" },
   "&.Mui-disabled": {
     backgroundColor: "var(--mui-palette-primary-main)",
     color: "var(--mui-palette-primary-contrastText)",
@@ -176,11 +190,14 @@ function PageActions({
           const pageNum = start + i + 1;
           const isCurrent = page === pageNum - 1;
           return (
+            // The current page stays focusable and is marked current, instead of disabled.
             <IconButton
               key={pageNum}
               size="small"
-              onClick={(e) => onPageChange(e, pageNum - 1)}
-              disabled={isCurrent}
+              onClick={(e) => {
+                if (!isCurrent) onPageChange(e, pageNum - 1);
+              }}
+              aria-current={isCurrent ? "page" : undefined}
               aria-label={`page ${pageNum}`}
               sx={isCurrent ? CURRENT_PAGE_SX : OTHER_PAGE_SX}
             >
@@ -202,6 +219,14 @@ function PageActions({
   );
 }
 
+// Module-level components, so TablePagination keeps the same actions between renders and the
+// focused button survives a page change.
+type ActionsProps = Omit<PageActionsProps, "hidePageNumbers">;
+const NumberedPageActions = (props: ActionsProps) => (
+  <PageActions {...props} hidePageNumbers={false} />
+);
+const CompactPageActions = (props: ActionsProps) => <PageActions {...props} hidePageNumbers />;
+
 // -- Main component --
 
 const FabricPaginationImpl = forwardRef<HTMLDivElement, FabricPaginationProps>(
@@ -214,6 +239,7 @@ const FabricPaginationImpl = forwardRef<HTMLDivElement, FabricPaginationProps>(
       onRowsPerPageChange,
       rowsPerPageOptions = [10, 25, 50, 100],
       hidePageNumbers = false,
+      rowsPerPageLabel = "Rows per page",
       sx,
     },
     ref,
@@ -246,11 +272,13 @@ const FabricPaginationImpl = forwardRef<HTMLDivElement, FabricPaginationProps>(
         rowsPerPageOptions={rowsPerPageOptions}
         onPageChange={handlePageChange}
         onRowsPerPageChange={handleRowsPerPageChange}
-        labelRowsPerPage=""
+        labelRowsPerPage={
+          <Typography component="span" sx={visuallyHidden}>
+            {rowsPerPageLabel}
+          </Typography>
+        }
         labelDisplayedRows={LabelDisplayedRows}
-        ActionsComponent={(subProps) => (
-          <PageActions {...subProps} hidePageNumbers={hidePageNumbers} />
-        )}
+        ActionsComponent={hidePageNumbers ? CompactPageActions : NumberedPageActions}
         sx={[ROOT_SX, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
       />
     );
