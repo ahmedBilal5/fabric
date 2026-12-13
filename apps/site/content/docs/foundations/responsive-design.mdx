@@ -4,6 +4,9 @@ description: Breakpoints, responsive props, visibility helpers and fluid type, s
 nav: Foundations/Responsive Design
 ---
 
+import * as ResponsiveStories from "../../../../../packages/primitives/docs/Responsive.stories";
+import { ResponsiveDemo } from "../../../src/docs/ResponsiveDemo";
+
 Fabric makes responsive layouts the default: breakpoint tokens, responsive props on the primitives, CSS-only visibility helpers and fluid type.
 
 ## Breakpoint tokens
@@ -23,6 +26,14 @@ All breakpoints are defined in `@fabric-kit/design-tokens` and wired into the MU
 
 - **Below `md` (900px), the layout restructures.** The sidebar becomes an overlay drawer, content goes full width, flex rows become columns and panels stack.
 - **Below `sm` (600px), density and type shrink.** The top bar compacts, dialogs go full-screen, grids go to one column, the data grid gets denser and type shrinks one step.
+
+### See a layout reflow
+
+The page below changes at every breakpoint: one column of stats on phones, two from `sm`, a side navigation from `md`, three columns from `lg`, four from `xl` and six from `2xl`. Drag the slider, or focus it and use the arrow keys (10px a step), Page Up and Page Down, or Home and End. The buttons go straight to each breakpoint. The frame is drawn at the chosen width, so the layout's media queries respond to it, then scaled to fit the column.
+
+<ResponsiveDemo of={ResponsiveStories.Reflow} />
+
+The code for this layout is in the [Responsive Design story](?path=/story/foundations-responsive-design--reflow).
 
 ## Responsive props on primitives
 

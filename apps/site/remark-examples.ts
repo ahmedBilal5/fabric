@@ -90,18 +90,23 @@ export function remarkExamples({ repoRoot }: { repoRoot: string }) {
     }
     if (tree.children) tree.children = tree.children.filter((n) => n.type !== "removed");
 
-    // 2. Fill in each <Example of={X.Story} />.
+    // 2. Fill in each <Example of={X.Story} />, and any other element that takes a story
+    //    with `of` (such as <ResponsiveDemo>): it gets the story's id, name and file.
     const parsed = new Map<string, StoriesFile>();
     walk(tree, (node) => {
-      if (node.type !== "mdxJsxFlowElement" || node.name !== "Example") return;
+      if (node.type !== "mdxJsxFlowElement") return;
       const of = node.attributes?.find((a) => a.name === "of");
       const expr = typeof of?.value === "object" ? of.value?.value : undefined;
       const match = expr && /^\s*(\w+)\.(\w+)\s*$/.exec(expr);
-      if (!match) throw new Error(`${path}: <Example> needs of={Stories.Name}`);
+      // Other elements only when `of` names a story: <PropsTable of="FabricButton" /> isn't one.
+      if (node.name !== "Example" && !(match && namespaces.has(match[1]))) return;
+      if (!match) throw new Error(`${path}: <${node.name}> needs of={Stories.Name}`);
       const [, ns, exportName] = match;
       const storiesFile = namespaces.get(ns);
       if (!storiesFile)
-        throw new Error(`${path}: <Example of={${expr}}>: "${ns}" isn't an imported stories file`);
+        throw new Error(
+          `${path}: <${node.name} of={${expr}}>: "${ns}" isn't an imported stories file`,
+        );
       let stories = parsed.get(storiesFile);
       if (!stories) {
         stories = readStories(storiesFile);
@@ -117,7 +122,8 @@ export function remarkExamples({ repoRoot }: { repoRoot: string }) {
         literal("name", story.name),
         literal("file", relative(repoRoot, storiesFile).replace(/\\/g, "/")),
       ];
-      node.children = story.source ? [{ type: "code", lang: "tsx", value: story.source }] : [];
+      if (node.name === "Example")
+        node.children = story.source ? [{ type: "code", lang: "tsx", value: story.source }] : [];
     });
   };
 }
