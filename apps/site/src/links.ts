@@ -30,6 +30,6 @@ export function docsUrl(id?: string): string {
  * visitors see what changed.
  */
 export const WHATS_NEW = {
-  label: "New in Phase 6",
-  text: "Every docs page now lives on the site. Storybook stays as the workshop for stories and tests.",
+  label: "New in 0.3.0",
+  text: "Every package exports only Fabric's own API, and all packages share one version. Import MUI names from MUI.",
 };

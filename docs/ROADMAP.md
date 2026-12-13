@@ -8,68 +8,17 @@ This file is the source of truth for scope. Issue state is the source of truth f
 
 ## Done
 
-| Phase | What shipped                                                                                                        | Issues  |
-| ----- | ------------------------------------------------------------------------------------------------------------------- | ------- |
-| 0     | Quick wins: confirm dialog, toasts, page header, empty states, system pages, hooks and formatting helpers           | #1–#8   |
-| 1     | List and detail pages: filter bar, saved views, bulk actions, key-value list, activity feed, comments               | #9–#17  |
-| 2     | Forms: react-hook-form and zod bindings, form layout, file upload, specialised inputs, settings and wizard patterns | #18–#26 |
-| 3     | Dashboards: charts package, stat cards, meters, dashboard pattern                                                   | #27–#30 |
-| 4     | Example admin app, landing-page demo, starter template                                                              | #31–#33 |
-| 5     | Docs site: MDX pages, live examples, generated props tables, search                                                 | #52–#55 |
-| 6     | Docs moved from Storybook to the site; Storybook kept as the workshop                                               | #56–#58 |
-| 7     | Fixes: docs corrections, a CI check that compiles the docs code samples, dialog heading, landing screens, settings  | #77–#82 |
-
-## Phase 8: Settle the public API
-
-`@fabric-kit/components` re-exports the whole of `@mui/material`, and each MUI X wrapper re-exports its MUI X package. `@fabric-kit/components` also exports MUI components under Fabric names, such as `FabricBox`. This makes MUI's API part of Fabric's: a change in any MUI release is a change in Fabric, and a reader can't tell which exports are Fabric's own.
-
-After this phase, a Fabric package exports only what Fabric defines, and apps import MUI from MUI. The other breaking changes planned before 1.0 go into the same release, so Phase 9 documents the final API once instead of twice.
-
-| Issue | Name                                     | Package                         | Size |
-| ----- | ---------------------------------------- | ------------------------------- | ---- |
-| #83   | Public API lists                         | CI                              | S    |
-| #84   | Remove the blanket re-exports            | components, advanced-components | M    |
-| #85   | Remove MUI components under Fabric names | components, kits                | M    |
-| #86   | Naming and text case                     | components, kits                | S    |
-| #87   | Shared version numbers                   | all                             | S    |
-| #88   | Migration notes and checks               | all                             | S    |
-
-Order: #83 first, so each later change shows in its pull request's diff. #88 last.
-
-**#83 Public API lists.** A script writes each package's exports (name and kind, read from its built type declarations) to a file under `api/`, which is checked in. CI fails when the build and the file differ. Every change to the public API then shows in the pull request diff. This matters most after 1.0, when a breaking change needs a new major version.
-
-**#84 Remove the blanket re-exports.** Six `export *` lines:
-
-- `@fabric-kit/components`: `@mui/material` and `@mui/material/styles`
-- `@fabric-kit/datagrid`: `@mui/x-data-grid`
-- `@fabric-kit/charts`: `@mui/x-charts`
-- `@fabric-kit/date-picker`: `@mui/x-date-pickers`
-- `@fabric-kit/tree-view`: `@mui/x-tree-view`
-
-Remove them, and the unused `src/mui/lab.ts`. The MUI packages are already peer dependencies, so apps have them installed and import names such as `GridColDef` and `useTheme` from MUI, as MUI's own docs show. Fabric's own helpers stay, such as `emptySelection` and `getSelectedCount` in `@fabric-kit/datagrid`.
-
-**#85 Remove MUI components under Fabric names.** `@fabric-kit/components` exports 16 MUI components under `Fabric` names: `FabricBox`, `FabricList`, `FabricListItemText`, `FabricListItemAvatar`, `FabricRawListItem`, `FabricRawRadioGroup`, `FabricFormGroup`, `FabricFormControlLabel`, `FabricInputAdornment`, `FabricLocalizationProvider` and six `FabricTimeline*` names. It also exports `DatePicker`, `TimePicker`, `LocalizationProvider` and `AdapterDayjs` unchanged. A `Fabric` name should mean a Fabric component, with behaviour or styling of its own.
-
-- Remove them. The kits (about 15 files) switch to the MUI names.
-- Without the Timeline names, `@fabric-kit/components` no longer depends on `@mui/lab`, which is still in beta. Only `@fabric-kit/versioning` keeps it.
-- The likely exception is the date-picker setup. If Fabric's pickers need `LocalizationProvider` with the Day.js adapter, Fabric provides that as a small component of its own.
-
-**#86 Naming and text case.**
-
-- Rename `CheckboxGroup` to `FabricCheckboxGroup`. Every other public component has the prefix.
-- Remove `textTransform: "capitalize"` from Button, Menu, Alert, ActionBar, Stepper, Tabs, the sidebar, the user menu and the canvas builder (11 places). It rewrites the text an app passes in ("Send to iPhone" shows as "Send To IPhone"), and title case is an English convention. Components show labels as they are given, and apps write them in the case they want.
-
-**#87 Shared version numbers.** Version all packages together with a Changesets `fixed` group, starting at 0.3.0. Package versions run from 0.1.1 to 0.2.2 today, so a question like "which Fabric works with MUI 10?" has no single answer. With shared versions, the version policy (#99) can say "Fabric 1.x supports MUI 9". The cost is a new version of packages that didn't change.
-
-**#88 Migration notes and checks.** Each change in this phase updates its own call sites (kits, patterns, the admin app, the starter template, stories and docs samples), so CI stays green; the #78 check catches docs samples that are missed. This item covers what is left, and lands last:
-
-- One table in the 0.3.0 changelog: each removed export and where to import it from now.
-- The rule in CLAUDE.md and AGENTS.md: a Fabric package exports only what Fabric defines, and MUI names come from MUI.
-- A final review of the API lists (#83), and an app scaffolded with `create-app` built and run against the new packages.
-
-**Release:** 0.3.0, a breaking release. Before 1.0, a minor version may contain breaking changes.
-
-**Done when:** no package re-exports an MUI package, no `Fabric` name is a plain MUI component, every public component has the `Fabric` prefix, the API lists are checked in and reviewed, and an app made with the starter template builds and runs against the new packages.
+| Phase | What shipped                                                                                                                                                               | Issues  |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 0     | Quick wins: confirm dialog, toasts, page header, empty states, system pages, hooks and formatting helpers                                                                  | #1–#8   |
+| 1     | List and detail pages: filter bar, saved views, bulk actions, key-value list, activity feed, comments                                                                      | #9–#17  |
+| 2     | Forms: react-hook-form and zod bindings, form layout, file upload, specialised inputs, settings and wizard patterns                                                        | #18–#26 |
+| 3     | Dashboards: charts package, stat cards, meters, dashboard pattern                                                                                                          | #27–#30 |
+| 4     | Example admin app, landing-page demo, starter template                                                                                                                     | #31–#33 |
+| 5     | Docs site: MDX pages, live examples, generated props tables, search                                                                                                        | #52–#55 |
+| 6     | Docs moved from Storybook to the site; Storybook kept as the workshop                                                                                                      | #56–#58 |
+| 7     | Fixes: docs corrections, a CI check that compiles the docs code samples, dialog heading, landing screens, settings                                                         | #77–#82 |
+| 8     | Public API settled: no MUI re-exports or MUI components under Fabric names, the `Fabric` prefix everywhere, labels as written, API lists in CI, one shared version (0.3.0) | #83–#88 |
 
 ## Phase 9: Docs
 
