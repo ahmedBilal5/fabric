@@ -7,7 +7,13 @@ import { join } from "node:path";
 const roots = ["packages", "apps", "docs"];
 const skip = new Set(["node_modules", "dist", "storybook-static", ".turbo"]);
 const iconDist = "packages/icons/dist";
-const pattern = /@fabric-kit\/icons\/([A-Za-z0-9]+)/g;
+const pattern = /@fabric-kit\/icons\/([A-Za-z0-9-]+)/g;
+// The package's own subpaths (gallery data), which aren't icons.
+const subpaths = new Set(
+  Object.keys(JSON.parse(readFileSync("packages/icons/package.json", "utf8")).exports)
+    .map((key) => key.replace(/^\.\/?/, ""))
+    .filter((key) => key && key !== "*"),
+);
 const missing = [];
 
 if (!existsSync(iconDist)) {
@@ -24,6 +30,7 @@ function walk(dir) {
     if (statSync(path).isDirectory()) walk(path);
     else if (/\.(tsx?|mdx)$/.test(name)) {
       for (const [, icon] of readFileSync(path, "utf8").matchAll(pattern)) {
+        if (subpaths.has(icon)) continue;
         if (!existsSync(join(iconDist, `${icon}.js`))) missing.push(`${path}: ${icon}`);
       }
     }
