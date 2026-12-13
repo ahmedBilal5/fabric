@@ -5,6 +5,7 @@ nav: Foundations/Icons/Overview
 ---
 
 import * as IconStories from "../../../../../packages/icons/docs/Icons.stories";
+import { IconGallery } from "../../../src/docs/IconGallery";
 
 `@fabric-kit/icons` gives you 3,300+ [Material Symbols](https://fonts.google.com/icons) as React components. Each icon is a React component with a PascalCase name (`bookmark` → `Bookmark`, `3d_rotation` → `ThreeDRotation`).
 
@@ -40,13 +41,9 @@ By default an icon uses the current text color.
 <Description sx={{ fontSize: 40, color: 'success.main' }} />
 ```
 
-## Relation to MUI icons
+## Names shared with MUI
 
 Every `@mui/icons-material/<Name>` path also exists as `@fabric-kit/icons/<Name>`, generated from the installed MUI version. When a Fabric icon has the same name as an MUI icon (for example `Add`, `Search`, `Delete`), the Fabric icon wins, including its `Outlined`, `Rounded`, `Sharp` and `TwoTone` names. Other MUI names, such as `AddCircleOutline`, come from MUI. Other Fabric packages must import icons from here, not from `@mui/icons-material`.
-
-## Find an icon
-
-Use the [icon gallery](?path=/story/foundations-icons--gallery) in Storybook. Search by name and click an icon to copy its import.
 
 ## Add or update an icon
 
@@ -57,3 +54,9 @@ Use the [icon gallery](?path=/story/foundations-icons--gallery) in Storybook. Se
 ## License
 
 The icon artwork is Google's Material Symbols, licensed under Apache 2.0. The components are MIT.
+
+## Find an icon
+
+Every icon in the package, by category. Search ignores case, spaces and underscores, so "add call", "add_call" and "AddCall" all find `AddCall`.
+
+<IconGallery />
