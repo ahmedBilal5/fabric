@@ -7,7 +7,8 @@
  * `FabricButton`s.
  *
  * - `heading.text` accepts any `ReactNode`.
- * - The editable heading confirms on Enter or the check button, and cancels on Escape.
+ * - The editable heading has an edit button (shown on hover or focus). The field confirms on
+ *   Enter or the check button, and cancels on Escape.
  * - Height, padding, gap and the optional bottom border come from design tokens.
  *
  * @example
@@ -22,9 +23,9 @@
  * ```
  */
 
-import { fontWeight, iconSize, spacing, textVariant } from "@fabric-kit/design-tokens";
+import { fontWeight, iconSize, radii, spacing, textVariant } from "@fabric-kit/design-tokens";
 import EditOutlinedIcon from "@fabric-kit/icons/EditOutlined";
-import { Box, Typography } from "@mui/material";
+import { Box, ButtonBase, Typography } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import React, { forwardRef, memo, type ReactNode, useState } from "react";
 import { FabricButton, type FabricButtonProps } from "../FabricButton";
@@ -37,12 +38,17 @@ export interface FabricActionBarHeading {
   icon?: ReactNode;
   /** Chip / badge / progress rendered after the text. */
   chip?: ReactNode;
-  /** Click handler on the heading container. */
+  /** Click handler on the heading. The heading becomes a button, reachable with Tab and run with Enter or Space. */
   onClick?: () => void;
   /** MUI Typography variant applied to the heading text. */
   variant?: React.ComponentProps<typeof Typography>["variant"];
-  /** When set, hovering the heading reveals an edit pencil. */
+  /**
+   * Adds an edit button after the heading, shown on hover or focus. It swaps the text for a
+   * field. Works when `text` is a string.
+   */
   editable?: boolean;
+  /** Accessible name of the edit button. @default "Edit title" */
+  editLabel?: string;
   /**
    * Called when the user confirms an edit. Return a promise; a spinner
    * replaces the check icon while pending.
@@ -139,6 +145,17 @@ const FabricActionBarImpl = forwardRef<HTMLDivElement, FabricActionBarProps>(
           {heading && (
             <Box
               onClick={heading.onClick}
+              {...(heading.onClick && {
+                role: "button",
+                tabIndex: 0,
+                onKeyDown: (event: React.KeyboardEvent) => {
+                  if (event.target !== event.currentTarget) return;
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    heading.onClick?.();
+                  }
+                },
+              })}
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -146,7 +163,8 @@ const FabricActionBarImpl = forwardRef<HTMLDivElement, FabricActionBarProps>(
                 minWidth: 0,
                 cursor: heading.onClick ? "pointer" : "default",
                 "& > .MuiSvgIcon-root": { fontSize: iconSize.xl },
-                "&:hover .FabricActionBar-editButton": { opacity: 1 },
+                "&:hover .FabricActionBar-editButton, & .FabricActionBar-editButton.Mui-focusVisible":
+                  { opacity: 1 },
               }}
             >
               {heading.icon}
@@ -179,22 +197,25 @@ const FabricActionBarImpl = forwardRef<HTMLDivElement, FabricActionBarProps>(
                 <Box sx={{ display: "flex", alignItems: "center" }}>{heading.chip}</Box>
               )}
               {heading.editable && !showEditable && (
-                <Box
+                <ButtonBase
                   className="FabricActionBar-editButton"
+                  aria-label={heading.editLabel ?? "Edit title"}
                   onClick={(e) => {
                     e.stopPropagation();
                     setEditMode(true);
                   }}
+                  onKeyDown={(e) => e.stopPropagation()}
                   sx={{
                     display: "flex",
                     alignItems: "center",
+                    borderRadius: `${radii.sm}px`,
                     opacity: 0,
                     transition: "opacity .15s",
-                    cursor: "pointer",
+                    color: "inherit",
                   }}
                 >
                   <EditOutlinedIcon sx={{ fontSize: 18 }} />
-                </Box>
+                </ButtonBase>
               )}
             </Box>
           )}

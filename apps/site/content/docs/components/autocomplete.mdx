@@ -7,105 +7,74 @@ replaces: [components-fabricautocomplete--overview]
 
 import * as AutocompleteStories from "../../../../../packages/components/src/FabricAutocomplete/FabricAutocomplete.stories";
 
-The autocomplete is a normal text input enhanced by a panel of suggested options. `FabricAutocomplete` wraps MUI `Autocomplete` with a `FabricTextField`-based default input — top-level `label`, `placeholder`, `error`, and `helperText` handle the 90% case, so consumers no longer hand-roll a 15-line `renderInput` for every field.
-
-**Use it in:**
-- Entity pickers (user, company, group, tag, workspace)
-- Filter combos ("filter by status", "filter by assignee")
-- Type-ahead search inside dropdowns
-- Create-new patterns (free solo)
-- Any place where a `<FabricSelect>` list would exceed ~10 options
-
-**Do not use for:** short mutually-exclusive lists ≤ 5 options (use [FabricSelect](?path=/docs/components-fabricselect--overview) or [FabricToggleButtonGroup](?path=/docs/components-fabrictogglebuttongroup--overview)) · yes/no toggles (use [FabricSwitch](?path=/docs/components-fabricswitch--overview)) · async server search with a custom result panel — those want a bespoke component.
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricAutocomplete/index.tsx) · [WAI-ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) · [MUI Autocomplete](https://mui.com/material-ui/react-autocomplete/)
-
-## Basic usage
-
-Pass `options`, a controlled `value`/`onChange`, and top-level `label` / `placeholder`. The default `renderInput` uses `FabricTextField` under the hood.
+`FabricAutocomplete` is a text input that filters a list of options as you type, for picking people, companies, tags or filters from a long list. It's MUI's `Autocomplete` with a [FabricTextField](?path=/docs/components-fabrictextfield--overview) as its input, so `label`, `placeholder`, `error` and `helperText` are props and you don't write `renderInput`. For a short list, use [FabricSelect](?path=/docs/components-fabricselect--overview) or [FabricToggleButtonGroup](?path=/docs/components-fabrictogglebuttongroup--overview).
 
 <Example of={AutocompleteStories.Default} />
 
-## Multiple selection
+## Multiple values
 
-Set `multiple` to allow picking several values. The wrapper defaults `height` on the internal `FabricTextField` to `"auto"` so chips wrap naturally instead of clipping the input.
+`multiple` lets the reader pick several values, shown as chips. The input grows to fit them.
 
 <Example of={AutocompleteStories.Multiple} />
 
-## Free solo (create-new)
+## Any value
 
-`freeSolo` lets users enter any value, not just picks from the list. Common for "add tag" / "add email" inputs.
+`freeSolo` accepts text that isn't in the list, for inputs such as "add a tag" or "add an email".
 
 <Example of={AutocompleteStories.FreeSolo} />
 
-## Disable clearable
+## No clear button
 
-`disableClearable` hides the ✕ button — use when a value is always required.
+`disableClearable` removes the clear button, for a field that always needs a value.
 
 <Example of={AutocompleteStories.DisableClearable} />
 
-## Grouped options
+## Groups
 
-Pass `groupBy` to render a sticky header per group. Options must already be sorted by group.
+`groupBy` adds a heading for each group. Sort the options by group first.
 
 <Example of={AutocompleteStories.Grouped} />
 
-## Custom option rendering
+## Custom options
 
-Use `renderOption` for rich rows — avatars, secondary text, badges. Provide `getOptionLabel` and `isOptionEqualToValue` when your option type isn't a plain string.
+`renderOption` draws each option, for rows with avatars or secondary text. When options are objects, pass `getOptionLabel` and `isOptionEqualToValue`.
 
 <Example of={AutocompleteStories.CustomOptionRender} />
 
-## Custom chips (multi)
+## Custom chips
 
-`renderTags` overrides how selected values render as chips. Spread `getTagProps({ index })` on each chip — MUI wires the delete handler through it.
+With `multiple`, `renderValue` draws the selected values. Spread `getItemProps({ index })` on each chip; it carries the key and the delete handler.
 
 <Example of={AutocompleteStories.WithChips} />
 
-## Error state
+## Error and disabled
 
-`error` + `helperText` flow into the underlying `FabricTextField`.
+`error` and `helperText` go to the input.
 
 <Example of={AutocompleteStories.Error} />
-
-## Disabled
-
 <Example of={AutocompleteStories.Disabled} />
 
 ## Loading
 
-Pass `loading` to show a spinner in the popover while options are fetched.
+`loading` shows a loading message in the list while you fetch options.
 
 <Example of={AutocompleteStories.Loading} />
 
-## Full `renderInput` override
+## Your own input
 
-Pass your own `renderInput` for full control — the top-level `label` / `placeholder` / `error` / `helperText` are then ignored (you own the input surface).
+Pass `renderInput` to draw the input yourself. `label`, `placeholder`, `error` and `helperText` are then ignored.
 
 <Example of={AutocompleteStories.CustomRenderInput} />
 
 ## Accessibility
 
-- Autocomplete implements the [WAI-ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) — provide a `label` (or `aria-label` on the input) so screen readers announce the field.
-- **Keyboard:**
-  - `↑` / `↓` — move focus through options
-  - `Enter` — select the focused option
-  - `Esc` — close the popover (twice = clear the value)
-  - `Home` / `End` — jump to first / last option
-  - `Backspace` — remove the last chip in multi mode
-- The listbox announces "X results available" as the user types.
-- In multi mode, each chip is a focusable button with an accessible delete label.
+It follows the [WAI-ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/). Give it a `label`.
+
+- Up and Down move through the options, Enter picks one, and Escape closes the list.
+- With `multiple`, Backspace in an empty input removes the last chip, and Left and Right move between the chips.
 
 ## API
 
+Built on MUI [`Autocomplete`](https://mui.com/material-ui/api/autocomplete/); every MUI prop works. `label` takes any content, not only a string.
+
 <PropsTable of="FabricAutocomplete" />
-
-## See also
-
-- **[FabricSelect](?path=/docs/components-fabricselect--overview)** — for a fixed, small option list.
-- **[FabricTextField](?path=/docs/components-fabrictextfield--overview)** — the input surface used by the default `renderInput`.
-- **[FabricChip](?path=/docs/components-fabricchip--overview)** — chips for `renderTags`.
-
-## Relation to MUI
-
-`FabricAutocomplete` wraps MUI `Autocomplete` and keeps its whole API. Fabric supplies a `FabricTextField` input, so `label`, `placeholder`, `error` and `helperText` work directly; pass your own `renderInput` to replace it.

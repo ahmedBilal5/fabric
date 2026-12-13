@@ -6,11 +6,11 @@ nav: Primitives/Utilities
 
 import * as Stories from "../../../../../packages/primitives/docs/FabricUtilities.stories";
 
-Four small primitives for the jobs the others leave: centring something, filling leftover space, adding space between two items, and limiting a page's width.
+Four small primitives: centering something, filling leftover space, adding space between two items, and limiting a page's width.
 
 ## FabricCenter
 
-Centres its children horizontally and vertically. Give it a height.
+Centers its children horizontally and vertically. Give it a height.
 
 ```tsx snippet
 <FabricCenter sx={{ height: 200 }}>
@@ -43,7 +43,7 @@ Empty space between two items: a fixed `size` from the spacing scale, or `flex` 
 
 ## FabricContainer
 
-Centres a page or section and limits its width at each breakpoint. It wraps MUI `Container`.
+Centers a page or section and limits its width at each breakpoint. It's MUI's [`Container`](https://mui.com/material-ui/api/container/) under a Fabric name.
 
 <Example of={Stories.Container} />
 

@@ -64,6 +64,7 @@ export const Default: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    await expect(canvas.getByRole("group", { name: "Notification channels" })).toBeInTheDocument();
     const email = canvas.getByRole("checkbox", { name: /email/i });
     // Initial state: only SMS is checked.
     await expect(email).not.toBeChecked();

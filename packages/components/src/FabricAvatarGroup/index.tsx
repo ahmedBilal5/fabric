@@ -38,7 +38,7 @@ export interface FabricAvatarItem {
   initials?: string;
   /** Tooltip content on hover. Falls back to `name` when unset. */
   tooltip?: ReactNode;
-  /** Screen-reader label. Falls back to `name` when unset. */
+  /** Accessible name of the avatar. Falls back to `name`. */
   alt?: string;
 }
 
@@ -109,8 +109,15 @@ const FabricAvatarGroupImpl = forwardRef<HTMLDivElement, FabricAvatarGroupProps>
       >
         {list.map((item, index) => {
           const tooltipContent = itemTooltipText(item);
+          // `alt` only reaches an <img src>; here the avatar is initials or an image node, so it
+          // gets its name from `aria-label`.
+          const label = item.alt ?? item.name;
           const avatar = (
-            <FabricAvatar key={index} name={item.name} alt={item.alt}>
+            <FabricAvatar
+              key={index}
+              name={item.name}
+              {...(label && { role: "img", "aria-label": label })}
+            >
               {item.image ?? item.initials}
             </FabricAvatar>
           );

@@ -1,103 +1,84 @@
 ---
 title: Avatar
-description: A person or entity as a picture or initials, with a colour derived from the name.
+description: A person or entity as a picture or initials, with a color derived from the name.
 nav: Components/FabricAvatar/Overview
 replaces: [components-fabricavatar--overview]
 ---
 
 import * as AvatarStories from "../../../../../packages/components/src/FabricAvatar/FabricAvatar.stories";
 
-User and entity avatars for permission list rows, "shared with" columns, and identity badges throughout the app. Extends MUI `Avatar` with two first-class props for the patterns every consumer was hand-rolling: `name` (auto-initials + deterministic HSL color + `alt`) and `size` (preset xs/sm/md/lg or a pixel value).
+`FabricAvatar` shows a person or a company as a picture, or as initials when there's no picture. It's MUI's `Avatar` with `name`, which sets the initials, a background color and the `alt` text, and `size` presets. For several people in a row, use [FabricAvatarGroup](?path=/docs/components-fabricavatargroup--overview).
 
-**Use it for:**
-- User identity rows in permission / share panels
-- "Owner" / "Assigned to" grid cells
-- Company / entity representation with a fallback letter
-- Any place a photo *might* exist and initials are the guaranteed fallback
+```tsx
+import { FabricAvatar } from "@fabric-kit/components";
 
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricAvatar/index.tsx) · [Material Design guidance](https://m2.material.io/design/communication/avatar.html)
-
-## Auto-derived from `name`
-
-The single most useful feature — pass a name and get initials, a deterministic background color, and an `alt` for screen readers, all in one prop.
+<FabricAvatar name="Jane Doe" size="md" />
+```
 
 <Example of={AvatarStories.FromName} />
 
-The color is a hash of the name mapped to an HSL hue with fixed saturation/lightness — the same name always renders the same color, giving each user a stable visual identity across pages. The initials logic returns two letters for multi-word names, one for single-word, and an empty string for empty names.
+## From a name
 
-To use the fixed brand colors instead, pass `appearance="default"` (yellow) or `appearance="inverse"` (brown).
+`name` gives:
+
+- **Initials:** the first letters of the first and last words ("Jane Doe" is "JD"), or one letter for a single word.
+- **A background color** from a hash of the name, so the same name always gets the same color. The color is dark enough for white initials to pass WCAG AA contrast in light and dark mode.
+- **`alt` text** for the picture, when `src` is set.
+
+To use a fixed color instead, set `appearance="default"` (the brand yellow) or `appearance="inverse"` (the theme's secondary color).
 
 <Example of={AvatarStories.Appearances} />
 
 ## Sizes
 
-Preset sizes (`xs`=20 · `sm`=24 · `md`=32 · `lg`=40) match the design system. Numeric values are also accepted for one-off cases. Font-size scales with the box so initials always fit.
+`size` is `xs` (20px), `sm` (24px), `md` (32px) or `lg` (40px), or a number of pixels. The initials scale with it. Without `size`, the avatar is MUI's 40px.
 
 <Example of={AvatarStories.AllSizes} />
 
-Consumers were previously writing `sx={{ height: '32px', width: '32px', fontSize: '14px' }}` inline every time — the `md` preset replaces that. Column config files can now use `<FabricAvatar name={owner} size='sm' />` and be done.
+## Shape and border
 
-## Variants
-
-Same as MUI: `circular` (default), `rounded` (6px radius), `square`. Pass `border` for a grey border with a small gap.
+`variant` is `circular` (the default), `rounded` (6px corners) or `square`. `border` adds a gray border with a small gap inside it.
 
 <Example of={AvatarStories.AllVariants} />
-
 <Example of={AvatarStories.Borders} />
 
-## With an image
+## Picture
 
-When `src` is set, the image renders and `name` supplies the `alt` text automatically. If the image fails to load, MUI falls back to the derived initials.
+With `src`, the picture shows and `name` is its `alt` text. If it fails to load, the initials show instead.
 
 <Example of={AvatarStories.WithImage} />
 
-## With an icon
+## Icon or custom initials
 
-Icon-only avatars work through `children` — the `name`-derived background stays in play if you also pass `name`. To override the auto-background, add `sx={{ bgcolor: ... }}`.
+`children` replaces the initials, for an icon or a single-letter monogram. The color from `name` still applies.
 
 <Example of={AvatarStories.WithIcon} />
-
-## Overriding initials
-
-Explicit `children` always wins over derived initials. Useful when you want a single-letter monogram on a name that would otherwise produce two letters.
-
 <Example of={AvatarStories.InitialsOverride} />
 
-## Example: permission list row
-
-A typical access list: each row shows an avatar derived from the user's name.
+## In a list
 
 <Example of={AvatarStories.PermissionListRow} />
 
-```tsx
-import { FabricAvatar } from '@fabric-kit/components';
+## What wins
 
-<FabricAvatar name={user.name} size="md" />
-```
+A prop you set wins over what `name` gives:
 
-## Precedence rules
-
-When both a derived value and an explicit prop are set, **the explicit prop always wins**:
-
-| Case | Result |
+| Props | Result |
 |---|---|
-| `name='Jane Doe'` alone | initials `JD`, HSL background from hash of "Jane Doe", `alt='Jane Doe'` |
-| `name='Jane Doe'` + `children='?'` | children `?`, HSL background from hash of "Jane Doe" |
-| `name='Jane Doe'` + `sx={{ bgcolor: 'red' }}` | initials `JD`, background `red` |
-| `name='Jane Doe'` + `alt='User avatar'` | initials `JD`, `alt='User avatar'` |
-| `name='Jane Doe'` + `src='...'` | image (with initials fallback), `alt='Jane Doe'` |
-| `size='md'` + `sx={{ width: 48 }}` | width `48`, height `32` |
-
-## API
-
-<PropsTable of="FabricAvatar" />
+| `name="Jane Doe"` | Initials "JD", a color from the name, `alt="Jane Doe"` |
+| `name="Jane Doe"` and `children="?"` | "?" on the color from the name |
+| `name="Jane Doe"` and `sx={{ bgcolor: "red" }}` | "JD" on red |
+| `name="Jane Doe"` and `alt="Profile picture"` | `alt="Profile picture"` |
+| `size="md"` and `sx={{ width: 48 }}` | 48px wide and 32px tall |
 
 ## Accessibility
 
-- `alt` defaults to `name` when the avatar has an image but no explicit `alt`. Screen readers announce the user's name instead of "image".
-- Initials-only avatars render as text inside a `<div>` — announced as the initials, which is usually fine for dense grids. For a full-page profile header, pass an explicit `alt` (avatars ignore `alt` when there's no image, so use `aria-label` on a wrapper if the initials alone are ambiguous).
-- The derived HSL background is fixed at 50% saturation and 30% lightness, so white text on it has enough contrast. If you override the background, ensure the WCAG contrast ratio for your foreground color.
+- A picture's `alt` is the `name` unless you set `alt`.
+- An avatar with initials is text, so screen readers read the initials. Where the avatar stands alone, show the full name beside it or in a tooltip.
+- If you set your own background color, check that the initials still have enough contrast.
 
-## Relation to MUI
+## API
 
-`FabricAvatar` extends MUI `Avatar`, so `src`, `alt`, `variant` and the rest work. Fabric adds `name` (initials and a colour derived from the name) and `size`.
+Built on MUI [`Avatar`](https://mui.com/material-ui/api/avatar/); every MUI prop works.
+
+<PropsTable of="FabricAvatar" />

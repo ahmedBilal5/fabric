@@ -7,11 +7,7 @@ replaces: [components-fabricactivityfeed--overview]
 
 import * as FeedStories from "../../../../../packages/components/src/FabricActivityFeed/FabricActivityFeed.stories";
 
-A dated list of what happened to a record: who did what, to what, and when.
-
-**Use it for:** the history panel on a detail page, a project's recent activity, or a user's recent actions.
-
-**Don't use it for:** conversations people reply to (use comments), or a full audit log with filters and export (an audit-log pattern will build on this feed).
+`FabricActivityFeed` is a dated list of what happened to a record: who did what, to what, and when. Use it for the history panel on a detail page, a project's recent activity or a person's recent actions. For a conversation people reply to, use [FabricComments](?path=/docs/components-fabriccomments--overview).
 
 ```tsx snippet
 <FabricActivityFeed
@@ -39,11 +35,13 @@ Write the action so the line reads as a sentence: actor, action, target.
 
 ## Day groups
 
-By default events are grouped under "Today", "Yesterday" and dated headings, in the order you pass them. `groupByDay={false}` shows one list.
+Events are grouped under "Today", "Yesterday" and dated headings. The feed doesn't sort: it keeps the order you pass and starts a new group when the day changes, so pass events newest first. `groupByDay={false}` shows one list.
 
 <Example of={FeedStories.Ungrouped} />
 
 ## Dense
+
+`dense` uses smaller avatars and less space between events, for side panels.
 
 <Example of={FeedStories.Dense} />
 
@@ -57,13 +55,13 @@ By default events are grouped under "Today", "Yesterday" and dated headings, in 
 
 ## Accessibility
 
-- Each day is a `<section>` named by its heading (`h3` by default; set `dayHeadingComponent` to fit your page), containing an ordered list.
+- Each day is a `section` named by its heading, holding an ordered list. The heading is an `h3`; set `dayHeadingComponent` to fit your page's outline.
 - Avatars and icon markers are decorative; the actor's name is in the text.
-- Times are `<time>` elements with the exact date in their accessible name.
+- Times are `time` elements with the exact date in their accessible name.
 - The loading list is marked `aria-busy`.
 
-## Relation to MUI
+## API
 
-MUI Lab has a `Timeline`, but it is built for alternating, centered layouts. `FabricActivityFeed` is a plain list styled with theme variables, sized for side panels and detail pages.
+Built from MUI `Box` and Fabric's avatar and relative time, not on MUI Lab's `Timeline`.
 
 <PropsTable of="FabricActivityFeed" />

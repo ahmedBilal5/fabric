@@ -7,143 +7,93 @@ replaces: [components-fabricdialog--overview]
 
 import * as DialogStories from "../../../../../packages/components/src/FabricDialog/FabricDialog.stories";
 
-Modal dialogs inform users about a task, require decisions, or involve multiple form fields inside a temporary surface. Use it for "Are you sure?" prompts, short creation forms and confirm-deletion flows. Extends MUI `Dialog`, adds a data-driven `actions` API, first-class `title` / `subtitle` / `titleIcon` slots, and an optional `confirmDelete` mode gated behind typing "DELETE".
+`FabricDialog` is a window over the page for a decision or a short task: a short form, a share panel, a confirmation. It's MUI's `Dialog` with `title`, `subtitle` and `titleIcon`, a close button, an `actions` list of buttons, and `confirmDelete`, which makes the reader type "DELETE" first. To ask a yes or no question from code, use [useConfirm](?path=/docs/components-useconfirm--overview). For a message that needs no decision, use [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview) or [FabricAlert](?path=/docs/components-fabricalert--overview).
 
-**Use it for:**
-- Confirm-before-destructive-action prompts (delete workspace, discard changes)
-- Multi-field creation forms (New workspace, New rule, New tag)
-- Detail viewers (Record details, Version history)
-- Any modal decision the user must acknowledge before continuing
-
-**Do not use for:** transient success/error toasts — use [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview). For inline warnings that don't block flow, use MUI `Alert`.
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricDialog/FabricDialog.tsx) · [WAI-ARIA dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) · [Material Design guidance](https://m2.material.io/components/dialogs)
-
-## Basic dialog
-
-`open` + `onClose` control visibility. `title` renders in the header, `actions` become footer buttons — each entry accepts the full `FabricButtonProps` surface (loading, tooltip, menu, `data-cy`).
+```tsx snippet
+<FabricDialog
+  open={open}
+  onClose={close}
+  title="Rename project"
+  actions={[
+    { label: "Cancel", variant: "outlined", onClick: close },
+    { label: "Save", variant: "contained", onClick: save, loading: saving },
+  ]}
+>
+  <FabricTextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
+</FabricDialog>
+```
 
 <Example of={DialogStories.Default} />
 
-## With title icon
+## Title
 
-`titleIcon` accepts any `ReactNode` — an icon, an inline badge, or a small `<Chip>`. Renders inline before the title text. Add `titleIconTone="info"` or `"attention"` to wrap an (uncolored) icon in a 36px tinted circle.
+`title` and `subtitle` show in the header, and `titleIcon` before the title. `titleIconTone` (`info` or `attention`) puts the icon in a tinted circle.
 
 <Example of={DialogStories.WithTitleIcon} />
-
-## Message dialogs
-
-The default look: an 8px panel with the panel shadow, 24/32 Medium capitalised title, a 32px bordered close button in the title row, 24px body padding and a 16/24 footer. The theme (`MuiDialog*` overrides) owns the panel, title, body and footer; `FabricDialog` owns the close button and the tinted icon circle. Set the width yourself; the examples use `dialogWidth.md`.
-
-### General message
-
 <Example of={DialogStories.GeneralMessage} />
 
-### Revoke access (dual confirmation)
+## Actions
 
-Use a plain `FabricTextField` inside the dialog to gate the action behind any phrase. `confirmDelete` stays reserved for the "DELETE" pattern. These examples end with a single round arrow button; the X in the header acts as cancel.
-
-<Example of={DialogStories.DualConfirmation} />
-
-### Transfer ownership
+`actions` takes a list of [FabricButton](?path=/docs/components-fabricbutton--overview) props with a `label`, shown in the footer. Each can use `loading`, `tooltip` and the rest.
 
 <Example of={DialogStories.TransferOwnership} />
 
-### Title with action pills / checkbox
+## Content
 
-<Example of={DialogStories.ActionPills} />
-
-<Example of={DialogStories.WithCheckbox} />
-
-### Form dialogs: Add member, Share, Create new
-
-These use a plain primary-colored icon (no `titleIconTone` circle).
+Pass the content as `children`, or as `content`; `children` comes after `content`. The dialog has no width of its own: set one with `paperSx`, for example from the design tokens' `dialogWidth`. Long content scrolls inside the dialog.
 
 <Example of={DialogStories.AddMember} />
-
 <Example of={DialogStories.Share} />
-
 <Example of={DialogStories.CreateNew} />
-
-### Long content
-
+<Example of={DialogStories.ActionPills} />
+<Example of={DialogStories.WithCheckbox} />
 <Example of={DialogStories.LongContent} />
 
-### Mobile
-
-<Example of={DialogStories.MobileFullScreen} />
-
-### Not closable
-
-<Example of={DialogStories.NotClosable} />
-
-## Dividers
-
-`dividers` shows horizontal dividers above the content AND above the action row. Use for content-heavy dialogs where the sections need visual separation.
+`dividers` adds a line above the content and another above the actions, for dialogs with a lot in them.
 
 <Example of={DialogStories.WithDividers} />
 
-## Confirm-delete — uncontrolled (default)
+## Confirming a deletion
 
-The most common destructive-action pattern. Gate the delete button behind typing "DELETE" (case-insensitive, trimmed). The dialog owns the input state.
+With `confirmDelete`, the dialog adds a field, and the delete action stays disabled until the reader types "DELETE" (any case, spaces ignored). The delete action is any action with `color="error"` or the label "Delete".
 
 <Example of={DialogStories.ConfirmDeleteUncontrolled} />
 
-## Confirm-delete — controlled
-
-Pair `deleteConfirmValue` + `onDeleteConfirmValueChange` when the confirm input needs to participate in a surrounding form (react-hook-form, redux-form).
+To keep the typed value in your own state, such as a form library's, pass `deleteConfirmValue` and `onDeleteConfirmValueChange`.
 
 <Example of={DialogStories.ConfirmDeleteControlled} />
 
-## Consumer overrides
+For a different phrase, put your own [FabricTextField](?path=/docs/components-fabrictextfield--overview) in the content and disable the action until it matches.
 
-`paperSx` and `slotProps.paper.sx` both merge into the MUI Paper slot with consumer keys winning over DS defaults.
+<Example of={DialogStories.DualConfirmation} />
+
+## Closing
+
+`onClose(event, reason)` is called for the close button, a click on the backdrop and Escape; `reason` tells them apart, so a dialog with unsaved changes can ignore a stray backdrop click. `closable={false}` removes the close button.
+
+<Example of={DialogStories.OnCloseReason} />
+<Example of={DialogStories.NotClosable} />
+
+## Small screens
+
+Below the `sm` breakpoint (600px) the dialog fills the screen. Set `responsiveFullScreen={false}` to keep it as a window, or `fullScreen` to choose yourself.
+
+<Example of={DialogStories.MobileFullScreen} />
+
+## Styles
+
+`paperSx` styles the dialog's panel; your keys override Fabric's.
 
 <Example of={DialogStories.PaperSxOverride} />
 
-## `onClose(event, reason)`
+## Accessibility
 
-Preserves MUI's signature — the `reason` argument distinguishes `backdropClick` from `escapeKeyDown` from explicit close. Ignore the args for the common case; use them when accidental dismissal matters (unsaved forms, mid-flow flows).
-
-<Example of={DialogStories.OnCloseReason} />
-
-## Kitchen sink
-
-Every knob at once — three actions, dividers, custom title icon, subtitle, and rich body.
-
-<Example of={DialogStories.KitchenSink} />
-
-## Limitations
-
-### `confirmDelete` matches by label OR color
-
-The delete-detection heuristic gates an action if `label === "delete"` (case-insensitive, trimmed) OR `color === "error"`. If your destructive action is neither ("Remove", "Archive", "Erase"), rename it or set `color="error"`. Custom detection isn't currently supported.
-
-### `dividers` adds two dividers
-
-`dividers` draws a line above the content and another above the actions. If you want only the top divider, drop `dividers` and add a `<Divider />` manually.
-
-### Aria-labelling requires either `title` or explicit `aria-label`
-
-`useId()`-generated `aria-labelledby` points at the title text. If you pass a completely custom header (via `content` or `children`), also pass `aria-labelledby={yourId}` or the modal will lack a name.
+- The dialog is named by its `title` and described by its `subtitle`. Without a `title`, pass `aria-labelledby` or `aria-label`.
+- Focus moves into the dialog when it opens, stays in it, and returns to what opened it when it closes.
+- Escape closes it. The close button is named "close".
 
 ## API
 
+Built on MUI [`Dialog`](https://mui.com/material-ui/api/dialog/); every MUI prop works.
+
 <PropsTable of="FabricDialog" />
-
-## See also
-
-- **[FabricButton](?path=/docs/components-fabricbutton--overview)** — each entry in `actions` is a `FabricButtonProps` object.
-- **[FabricSnackbar](?path=/docs/components-fabricsnackbar--overview)** — for non-blocking notifications instead of a dialog.
-- **[FabricTextField](?path=/docs/components-fabrictextfield--overview)** — inside dialog forms; the confirm-delete input already uses one.
-
-## Accessibility
-
-- The dialog is named by its `title` (`aria-labelledby`) and described by its `subtitle` (`aria-describedby`); ids are unique per instance.
-- Focus moves into the dialog when it opens, stays there while it's open, and returns to the button that opened it when it closes.
-- Escape closes it, as does the close button (named "close") when `closable` is set.
-- On small screens it can go full screen (`responsiveFullScreen`), so long content stays readable.
-
-## Relation to MUI
-
-`FabricDialog` wraps MUI `Dialog`, so `open`, `onClose`, `maxWidth`, `fullScreen` and the rest work. Fabric adds `title`, `subtitle`, `titleIcon`, a close button and a declarative `actions` row of Fabric buttons.

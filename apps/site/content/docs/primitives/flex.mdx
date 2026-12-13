@@ -44,14 +44,12 @@ Every layout prop takes breakpoints. A common one: a column on phones that becom
 <Example of={Stories.ResponsiveDirection} />
 <Example of={Stories.ResponsiveGap} />
 
-## API
-
-<PropsTable of="primitives/FabricFlex" />
-
 ## Accessibility
 
-Flex changes only the visual layout. Don't use `direction="row-reverse"` or ordering to show things in a different order than they're read.
+Screen readers and the Tab key follow the order in the code. Don't use `direction="row-reverse"` to show items in a different order from the one they're read in.
 
-## Relation to MUI
+## API
 
-`FabricFlex` is built on MUI `Box` and takes `sx`. Its props are shorter names for the flex CSS properties, with gaps from Fabric's spacing scale.
+Built on MUI [`Box`](https://mui.com/material-ui/api/box/), so it takes `sx`. Its gaps come from Fabric's spacing scale.
+
+<PropsTable of="primitives/FabricFlex" />

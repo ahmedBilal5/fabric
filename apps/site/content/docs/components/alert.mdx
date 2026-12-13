@@ -6,121 +6,74 @@ replaces: [components-fabricalert--overview]
 ---
 
 import * as AlertStories from "../../../../../packages/components/src/FabricAlert/FabricAlert.stories";
-import * as InformationBarStories from "../../../../../packages/components/src/FabricAlert/InformationBar.stories";
 
-An alert displays a short, important message in a way that attracts the user's attention without interrupting the user's task. `FabricAlert` wraps MUI `Alert` with a first-class `title` prop, opt-in `collapsible` animation, and opt-in `autoHideMs` auto-close.
-
-**Use it in:**
-- Feedback banners after long-running actions (sync complete, import failed)
-- Persistent status headers on data-management pages (schema drift, quota warnings)
-- Form-level error / warning summaries
-- Toast-like transient success confirmations (with `autoHideMs`)
-
-**Do not use for:** transient toasts anchored to the viewport (use [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview)) · confirmation dialogs (use [FabricDialog](?path=/docs/components-fabricdialog--overview)) · inline form-field errors (use `error` + `helperText` on [FabricTextField](?path=/docs/components-fabrictextfield--overview) etc.).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricAlert/index.tsx) · [WAI-ARIA alert pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) · [MUI Alert](https://mui.com/material-ui/react-alert/)
-
-## Basic usage
-
-Pass `subVariant` (and optionally `variant`) plus children — they set the icon and colors.
+`FabricAlert` shows a short message in the page: an import that failed, a quota warning, the errors in a form. It's MUI's `Alert` with `subVariant` for the message's meaning, a `title`, and optional `collapsible` and `autoHideMs`. For a one-line notice, use [FabricInformationBar](?path=/docs/components-fabricinformationbar--docs). For a message that floats over the page, use [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview); for one that needs a decision, [FabricDialog](?path=/docs/components-fabricdialog--overview). For an error on one field, use the field's `error` and `helperText`.
 
 ```tsx snippet
-<FabricAlert variant="standard" subVariant="criticalUrgent" title="Urgent">
-  The import failed.
+<FabricAlert subVariant="criticalUrgent" title="Import failed">
+  3 rows have no email address.
 </FabricAlert>
 ```
 
 <Example of={AlertStories.Default} />
 
-## Sub-variants
+## Meaning
 
-`subVariant` is the meaning of the alert and sets its color and icon. Colors come from the theme's `palette.semantic` (`main`, `bg`, `text`).
+`subVariant` sets the color and icon: `criticalUrgent`, `warningFailed`, `cancelledExpire`, `runningInProgressInfo` or `completeSuccess` (the default). It replaces MUI's `severity`, and the colors come from the theme's `palette.semantic`.
 
 <Example of={AlertStories.SubVariants} />
 
 ## Variants
 
-`variant="standard"` (default) uses a soft-tinted background. `standardAlt` is white with a colored border and keeps the semantic text color. `outlined` is white with a colored border and regular text. `filled` uses a solid semantic background — pick the highest-contrast variant for the most critical messages.
+`variant` is `standard` (a tinted background; the default), `standardAlt` (the paper color with a colored border and colored text), `outlined` (the paper color with a colored border and regular text) or `filled` (a solid color). Use `filled` for the messages that matter most.
 
 <Example of={AlertStories.Variants} />
 
-## Information bar
+## Title
 
-`FabricInformationBar` is a thin single-line bar: an icon, one line of text, an optional `action`, and a close button when `onClose` is passed. Its `variant` values are `default`, `information`, `success`, `warning`, `cancelled`, `urgent`. `urgent` renders with `role="alert"`; the others use `role="status"`.
-
-```tsx snippet
-<FabricInformationBar variant="warning" onClose={dismiss}>
-  Schema drift detected on 3 sources.
-</FabricInformationBar>
-```
-
-<Example of={InformationBarStories.AllStates} />
-
-## With title
-
-Pass `title` — FabricAlert renders it as an `AlertTitle` above the body.
+`title` adds a title above the message.
 
 <Example of={AlertStories.WithTitle} />
 
-## With action
+## Action and close button
 
-Pass an `action` node — usually a button — to give users a next step directly on the alert. When `onClose` is also set, the action and the close ✕ render side by side.
+`action` adds a control, usually a button, for the next step. `onClose` adds a close button. With both, the alert shows the action and the close button side by side; MUI's `Alert` shows only the action.
 
 <Example of={AlertStories.WithAction} />
-
-## Dismissible
-
-Pass `onClose` to render a close ✕ button.
-
 <Example of={AlertStories.WithCloseButton} />
 
-## Collapsible animation
+## Animating in and out
 
-`collapsible` wraps the alert in an MUI `Collapse` (driven by the `open` prop) so it animates in and out instead of disappearing instantly.
+`collapsible` wraps the alert in MUI's `Collapse`, so it slides open and closed as `open` changes, instead of appearing and disappearing at once.
 
 <Example of={AlertStories.Collapsible} />
 
-## Auto-hide
+## Closing after a delay
 
-`autoHideMs` fires `onClose` after N milliseconds. Combine with `collapsible` for a smooth exit.
-
-Auto-hide is off by default. Use it only for confirmations the user doesn't need to read in full, and never for errors.
+`autoHideMs` calls `onClose` that many milliseconds after the alert opens. It's off by default. Use it with `collapsible` for confirmations the reader doesn't need to finish reading, never for errors.
 
 <Example of={AlertStories.AutoHide} />
 
-## Custom icon
+## Icon
 
-Pass `icon` to override the sub-variant default for one-off cases.
+`icon` replaces the icon the `subVariant` sets, and `icon={false}` removes it.
 
 <Example of={AlertStories.CustomIcon} />
-
-## No icon
-
 <Example of={AlertStories.NoIcon} />
 
-## Rich content
+## Longer content
 
-Children accept any `ReactNode` — lists, code, links, formatted text.
+The message can be any content: lists, links, code.
 
 <Example of={AlertStories.RichContent} />
 
 ## Accessibility
 
-- MUI Alert renders `role="alert"` on the root element so assistive tech announces the message immediately.
-- For non-urgent status messages, override with `role="status"` — screen readers announce it politely without interrupting.
-- The close button has an accessible label ("Close") from MUI. Localize via `slotProps.closeButton['aria-label']`.
-- **Keyboard:** the close button is focusable and activatable via Enter or Space.
+- The alert has `role="alert"`, so screen readers announce it at once. For a message that isn't urgent, set `role="status"` and it's announced when the reader is idle.
+- The close button is named "Close"; set `closeText` to translate it.
 
 ## API
 
+Built on MUI [`Alert`](https://mui.com/material-ui/api/alert/); every MUI prop works except `severity`, `color` and `iconMapping`, which `subVariant` replaces.
+
 <PropsTable of="FabricAlert" />
-
-## See also
-
-- **[FabricSnackbar](?path=/docs/components-fabricsnackbar--overview)** — for viewport-anchored toasts.
-- **[FabricDialog](?path=/docs/components-fabricdialog--overview)** — for confirmations requiring a decision.
-- **[FabricTooltip](?path=/docs/components-fabrictooltip--overview)** — for on-hover hints.
-
-## Relation to MUI
-
-`FabricAlert` wraps MUI `Alert`, so `severity`, `variant`, `action`, `onClose` and every other MUI prop work. Fabric adds `title`, `collapsible` and `autoHideMs`.

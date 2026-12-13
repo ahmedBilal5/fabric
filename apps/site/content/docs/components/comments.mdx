@@ -7,11 +7,7 @@ replaces: [components-fabriccomments--overview]
 
 import * as CommentStories from "../../../../../packages/components/src/FabricComments/FabricComments.stories";
 
-A comment thread: comments with one level of replies, @mentions, and edit and delete for your own comments.
-
-**Use it for:** discussion on a record, such as an invoice, a ticket or a document; usually in a detail page's tab or side panel.
-
-**Don't use it for:** chat (use the chat kit) or system events (use `FabricActivityFeed`).
+`FabricComments` is a comment thread for a record, such as an invoice, a ticket or a document, usually in a detail page's tab or side panel. It has one level of replies, @mentions, and editing and deleting your own comments. For a chat, use the [chat kit](?path=/docs/kits-chatbot-overview--docs); for a history of changes, [FabricActivityFeed](?path=/docs/components-fabricactivityfeed--overview).
 
 ```tsx snippet
 <FabricComments
@@ -62,8 +58,8 @@ Replies are one level deep, which keeps threads readable. People can edit and de
 - A hint under the box explains "@" and the post shortcut, linked with `aria-describedby`.
 - Times are `<time>` elements with the exact date on hover and focus.
 
-## Relation to MUI
+## API
 
-Built from `FabricTextField`, `FabricAvatar`, `FabricMenuButton` and MUI `Popper`. MUI has no comments or mentions component.
+MUI has no comments component. `FabricComments` is built from `FabricTextField`, `FabricAvatar`, `FabricMenuButton` and MUI `Popper`.
 
 <PropsTable of="FabricComments" />

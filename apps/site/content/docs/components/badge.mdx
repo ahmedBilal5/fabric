@@ -7,94 +7,53 @@ replaces: [components-fabricbadge--overview]
 
 import * as BadgeStories from "../../../../../packages/components/src/FabricBadge/FabricBadge.stories";
 
-Badge generates a small badge to the top-right of its child(ren). `FabricBadge` wraps MUI `Badge` with the full MUI surface. You get the entire MUI Badge API (variants, colors, anchors, max cap, dot mode) as-is.
-
-**Use it in:**
-- Notification counts on icon buttons (mail, alerts, chat)
-- Presence dots on avatars (`variant="dot"` + `overlap="circular"`)
-- "NEW" / "!" indicators on menu items and tiles
-- Status pills over profile pictures
-
-**Do not use for:** standalone tags or labels (use [FabricChip](?path=/docs/components-fabricchip--overview)) · progress indicators (use [FabricProgressChip](?path=/docs/components-fabricprogresschip--overview) or [FabricCircularProgress](?path=/docs/components-fabriccircularprogress--overview)) · alerts / banners (use [FabricAlert](?path=/docs/components-fabricalert--overview)).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricBadge/index.tsx) · [MUI Badge](https://mui.com/material-ui/react-badge/) · [WAI-ARIA status pattern](https://www.w3.org/WAI/ARIA/apg/patterns/status/)
-
-## Basic usage
-
-Wrap any element with `<FabricBadge>` and pass `badgeContent`. The badge anchors to the top-right of the child by default.
+`FabricBadge` puts a small count or dot on the corner of another element: unread messages on an icon button, an online dot on an avatar. It's MUI's `Badge` with no changes, and it takes its colors from the Fabric theme. For a label that stands on its own, use [FabricChip](?path=/docs/components-fabricchip--overview) or [FabricStatus](?path=/docs/components-fabricstatus--overview).
 
 <Example of={BadgeStories.Default} />
 
 ## Colors
 
-Pick `color` to match the semantic weight of the notification.
-
 <Example of={BadgeStories.Colors} />
 
-## Dot variant
+## Dot
 
-For presence / online-state indicators, `variant="dot"` renders a small colored dot instead of a numeric badge.
+`variant="dot"` shows a dot instead of a number, for presence or "something new".
 
 <Example of={BadgeStories.DotVariant} />
 
-## Max cap
+## Counts
 
-Use `max` to cap displayed values. Anything over shows as `<max>+`.
+`max` caps the number shown: above it, the badge shows "99+" (for `max={99}`, the default). A count of 0 hides the badge unless you set `showZero`. `invisible` hides it with a transition.
 
 <Example of={BadgeStories.MaxCount} />
-
-## Show zero
-
-By default the badge hides when `badgeContent === 0`. Pass `showZero` to keep it visible.
-
 <Example of={BadgeStories.ShowZero} />
-
-## Invisible
-
-Toggle visibility imperatively with `invisible`. The badge animates in / out via MUI's built-in transition.
-
 <Example of={BadgeStories.Invisible} />
 
-## Anchor origin
+## Position
 
-Position the badge on any corner via `anchorOrigin`.
+`anchorOrigin` sets the corner. On a round element such as an avatar, add `overlap="circular"` so the badge sits on the edge of the circle.
 
 <Example of={BadgeStories.AnchorOrigin} />
-
-## Circular overlap
-
-For circular anchors (avatars), pair `overlap="circular"` with a bottom-right anchor to get the classic presence-dot look.
-
 <Example of={BadgeStories.CircularOverlap} />
 
-## On an IconButton
-
-The most common pattern — a notification count on a toolbar action.
+## On an icon button
 
 <Example of={BadgeStories.OnIconButton} />
 
-## Rich badge content
+## Other content
 
-`badgeContent` accepts any `ReactNode` — strings, icons, formatted labels.
+`badgeContent` takes any content: text or an icon.
 
 <Example of={BadgeStories.RichContent} />
 
 ## Accessibility
 
-- `<Badge>` is decorative — the underlying anchor element must carry an accessible label that includes the badge context. Example: `<IconButton aria-label="4 new mails">`.
-- MUI does not render an `aria-live` region for badge updates. If dynamic badge changes must be announced to screen readers, wrap the badge in an element with `role="status"` and `aria-live="polite"`.
-- Dot variant carries no semantic value on its own — always pair with a label on the anchor.
+- Screen readers don't connect the badge to the element it's on. Put the count in the element's name, such as `aria-label="Notifications, 4 unread"` on an icon button.
+- A dot carries no text, so say what it means in the element's name.
+- Changes to the count aren't announced. To announce them, put the new count in a `role="status"` region.
 
 ## API
 
+MUI [`Badge`](https://mui.com/material-ui/api/badge/) under a Fabric name; every MUI prop works.
+
 <PropsTable of="FabricBadge" />
-
-## See also
-
-- **[FabricChip](?path=/docs/components-fabricchip--overview)** — for a standalone tag/pill that isn't anchored to another element.
-- **[FabricAvatar](?path=/docs/components-fabricavatar--overview)** — pairs with `overlap="circular"` for presence dots.
-- **[FabricProgressChip](?path=/docs/components-fabricprogresschip--overview)** — status pill with progress semantics.
-
-## Relation to MUI
-
-`FabricBadge` wraps MUI `Badge` with its whole API: `variant`, `color`, `anchorOrigin`, `max`, `showZero` and the rest. Fabric only themes it.

@@ -7,119 +7,63 @@ replaces: [components-fabricactionbar--overview]
 
 import * as ActionBarStories from "../../../../../packages/components/src/FabricActionBar/FabricActionBar.stories";
 
-A header strip for the top of settings pages, side panels, editors and filter drawers. It lines up a title, actions and any custom content in one consistent row.
-
-**Use it in:**
-- Settings / detail-page headers (title + save/cancel actions)
-- Left / right panel headers (drawers, filter panels, tree panels)
-- Card / list toolbars (title + filter chip + refresh + primary CTA)
-- Inline editable-title bars (`heading.editable`)
-
-**Do not use for:** primary app navigation (use `FabricBreadcrumbs` + your router) · in-content section headers (use plain `Typography`) · full-width app bars (use MUI `AppBar` directly — FabricActionBar is a content-scoped strip, not a fixed app chrome).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricActionBar/index.tsx) · [WAI-ARIA toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/)
-
-## Layout
-
-```
-+------------------------------------------------------------+
-| [slots.left] [leftControls] [heading]        [rightControls] [slots.right] |
-+------------------------------------------------------------+
-```
-
-**Left content:** free-form `slots.left` → `leftControls` (buttons) → `heading` block (icon + text + chip + edit affordance)
-**Right content:** `rightControls` (buttons) → free-form `slots.right`
-
-Defaults: height `52px`, padding `12px 24px`, paper background, no bottom border (`bordered` adds a 1px divider), and `spacing.sm` between items. The title uses the heading font at 16px SemiBold, with a 24px icon. Buttons in `leftControls` / `rightControls` default to `size="small"` and text buttons use a muted label color; props passed per item win.
-
-## Basic usage
+`FabricActionBar` is a header row for a page, panel, drawer or editor: a title on the left and buttons on the right, with room for other content on either side. It sits inside the content area; for an app's top bar, use `FabricTopBar` from the [layout kit](?path=/docs/kits-layout-overview--docs).
 
 <Example of={ActionBarStories.Default} />
 
-## Heading with icon and chip
+## Layout
 
-<Example of={ActionBarStories.HeadingWithIcon} />
+From left to right: `slots.left`, `leftControls`, `heading` (icon, text, chip and edit button), then `rightControls` and `slots.right`.
 
-## Right controls
-
-The classic "title on the left, action buttons on the right" pattern.
-
-<Example of={ActionBarStories.RightControls} />
-
-## Left controls + right controls
-
-A Back button goes in `leftControls`, for example `{ children: 'Back', startIcon: <ArrowBackIcon />, onClick: goBack }`.
-
-<Example of={ActionBarStories.LeftControls} />
-
-## With field
-
-<Example of={ActionBarStories.WithField} />
-
-## With tabs
-
-Tabs go in `slots.right`; the `underlineAlt` tab appearance fits the bar best.
-
-<Example of={ActionBarStories.WithTabs} />
-
-## Free-form slots
-
-Use `slots.left` / `slots.right` for anything that isn't a button — status counts, timestamps, custom widgets.
-
-<Example of={ActionBarStories.WithSlots} />
-
-## Bordered vs. borderless
-
-`bordered` toggles the bottom hairline (off by default). Keep `bordered={false}` when the ActionBar sits inside a container that already has its own edge (drawer, card, dialog).
-
-<Example of={ActionBarStories.Bordered} />
-
-## Editable heading
-
-`heading.editable` reveals an edit pencil on hover. Clicking it swaps the text for an inline `FabricTextField`; Enter or the check icon confirms (Escape cancels). `onEditComplete` may be async — a spinner replaces the check icon while pending.
-
-<Example of={ActionBarStories.EditableHeadingStory} />
-
-## Long title
-
-Titles truncate with ellipsis inside their available space; the right content stays anchored.
+The bar is 52px tall (set `height` to change it), with 12px by 24px padding and the paper background. The title is 16px semi-bold and truncates with an ellipsis when there isn't room; the right side keeps its width.
 
 <Example of={ActionBarStories.LongTitleEllipsis} />
 
-## Drawer header
+## Heading
 
-The most common non-page usage — an ActionBar as the top bar of a drawer. `bordered={false}` because the drawer surface has its own edge.
+`heading` takes `text`, an `icon` before it and a `chip` after it. `heading.variant` sets an MUI Typography variant in place of the default title style.
 
-<Example of={ActionBarStories.DrawerHeader} />
+<Example of={ActionBarStories.HeadingWithIcon} />
 
-## Panel header with a view switcher
+## Buttons
 
-A side-panel title on the left and a segmented control in `slots.right`.
+`leftControls` and `rightControls` take lists of [FabricButton](?path=/docs/components-fabricbutton--overview) props. They're small by default, and text buttons use a muted label color; props you pass win. A Back button usually goes in `leftControls`.
 
+<Example of={ActionBarStories.RightControls} />
+<Example of={ActionBarStories.LeftControls} />
+
+## Other content
+
+`slots.left` and `slots.right` take any content: a field, tabs, a count or a timestamp. Tabs fit best with the `underlineAlt` appearance.
+
+<Example of={ActionBarStories.WithField} />
+<Example of={ActionBarStories.WithTabs} />
+<Example of={ActionBarStories.WithSlots} />
 <Example of={ActionBarStories.PanelHeader} />
 
-## Kitchen sink
+## Border
 
-<Example of={ActionBarStories.AllTogether} />
+`bordered` adds a 1px line under the bar. Leave it off when the bar sits in something that has its own edge, such as a drawer, card or dialog.
+
+<Example of={ActionBarStories.Bordered} />
+<Example of={ActionBarStories.DrawerHeader} />
+
+## Editable heading
+
+With `heading.editable`, an edit button appears after the title on hover or keyboard focus. It replaces the title with a field: Enter or the check button calls `onEditComplete` with the new text, and Escape cancels. If `onEditComplete` returns a promise, a spinner shows until it settles. The title must be a string.
+
+<Example of={ActionBarStories.EditableHeadingStory} />
 
 ## Accessibility
 
-- The root is a plain `<div>`; add `role='toolbar'` and an `aria-label` when the bar is the primary control cluster on the page.
-- The heading text is a `<Typography>` paragraph with the page-title style by default — not a landmark heading. If the bar's title also serves as the page title, put a semantic `<h1>` inside `slots.left` or use `variant='h1'` on the heading.
-- Editable heading uses a real `<input>` (`FabricTextField`); Enter confirms, Escape cancels, spinner reads as `role='progressbar'` during save.
-- Buttons in `leftControls` / `rightControls` are rendered by `FabricButton` — pass an `aria-label` per item when the button carries only an icon.
+- The bar is a plain `div`. When it holds the main controls of a page, add `role="toolbar"` and an `aria-label` on a wrapper.
+- The title is a paragraph, not a heading. When it's the page's title, set `heading.variant="h1"` (which also changes its style), or put an `h1` in `slots.left`.
+- The edit button is named "Edit title"; set `heading.editLabel` to change it.
+- A heading with `onClick` is a button, run with Enter or Space.
+- Give icon-only buttons in `leftControls` and `rightControls` an `aria-label`.
 
 ## API
 
+MUI has no action bar. `FabricActionBar` is built from MUI `Box` and `Typography` and Fabric buttons.
+
 <PropsTable of="FabricActionBar" />
-
-## See also
-
-- **[FabricButton](?path=/docs/components-fabricbutton--overview)** — the buttons rendered in `leftControls` / `rightControls`.
-- **[FabricBreadcrumbs](?path=/docs/components-fabricbreadcrumbs--overview)** — pair with ActionBar for full page-header composition.
-- **[FabricChip](?path=/docs/components-fabricchip--overview)** — for the `heading.chip` slot.
-- **[FabricTextField](?path=/docs/components-fabrictextfield--overview)** — the internal input for editable headings.
-
-## Relation to MUI
-
-MUI has no action bar. `FabricActionBar` is built from MUI `Box` and `Typography` and Fabric buttons, with spacing and type from the tokens.

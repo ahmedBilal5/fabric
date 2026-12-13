@@ -7,30 +7,27 @@ replaces: [components-fabricaccordion--overview]
 
 import * as AccordionStories from "../../../../../packages/components/src/FabricAccordion/FabricAccordion.stories";
 
-Show and hide sections of related content. Extends MUI `Accordion` and adds `title` / `titleIcon` / `action` slots, a `summaryContent` slot for custom summaries, and `variant` + `level` props for section headers, document rows and nested trees. Rows are flat, have no fixed width, and fill their container.
+`FabricAccordion` shows and hides a section of content under a row. It's MUI's `Accordion` with `title`, `titleIcon` and `action` slots, and `variant` and `level` for section headers, document rows and nested trees. `FabricAccordionLeaf` is a row with nothing to expand, for the last level of a tree. Rows are flat and fill their container. To switch between views, use [FabricTabs](?path=/docs/components-fabrictabs--overview) instead.
 
-**Do not use for:** navigation menus · tab switching (use MUI `Tabs`) · always-visible content.
+<Example of={AccordionStories.Section} />
 
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricAccordion/index.tsx) · [WAI-ARIA accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
-
-## Which row do I need?
+## Which row to use
 
 | Row | How to get it |
 |---|---|
-| Section header (default) | `<FabricAccordion title="…" />`. Hover and open states are automatic. |
-| Section header with an icon | add `titleIcon={<Icon />}` |
-| Reorderable section | add `draggable`, and pass `dragHandleProps` from your drag-and-drop library |
-| Removable section | add `onClose={handler}` |
+| Section header (the default) | `<FabricAccordion title="…">` |
+| Section header with an icon | Add `titleIcon={<Icon />}`. |
+| Reorderable section | Add `draggable`, and pass `dragHandleProps` from your drag-and-drop library. |
+| Removable section | Add `onClose`. |
 | Document row | `variant="document"` with a `titleIcon`. The chevron moves to the end. |
-| Compact content row | `variant="content"`, optionally with `action={<Button />}` |
-| Nested tree branch | `variant="content" level={2}` with `titleIcon` and `action` |
-| Tree leaf (nothing to expand) | `<FabricAccordionLeaf level={3} icon action />` |
-| Highlighted row | add `mapIndicator` for a corner mark in the primary color |
-| Selected leaf | `selected` on `FabricAccordionLeaf` |
+| Compact content row | `variant="content"`, with an optional `action`. |
+| Nested tree branch | `variant="content" level={2}` with `titleIcon` and `action`. |
+| Tree leaf | `<FabricAccordionLeaf level={3} icon={…} action={…} />` |
+| Highlighted row | Add `mapIndicator` for a mark in the primary color. |
+| Selected leaf | Add `selected` to `FabricAccordionLeaf`. |
 
 ## Section
 
-<Example of={AccordionStories.Section} />
 <Example of={AccordionStories.SectionExpanded} />
 <Example of={AccordionStories.SectionDraggableAndClosable} />
 
@@ -44,7 +41,7 @@ Show and hide sections of related content. Extends MUI `Accordion` and adds `tit
 
 ## Nested tree
 
-Nest `FabricAccordion` rows (`level` 2) and `FabricAccordionLeaf` rows (`level` 3). Details padding is removed automatically when children are rows.
+Nest `FabricAccordion` rows at `level={2}` and `FabricAccordionLeaf` rows at `level={3}`. When the children are rows, the content area has no padding.
 
 <Example of={AccordionStories.NestedTree} />
 <Example of={AccordionStories.Leaf} />
@@ -53,55 +50,57 @@ Nest `FabricAccordion` rows (`level` 2) and `FabricAccordionLeaf` rows (`level` 
 
 <Example of={AccordionStories.Disabled} />
 
-## Customization
+## Width and indent
 
-### Width and spacing
+No width is set: size the parent, or use `sx`. `level` sets the row's left indent (8px, 56px or 80px); change it with `summarySx`.
 
-No width is fixed. Size the parent, or use `sx`. Row indent comes from `level` (8 / 56 / 80) and can be overridden with `summarySx`.
+## Expand icon
 
-### Custom expand icon
-
-A custom `expandIcon` is placed at the start (end for `document`) and rotates 180°. Use `expandIconRotationDegrees` to change it.
+The default chevron turns 90° when the row opens. A custom `expandIcon` turns 180°; set `expandIconRotationDegrees` to change it. The icon is at the start of the row, or at the end for `document` rows.
 
 <Example of={AccordionStories.CustomExpandIcon} />
 
-### Custom summary — `summaryContent`
+## Custom summary
 
-Replaces `titleIcon` / `title` / `action`.
+`summaryContent` replaces the whole row content (`titleIcon`, `title`, `action` and the drag and close buttons) with your own.
 
 <Example of={AccordionStories.CustomSummarySwitch} />
 <Example of={AccordionStories.CustomSummaryCheckbox} />
 
-### `sx`, `summarySx`, `detailsSx`
+## Styles
 
-Consumer keys win over defaults. Icon sizes inside the summary are set by the row, so use `summarySx` rather than a per-icon `fontSize`.
+`sx` styles the accordion, `summarySx` the row and `detailsSx` the content; your keys override Fabric's. The row sets the size of the icons in it, so change icon sizes with `summarySx`, not on each icon.
 
 <Example of={AccordionStories.SummaryAndDetailsSx} />
 
-### One expanded at a time
+## One open at a time
+
+Control `expanded` and `onChange` on each accordion to keep only one open.
 
 <Example of={AccordionStories.OneExpandedAtATime} />
 
-## Limitations
+## Content stays unmounted
 
-- Clicking anywhere in the summary toggles the panel. Call `event.stopPropagation()` in `action` and `onClose` handlers.
-- The summary renders as a `div`, so buttons in `action` are valid DOM.
-- String `title`s are wrapped in `FabricText`; other nodes render as-is.
-- `unmountOnExit` defaults to `true`; set `false` to keep children mounted.
-- `summaryContent` replaces the default summary composition.
-- `variant` is the Fabric row variant. Paper's `variant` is not available.
-
-## API
-
-<PropsTable of="FabricAccordion" />
+The content of a closed accordion is removed from the page (`unmountOnExit` is `true`). Set `unmountOnExit={false}` to keep it mounted, for example to keep a form's state.
 
 ## Accessibility
 
-- Each summary is a button with `aria-expanded`, linked to its content with `aria-controls`. Ids are unique per instance.
-- Enter and Space open and close a section; Tab moves between summaries and any actions in them.
-- A selected content row (the last level of a tree) has `aria-current="true"`.
-- Actions in the summary are separate buttons, so pressing them doesn't toggle the section. Give icon-only actions an `aria-label`.
+- Each row is a button with `aria-expanded`, linked to its content with `aria-controls`.
+- Enter and Space open and close a row; Tab moves between rows and the controls in them.
+- The close button is labeled "Close". Give icon-only buttons in `action` an `aria-label`.
+- A selected `FabricAccordionLeaf` has `aria-current="true"`.
 
-## Relation to MUI
+## Limitations
 
-`FabricAccordion` extends MUI `Accordion`, so every MUI prop works. Fabric adds the `title`, `titleIcon`, `action` and `summaryContent` slots, and `variant` and `level` for section headers, document rows and nested trees.
+- **A click in `action` also toggles the row.** Call `event.stopPropagation()` in the handlers of controls you put in `action` or `summaryContent`. The close button already does.
+- **`variant` is Fabric's row variant,** so MUI Paper's `variant` isn't available.
+
+## API
+
+Built on MUI [`Accordion`](https://mui.com/material-ui/api/accordion/); every MUI prop works except `variant`. A string `title` is styled for the row; any other node renders as it is.
+
+<PropsTable of="FabricAccordion" />
+
+### FabricAccordionLeaf
+
+<PropsTable of="FabricAccordionLeaf" />

@@ -17,7 +17,7 @@ import { FabricHide, FabricShow } from "@fabric-kit/primitives";
 
 ## FabricShow
 
-`above="md"` shows the content from `md` up; `below="sm"` shows it up to `sm`.
+`above="md"` shows the content from `md` up. `below="sm"` shows it below `sm`, not at it, like MUI's `down('sm')`. With both, the content shows from `above` up to just under `below`.
 
 <Example of={Stories.ShowAbove} />
 <Example of={Stories.ShowBelow} />
@@ -37,7 +37,13 @@ A common use: one version for phones and another for desktops.
 <Example of={Stories.CombinedRange} />
 <Example of={Stories.RealWorldPattern} />
 
+## Accessibility
+
+Hidden content uses `display: none`, so it's hidden from screen readers too. Both versions are in the page, though: give them the same content and names, so nothing is lost at any width.
+
 ## API
+
+Built on MUI [`Box`](https://mui.com/material-ui/api/box/) with the theme's breakpoints. They replace MUI's deprecated `Hidden`.
 
 ### FabricShow
 
@@ -46,11 +52,3 @@ A common use: one version for phones and another for desktops.
 ### FabricHide
 
 <PropsTable of="primitives/FabricHide" />
-
-## Accessibility
-
-Hidden content uses `display: none`, so it's hidden from screen readers too. Both versions are in the page, though: give them the same content and names, so nothing is lost at any width.
-
-## Relation to MUI
-
-They're built on MUI `Box` with the theme's breakpoints. They replace MUI's deprecated `Hidden` component.

@@ -39,7 +39,7 @@ export interface FabricBreadcrumbItem {
   label: ReactNode;
   /** `href` for a plain anchor. Ignored if `LinkComponent` is set. */
   href?: string;
-  /** Click handler — use for imperative navigation (router push, tab open). */
+  /** Click handler, for navigating in code. An item with `onClick` and no `href` renders as a button. */
   onClick?: (event: React.MouseEvent<HTMLElement>) => void;
   /**
    * Component override for this specific link — typically a react-router
@@ -110,7 +110,11 @@ const FabricBreadcrumbsImpl = forwardRef<HTMLElement, FabricBreadcrumbsProps>(
               color="inherit"
               href={item.href}
               onClick={item.onClick}
-              component={item.LinkComponent as ElementType | undefined}
+              // A link with no `href` can't be reached with Tab, so a click-only item is a button.
+              component={
+                (item.LinkComponent as ElementType | undefined) ??
+                (item.href === undefined && item.onClick ? "button" : undefined)
+              }
               {...linkProps}
               {...(item.linkProps as Record<string, unknown>)}
             >

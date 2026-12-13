@@ -7,11 +7,7 @@ replaces: [components-useconfirm--overview]
 
 import * as ConfirmStories from "../../../../../packages/components/src/FabricConfirm/FabricConfirm.stories";
 
-Ask the user to confirm an action with one `await`. `useConfirm()` returns `confirm(options)`, which opens a [FabricDialog](?path=/docs/components-fabricdialog--overview) and resolves to `true` when the user confirms, or `false` when they cancel, press Escape, click the backdrop or close the dialog.
-
-**Use it for:** deleting, archiving, publishing, discarding changes, and anything else the user should pause on.
-
-**Don't use it for:** forms or anything with more than one input (render a `FabricDialog` yourself), or messages that need no decision (use [useToast](?path=/docs/components-usetoast--overview)).
+`useConfirm()` asks the reader to confirm an action with one `await`: deleting, archiving, publishing, discarding changes. It returns `confirm(options)`, which opens a [FabricDialog](?path=/docs/components-fabricdialog--overview) and resolves to `true` when the reader confirms, or `false` when they cancel, press Escape, click the backdrop or close the dialog. For a form, render a `FabricDialog` yourself; for a message that needs no decision, use [useToast](?path=/docs/components-usetoast--overview).
 
 ## Setup
 
@@ -45,7 +41,7 @@ async function publish() {
 
 <Example of={ConfirmStories.Basic} />
 
-Write the title as the question and name the action on the confirm button ("Publish", not "OK"), so the user can answer without reading the description.
+Write the title as the question and name the action on the confirm button ("Publish", not "OK"), so the reader can answer without reading the description.
 
 ## Destructive actions
 
@@ -59,7 +55,7 @@ For actions that can't be undone, `typeToConfirm` also requires typing "DELETE" 
 
 ## Acknowledge only
 
-`hideCancel` leaves a single button, for a notice the user must read before continuing.
+`hideCancel` leaves a single button, for a notice the reader must see before going on.
 
 <Example of={ConfirmStories.Acknowledge} />
 
@@ -91,6 +87,6 @@ Requests made while a dialog is open wait their turn and resolve in order.
 - Escape cancels.
 - Focus starts on the safe choice: the confirm button for ordinary actions, Cancel for destructive ones.
 
-## Relation to MUI
+## API
 
-There is no MUI equivalent. The dialog is a `FabricDialog`, so it inherits its look, full-screen layout on small screens and the theme's `MuiDialog` overrides.
+MUI has no confirm hook. The dialog is a `FabricDialog`, so it has the same look, and fills the screen below the `sm` breakpoint. The options are listed above.
