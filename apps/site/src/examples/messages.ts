@@ -1,4 +1,5 @@
 /** Messages between a docs page and its example frames (`example.html`). Same origin only. */
+import type { ThemeOptions } from "@mui/material/styles";
 
 /** Frame → page: the frame has loaded, or its content changed height. */
 export interface FrameMessage {
@@ -8,6 +9,20 @@ export interface FrameMessage {
   width?: number;
   /** A full-screen story (an app shell, a whole page). */
   fullscreen?: boolean;
+}
+
+/**
+ * Page → frame: draw the story with a theme built from these `createFabricTheme` options
+ * instead of the site's brand (the theme builder on the Theming page).
+ */
+export interface ThemeMessage {
+  type: "fabric-example:theme";
+  options: ThemeOptions;
+}
+
+export function isThemeMessage(data: unknown): data is ThemeMessage {
+  const message = data as ThemeMessage | null;
+  return message?.type === "fabric-example:theme" && typeof message.options === "object";
 }
 
 /** Storybook's viewports that stories use, in px. */

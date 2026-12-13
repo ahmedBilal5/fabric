@@ -4,7 +4,18 @@ description: Change Fabric's brand colors, neutrals, type and component defaults
 nav: Foundations/Theming
 ---
 
+import * as ThemeBuilderStories from "../../../../../packages/components/src/ThemePreview.stories";
+import { ThemeBuilder } from "../../../src/docs/ThemeBuilder";
+
 Fabric ships one theme: warm neutrals, a clay brand color, Geist type, and full light and dark color schemes. It is an ordinary MUI theme, so everything MUI's theming guide says applies. This page covers the common changes.
+
+## Build a theme
+
+Choose brand colors for light and dark mode, and a font. The preview draws real Fabric components with the theme in both modes, and the contrast table checks each color against the text used with it: 4.5:1 for text, from WCAG 2.2 success criterion 1.4.3. When the colors look right, copy the code into your app. It's the same `createFabricTheme` call the preview uses.
+
+<ThemeBuilder of={ThemeBuilderStories.Preview} />
+
+The next sections explain the options in the code, and others the builder doesn't cover.
 
 ## Make it your brand
 
@@ -19,7 +30,6 @@ const theme = createFabricTheme({
     dark: { palette: { primary: { main: '#93C5FD', contrastText: '#0B1220' } } },
   },
   typography: { fontFamily: "'Inter', system-ui, sans-serif" },
-  shape: { borderRadius: 6 },
 });
 
 <FabricDesignSystemProvider theme={theme}>
@@ -132,3 +142,7 @@ import { FabricText } from '@fabric-kit/primitives';
 ```
 
 See [Typography](?path=/story/foundations-design-tokens--typography) for the full list.
+
+## Limitations
+
+- Corner radii come from the `radii` tokens, and Fabric's components don't read `shape.borderRadius`. Setting it changes only the MUI components Fabric doesn't style.
