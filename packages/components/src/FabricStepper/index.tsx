@@ -46,11 +46,11 @@ import {
   status,
   stepper,
   text,
-  textVariant,
 } from "@fabric-kit/design-tokens";
 import CheckIcon from "@fabric-kit/icons/Check";
 import CircleIcon from "@fabric-kit/icons/Circle";
 import PriorityHighIcon from "@fabric-kit/icons/PriorityHigh";
+import { textVariantStyle } from "@fabric-kit/theme";
 import {
   Step,
   StepButton,
@@ -204,9 +204,9 @@ function FabricStepIcon({ active, completed, error, icon, className }: StepIconP
 // Labels: heading/xs, 4px under the icon. Steps get 8px padding, and the connector
 // runs through the icon centers from one icon edge to the next. Vertical steppers center their
 // connector and content rail on the 32px icon.
-const stepperLayoutSx = {
+const stepperLayoutSx = (theme: Theme) => ({
   "& .MuiStepLabel-label": {
-    ...textVariant.headingXs,
+    ...textVariantStyle(theme, "headingXs"),
     textTransform: "none",
     "&.Mui-active, &.Mui-completed": { fontWeight: fontWeight.semiBold },
     "&.MuiStepLabel-alternativeLabel": { marginTop: `${spacing.xs}px` },
@@ -219,7 +219,7 @@ const stepperLayoutSx = {
   },
   "& .MuiStepConnector-vertical": { marginLeft: `${STEP_ICON_HALF}px` },
   "& .MuiStepContent-root": { marginLeft: `${STEP_ICON_HALF}px`, paddingLeft: `${spacing.xl}px` },
-} as const;
+});
 
 // One label color for every state, so the active / completed selectors are listed to
 // outrank MUI's own state colors.

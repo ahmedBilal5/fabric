@@ -19,13 +19,14 @@
  * ```
  */
 
-import { fontSize, iconSize, radii, spacing, textVariant } from "@fabric-kit/design-tokens";
+import { fontSize, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
 import CancelOutlinedIcon from "@fabric-kit/icons/CancelOutlined";
 import CheckCircleOutlineOutlinedIcon from "@fabric-kit/icons/CheckCircleOutlineOutlined";
 import CloseIcon from "@fabric-kit/icons/Close";
 import ErrorOutlineOutlinedIcon from "@fabric-kit/icons/ErrorOutlineOutlined";
 import InfoOutlinedIcon from "@fabric-kit/icons/InfoOutlined";
 import WarningAmberIcon from "@fabric-kit/icons/WarningAmber";
+import { textVariantStyle } from "@fabric-kit/theme";
 import { Alert, type AlertProps, AlertTitle, Collapse, IconButton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import React, { forwardRef, memo, type ReactNode, useEffect } from "react";
@@ -124,7 +125,7 @@ const StyledAlert = styled(Alert, {
     backgroundColor: background,
     color: textColor,
     boxShadow: "none",
-    ...textVariant.bodyMd,
+    ...textVariantStyle(theme, "bodyMd"),
     "& .MuiAlert-icon": {
       marginRight: 0,
       padding: 0,
@@ -137,7 +138,7 @@ const StyledAlert = styled(Alert, {
       padding: `${theme.spacing(0.5)} 0`,
     },
     "& .MuiAlertTitle-root": {
-      ...textVariant.headingXs,
+      ...textVariantStyle(theme, "headingXs"),
       margin: `0 0 ${spacing.sm}px`,
       textTransform: "none",
     },
@@ -151,7 +152,7 @@ const StyledAlert = styled(Alert, {
     },
     [theme.breakpoints.down("sm")]: {
       gap: `${spacing.xs}px`,
-      ...textVariant.bodySm,
+      ...textVariantStyle(theme, "bodySm"),
       "& .MuiAlert-icon .MuiSvgIcon-root, & .MuiAlert-action .MuiSvgIcon-root": {
         fontSize: iconSize.sm,
       },

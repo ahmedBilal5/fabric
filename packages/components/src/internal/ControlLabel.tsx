@@ -1,6 +1,7 @@
-import { type FontSize, fontSize, iconSize, spacing, textVariant } from "@fabric-kit/design-tokens";
+import { type FontSize, fontSize, iconSize, spacing } from "@fabric-kit/design-tokens";
 import Info from "@fabric-kit/icons/Info";
 import { FabricInline } from "@fabric-kit/primitives";
+import { textVariantStyle } from "@fabric-kit/theme";
 import type { SxProps, Theme } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
@@ -24,10 +25,10 @@ export function controlLabel(label: ReactNode, showInfo?: boolean): ReactNode {
 /** Label text: pageTitleMd as written (labels are often sentences), light when off and primary when checked. */
 export const controlLabelTextSx =
   (labelSize?: keyof FontSize) =>
-  (_theme: Theme): SxProps<Theme> => ({
+  (theme: Theme): SxProps<Theme> => ({
     // Rules only match when Typography wrapping is active; otherwise the consumer styles the label.
     "& .MuiFormControlLabel-label": {
-      ...textVariant.pageTitleMd,
+      ...textVariantStyle(theme, "pageTitleMd"),
       color: "var(--mui-palette-control-label)",
       ...(labelSize ? { fontSize: fontSize[labelSize] } : {}),
     },

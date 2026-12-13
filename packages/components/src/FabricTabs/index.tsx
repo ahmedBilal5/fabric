@@ -27,7 +27,8 @@
  * ```
  */
 
-import { dark, fontWeight, radii, spacing, text, textVariant } from "@fabric-kit/design-tokens";
+import { dark, fontWeight, radii, spacing, text } from "@fabric-kit/design-tokens";
+import { textVariantStyle } from "@fabric-kit/theme";
 import MuiBox from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
 import MuiTab, { type TabProps } from "@mui/material/Tab";
@@ -212,7 +213,7 @@ const tabSx = (appearance: FabricTabsAppearance, borderBottom: boolean) => (them
     [theme.breakpoints.down("sm")]: { minHeight: 40 },
     minWidth: 0,
     padding: `${spacing.xs}px ${spacing.sm}px`,
-    ...textVariant.uiLg,
+    ...textVariantStyle(theme, "uiLg"),
     fontWeight: fontWeight.semiBold,
     letterSpacing: "0.5px",
     textTransform: "none",

@@ -3,6 +3,8 @@ import "./mui-overrides";
 
 export { baseThemeOptions, createFabricTheme, theme } from "./create-theme";
 export { FabricThemeModeSwitcher } from "./mode-switcher";
+
 export type { FabricDesignSystemProviderProps } from "./provider";
 export { FabricDesignSystemProvider, useSafeThemeMode, useThemeMode } from "./provider";
+export { textVariantStyle } from "./text-style";
 export { useBreakpoint } from "./use-breakpoint";

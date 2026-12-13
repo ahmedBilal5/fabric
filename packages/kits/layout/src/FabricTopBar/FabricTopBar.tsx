@@ -1,11 +1,11 @@
 import { FabricBadge, FabricIconButton } from "@fabric-kit/components";
-import { fontWeight, radii, spacing, textVariant } from "@fabric-kit/design-tokens";
+import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
 import DarkModeOutlinedIcon from "@fabric-kit/icons/DarkModeOutlined";
 import LightModeOutlinedIcon from "@fabric-kit/icons/LightModeOutlined";
 import MenuIcon from "@fabric-kit/icons/Menu";
 import Notifications from "@fabric-kit/icons/Notifications";
 import { FabricFlex, FabricHide, FabricText } from "@fabric-kit/primitives";
-import { useBreakpoint, useSafeThemeMode } from "@fabric-kit/theme";
+import { textVariantStyle, useBreakpoint, useSafeThemeMode } from "@fabric-kit/theme";
 import { Tooltip } from "@mui/material";
 import React, { useState } from "react";
 import type { FabricTopBarProps } from "../types";
@@ -48,9 +48,9 @@ function IconSlot({
     result = (
       <FabricBadge
         badgeContent={badge}
-        sx={{
+        sx={(theme) => ({
           "& .MuiBadge-badge": {
-            ...textVariant.uiXxs,
+            ...textVariantStyle(theme, "uiXxs"),
             fontWeight: fontWeight.semiBold,
             letterSpacing: "0.5px",
             top: 0,
@@ -63,7 +63,7 @@ function IconSlot({
             bgcolor: "var(--mui-palette-appShell-badgeBg)",
             color: "var(--mui-palette-text-primary)",
           },
-        }}
+        })}
       >
         {result}
       </FabricBadge>
