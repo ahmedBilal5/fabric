@@ -154,7 +154,7 @@ const PACKAGE_GROUPS = [
       { name: "@fabric-kit/theme", what: "Light and dark themes, plus your brand", peers: "none" },
       {
         name: "@fabric-kit/design-tokens",
-        what: "Colour, type, spacing and motion",
+        what: "Color, type, spacing and motion",
         peers: "none",
       },
       { name: "@fabric-kit/primitives", what: "Flex, Stack, Grid, Text, Surface", peers: "none" },
@@ -167,13 +167,13 @@ const PACKAGE_GROUPS = [
     packages: [
       {
         name: "@fabric-kit/components",
-        what: "MUI components, better defaults",
-        peers: "@mui/lab, @mui/x-date-pickers",
+        what: "MUI components with Fabric's defaults",
+        peers: "none",
       },
       {
         name: "@fabric-kit/forms",
         what: "Form fields bound to React Hook Form",
-        peers: "react-hook-form, zod",
+        peers: "react-hook-form, zod, @mui/x-date-pickers",
       },
       {
         name: "@fabric-kit/charts",
@@ -203,7 +203,7 @@ const PACKAGE_GROUPS = [
       {
         name: "@fabric-kit/patterns",
         what: "List, detail, form, settings and dashboard pages",
-        peers: "@mui/x-data-grid, react-hook-form",
+        peers: "@mui/x-data-grid, @mui/x-date-pickers, react-hook-form, zod",
       },
       { name: "@fabric-kit/layout", what: "App shell, sidebar, top bar", peers: "none" },
       { name: "@fabric-kit/global-search", what: "A search palette", peers: "@mui/x-data-grid" },
@@ -266,8 +266,8 @@ export function App() {
                 <AnalyticsDashboard />
               </Sheet>
               <p className="caption">
-                A live analytics screen: FabricDashboardPage with stat cards, an area and a pie
-                chart, and FabricDatagrid, on sample data. Click the sidebar or refresh.
+                A live analytics screen on sample data: FabricDashboardPage with stat cards, an area
+                chart and a pie chart. The Orders page in the sidebar has a FabricDatagrid.
               </p>
               <a className="btn btn--quiet" href={EXAMPLE_APP_URL}>
                 Open the full example app

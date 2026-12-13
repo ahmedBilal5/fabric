@@ -6,7 +6,7 @@ nav: Foundations/Hooks and formatting
 
 import * as HookStories from "../../../../../packages/hooks/docs/Hooks.stories";
 
-`@fabric-kit/hooks` holds the small pieces every app rewrites: open/close state, debouncing, keyboard shortcuts, copying, saved preferences, and locale-aware dates, numbers and file sizes. It depends only on React; the formatters use the browser's built-in `Intl` APIs, so there is no date or number library to add.
+`@fabric-kit/hooks` has hooks for open and closed state, debouncing, keyboard shortcuts, copying and saved preferences, and formatters for dates, numbers and file sizes in the reader's locale. It depends only on React. The formatters use the browser's `Intl` APIs, so there is no date or number library to add.
 
 ```bash
 pnpm add @fabric-kit/hooks
@@ -60,10 +60,10 @@ Options: `enabled`, `preventDefault` (default `true`), `enableInInputs`, and `ta
 
 ## useLocalStorage
 
-`useState` that persists in `localStorage`, stays in sync across components and tabs, and falls back to memory when storage is blocked. Use it for preferences, not data that must not be lost.
+Like `useState`, but saved in `localStorage` and kept in sync across components and tabs. The third item removes the saved value, so the default applies again. When storage is blocked, the value lives in memory only. Use it for preferences, not for data that must not be lost.
 
 ```tsx snippet
-const [compact, setCompact, reset] = useLocalStorage('grid-compact', false);
+const [compact, setCompact, remove] = useLocalStorage('grid-compact', false);
 ```
 
 <Example of={HookStories.LocalStorage} />

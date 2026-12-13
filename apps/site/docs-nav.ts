@@ -92,6 +92,7 @@ export const ORDER: Order = [
     "Contribution Guidelines",
     "Responsive Design",
     "Bundle Size",
+    "Known limitations",
     "*",
   ],
   "Primitives",

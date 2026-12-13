@@ -92,6 +92,7 @@ const preview: Preview = {
             "Contribution Guidelines",
             "Responsive Design",
             "Bundle Size",
+            "Known limitations",
             "*",
           ],
           "Primitives",
