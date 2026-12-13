@@ -8,6 +8,8 @@ Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source des
 pnpm add @fabric-kit/components @mui/material @emotion/react @emotion/styled
 ```
 
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+
 ```tsx
 import { FabricButton } from "@fabric-kit/components";
 
@@ -16,7 +18,7 @@ import { FabricButton } from "@fabric-kit/components";
 </FabricButton>;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/](https://ahmedbilal5.github.io/fabric/docs/)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/components/button/](https://ahmedbilal5.github.io/fabric/docs/components/button/)
 
 ## License
 

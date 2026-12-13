@@ -22,7 +22,7 @@ useHotkeys("mod+k", palette.onOpen);
 formatCurrency(1499.5, "USD"); // "$1,499.50"
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/](https://ahmedbilal5.github.io/fabric/docs/)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/foundations/hooks/](https://ahmedbilal5.github.io/fabric/docs/foundations/hooks/)
 
 ## License
 

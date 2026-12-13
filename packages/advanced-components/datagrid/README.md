@@ -8,6 +8,8 @@ Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source des
 pnpm add @fabric-kit/datagrid @mui/x-data-grid @mui/material @emotion/react @emotion/styled
 ```
 
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+
 ```tsx
 import { FabricDatagrid } from "@fabric-kit/datagrid";
 import type { GridColDef } from "@mui/x-data-grid";
@@ -17,7 +19,7 @@ const columns: GridColDef[] = [{ field: "name", headerName: "Name", flex: 1 }];
 <FabricDatagrid rows={rows} columns={columns} />;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/](https://ahmedbilal5.github.io/fabric/docs/)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/advanced-components/datagrid/](https://ahmedbilal5.github.io/fabric/docs/advanced-components/datagrid/)
 
 ## License
 

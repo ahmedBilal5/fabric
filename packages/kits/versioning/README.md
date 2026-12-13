@@ -8,8 +8,17 @@ Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source des
 pnpm add @fabric-kit/versioning @mui/material @mui/lab @emotion/react @emotion/styled
 ```
 
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+
 ```tsx
 import { FabricVersionHistoryDrawer } from "@fabric-kit/versioning";
+
+<FabricVersionHistoryDrawer
+  open={open}
+  onClose={() => setOpen(false)}
+  versions={versions} // newest first: { id, status: "published" | "draft", label?, updatedAt }
+  onRestore={(version) => api.restoreVersion(version.id)}
+/>;
 ```
 
 Documentation: [https://ahmedbilal5.github.io/fabric/docs/kits/version-history/](https://ahmedbilal5.github.io/fabric/docs/kits/version-history/)

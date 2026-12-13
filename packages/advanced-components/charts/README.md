@@ -8,6 +8,8 @@ Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source des
 pnpm add @fabric-kit/charts @mui/x-charts @mui/material @emotion/react @emotion/styled
 ```
 
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+
 ```tsx
 import { FabricBarChart, FabricChartCard, FabricStatCard } from "@fabric-kit/charts";
 
@@ -28,7 +30,7 @@ import { FabricBarChart, FabricChartCard, FabricStatCard } from "@fabric-kit/cha
 
 Series colors come from `theme.palette.chart.categorical`. Change them with `createFabricTheme` from `@fabric-kit/theme`.
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/](https://ahmedbilal5.github.io/fabric/docs/)
+Documentation: [https://ahmedbilal5.github.io/fabric/docs/charts/overview/](https://ahmedbilal5.github.io/fabric/docs/charts/overview/)
 
 ## License
 
