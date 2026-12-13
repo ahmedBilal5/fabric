@@ -655,6 +655,64 @@ export const LabelEditingKeyboardPath: Story = {
   },
 };
 
+/** Renaming without a mouse: select the node, then use the toolbar's Rename button. Escape cancels. */
+export const RenameWithKeyboard: Story = {
+  tags: ['test'],
+  render: () => {
+    const RenameHarness = () => {
+      const [lastLabelChange, setLastLabelChange] = useState('none');
+      return (
+        <Box>
+          <CanvasScenario
+            mode='edit'
+            nodes={baseNodes}
+            edges={baseEdges}
+            onNodeLabelChange={(nodeId, label) => setLastLabelChange(`${nodeId}:${label}`)}
+          />
+          <FabricText data-testid='last-label-change'>{lastLabelChange}</FabricText>
+        </Box>
+      );
+    };
+    return <RenameHarness />;
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByText('Transform payload');
+    const node = canvasElement.querySelector<HTMLElement>('.react-flow__node[data-id="transform"]');
+    if (!node) throw new Error('No transform node');
+    const tabTo = async (name: string) => {
+      for (let i = 0; i < 20; i++) {
+        if (document.activeElement?.getAttribute('aria-label') === name) return;
+        await userEvent.tab();
+      }
+      throw new Error(`Tab never reached "${name}"`);
+    };
+
+    // Select the node from the keyboard, then rename it from its toolbar.
+    node.focus();
+    await userEvent.keyboard('{Enter}');
+    await tabTo('Rename node');
+    await userEvent.keyboard('{Enter}');
+    const editor = await canvas.findByRole('textbox');
+    await waitFor(() => expect(editor).toHaveFocus());
+    await userEvent.clear(editor);
+    await userEvent.type(editor, 'Transform ready{Enter}');
+    await expect(canvas.getByTestId('last-label-change')).toHaveTextContent('transform:Transform ready');
+
+    // Escape leaves the editor without saving.
+    node.focus();
+    await userEvent.keyboard('{Enter}');
+    await tabTo('Rename node');
+    await userEvent.keyboard('{Enter}');
+    const again = await canvas.findByRole('textbox');
+    await userEvent.clear(again);
+    await userEvent.type(again, 'Discarded{Escape}');
+    await waitFor(() => expect(canvas.queryByRole('textbox')).toBeNull());
+    await expect(node).not.toHaveTextContent('Discarded');
+    await expect(canvas.getByTestId('last-label-change')).toHaveTextContent('transform:Transform ready');
+  },
+};
+
 export const EmptyState: Story = {
   tags: ['test'],
   render: () => <CanvasScenario mode='edit' nodes={[]} edges={[]} />,

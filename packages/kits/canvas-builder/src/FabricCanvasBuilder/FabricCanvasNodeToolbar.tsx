@@ -2,6 +2,7 @@ import { FabricIconButton, FabricTooltip } from "@fabric-kit/components";
 import { fontSize, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
 import CloseIcon from "@fabric-kit/icons/Close";
 import DoneIcon from "@fabric-kit/icons/Done";
+import EditIcon from "@fabric-kit/icons/Edit";
 import { FabricText } from "@fabric-kit/primitives";
 import { Box, Popover as FabricPopover } from "@mui/material";
 import { NodeToolbar, Position } from "@xyflow/react";
@@ -17,7 +18,10 @@ export type FabricCanvasNodeToolbarProps<NodeConfig = unknown> = {
   hasBadge?: boolean;
   onNodeDelete?: (nodeId: string) => void;
   onNodeConfigure?: (nodeId: string, nodeConfig: CanvasNodeConfig<NodeConfig>) => void;
+  /** Opens the node's label editor. When set, the toolbar shows a "Rename node" button. */
+  onNodeRename?: () => void;
   configureIcon?: ReactNode;
+  renameIcon?: ReactNode;
   deleteIcon?: ReactNode;
   confirmIcon?: ReactNode;
   cancelIcon?: ReactNode;
@@ -61,7 +65,9 @@ export const FabricCanvasNodeToolbar = <NodeConfig,>({
   hasBadge = false,
   onNodeDelete,
   onNodeConfigure,
+  onNodeRename,
   configureIcon,
+  renameIcon,
   deleteIcon,
   confirmIcon,
   cancelIcon,
@@ -69,6 +75,7 @@ export const FabricCanvasNodeToolbar = <NodeConfig,>({
 }: FabricCanvasNodeToolbarProps<NodeConfig>) => {
   const resolvedConfigureIcon = configureIcon ?? <SettingsIcon />;
   const resolvedDeleteIcon = deleteIcon ?? <DeleteIcon />;
+  const resolvedRenameIcon = renameIcon ?? <EditIcon />;
   const resolvedConfirmIcon = confirmIcon ?? <DoneIcon fontSize="small" />;
   const resolvedCancelIcon = cancelIcon ?? <CloseIcon fontSize="small" />;
 
@@ -115,6 +122,19 @@ export const FabricCanvasNodeToolbar = <NodeConfig,>({
             {resolvedConfigureIcon}
           </FabricIconButton>
         </FabricTooltip>
+
+        {onNodeRename && (
+          <FabricTooltip title="Rename node">
+            <FabricIconButton
+              size="small"
+              sx={getToolbarButtonSx("var(--mui-palette-text-primary)")}
+              aria-label="Rename node"
+              onClick={onNodeRename}
+            >
+              {resolvedRenameIcon}
+            </FabricIconButton>
+          </FabricTooltip>
+        )}
 
         {extraActions}
 

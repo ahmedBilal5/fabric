@@ -104,6 +104,8 @@ export interface FabricCanvasNodeToolbarMetadata<NodeConfig = unknown>
   nodeId: string;
   nodeConfig: CanvasNodeConfig<NodeConfig>;
   hasBadge: boolean;
+  /** Opens the node's label editor, as double-clicking the label does. Give it a toolbar button so renaming works from the keyboard. */
+  onNodeRename: () => void;
 }
 
 /** Edge action callbacks exposed by `FabricCanvasEdge`. */

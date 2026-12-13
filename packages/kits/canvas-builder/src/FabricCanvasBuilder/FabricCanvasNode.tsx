@@ -10,6 +10,7 @@ import {
   type ElementType,
   type KeyboardEvent,
   type ReactNode,
+  useRef,
   useState,
 } from "react";
 import { NodeValidationIcon } from "../icons/NodeIcons";
@@ -65,6 +66,7 @@ export const FabricCanvasNode = <
 
   const [isEditing, setIsEditing] = useState(false);
   const [labelValue, setLabelValue] = useState(initialLabel);
+  const committedLabel = useRef(initialLabel);
 
   const edges = useEdges<Edge>();
   const Icon = nodeConfig.icon as ElementType<{ sx?: Record<string, unknown> }>;
@@ -131,9 +133,18 @@ export const FabricCanvasNode = <
     );
   }
 
+  const startRename = () => setIsEditing(true);
+
+  // Escape leaves the editor without saving.
+  const cancelRename = () => {
+    setLabelValue(committedLabel.current);
+    setIsEditing(false);
+  };
+
   const handleBlur = () => {
     const finalLabel = labelValue.trim() === "" ? nodeConfig.name : labelValue;
     setLabelValue(finalLabel);
+    committedLabel.current = finalLabel;
     onNodeLabelChange?.(nodeId, finalLabel);
     setIsEditing(false);
   };
@@ -158,6 +169,7 @@ export const FabricCanvasNode = <
             onNodeDelete,
             onNodeConfigure,
             onNodeLabelChange,
+            onNodeRename: startRename,
           })
         ) : (
           <FabricCanvasNodeToolbar
@@ -166,6 +178,7 @@ export const FabricCanvasNode = <
             hasBadge={!!badge}
             onNodeDelete={onNodeDelete}
             onNodeConfigure={onNodeConfigure}
+            onNodeRename={startRename}
           />
         ))}
       <Box
@@ -237,6 +250,9 @@ export const FabricCanvasNode = <
             onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
               if (event.key === "Enter") {
                 handleBlur();
+              } else if (event.key === "Escape") {
+                event.stopPropagation();
+                cancelRename();
               }
             }}
             sx={{
@@ -258,7 +274,7 @@ export const FabricCanvasNode = <
             truncate
             onDoubleClick={(event) => {
               event.stopPropagation();
-              setIsEditing(true);
+              startRename();
             }}
             sx={{
               ...canvasLabelText,
