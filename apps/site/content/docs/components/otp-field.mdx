@@ -7,9 +7,7 @@ replaces: [components-fabricotpfield--overview]
 
 import * as Stories from "../../../../../packages/components/src/FabricOtpField/FabricOtpField.stories";
 
-Boxes for a one-time code: a 6-digit sign-in code, a verification code from a text or email, a PIN.
-
-**Use it** when the code has a fixed length. **Don't use it** for codes of varying length or passwords: use a text field.
+`FabricOtpField` is a row of boxes for a one-time code of fixed length: a 6-digit sign-in code, a verification code from a text or email, a PIN. For codes of varying length, use [FabricTextField](?path=/docs/components-fabrictextfield--overview); for passwords, [FabricPasswordField](?path=/docs/components-fabricpasswordfield--overview).
 
 ```tsx snippet
 <FabricOtpField label="Verification code" value={code} onChange={setCode} onComplete={verify} />
@@ -43,8 +41,8 @@ Boxes for a one-time code: a 6-digit sign-in code, a verification code from a te
 - Each box is named "Character 2 of 6". Arrow keys, Home and End move between boxes.
 - Errors set `aria-invalid` on every box.
 
-## Relation to MUI
+## API
 
-MUI has no one-time-code input. This is plain `<input>`s styled with theme variables, so it follows the brand and dark mode.
+MUI has no one-time-code input. `FabricOtpField` is a group of native inputs styled from the theme.
 
 <PropsTable of="FabricOtpField" />

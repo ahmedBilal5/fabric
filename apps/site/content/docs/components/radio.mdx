@@ -7,102 +7,54 @@ replaces: [components-fabricradio--overview]
 
 import * as RadioStories from "../../../../../packages/components/src/FabricRadio/FabricRadio.stories";
 
-Single radio input for mutually exclusive selections. Use it for "pick one" choices such as payment method, priority or sort direction, inside a [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview). Extends MUI `Radio` and adds a first-class `label` slot.
-
-**Use it for:**
-- Mutually exclusive options where the user needs to see all choices at once
-- Prefer over [FabricSelect](?path=/docs/components-fabricselect--overview) when there are ≤5 options and screen space allows
-
-**Do not use for:** on/off toggles (use [FabricSwitch](?path=/docs/components-fabricswitch--overview)) · multi-select (use [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview)) · long option lists (use [FabricSelect](?path=/docs/components-fabricselect--overview)).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricRadio/index.tsx) · [WAI-ARIA radio pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) · [Material Design guidance](https://m2.material.io/components/selection-controls#radio-buttons)
-
-## Basic radio
-
-`label` renders the radio inside a `<FormControlLabel>`. Omit `label` for a bare `<input type="radio">` (rare — usually inside a custom form row).
+`FabricRadio` is one radio button, for building your own layout of choices. It's MUI's `Radio` with a `label` prop and `onCheckedChange`, like [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview). In most forms, use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview), which lays out the radios, names the group and connects them. For on and off, use [FabricSwitch](?path=/docs/components-fabricswitch--overview); for a long list, [FabricSelect](?path=/docs/components-fabricselect--overview).
 
 <Example of={RadioStories.Default} />
+
+## Without a label
+
+Leave out `label` for a radio alone, such as in a table row, and name it with `slotProps={{ input: { "aria-label": "…" } }}`.
+
 <Example of={RadioStories.BareNoLabel} />
 
-## Sizes
+## Grouping your own radios
 
-`size="medium"` (24px) is the default; `size="small"` is 20px.
+Radios that answer one question must share a `name`: that makes them one group, so choosing one clears the others and arrow keys move between them. Wrap them in MUI's `RadioGroup` to keep the value and give the group a name.
 
-<Example of={RadioStories.Sizes} />
+## Handling changes
 
-## Info icon
-
-`showInfo` adds the 16px info icon after the label. It is ignored when `label` is omitted.
-
-<Example of={RadioStories.ShowInfo} />
-
-## Color
-
-<Example of={RadioStories.AllColors} />
-
-## All states
-
-Checked, unchecked, disabled — visualized side by side.
-
-<Example of={RadioStories.AllStates} />
-
-## Label placement
-
-<Example of={RadioStories.LabelPlacement} />
-
-## Label size
-
-`labelSize="xs" | "sm" | "md" | "lg"` — semantic label-size token. Ignored when `disableTypography` is set.
-
-<Example of={RadioStories.LabelSize} />
-
-## Rich label (ReactNode)
-
-`label` is `ReactNode` — compose icons + text, price + description, colored spans.
-
-<Example of={RadioStories.RichLabel} />
-
-## Controlled — event vs. shorthand
-
-`onChange(event, value)` fires the MUI-standard event; `onCheckedChange(checked)` is the boolean shortcut when you only care about the selection state.
+`onChange(event, checked)` receives the event; `onCheckedChange(checked)` receives only whether this radio is now checked.
 
 <Example of={RadioStories.OnChangeWithEvent} />
 <Example of={RadioStories.OnCheckedChangeShorthand} />
 
-## Kitchen sink
+## Sizes and colors
 
-<Example of={RadioStories.KitchenSink} />
+`size` is `medium` (the default) or `small`. `color` takes a palette color.
 
-## Limitations
+<Example of={RadioStories.Sizes} />
+<Example of={RadioStories.AllColors} />
+<Example of={RadioStories.AllStates} />
 
-### Standalone radios rarely make sense
+## Label
 
-A radio without a group is semantically odd — it can't be deselected once checked. Use `FabricRadio` standalone only inside custom form rows where the parent handles grouping via `name`. Prefer [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview) for anything user-facing.
+`labelPlacement` is `end` (the default), `start`, `top` or `bottom`. `labelSize` is `xs`, `sm`, `md` or `lg`. The label can be any content, such as a name with a price.
 
-### Same `name` requirement
+<Example of={RadioStories.LabelPlacement} />
+<Example of={RadioStories.LabelSize} />
+<Example of={RadioStories.RichLabel} />
 
-Multiple radios must share a `name` to behave as a group. [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview) auto-generates a unique `name` via `useId()`; if using standalone radios, you must pass matching `name` values yourself or radios from different groups will interfere.
+`showInfo` adds an info icon after the label. As on the checkbox, the icon is only drawn: put what it stands for in a tooltip or helper text.
 
-### Keyboard navigation belongs to the group
-
-Arrow-key navigation between radios (WAI-ARIA requirement) is provided by `<RadioGroup>`, not by individual radios. Standalone radios have no roving tab-index.
-
-## API
-
-<PropsTable of="FabricRadio" />
-
-## See also
-
-- **[FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview)** — the multi-radio composite with group label, helper text, error state, and keyboard navigation.
-- **[FabricCheckbox](?path=/docs/components-fabriccheckbox--overview)** — multi-select equivalent.
-- **[FabricSwitch](?path=/docs/components-fabricswitch--overview)** — for boolean toggles.
-- **[FabricSelect](?path=/docs/components-fabricselect--overview)** — for long option lists that need to save vertical space.
+<Example of={RadioStories.ShowInfo} />
 
 ## Accessibility
 
-- It's a native `<input type="radio">`, named by its `label`.
-- Radios that answer one question must share a `name` so arrow keys move between them. [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview) does this for you; use it unless you need your own layout.
+- It's a native radio button, named by its `label`.
+- Arrow keys move between radios with the same `name`.
 
-## Relation to MUI
+## API
 
-`FabricRadio` extends MUI `Radio` with a `label` and an `onCheckedChange` shorthand, like `FabricCheckbox`.
+Built on MUI [`Radio`](https://mui.com/material-ui/api/radio/); every MUI prop works.
+
+<PropsTable of="FabricRadio" />

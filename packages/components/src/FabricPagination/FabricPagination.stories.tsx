@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 import { FabricPagination } from ".";
 
@@ -42,6 +42,20 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     // Counts use locale formatting: "1 - 25 of 5,000".
     await expect(canvas.getByText(/of\s+5,000/i)).toBeInTheDocument();
+    // The rows-per-page select has a name, and the current page is marked, not disabled.
+    await expect(canvas.getByRole("combobox", { name: /rows per page/i })).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "page 1" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    // Focus stays on the next-page button after a page change.
+    const next = canvas.getByRole("button", { name: "next page" });
+    await userEvent.click(next);
+    await expect(canvas.getByRole("button", { name: "page 2" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(canvas.getByRole("button", { name: "next page" })).toHaveFocus();
   },
 };
 

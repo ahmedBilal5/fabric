@@ -7,70 +7,37 @@ replaces: [components-fabricprogresschip--overview]
 
 import * as ProgressChipStories from "../../../../../packages/components/src/FabricProgressChip/FabricProgressChip.stories";
 
-Sync-status indicator chip with an animated fill effect for "Saving…", "Saved" and "Sync failed" indicators. Four semantic states, each with a pastel background, high-contrast text, a state-appropriate default icon, and a scoped keyframe animation.
+`FabricProgressChip` shows whether something is saving or syncing: "Saving…", "Saved", "Sync failed". It's MUI's `Chip` with a `status` that sets its colors, icon and a short fill animation. For a status that isn't about saving, use [FabricStatus](?path=/docs/components-fabricstatus--overview) or [FabricChip](?path=/docs/components-fabricchip--overview).
 
-**Use it for:**
-- Auto-save state ("Saved", "Saving…", "Save failed")
-- Data-sync status ("Syncing…", "Synced", "Sync failed", "Idle")
-- Layout header chips near a title/breadcrumb
-- Inline row-level status in dense grids
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricProgressChip/index.tsx)
-
-## The four states
+```tsx snippet
+<FabricProgressChip status={saving ? "loading" : "success"} label={saving ? "Saving…" : "Saved"} />
+```
 
 <Example of={ProgressChipStories.AllStates} />
 
-| Status | Background | Text | Default icon | Animation |
-|---|---|---|---|---|
-| `idle` | `#F5F5F5` | `#616161` | `PauseCircleOutlined` | Once |
-| `loading` | `#E6F7FE` | `#0277BD` | `HourglassEmpty` | Infinite |
-| `success` | `#F0F9ED` | `#1B5E20` | `CloudDoneOutlined` | Once |
-| `error` | `#FAC5C5` | `#B71C1C` | `ErrorOutlined` | Once |
+## States
 
-`loading` animates infinitely (indicating ongoing work); the other three animate once on mount to draw attention to the state transition, then stop.
-
-## Auto-save pattern
-
-The most common consumer pattern — a chip driven by an `autoSaveStatus` object.
+`status` is `idle`, `loading`, `success` or `error`. Each has its own colors from the theme's status palette, so they follow dark mode and brand themes, and its own icon: a pause icon, an hourglass, a cloud with a check, and an error icon. `loading` animates until the status changes; the others animate once when they appear.
 
 <Example of={ProgressChipStories.AutoSaveStates} />
-
-## Icon-only
-
-Omit `label` for a compact icon-only chip. It is still a real `<Chip>` with the state's background color, animation and `role="status"`.
-
-<Example of={ProgressChipStories.IconOnly} />
-
-## Custom icon
-
-`icon` overrides the state default while preserving the state's color scheme and animation. Your icon's own styles (`sx`, `color`, `fontSize`) are kept.
-
-<Example of={ProgressChipStories.CustomIcon} />
-
-## Many chips on one page
-
-Each chip runs its own animation in its own state color, so many chips can share a page.
-
 <Example of={ProgressChipStories.ManyOnPage} />
 
-## API
+## Icon
 
-<PropsTable of="FabricProgressChip" />
+`icon` replaces the state's icon and keeps its colors. Without `label`, the chip shows only the icon.
+
+<Example of={ProgressChipStories.CustomIcon} />
+<Example of={ProgressChipStories.IconOnly} />
 
 ## Accessibility
 
-- `role="status"` on every instance so screen readers pick it up as a live status region.
-- `aria-live="polite"` when `status === 'loading'`; `aria-live="off"` otherwise. Loading transitions are announced without interrupting the user.
-- `prefers-reduced-motion: reduce` disables the fill animation and pins the background to the resting color.
-- The state color is not the only channel — the icon changes with the state, so color-blind users still get a semantic cue.
+- The chip has `role="status"`, so screen readers announce each change, such as "Saved", without moving focus.
+- An icon-only chip has no text to announce. Use a `label` where the state matters.
+- The icon changes with the state, so color isn't the only signal.
+- With reduced motion, the fill doesn't animate.
 
-## Props
+## API
 
-`status`, `label` and `icon` are top-level props. `status` is a string literal: `'idle' | 'loading' | 'success' | 'error'`.
+Built on MUI [`Chip`](https://mui.com/material-ui/api/chip/); every MUI prop works except `label`, `icon` and `color`, which `FabricProgressChip` sets.
 
-All other MUI `ChipProps` (excluding `label`, `icon`, and `color` which are owned by FabricProgressChip) pass through — including `size`, `variant`, `onClick`, `sx`, `className`, and `slotProps`.
-
-## Relation to MUI
-
-`FabricProgressChip` extends MUI `Chip` with a `status` (`idle`, `loading`, `success`, `error`) that sets its colours, icon and fill animation.
+<PropsTable of="FabricProgressChip" />

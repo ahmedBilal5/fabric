@@ -4,10 +4,11 @@ import DeleteIcon from "@fabric-kit/icons/Delete";
 import EditIcon from "@fabric-kit/icons/Edit";
 import MoreHorizIcon from "@fabric-kit/icons/MoreHoriz";
 import SettingsIcon from "@fabric-kit/icons/Settings";
-import { Box, Chip, MenuItem, Stack } from "@mui/material";
+import { Chip, MenuItem, Stack } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
-import { expect, screen, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
+import { FabricButton } from "../FabricButton";
 import { FabricMenuButton } from ".";
 
 const meta = {
@@ -44,9 +45,15 @@ export const Default: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // The default trigger is a bare IconButton (no aria-label) — the only button in the canvas.
-    await userEvent.click(canvas.getByRole("button"));
-    await expect(await screen.findByRole("menuitem", { name: /edit/i })).toBeInTheDocument();
+    // The tooltip names the icon button, and the button points at the menu it opens.
+    const button = canvas.getByRole("button", { name: "More actions" });
+    await userEvent.click(button);
+    const menu = await screen.findByRole("menu");
+    const controlsId = button.getAttribute("aria-controls") ?? "";
+    await expect(document.getElementById(controlsId)).toContainElement(menu);
+    // Choosing an item closes the menu.
+    await userEvent.click(await screen.findByRole("menuitem", { name: /edit/i }));
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
   },
 };
 
@@ -67,6 +74,7 @@ export const NoTooltip: Story = {
   name: "No tooltip",
   args: {
     icon: <MoreHorizIcon />,
+    triggerButtonProps: { "aria-label": "More options" },
     items: [{ label: "Option A" }, { label: "Option B" }],
   },
 };
@@ -135,9 +143,25 @@ export const Controlled: Story = {
             { label: "Delete", onClick: () => setOpen(false) },
           ]}
         />
+        <FabricButton variant="outlined" onClick={() => setOpen(true)}>
+          Open from elsewhere
+        </FabricButton>
         <span>Open: {String(open)}</span>
       </Stack>
     );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // Found before opening: an open menu hides the rest of the page from role queries.
+    const trigger = canvas.getByRole("button", { name: "Controlled" });
+    await userEvent.click(canvas.getByRole("button", { name: "Open from elsewhere" }));
+    const edit = await screen.findByRole("menuitem", { name: "Edit" });
+    await waitFor(() => expect(edit).toBeVisible());
+    // The menu sits beside its own trigger, not in the corner of the page.
+    const triggerBox = trigger.getBoundingClientRect();
+    const menu = (await screen.findByRole("menu")).getBoundingClientRect();
+    await expect(Math.abs(menu.top - triggerBox.bottom)).toBeLessThan(40);
+    await userEvent.keyboard("{Escape}");
   },
 };
 
@@ -146,8 +170,8 @@ export const Controlled: Story = {
 export const CustomTrigger: Story = {
   name: "Custom trigger (not IconButton)",
   args: {
-    trigger: <Box sx={{ px: 2, py: 1, bgcolor: "action.selected", borderRadius: 1 }}>Click me</Box>,
-    items: [{ label: "Item A" }, { label: "Item B" }],
+    trigger: <Chip label="Status: Open" clickable />,
+    items: [{ label: "Open" }, { label: "Closed" }],
   },
 };
 

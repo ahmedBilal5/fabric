@@ -42,6 +42,9 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Saved")).toBeInTheDocument();
+    // A polite live region, so the outcome is read out.
+    const status = canvas.getByRole("status");
+    await expect(status).not.toHaveAttribute("aria-live", "off");
   },
 };
 
@@ -137,8 +140,8 @@ export const ManyOnPage: Story = {
       <Typography variant="body2" color="text.secondary">
         Multiple chips animate independently, each in its own state color.
       </Typography>
-      {["idle", "loading", "success", "error", "loading", "success"].map((status, i) => (
-        <FabricProgressChip key={i} status={status as any} label={`Item ${i + 1} — ${status}`} />
+      {(["idle", "loading", "success", "error", "loading", "success"] as const).map((status, i) => (
+        <FabricProgressChip key={i} status={status} label={`Item ${i + 1}: ${status}`} />
       ))}
     </Stack>
   ),

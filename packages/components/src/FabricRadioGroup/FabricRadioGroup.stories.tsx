@@ -83,7 +83,18 @@ export const RowLayout: Story = {
 export const NoGroupLabel: Story = {
   render: () => {
     const [value, setValue] = useState("apple");
-    return <FabricRadioGroup options={fruitOptions} value={value} onValueChange={setValue} />;
+    return (
+      <FabricRadioGroup
+        aria-label="Favorite fruit"
+        options={fruitOptions}
+        value={value}
+        onValueChange={setValue}
+      />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("radiogroup", { name: "Favorite fruit" })).toBeInTheDocument();
   },
 };
 

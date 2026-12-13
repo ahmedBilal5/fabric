@@ -7,26 +7,39 @@ replaces: [components-fabriclistitemsimple--overview]
 
 import * as ListStories from "../../../../../packages/components/src/FabricListItemSimple/FabricListItemSimple.stories";
 
-Lists present information in a concise, easy-to-follow format through a continuous, vertical index of text or images. `FabricListItemSimple` is a single-select sidebar list built on MUI `ListItemButton` for settings pages and similar sub-navigation.
+`FabricListItemSimple` is a list where one item is selected, for the sections of a settings page or another sub-navigation. Each item has a label and an optional icon. For views of the same content, use [FabricTabs](?path=/docs/components-fabrictabs--overview); for an app's main navigation, `FabricSidebar` from the [layout kit](?path=/docs/kits-layout-overview--docs).
 
-**Use it in:**
-- Settings sidebars with click-to-select navigation
-- Vertical nav lists with icon + label items
-- Permission panels, data-model panels, rule settings, schema layouts
-
-**Do not use for:** drag-reorderable lists (use DnD primitives) · data grids · tab strips (use [FabricTabs](?path=/docs/components-fabrictabs--overview)) · multi-select lists.
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricListItemSimple/index.tsx) · [MUI List](https://mui.com/material-ui/react-list/) · [WAI-ARIA listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
-
-## Basic usage
-
-A settings sidebar with icons, the most common use. Labels use the heading font at Medium weight.
+```tsx snippet
+<FabricListItemSimple
+  aria-label="Settings sections"
+  value={section}
+  onChange={setSection}
+  items={[
+    { id: "profile", label: "Profile", icon: <Person /> },
+    { id: "billing", label: "Billing", icon: <CreditCard /> },
+  ]}
+/>
+```
 
 <Example of={ListStories.Default} />
 
-## Settings list
+## Selection
 
-A lighter settings list has no lines between options and rounded (4px) hover / selected rows. Set both through `sx`:
+`value` is the selected item's `id`, and `onChange` receives the `id` of the item clicked. An item's own `onClick` runs as well. Without `value`, nothing is shown as selected.
+
+<Example of={ListStories.NoSelection} />
+
+## Items
+
+Items without an `icon` show only the label. `disabled` on an item disables it. A `label` can be any content, such as text with a chip.
+
+<Example of={ListStories.NoIcons} />
+<Example of={ListStories.DisabledItem} />
+<Example of={ListStories.ReactNodeLabels} />
+
+## Styles
+
+There's a line between items. For a lighter list with no lines and rounded rows, set both with `sx`:
 
 ```tsx nocheck
 sx={{
@@ -36,53 +49,15 @@ sx={{
 ```
 
 <Example of={ListStories.SettingsList} />
-
-## Without icons
-
-Text-only items — used in simpler sidebars like Workflow's PermissionsSidebar.
-
-<Example of={ListStories.NoIcons} />
-
-## No selection (uncontrolled)
-
-Omit `value` and `onChange` to render a static list. Items are still focusable via keyboard but nothing highlights.
-
-<Example of={ListStories.NoSelection} />
-
-## Disabled items
-
-Individual items can be disabled via `{ disabled: true }`.
-
-<Example of={ListStories.DisabledItem} />
-
-## Rich labels (ReactNode)
-
-Labels are widened from `string` to `ReactNode` — supports badges, chips, status indicators, or any inline content.
-
-<Example of={ListStories.ReactNodeLabels} />
-
-## Custom styling
-
-Override the container's visual appearance via `sx`. The component renders a MUI `List` root.
-
 <Example of={ListStories.CustomSx} />
 
 ## Accessibility
 
-- The root `<List>` receives `role="listbox"` with the `aria-label` you provide.
-- Each item uses MUI `ListItemButton` which handles `aria-selected`, focus management, and keyboard interaction.
-- **Keyboard:** Tab focuses the list, Arrow Up/Down moves between items, Enter/Space selects.
+- It's a list of buttons, named by `aria-label`. Tab moves between the items, and Enter or Space chooses one.
+- The selected item has `aria-current="true"`.
 
 ## API
 
+Built from MUI [`List`](https://mui.com/material-ui/api/list/), `ListItem` and `ListItemButton`, with selection set by `value` and `onChange`.
+
 <PropsTable of="FabricListItemSimple" />
-
-## See also
-
-- **[FabricTabs](?path=/docs/components-fabrictabs--overview)** — tab-strip navigation for content sections.
-- **[FabricDrawer](?path=/docs/components-fabricdrawer--overview)** — side panel that often contains this list.
-- **[FabricMenu](?path=/docs/components-fabricmenu--overview)** — popup menu for contextual actions.
-
-## Relation to MUI
-
-`FabricListItemSimple` is built from MUI `List` and `ListItemButton`, with selection driven by `value` and `onChange` instead of per-item props.

@@ -112,8 +112,9 @@ const FabricProgressChipImpl = forwardRef<HTMLDivElement, FabricProgressChipProp
         $hasLabel={label !== undefined && label !== null && label !== ""}
         icon={resolvedIcon}
         label={label ?? ""}
+        // `status` is a polite live region, so every change of state is read out, including the
+        // outcome ("Saved", "Save failed").
         role="status"
-        aria-live={status === "loading" ? "polite" : "off"}
         {...rest}
       />
     );

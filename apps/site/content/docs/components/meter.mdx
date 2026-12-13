@@ -7,22 +7,14 @@ replaces: [components-fabricmeter--overview]
 
 import * as Stories from "../../../../../packages/components/src/FabricMeter/FabricMeter.stories";
 
-A thin bar with a label and the value in words, for how much of something is used ("8 of 10 seats") or done ("3 of 5 steps").
-
-<Example of={Stories.Default} />
-
-<PropsTable of="FabricMeter" />
+`FabricMeter` is a thin bar with a label and the value in words: how much of a quota is used ("8 of 10 seats"), with `kind="quota"` (the default), or how much of a task is done ("3 of 5 steps"), with `kind="progress"`. For a key number and its change over time, use a stat card from `@fabric-kit/charts`; for a wait of unknown length, [FabricCircularProgress](?path=/docs/components-fabriccircularprogress--overview).
 
 ```tsx snippet
 <FabricMeter label="Seats" value={8} max={10} unit="seats" />
 <FabricMeter kind="progress" label="Account setup" value={3} max={5} unit="steps" />
 ```
 
-## When to use it
-
-- **Quotas and limits** (the default `kind="quota"`): seats, storage, API calls, budget.
-- **Progress** (`kind="progress"`): steps of a setup checklist, an import.
-- For a key number with its change over time, use a stat card from `@fabric-kit/charts`. For a spinner or an unknown wait, use `FabricCircularProgress`.
+<Example of={Stories.Default} />
 
 ## Quota levels
 
@@ -52,10 +44,12 @@ Progress is always the brand color and has no levels.
 
 - A quota has `role="meter"`; progress has `role="progressbar"`. Both are named by the label and carry `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and an `aria-valuetext` that reads like the visible text, plus the status ("9 of 10 seats, Nearly full").
 - `helperText` is linked as the description.
-- The fill animates only when the user hasn't asked for reduced motion.
+- The fill animates only when the reader hasn't asked for reduced motion.
 
 <Example of={Stories.ScreenReader} />
 
-## Relation to MUI
+## API
 
-MUI's `LinearProgress` is for loading. `FabricMeter` adds the label, the value in words, quota levels and the `meter` role, so it's its own component rather than a wrapper.
+MUI's `LinearProgress` is for loading. `FabricMeter` is its own component, with a label, the value in words, quota levels and the `meter` role.
+
+<PropsTable of="FabricMeter" />

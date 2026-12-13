@@ -7,9 +7,7 @@ replaces: [components-fabricnumberfield--overview]
 
 import * as Stories from "../../../../../packages/components/src/FabricNumberField/FabricNumberField.stories";
 
-A field for numbers: seats, prices, percentages, weights. It has − and + buttons, arrow-key stepping, `min` and `max`, and formats the number for the locale when it loses focus.
-
-**Use it for** quantities and amounts people type or nudge. **Don't use it for** numbers that aren't amounts, such as phone numbers, card numbers or IDs: use a text field.
+`FabricNumberField` is a field for amounts: seats, prices, percentages, weights. It has − and + buttons, arrow-key stepping, `min` and `max`, and formats the number for the locale when it loses focus. For numbers that aren't amounts, such as phone numbers, card numbers or IDs, use [FabricTextField](?path=/docs/components-fabrictextfield--overview) or [FabricPhoneField](?path=/docs/components-fabricphonefield--overview).
 
 ```tsx snippet
 <FabricNumberField
@@ -71,8 +69,8 @@ People type with their own decimal mark: "1.234,5" in German is 1234.5. Pass `lo
 - The − and + buttons are named "Decrease" and "Increase". They're skipped by Tab because the arrow keys do the same.
 - `inputMode` brings up the number keypad on phones.
 
-## Relation to MUI
+## API
 
-Built on `FabricTextField` (MUI `TextField`) with `type="text"`, not `type="number"`: native number inputs can't show formatting, ignore locales and change value on scroll.
+Built on [FabricTextField](?path=/docs/components-fabrictextfield--overview) (MUI `TextField`) with `type="text"`, not `type="number"`: a native number input can't show formatting, ignores the locale and changes value on scroll.
 
 <PropsTable of="FabricNumberField" />

@@ -7,15 +7,11 @@ replaces: [components-fabricemptystate--overview]
 
 import * as EmptyStories from "../../../../../packages/components/src/FabricEmptyState/FabricEmptyState.stories";
 
-What to show where content would be: a list with nothing in it yet, a search with no results, or a section that failed to load. A good empty state says what happened and offers the next step, instead of leaving a blank area.
-
-**Use it for:** empty lists and tables, searches and filters that match nothing, first-run screens, failed loads inside a page section, and "nothing selected" panels.
-
-**Don't use it for:** loading (use `FabricSkeleton`), whole-page errors such as 404 (use [`FabricSystemPage`](?path=/docs/patterns-system-pages--docs) from `@fabric-kit/patterns`), or messages next to content (use `FabricAlert`).
+`FabricEmptyState` fills the space where content would be: a list with nothing in it yet, a search with no results, a section that failed to load, a panel with nothing selected. It says what happened and offers the next step. While content loads, use [FabricSkeleton](?path=/docs/components-fabricskeleton--overview). For a whole-page error such as a 404, use [FabricSystemPage](?path=/docs/patterns-system-pages--docs) from `@fabric-kit/patterns`; for a message beside content, [FabricAlert](?path=/docs/components-fabricalert--overview).
 
 ## First run
 
-The user hasn't created anything yet. Lead with the action that creates the first item.
+Nothing has been created yet. Lead with the action that creates the first item.
 
 <Example of={EmptyStories.FirstRun} />
 
@@ -65,7 +61,7 @@ Title and description wrap within a readable width.
 
 ## Writing tips
 
-- Title: what the user sees, in their words: "No invoices yet", not "Empty".
+- Title: what the reader sees, in their words: "No invoices yet", not "Empty".
 - Description: why, and what to do. One or two sentences.
 - Actions: at most two. Put the primary action first.
 
@@ -75,8 +71,8 @@ Title and description wrap within a readable width.
 - The icon or illustration is decorative and hidden from screen readers; the title carries the meaning.
 - When an empty state replaces content after a search, consider announcing the result count in a live region so screen-reader users notice the change.
 
-## Relation to MUI
+## API
 
-MUI has no empty-state component. `FabricEmptyState` is built from Fabric primitives and theme variables, so it follows the brand and dark mode.
+MUI has no empty-state component. `FabricEmptyState` is built from Fabric primitives and theme colors.
 
 <PropsTable of="FabricEmptyState" />
