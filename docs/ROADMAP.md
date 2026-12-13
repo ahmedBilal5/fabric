@@ -52,7 +52,7 @@ Order:
 - Every statement about behaviour matches the code, or it comes out. Code samples compile (#78 checks this).
 - Page templates for component, pattern and guide pages, with the sections each needs. "Accessibility" appears only when there is something specific to the component to say. "Relation to MUI" becomes one line that names the MUI component and links its API page.
 - Limitations: say what doesn't work and link the issue, without apology or a promised date.
-- Spelling (British, as the docs use now) and sample data (Acme, Northwind, example.com).
+- Spelling (US, as most of the docs and MUI use) and sample data (Acme, Northwind, example.com).
 
 **#90 Site-wide appearance control.**
 

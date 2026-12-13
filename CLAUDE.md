@@ -54,7 +54,7 @@ Reuse lower layers instead of rebuilding them. A kit that needs a table uses `@f
 
 ## Component quality bar
 
-- Public components are prefixed `Fabric`, and a `Fabric` name always means a Fabric component, with behaviour or styling of its own. Don't export a plain MUI component under a `Fabric` name.
+- Public components are prefixed `Fabric`, and a `Fabric` name always means a Fabric component, with behavior or styling of its own. Don't export a plain MUI component under a `Fabric` name.
 - A Fabric package exports only what Fabric defines. MUI names come from MUI: apps and Fabric's own packages import `Box`, `GridColDef` or `useTheme` from `@mui/*`, not through a Fabric package, and no package has an `export *` from MUI. The one exception is `zodResolver` in `@fabric-kit/forms`. `api/<package>.md` marks anything exported from another package, so a new one shows in review.
 - One name, one component: two packages don't export a component under the same name.
 - Props are typed and intentional. No `any`.
@@ -83,14 +83,7 @@ The docs live on the site, at `/fabric/docs/`. Storybook is the workshop at `/fa
 - **Code samples:** every `ts` and `tsx` block in the docs is compiled against the built packages (`pnpm check:samples`, run in CI after the build). A plain ` ```tsx ` block is a complete sample: it imports every Fabric export it uses. Mark a few lines taken out of a larger file ` ```tsx snippet `, and Fabric's imports are assumed. ` ```tsx nocheck ` skips a block that isn't valid code on its own, such as a list of props; keep those rare. Names a sample doesn't define (`rows`, `save`, `<App />`) are typed `any`, so props and values are still checked.
 - **Props tables:** write `<PropsTable of="FabricButton" />`. When two packages export the same name, add the package folder: `<PropsTable of="primitives/FabricGrid" />`. It is generated from the component's TypeScript types and JSDoc at build time (`apps/site/props.ts`): the component's own props in full, and the ones it inherits from MUI by name with a link to MUI's docs. So a prop's JSDoc is its documentation: write it as a sentence, and add `@default` when the default isn't in the destructuring.
 
-Every public component has a docs page on the site (`apps/site/content/docs/<section>/<page>.mdx`) and stories in Storybook. Docs cover:
-
-- What it is and when to use it.
-- Basic usage.
-- Key props.
-- Variants and states.
-- Accessibility notes.
-- How it relates to the underlying MUI component.
+Every public component has a docs page on the site (`apps/site/content/docs/<section>/<page>.mdx`) and stories in Storybook. Write docs, READMEs, JSDoc and changesets by [`docs/WRITING.md`](docs/WRITING.md): plain statements that match the code, US spelling, and the templates for component, pattern and guide pages. A component page covers what the component is and when to use something else, an example, one section per feature or state, "Accessibility" only when there is something specific to say, "Limitations" when there are some, and "API" with one line naming the MUI component it builds on and the props table.
 
 Stories cover the default, common variants, disabled/loading/error/empty states, long content, controlled usage, and keyboard behavior where it matters. Use realistic sample data.
 
@@ -126,7 +119,7 @@ Phases 0 and 1 set these conventions. Follow them so new work looks the same.
 ## Working rules for agents
 
 - Commit and push only when the maintainer asks. Branch first; never commit to `main`.
-- Never copy code, config, `.env` files or git history from a private or commercial codebase. Fabric is an open-source fork, and the original's MUI X licence key must never appear here.
+- Never copy code, config, `.env` files or git history from a private or commercial codebase. Fabric is an open-source fork, and the original's MUI X license key must never appear here.
 - End commit messages with a `Co-Authored-By` line for the agent that wrote them.
 - Run the checks below before saying something works, and report failures as they are.
 
