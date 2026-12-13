@@ -1,6 +1,7 @@
 import { FormControlLabel, MenuItem, Button as MuiButton, Switch, TextField } from "@mui/material";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { lazy, useState } from "react";
+import { useScheme } from "./appearance";
 import { ClientOnly } from "./ClientOnly";
 import {
   CREATE_COMMAND,
@@ -15,7 +16,11 @@ import {
 import { SiteHeader } from "./SiteHeader";
 import { Sheet } from "./screens/Sheet";
 
-const plainMui = createTheme();
+// MUI's default theme, in the scheme the page shows, for the comparison.
+const plainMui = {
+  light: createTheme(),
+  dark: createTheme({ palette: { mode: "dark" } }),
+};
 
 // Each live screen is its own chunk and loads in the browser when its sheet shows. The
 // prerendered page carries the text, so none of this blocks reading it.
@@ -216,6 +221,7 @@ const PACKAGE_GROUPS = [
 export function App() {
   const [screen, setScreen] = useState<(typeof SCREENS)[number]["id"]>("admin");
   const current = SCREENS.find((s) => s.id === screen) ?? SCREENS[0];
+  const scheme = useScheme();
 
   return (
     <>
@@ -316,7 +322,7 @@ export function App() {
               <figure className="compare__side">
                 <div className="compare__frame compare__frame--plain">
                   <ClientOnly>
-                    <ThemeProvider theme={plainMui}>
+                    <ThemeProvider theme={plainMui[scheme]}>
                       <InviteForm />
                     </ThemeProvider>
                   </ClientOnly>

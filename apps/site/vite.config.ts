@@ -6,6 +6,7 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import { createCssVariablesTheme } from "shiki";
 import { defineConfig } from "vite";
+import { APPEARANCE_HEAD_SCRIPT } from "./appearance-head";
 import { docsIndex } from "./docs-index";
 import { rehypeToc } from "./rehype-toc";
 import { remarkExamples } from "./remark-examples";
@@ -61,6 +62,13 @@ export default defineConfig({
     },
     react({ include: /\.(mdx|tsx?|jsx?)$/ }),
     docsIndex(repoRoot),
+    {
+      // Every page and example frame sets light or dark before it paints.
+      name: "fabric-appearance-head",
+      transformIndexHtml: () => [
+        { tag: "script", children: APPEARANCE_HEAD_SCRIPT, injectTo: "head-prepend" },
+      ],
+    },
     {
       // Stories import their test helpers; the example frame only needs `fn`, and
       // `play` functions never run there. Storybook's own modules keep the real one.

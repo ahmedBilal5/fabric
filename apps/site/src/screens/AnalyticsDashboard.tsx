@@ -27,6 +27,7 @@ import { useBreakpoint } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
 import type { GridColDef } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
+import { setAppearance, useScheme } from "../appearance";
 
 const NAV: NavigationItem[] = [
   { key: "overview", label: "Overview", icon: <SpaceDashboardOutlined /> },
@@ -153,6 +154,7 @@ export function AnalyticsDashboard() {
 }
 
 function Dashboard() {
+  const scheme = useScheme();
   const toast = useToast();
   const [selected, setSelected] = useState("overview");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -213,6 +215,8 @@ function Dashboard() {
         }}
         topBarProps={{
           appTitle: "Acme Analytics",
+          // The app's own toggle changes the site's setting, like the header control.
+          onThemeToggleClick: () => setAppearance({ mode: scheme === "dark" ? "light" : "dark" }),
           user: { firstName: "Jane", lastName: "Doe", email: "jane@acme.example" },
           notificationCount: notifications.filter((n) => !n.isRead).length,
           onNotificationClick: () => setNotificationsOpen(true),
