@@ -29,6 +29,8 @@ const theme = createFabricTheme({
 
 Set both color schemes when you change a palette color, so dark mode stays legible. Pick colors that reach 4.5:1 against their `contrastText` (Fabric's theme uses `contrastThreshold: 4.5`, so MUI picks accessible text automatically when you leave `contrastText` out).
 
+`typography.fontFamily` sets the font of every text style, MUI's variants and Fabric's own (`FabricText`'s `textVariant`). To give headings a different font, set `fontFamily` on `h1` to `h6` as well. Your app loads the font, for example with `@fontsource`.
+
 An overridden color replaces Fabric's whole color, so MUI derives matching `light` and `dark` shades. Fabric also re-derives the colors it builds from the brand: icon buttons and active icons, app-shell hovers, the data-grid header tint, and the dark-mode hover and selection tints.
 
 ### Change the neutrals too

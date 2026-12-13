@@ -601,7 +601,7 @@ const baseThemeOptions: ThemeOptions = {
         root: ({ theme, ownerState }) => ({
           borderRadius: radii.md,
           textTransform: "none",
-          fontFamily: fontFamily.body,
+          fontFamily: theme.typography.fontFamily,
           fontWeight: fontWeight.semiBold,
           letterSpacing: letterSpacing.wide,
           lineHeight: textVariant.uiLg.lineHeight,
@@ -1128,7 +1128,7 @@ const baseThemeOptions: ThemeOptions = {
       styleOverrides: {
         root: ({ theme: t }) => ({
           padding: `${spacing.lg}px ${spacing.xl}px`,
-          fontFamily: textVariant.headingXl.fontFamily,
+          fontFamily: t.typography.h6.fontFamily,
           fontSize: textVariant.headingXl.fontSize,
           fontWeight: fontWeight.medium,
           lineHeight: textVariant.headingXl.lineHeight,
@@ -1140,14 +1140,14 @@ const baseThemeOptions: ThemeOptions = {
     },
     MuiDialogContent: {
       styleOverrides: {
-        root: {
+        root: ({ theme: t }) => ({
           padding: `${spacing.xl}px`,
-          fontFamily: textVariant.bodyLg.fontFamily,
+          fontFamily: t.typography.fontFamily,
           fontSize: textVariant.bodyLg.fontSize,
           lineHeight: textVariant.bodyLg.lineHeight,
           // MUI removes the top padding after a title; Fabric keeps the full 24px.
           ".MuiDialogTitle-root + &": { paddingTop: spacing.xl },
-        },
+        }),
       },
     },
     MuiDialogActions: {
@@ -1368,6 +1368,26 @@ export const theme = createTheme(baseThemeOptions);
  */
 export function createFabricTheme(overrides: ThemeOptions = {}, ...args: object[]): Theme {
   const merged = deepmerge(baseThemeOptions, overrides);
+
+  // Fabric sets a font on every text variant, so a `typography.fontFamily` of your own
+  // replaces it in each variant you don't set a font for yourself.
+  const userTypography =
+    typeof overrides.typography === "object" ? overrides.typography : undefined;
+  const font = userTypography?.fontFamily;
+  if (font && typeof merged.typography === "object") {
+    const variants = merged.typography as Record<string, unknown>;
+    const own = userTypography as Record<string, { fontFamily?: unknown } | undefined>;
+    for (const [key, variant] of Object.entries(variants)) {
+      if (
+        variant &&
+        typeof variant === "object" &&
+        "fontFamily" in variant &&
+        !own[key]?.fontFamily
+      ) {
+        variants[key] = { ...variant, fontFamily: font };
+      }
+    }
+  }
   const userSchemes = (overrides.colorSchemes ?? {}) as Record<string, { palette?: PaletteLike }>;
   const mergedSchemes = (merged.colorSchemes ?? {}) as Record<string, { palette?: PaletteLike }>;
 
