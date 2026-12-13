@@ -7,110 +7,69 @@ replaces: [components-fabricsnackbar--overview]
 
 import * as SnackbarStories from "../../../../../packages/components/src/FabricSnackbar/FabricSnackbar.stories";
 
-Brief, non-critical notifications that float above the UI to confirm actions or surface background events. "Changes saved", "Refresh in progress", "Failed to sync — retry?" — all render through `FabricSnackbar`. Composes MUI `Snackbar` + [FabricAlert](?path=/docs/components-fabricalert--overview) in its `standardAlt` look (white fill, semantic border, text and icon) with a drop shadow, so a toast matches the alerts in light and dark mode.
+`FabricSnackbar` shows a short message in a corner of the window: "Changes saved", "Import finished". It's MUI's `Snackbar` holding a [FabricAlert](?path=/docs/components-fabricalert--overview), with a `title`, a shadow and flat position props. You manage its open state. To show messages from anywhere, with a queue and Undo, use [useToast](?path=/docs/components-usetoast--overview). For a question, use [useConfirm](?path=/docs/components-useconfirm--overview); for a message that must stay, an inline [FabricAlert](?path=/docs/components-fabricalert--overview).
 
-**Use it for:**
-- Confirmation toasts after a save / delete / bulk action
-- Background-process status (Sync running, Import complete)
-- Non-blocking warnings ("Some fields require review")
-- Quick error notifications where the user doesn't need to acknowledge
-
-**Do not use for:** blocking confirmations (use <a href="../docs/components/dialog/" target="_top">FabricDialog</a>) · critical errors that require immediate action (use `Alert` inline) · long-form content (use a full modal).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricSnackbar/index.tsx) · [WAI-ARIA alert role](https://www.w3.org/TR/wai-aria-1.1/#alert) · [Material Design guidance](https://m2.material.io/components/snackbars)
-
-## Primary
+```tsx snippet
+<FabricSnackbar
+  open={open}
+  onClose={(_event, reason) => reason !== "clickaway" && setOpen(false)}
+  autoHideDuration={5000}
+  severity="success"
+  title="Changes saved"
+/>
+```
 
 Each example opens the snackbar from a button, because a snackbar is fixed to the corner of the window.
 
 <Example of={SnackbarStories.Primary} />
 
-## Severities
+## Severity
 
-Four severities, each mapped to a FabricAlert `subVariant` (color + icon): `success` → `completeSuccess`, `info` → `runningInProgressInfo`, `warning` → `warningFailed`, `error` → `criticalUrgent`. Only one snackbar visible at a time to avoid stacking.
+`severity` is `success` (the default), `info`, `warning` or `error`, and sets the colors and icon.
 
 <Example of={SnackbarStories.AllSeverities} />
 
-## Title only
+## Content
 
-Header-only snackbar for terse confirmations.
+`title` is the bold first line and `children` the text under it. Either can be left out, and both take any content.
 
 <Example of={SnackbarStories.TitleOnly} />
-
-## Body only
-
-Body-only for background-process messages that don't warrant a bold header.
-
 <Example of={SnackbarStories.BodyOnly} />
-
-## Rich title (ReactNode)
-
-`title` is a `ReactNode`: compose icons, formatted spans, or `<strong>` emphasis.
-
 <Example of={SnackbarStories.RichTitle} />
 
-## Positioning
+## Position
 
-`vertical="top" | "bottom"` and `horizontal="left" | "center" | "right"` — flat props that compose into MUI's `anchorOrigin` internally. Defaults to `top` / `right`.
+`vertical` (`top` or `bottom`) and `horizontal` (`left`, `center` or `right`) place it; the default is the top right. `topOffset` moves a top snackbar down in pixels, below a fixed app bar or banner.
 
 <Example of={SnackbarStories.TopLeft} />
 <Example of={SnackbarStories.BottomCenter} />
-
-## Offset below a fixed banner
-
-`topOffset?: number` pushes a top-anchored toast down, for example below a fixed `FabricBanner` or app bar.
-
 <Example of={SnackbarStories.TopOffset} />
 
-## Alert-props override
+## Closing
 
-`alertProps` forwards to the inner FabricAlert — pass `sx`, `className`, a custom `action` button, or another `variant` (e.g. `filled`). Consumer `sx` keys win over DS defaults.
+With `onClose`, the snackbar has a close button. `onClose(event, reason)` runs when the time is up (`"timeout"`), on Escape and the close button (`"escapeKeyDown"`), and on a click elsewhere on the page (`"clickaway"`). Ignore `"clickaway"`, as in the sample above, so a click elsewhere doesn't close it.
 
+`autoHideDuration` closes it after that many milliseconds; the timer pauses while the pointer is over it or it has focus.
+
+## Icons and alert props
+
+`iconMapping` replaces the icon for a severity. `alertProps` passes props to the alert inside, such as an `action` button, `sx` or a `color` that overrides the severity's colors and icon.
+
+<Example of={SnackbarStories.CustomIcons} />
 <Example of={SnackbarStories.AlertPropsOverride} />
-
-## Kitchen sink
-
-<Example of={SnackbarStories.KitchenSink} />
-
-## Limitations
-
-### It renders in a portal
-
-MUI Snackbar renders into a portal at `document.body` with `position: fixed`. In tests, query it from `document.body` (for example with Testing Library's `screen`), not from the component's container.
-
-### `onClose(event, reason)` — `clickaway` fires on every backdrop click
-
-By default the snackbar auto-dismisses when the user clicks anywhere outside. If undesired, wrap the handler: `(_event, reason) => { if (reason !== 'clickaway') hideSnackbar(); }`. The toast's own close button reports `escapeKeyDown`, so it still closes with that handler.
-
-For most apps, [useToast](?path=/docs/components-usetoast--overview) handles the open state, queueing and an Undo action for you.
-
-### `autoHideDuration` is user-controlled — no minimum
-
-Passing very short durations (< 3000ms) is technically allowed but violates [WCAG 2.2 SC 2.2.3 Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html). Prefer ≥ 5000ms for messages the user needs to read.
-
-### Custom close icon isn't supported
-
-The severity icon comes from `iconMapping`; the outer `Snackbar` doesn't have an X-close by default. Add one via `alertProps.action=<IconButton onClick={close}><CloseIcon/></IconButton>`.
-
-### Multiple snackbars stack visually
-
-Rendering two `open` snackbars stacks them at the same viewport corner. For queued notifications, use `notistack` or manage a queue in state and render one at a time.
-
-## API
-
-<PropsTable of="FabricSnackbar" />
-
-## See also
-
-- **<a href="../docs/components/dialog/" target="_top">FabricDialog</a>** — for blocking confirmations that require user acknowledgement.
-- **[FabricTooltip](?path=/docs/components-fabrictooltip--overview)** — for hover-only inline hints.
 
 ## Accessibility
 
-- The message is an alert, so screen readers announce it when it appears without moving focus.
-- The auto-hide timer pauses while the pointer is over it or it has focus. Keep messages short, and give people enough time to read them.
-- Don't put the only way to do something in a snackbar. An Undo is fine, as long as the action can be found elsewhere too.
+- The message is an alert, so screen readers announce it when it appears, without moving focus.
+- Give people time to read it: 5 seconds or more, and longer for long messages. Don't put the only way to do something in a snackbar.
 
-## Relation to MUI
+## Limitations
 
-`FabricSnackbar` is MUI `Snackbar` holding a `FabricAlert`, with a shadow and a `title`. To show messages from anywhere without managing state, use [useToast](?path=/docs/components-usetoast--overview).
+- **One at a time.** Two open snackbars in the same corner overlap. [useToast](?path=/docs/components-usetoast--overview) queues them.
+- **Rendered in a portal.** The snackbar is attached to `document.body`, so in tests query it from `screen`, not from the component's container.
+
+## API
+
+Built on MUI [`Snackbar`](https://mui.com/material-ui/api/snackbar/); every MUI prop works except `anchorOrigin`, which `vertical` and `horizontal` replace.
+
+<PropsTable of="FabricSnackbar" />

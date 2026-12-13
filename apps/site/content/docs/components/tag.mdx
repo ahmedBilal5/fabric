@@ -7,68 +7,54 @@ replaces: [components-fabrictag--overview]
 
 import * as TagStories from "../../../../../packages/components/src/FabricTag/FabricTag.stories";
 
-Compact, square-cornered label for metadata, categories, statuses and versions. Built on MUI `Chip`, so `onClick`, `onDelete`, `disabled`, `ref` and `sx` work as on `FabricChip`.
+`FabricTag` is a small label with square corners for categories, keywords, statuses and versions. It's built on MUI's `Chip` with four styles of its own. For filters and pill-shaped labels, use [FabricChip](?path=/docs/components-fabricchip--overview); for a status in a table column, [FabricStatus](?path=/docs/components-fabricstatus--overview).
 
-**Use it for:**
-- Category or keyword labels on rows and cards
-- Status labels in dense tables (`indicator`, `color`)
-- Version labels (`outlined` with `secondaryLabel`)
+```tsx snippet
+<FabricTag label="Billing" />
+<FabricTag variant="indicator" color="running" label="Running" />
+```
 
-**FabricTag vs FabricChip:** chips are pill-shaped and used for filters and status pills. Tags have 4px corners and are used for static labels. Both share the same color names.
+<Example of={TagStories.Default} />
 
 ## Standard
 
-18px high, 10px text. Use `active` for the selected look. Hover and pressed states show when the tag has `onClick`.
+`variant="standard"` (the default) is 18px high with 10px text. `active` gives it the selected look. With `onClick`, it shows hover and pressed states.
 
 <Example of={TagStories.StandardStates} />
 
-## Color
+## Color and indicator
 
-Solid status fill.
+`variant="color"` is a solid status fill. `variant="indicator"` is a tinted fill with a status dot. `color` is `queued`, `running`, `success`, `warning`, `cancelled`, `error`, `suspended`, `archived` or `unknown`.
 
 <Example of={TagStories.Colors} />
-
-## Indicator
-
-Tinted fill with a status dot.
-
 <Example of={TagStories.Indicators} />
 
-## Version
+## Versions and second labels
 
-For versions: `variant="outlined"`, with an optional muted `secondaryLabel`.
+`variant="outlined"` is for versions. `secondaryLabel` adds a muted second part; with `variant="color" color="primary"`, it makes a filled two-part tag.
 
 <Example of={TagStories.Version} />
-
-## Dual
-
-Pass `secondaryLabel` to show a second segment.
-
 <Example of={TagStories.Dual} />
 
-## Colors
+## Removing and disabling
 
-`color` applies to `color` and `indicator` tags: `queued`, `running`, `success`, `warning`, `cancelled`, `error`, `suspended`, `archived`, `unknown`. `primary` is for the dual fill tag.
+`onDelete` adds a remove button. `disabled` dims the tag.
 
-## Limitations
-
-- No `size` prop. Standard tags are 18px high, the other variants 22px.
-- `disabled` on non-standard tags dims the whole tag.
-
-## API
-
-<PropsTable of="FabricTag" />
-
-## See also
-
-- **[FabricChip](?path=/docs/components-fabricchip--overview)**: pill-shaped chips for filters and statuses.
+<Example of={TagStories.Deletable} />
+<Example of={TagStories.Disabled} />
 
 ## Accessibility
 
-- A plain tag is text. With `onClick` it's a button, and a `standard` tag sets `aria-pressed` from `active`, so its selected state is announced.
+- A tag is text. With `onClick` it's a button, and a `standard` tag has `aria-pressed` from `active`, so its selected state is announced.
 - With `onDelete`, Backspace or Delete removes a focused tag.
-- The `indicator` dot is hidden from screen readers; the label carries the meaning.
+- The indicator dot is hidden from screen readers; the label carries the meaning.
 
-## Relation to MUI
+## Limitations
 
-`FabricTag` is built on MUI `Chip`, like `FabricChip`, with square corners and four styles of its own.
+- **No sizes.** Standard tags are 18px high, the others 22px.
+
+## API
+
+Built on MUI [`Chip`](https://mui.com/material-ui/api/chip/); every MUI prop works except `size`, `avatar` and `icon`, and Fabric's own `variant` and `color`.
+
+<PropsTable of="FabricTag" />

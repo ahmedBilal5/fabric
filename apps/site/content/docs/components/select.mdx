@@ -7,110 +7,75 @@ replaces: [components-fabricselect--overview]
 
 import * as SelectStories from "../../../../../packages/components/src/FabricSelect/FabricSelect.stories";
 
-Dropdown picker for one-from-many selections when there are too many options for radios. Extends MUI `Select` with a data-driven `options` API, first-class `error` / `helperText`, and typed `renderValue` that searches both the `options` array and any `<MenuItem>` children.
+`FabricSelect` picks one value from a list that opens on click: an assignee, a country, a filter. It's MUI's `Select` with an `options` list (with icons), a `label`, `helperText` and `error` built in, and `onValueChange`. For a few options that should all stay visible, use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview); to type and filter, or to choose several, use [FabricAutocomplete](?path=/docs/components-fabricautocomplete--overview).
 
-**Use it for:**
-- ≥5 mutually exclusive options ("Assign to..." with all workspace members, "Country" pickers)
-- Filter-bar dropdowns
-- Inline table-cell editors
-- Form fields where the answer set is finite but too long for radios
-
-**Do not use for:** ≤4 options where every choice matters (use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview)) · free-text with suggestions (use MUI `Autocomplete`) · multi-select (compose with MUI's `Select multiple` pattern).
-
-**Quick links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/components/src/FabricSelect/index.tsx) · [WAI-ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/) · [Material Design guidance](https://m2.material.io/components/menus#exposed-dropdown-menu)
-
-## Basic select
-
-Pass `options` as an array — each item is `{ value, label, icon?, disabled? }`. Label + helper text auto-wired via `useId()`.
+```tsx snippet
+<FabricSelect
+  label="Assignee"
+  value={assignee}
+  onValueChange={setAssignee}
+  options={[
+    { value: "ana", label: "Ana Ruiz" },
+    { value: "ben", label: "Ben Ito" },
+  ]}
+/>
+```
 
 <Example of={SelectStories.Default} />
 
-## Sizes
+## Options
 
-`size="small" | "medium"` — small fits inline in table cells and dense filter rows.
-
-<Example of={SelectStories.SizeVariants} />
-
-## Custom `<MenuItem>` children
-
-When `options` doesn't fit (dividers, subheaders, custom menu-item content), pass children instead.
-
-<Example of={SelectStories.ChildrenSlot} />
-
-## Icons per option
-
-Each option's `icon` accepts a `ReactNode`, or an image URL string.
+Each option has a `value`, a `label`, and an optional `icon` and `disabled`. An `icon` is a node or an image URL.
 
 <Example of={SelectStories.WithIcons_ReactNode} />
 <Example of={SelectStories.WithIcons_URL} />
+<Example of={SelectStories.DisabledOption} />
 
-## Show value alongside label
+For dividers, subheaders or custom rows, pass MUI `MenuItem`s as children instead. With both, the children come after the `options`.
 
-`showValue` renders `label (value)` — useful for internal admin pickers where the underlying ID is meaningful.
+<Example of={SelectStories.ChildrenSlot} />
+
+## Showing the value
+
+The closed select shows the chosen option's label. `showValue` adds the value in brackets, for pickers where the id matters. `renderValue(selected)` draws the closed select yourself.
 
 <Example of={SelectStories.ShowValue} />
-
-## Custom `renderValue`
-
-Override the closed-state rendering — icon + label + status pill, formatted decimals, custom truncation, etc.
-
 <Example of={SelectStories.CustomRenderValue} />
 
-## Required and error
+## Size
 
-`required` adds the asterisk; `error` colors the outline and helper text. Compose with a helper-text message for validation.
+`size` is `medium` (the default) or `small`, for table cells and filter bars.
+
+<Example of={SelectStories.SizeVariants} />
+
+## Required and errors
+
+`required` adds an asterisk to the label. `error` turns the outline and `helperText` red.
 
 <Example of={SelectStories.RequiredAndError} />
 
-## Disabled option
+## Handling changes
 
-Per-option `disabled: true` disables specific choices without disabling the whole select.
-
-<Example of={SelectStories.DisabledOption} />
-
-## Handlers
-
-Both handlers fire when set: `onChange(event, child)` first, then `onValueChange(value, event, child)`. Use `onChange` with form libraries and `onValueChange` for the common case.
+`onValueChange(value, event, child)` receives the chosen value. `onChange(event, child)` is MUI's handler, for form libraries. With both, `onChange` runs first.
 
 <Example of={SelectStories.OnChangeAndOnValueChange} />
 
-## Kitchen sink
+## Layout
 
-<Example of={SelectStories.KitchenSink} />
-
-## Limitations
-
-### `options` vs `children` — both are supported
-
-Unlike [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview), FabricSelect accepts either. If you pass both, children render after the `options` items.
-
-### `renderValue` typing
-
-`renderValue` is typed as `(selected: string) => ReactNode`. Multi-select generic (`Select<T[]>`) isn't currently exposed — use raw MUI `Select` for multi-select scenarios.
-
-### `containerSx` vs `sx`
-
-`containerSx` targets the outer `<FormControl>` wrapper (`minWidth`, layout); `sx` targets the inner `<Select>`. Keeping them separate means `minWidth` and layout styles land where you expect.
-
-### No multi-select shortcut
-
-Set `multiple` via `SelectProps` and manage the value as `string[]` — Fabric doesn't add a helper because the multi-select UX (chips? checkbox items? Bulk actions?) is highly context-specific.
-
-## API
-
-<PropsTable of="FabricSelect" />
-
-## See also
-
-- **[FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview)** — when there are ≤4 mutually-exclusive options and space allows.
-- **[FabricTextField](?path=/docs/components-fabrictextfield--overview)** — inline text input; the search-mode variant is a common filter-bar sibling.
+`sx` styles the select. `containerSx` styles the `FormControl` around it, for `minWidth` and layout.
 
 ## Accessibility
 
-- The select is a combobox button named by its `label`, and `helperText` is linked with `aria-describedby`.
-- Enter, Space or the down arrow opens the list. Arrow keys move, typing a letter jumps to the next option that starts with it, Enter chooses and Escape closes.
+- The select is a combobox named by its `label`, described by its `helperText`.
+- Enter, Space or the down arrow opens the list. Arrow keys move, typing jumps to an option starting with that letter, Enter chooses and Escape closes.
 - Option icons are decorative; the label names each option.
 
-## Relation to MUI
+## Limitations
 
-`FabricSelect` extends MUI `Select` with an `options` list (with icons), `label`, `error`, `helperText` and an `onValueChange` shorthand. MUI `MenuItem` children still work.
+- **One value.** The value is a string. For several values, use [FabricAutocomplete](?path=/docs/components-fabricautocomplete--overview) with `multiple`.
+
+## API
+
+Built on MUI [`Select`](https://mui.com/material-ui/api/select/) inside a `FormControl`; every `Select` prop works.
+
+<PropsTable of="FabricSelect" />

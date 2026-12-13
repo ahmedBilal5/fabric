@@ -55,7 +55,7 @@ export const Default: Story = {
 
 export const BareNoLabel: Story = {
   name: "Bare (no label)",
-  args: { defaultChecked: true },
+  args: { defaultChecked: true, slotProps: { input: { "aria-label": "Email notifications" } } },
   parameters: {
     docs: {
       description: {
@@ -64,6 +64,10 @@ export const BareNoLabel: Story = {
           "no wrapper div. Use it inside a table cell or next to your own label.",
       },
     },
+  },
+  play: async ({ canvasElement }) => {
+    const toggle = within(canvasElement).getByRole("switch", { name: "Email notifications" });
+    await expect(toggle).toBeChecked();
   },
 };
 

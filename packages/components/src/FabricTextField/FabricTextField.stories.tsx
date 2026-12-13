@@ -179,7 +179,7 @@ export const Search: Story = {
     return (
       <FabricTextField
         search
-        placeholder="Search"
+        placeholder="Search orders"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         searchPaperProps={{ sx: fieldWidth }}
@@ -188,7 +188,9 @@ export const Search: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByPlaceholderText("Search");
+    // A search landmark, and an input named by its placeholder text.
+    await expect(canvas.getByRole("search")).toBeInTheDocument();
+    const input = canvas.getByRole("textbox", { name: "Search orders" });
     await expect(canvas.queryByRole("button", { name: "clear search" })).toBeNull();
     await userEvent.type(input, "orders{Enter}");
     await expect(input).toHaveValue("orders");

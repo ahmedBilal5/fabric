@@ -1,17 +1,13 @@
 ---
 title: Status
-description: A record's state as a coloured dot and a word, such as Active or Overdue.
+description: A record's state as a colored dot and a word, such as Active or Overdue.
 nav: Components/FabricStatus/Overview
 replaces: [components-fabricstatus--overview]
 ---
 
 import * as StatusStories from "../../../../../packages/components/src/FabricStatus/FabricStatus.stories";
 
-A colored dot with a short label for the state of a record, job or service: "Active", "Failed", "Deploying".
-
-**Use it for:** status columns in tables, list rows, page headers and detail panels, wherever several statuses sit side by side.
-
-**Use `FabricTag` instead** when the status needs more weight, for example a single status badge next to a page title.
+`FabricStatus` shows the state of a record, job or service as a colored dot and a short label: "Active", "Failed", "Deploying". It fits status columns and list rows, where many sit side by side. For a status that needs more weight, such as one next to a page title, use [FabricTag](?path=/docs/components-fabrictag--overview); for saving and syncing, [FabricProgressChip](?path=/docs/components-fabricprogresschip--overview).
 
 ```tsx snippet
 <FabricStatus status="success" label="Active" />
@@ -22,17 +18,17 @@ A colored dot with a short label for the state of a record, job or service: "Act
 
 ## Statuses
 
-The colors are the theme's semantic palette, the same ones `FabricTag` and `FabricChip` use, so they follow dark mode and any brand overrides.
+The colors come from the theme's status palette, the same ones `FabricTag` and `FabricChip` use, so they follow dark mode and brand themes.
 
 <Example of={StatusStories.AllStatuses} />
 
 ## Work in progress
 
-`pulse` adds a soft ripple. It stops for people who turn on reduced motion in their system settings.
+`pulse` adds a ripple to the dot. With reduced motion turned on, the dot stays still.
 
 <Example of={StatusStories.Pulsing} />
 
-## Sizes
+## Size
 
 `size="sm"` fits dense tables.
 
@@ -40,24 +36,23 @@ The colors are the theme's semantic palette, the same ones `FabricTag` and `Fabr
 
 ## Dot only
 
-Where space is tight, drop the label and pass `aria-label`; the dot is then announced as an image with that name. Consider a tooltip so sighted users can read it too.
+Leave out `label` and pass `aria-label`: the dot is then an image with that name. Add a tooltip so sighted users can read it too.
 
 <Example of={StatusStories.DotOnly} />
 
 ## Long labels
 
-Labels wrap; the dot stays aligned with the first line.
+Labels wrap, and the dot stays beside the first line.
 
 <Example of={StatusStories.LongLabel} />
 
 ## Accessibility
 
-- Color is never the only signal: always show a label, or give a dot-only status an `aria-label`.
-- The dot is hidden from screen readers when a label is present.
-- The pulse animation respects `prefers-reduced-motion`.
+- With a label, the dot is hidden from screen readers and the label is read.
+- Without one, `aria-label` names the dot. Color is never the only signal.
 
-## Relation to MUI
+## API
 
-MUI has no status component; `FabricStatus` is a plain `<span>` styled with theme variables. It accepts `sx`, `className`, a ref and any span attribute.
+MUI has no status component: `FabricStatus` is a `span` styled with theme variables. It takes `sx`, `className`, a ref and any `span` attribute.
 
 <PropsTable of="FabricStatus" />

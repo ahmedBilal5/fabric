@@ -227,7 +227,8 @@ export function FabricFilterBar({
           onChange={(e) => onSearchChange(e.target.value)}
           onClear={() => onSearchChange("")}
           slotProps={{ htmlInput: { "aria-label": searchPlaceholder } }}
-          searchPaperProps={{ sx: { width: { xs: "100%", sm: 260 } } }}
+          // The bar is the search landmark, so the box inside isn't another one.
+          searchPaperProps={{ role: undefined, sx: { width: { xs: "100%", sm: 260 } } }}
         />
       )}
       {filters.map((def) => (
