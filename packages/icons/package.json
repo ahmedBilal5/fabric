@@ -1,6 +1,6 @@
 {
   "name": "@fabric-kit/icons",
-  "version": "0.1.1",
+  "version": "0.3.0",
   "description": "Tree-shakeable icon set for Fabric, based on Google Material Symbols.",
   "license": "MIT",
   "author": "Ahmed Bilal",

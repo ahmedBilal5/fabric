@@ -1,5 +1,20 @@
 # @fabric-kit/primitives
 
+## 0.3.0
+
+### Minor Changes
+
+- 4cf7cd8: **Breaking:** rename `Show` and `Hide` to `FabricShow` and `FabricHide`, and `ShowProps` and `HideProps` to `FabricShowProps` and `FabricHideProps`.
+- 87c124f: **Breaking:** remove `spacingScale`. It was `spacing` from `@fabric-kit/design-tokens` under another name; import that instead.
+
+### Patch Changes
+
+- Updated dependencies [5e2aad5]
+- Updated dependencies [086ab1f]
+- Updated dependencies [4cf7cd8]
+  - @fabric-kit/theme@0.3.0
+  - @fabric-kit/design-tokens@0.3.0
+
 ## 0.1.2
 
 ### Patch Changes
