@@ -6,7 +6,7 @@ nav: Advanced Components/FabricTreeView
 
 import * as Stories from "../../../../../packages/advanced-components/tree-view/docs/FabricTreeView.stories";
 
-`FabricTreeView` shows nested data: folders, categories, data models, org charts. It wraps the free MUI X `SimpleTreeView` with Fabric's styling.
+`FabricTreeView` shows nested data: folders, categories, data models, org charts. It's the free MUI X `SimpleTreeView` with Fabric's styling, a `nodes` list and file-browser columns. For a flat list, use [FabricListItemSimple](?path=/docs/components-fabriclistitemsimple--overview) or a [FabricDatagrid](?path=/docs/advanced-components-fabricdatagrid--overview).
 
 ```bash
 pnpm add @fabric-kit/tree-view @mui/x-tree-view
@@ -57,16 +57,19 @@ Every MUI X prop works: `defaultExpandedItems` or controlled `expandedItems`, `s
 
 <Example of={Stories.CustomIcons} />
 
-## API
-
-<PropsTable of="FabricTreeView" />
-
 ## Accessibility
 
 - The tree uses the ARIA tree pattern: it's one Tab stop, and arrow keys move through it. Right opens a branch and Left closes it, Home and End jump to the first and last item, and typing a letter jumps to the next item that starts with it.
 - Enter or Space selects an item. With `multiSelect`, Shift and Ctrl/Cmd extend the selection.
 - Give the tree a name with `aria-label` when no heading labels it.
 
-## Relation to MUI X
+## Limitations
 
-It's the free MUI X `SimpleTreeView` with every prop passed through, plus `nodes`, `columns` and the style presets. `RichTreeView` features such as drag-and-drop reordering and lazy loading are Pro, and Fabric doesn't use them.
+- **Columns are visual.** The header row isn't linked to the cells, and a screen reader reads each item's column values as part of its name. Keep column values short, or leave out `columns` where they matter.
+- **No Pro features.** Drag-and-drop reordering and lazy loading are MUI X Pro features, and Fabric doesn't use them.
+
+## API
+
+Built on the free MUI X [`SimpleTreeView`](https://mui.com/x/api/tree-view/simple-tree-view/); every prop works. Fabric adds `nodes`, `columns` and the style presets.
+
+<PropsTable of="FabricTreeView" />

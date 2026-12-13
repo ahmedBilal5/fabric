@@ -9,11 +9,7 @@ import * as DateTimePickerStories from "../../../../../packages/advanced-compone
 
 `FabricDateTimePicker` picks a date and a time of day as one value. Its popup has a calendar beside hour, minute and second columns, with a readout of the time and an AM/PM toggle.
 
-**Use it for** one moment: when a meeting starts, a cutoff, when something is scheduled to publish.
-
-**Use something else for** a date only ([FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)), a time only ([FabricTimePicker](?path=/docs/advanced-components-fabrictimepicker--overview)) or a range ([FabricDateRangePicker](?path=/docs/advanced-components-fabricdaterangepicker--overview)).
-
-**Links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/advanced-components/date-picker/src/FabricDateTimePicker/index.tsx) · [MUI X Date Time Picker](https://mui.com/x/react-date-pickers/date-time-picker/)
+Use it for one moment: when a meeting starts, a cutoff, when something is scheduled to publish. Use something else for a date only ([FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)), a time only ([FabricTimePicker](?path=/docs/advanced-components-fabrictimepicker--overview)) or a range ([FabricDateRangePicker](?path=/docs/advanced-components-fabricdaterangepicker--overview)).
 
 <Example of={DateTimePickerStories.Default} />
 
@@ -41,16 +37,14 @@ Seconds show by default. Most scheduling only needs minutes: `withSeconds={false
 
 <Example of={DateTimePickerStories.States} />
 
-## API
-
-<PropsTable of="FabricDateTimePicker" />
-
 ## Accessibility
 
 - The field is a group of date and time sections named by its label. Type into each section, or change it with the up and down arrows.
 - The popup is a dialog with "Date" and "Time" headings. Arrow keys move around the calendar and up and down each time column, and Escape closes it.
 - `helperText` is linked with `aria-describedby`, and `error` sets `aria-invalid`.
 
-## Relation to MUI X
+## API
 
-It's the free MUI X `DateTimePicker` with Fabric's time panel in place of MUI's clock: a readout, one-step columns and an AM/PM toggle instead of a meridiem column.
+Built on the free MUI X [`DateTimePicker`](https://mui.com/x/api/date-pickers/date-time-picker/), with Fabric's time panel in place of MUI's clock. Every MUI X prop works, except that `value` and `onChange` use plain dates.
+
+<PropsTable of="FabricDateTimePicker" />

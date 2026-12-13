@@ -106,6 +106,15 @@ export const ErrorState: Story = {
       />
     );
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // The helper text under the pair describes both fields.
+    for (const name of [/From/, /To/]) {
+      await expect(canvas.getByRole("group", { name })).toHaveAccessibleDescription(
+        "Both dates are required.",
+      );
+    }
+  },
 };
 
 export const Disabled: Story = {

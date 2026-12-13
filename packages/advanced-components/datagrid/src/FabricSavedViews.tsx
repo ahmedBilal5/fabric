@@ -96,6 +96,7 @@ export function FabricSavedViews<T>({
   const items: FabricMenuItem[] = views.map((v, i) => ({
     label: v.name,
     selected: v.id === active?.id,
+    checked: v.id === active?.id,
     icon: v.id === active?.id ? <Check fontSize="small" /> : <span />,
     onClick: run(() => onSelect(v.id)),
     divideAfter: i === views.length - 1,

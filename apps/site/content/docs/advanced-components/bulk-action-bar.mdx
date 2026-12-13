@@ -7,11 +7,7 @@ replaces: [advanced-components-fabricbulkactionbar--overview]
 
 import * as BarStories from "../../../../../packages/advanced-components/datagrid/docs/FabricBulkActionBar.stories";
 
-The bar that appears when rows are selected: how many are selected, what you can do with them, "Select all N" and a way to clear the selection.
-
-**Use it for:** acting on several rows at once (export, archive, delete, change owner).
-
-**Don't use it for:** actions on a single row (put those in the row's menu) or page-level actions such as "New invoice" (put those in `FabricPageHeader`).
+`FabricBulkActionBar` appears when rows are selected: how many, what you can do with them, "Select all N" and a way to clear the selection. Use it to act on several rows at once: export, archive, delete, change owner. Put actions on one row in the row's menu, and page actions such as "New invoice" in [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs).
 
 ```tsx
 import { FabricButton } from '@fabric-kit/components';
@@ -66,11 +62,11 @@ Actions wrap under the count.
 
 - The bar is a `toolbar` named "Bulk actions" and described by the count.
 - A polite live region announces "3 invoices selected" as the selection changes, so screen-reader users hear it without moving focus.
-- Escape inside the bar clears the selection. The clear button is named "Clear selection".
+- Tab moves between its buttons. Escape inside the bar clears the selection, and the clear button is named "Clear selection".
 - With `variant="inline"`, reserve the bar's height above the grid (or swap it with your grid toolbar) so the page doesn't jump when the bar appears.
 
-## Relation to MUI
+## API
 
-MUI X has no bulk action bar in its free tier. This is a Fabric component that sits next to `FabricDatagrid` and uses Fabric buttons and menus.
+MUI X has no bulk action bar in its free tier. It's built from Fabric buttons and [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview).
 
 <PropsTable of="FabricBulkActionBar" />

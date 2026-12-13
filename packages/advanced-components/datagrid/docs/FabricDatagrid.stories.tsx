@@ -1,7 +1,7 @@
 import { GridActionsCellItem } from "@mui/x-data-grid";
 import type { GridActionsColDef, GridColDef } from "@mui/x-data-grid";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import DeleteIcon from "@fabric-kit/icons/Delete";
 import EditIcon from "@fabric-kit/icons/Edit";
 import { FabricDatagrid } from "../src";
@@ -161,6 +161,32 @@ export const Multiselect: Story = {
         opacity: 1,
       },
     },
+  },
+};
+
+/**
+ * Checkbox selection with Fabric's default: unchecked boxes show on hover and keyboard focus,
+ * and always on touch screens.
+ */
+export const CheckboxSelection: Story = {
+  name: "Checkbox selection",
+  args: {
+    rows: sampleRows.slice(0, 6),
+    columns: baseColumns,
+    checkboxSelection: true,
+    hideFooter: true,
+  },
+  play: async ({ canvasElement }) => {
+    const grid = within(canvasElement).getByRole("grid");
+    const opacityOf = (el: Element) =>
+      getComputedStyle(el.closest(".MuiCheckbox-root") as Element).opacity;
+    const [selectAll, firstRow] = within(grid).getAllByRole("checkbox");
+    await expect(opacityOf(firstRow)).toBe("0");
+    // Tab reaches the header checkbox; the down arrow moves to the first row's.
+    await userEvent.tab();
+    await waitFor(() => expect(opacityOf(selectAll)).toBe("1"));
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(opacityOf(firstRow)).toBe("1"));
   },
 };
 

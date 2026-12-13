@@ -7,13 +7,7 @@ replaces: [advanced-components-fabricdaterangepicker--overview]
 
 import * as RangeStories from "../../../../../packages/advanced-components/date-picker/src/FabricDateRangePicker/FabricDateRangePicker.stories";
 
-`FabricDateRangePicker` picks a start and an end date, with optional quick ranges such as "Last 30 days". It's built from two `FabricDatePicker`s, so it needs no MUI X Pro license.
-
-**Use it for** report and filter ranges, validity periods and scheduling windows.
-
-**Use something else for** a single date ([FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)). For a range with times, use two `FabricDateTimePicker`s.
-
-**Links:** [Source](https://github.com/ahmedBilal5/fabric/blob/main/packages/advanced-components/date-picker/src/FabricDateRangePicker/index.tsx)
+`FabricDateRangePicker` picks a start and an end date, with optional quick ranges such as "Last 30 days". It's built from two [FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)s, so it needs no MUI X Pro license. Use it for report and filter ranges, validity periods and scheduling windows. For a range with times, use two `FabricDateTimePicker`s.
 
 <Example of={RangeStories.Default} />
 
@@ -29,7 +23,7 @@ const [range, setRange] = useState<FabricDateRange>({ start: null, end: null });
 
 - Each side limits the other: the start can't be after the end, and the end can't be before the start. The calendars can't produce a backwards range.
 - `onChange` gets the whole range whenever either side changes. `onStartChange` and `onEndChange` fire after it if you need one side.
-- The sides are labelled "From" and "To"; change them with `startLabel` and `endLabel`.
+- The sides are labeled "From" and "To"; change them with `startLabel` and `endLabel`.
 - On phones the two fields stack. On wider screens they share a row and grow evenly, unless you set `pickerWidth`.
 
 <Example of={RangeStories.Controlled} />
@@ -57,16 +51,18 @@ To choose your own, pass a list. `dateRangePresets` has `today`, `yesterday`, `l
 <Example of={RangeStories.ErrorState} />
 <Example of={RangeStories.Disabled} />
 
-## API
-
-<PropsTable of="FabricDateRangePicker" />
-
 ## Accessibility
 
 - Each side is a full date picker with its own label, keyboard support and calendar dialog (see [FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)).
 - The quick ranges are a group named "Quick ranges". Each is a toggle button, and the one matching the range has `aria-pressed="true"`.
-- `helperText` shows under the pair but isn't yet linked to the fields, so screen readers don't announce it. Until it is, put essential instructions in the labels.
+- `helperText` shows under the pair and describes both fields.
 
-## Relation to MUI X
+## Limitations
 
-MUI X's own `DateRangePicker` is a Pro feature. This one composes two free `DatePicker`s instead, so ranges are two fields rather than one field with a two-month calendar.
+- **Two fields.** MUI X's own `DateRangePicker` is a Pro feature. This one uses two free date pickers, so a range is two fields and two calendars, not one field with a two-month calendar.
+
+## API
+
+Built from two `FabricDatePicker`s (MUI X [`DatePicker`](https://mui.com/x/api/date-pickers/date-picker/)).
+
+<PropsTable of="FabricDateRangePicker" />

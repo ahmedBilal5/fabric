@@ -27,7 +27,7 @@ import type { SxProps, Theme } from "@mui/material/styles";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs, { type Dayjs } from "dayjs";
-import { forwardRef, memo, type ReactNode, useCallback, useMemo } from "react";
+import { forwardRef, memo, type ReactNode, useCallback, useId, useMemo } from "react";
 import { FabricDatePicker, type FabricDatePickerValue } from "../FabricDatePicker";
 import { defaultDateRangePresets, type FabricDateRangePreset, matchPreset } from "./presets";
 
@@ -156,6 +156,13 @@ const FabricDateRangePickerImpl = forwardRef<HTMLDivElement, FabricDateRangePick
           : minDate
         : (startAsDayjs ?? minDate);
 
+    // The helper text sits under the pair, so both fields point to it.
+    const helperId = useId();
+    const describedBy =
+      helperText !== undefined
+        ? { textField: { slotProps: { input: { "aria-describedby": helperId } } } }
+        : undefined;
+
     return (
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <Box ref={ref} sx={sx}>
@@ -215,6 +222,7 @@ const FabricDateRangePickerImpl = forwardRef<HTMLDivElement, FabricDateRangePick
               maxDate={startMax}
               width={pickerWidth}
               containerSx={{ minWidth: 0, flex: pickerWidth === undefined ? 1 : undefined }}
+              slotProps={describedBy}
             />
             <Typography
               component="span"
@@ -238,10 +246,12 @@ const FabricDateRangePickerImpl = forwardRef<HTMLDivElement, FabricDateRangePick
               maxDate={maxDate}
               width={pickerWidth}
               containerSx={{ minWidth: 0, flex: pickerWidth === undefined ? 1 : undefined }}
+              slotProps={describedBy}
             />
           </Box>
           {helperText !== undefined && (
             <Typography
+              id={helperId}
               variant="caption"
               sx={{
                 display: "block",
