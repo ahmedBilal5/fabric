@@ -100,7 +100,17 @@ import { spacing, radii, duration, status } from '@fabric-kit/design-tokens';
 const chartColors = [status.running, status.success, status.warning];
 ```
 
-Inside components, prefer theme paths (`'primary.main'`) or CSS variables (`var(--mui-palette-primary-main)`): they switch with the color mode, while raw token values don't. See [Design tokens](?path=/docs/foundations-design-tokens-overview--docs) for every group.
+Inside components, prefer theme paths (`'primary.main'`) or CSS variables (`var(--mui-palette-primary-main)`): they switch with the color mode, while raw token values don't. For a Fabric text style, use `textVariantStyle` from `@fabric-kit/theme` instead of spreading `textVariant`, so it takes the theme's font:
+
+```tsx snippet
+import { textVariantStyle } from '@fabric-kit/theme';
+
+<Box sx={(theme) => ({ ...textVariantStyle(theme, 'bodyMd'), color: 'text.secondary' })}>
+  Invoices are sent on the first of each month.
+</Box>;
+```
+
+See [Design tokens](?path=/docs/foundations-design-tokens-overview--docs) for every group.
 
 ## Color modes
 

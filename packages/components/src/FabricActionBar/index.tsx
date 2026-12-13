@@ -23,8 +23,9 @@
  * ```
  */
 
-import { fontWeight, iconSize, radii, spacing, textVariant } from "@fabric-kit/design-tokens";
+import { fontWeight, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
 import EditOutlinedIcon from "@fabric-kit/icons/EditOutlined";
+import { textVariantStyle } from "@fabric-kit/theme";
 import { Box, ButtonBase, Typography } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import React, { forwardRef, memo, type ReactNode, useState } from "react";
@@ -77,12 +78,12 @@ export interface FabricActionBarProps {
 }
 
 // Page-title style: heading font 16/18 SemiBold. Used when `heading.variant` is not set.
-const PAGE_TITLE_SX: SxProps<Theme> = {
-  ...textVariant.pageTitleLg,
+const PAGE_TITLE_SX: SxProps<Theme> = (theme) => ({
+  ...textVariantStyle(theme, "pageTitleLg"),
   fontWeight: fontWeight.semiBold,
   lineHeight: 1.125,
   textTransform: "none",
-};
+});
 
 // Text buttons in the bar use the muted header label color.
 const TEXT_CONTROL_SX: SxProps<Theme> = { color: "var(--mui-palette-appShell-text)" };

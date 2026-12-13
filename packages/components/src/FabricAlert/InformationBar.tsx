@@ -19,13 +19,14 @@
  * ```
  */
 
-import { iconSize, spacing, textVariant } from "@fabric-kit/design-tokens";
+import { iconSize, spacing } from "@fabric-kit/design-tokens";
 import CancelOutlinedIcon from "@fabric-kit/icons/CancelOutlined";
 import CheckCircleOutlineOutlinedIcon from "@fabric-kit/icons/CheckCircleOutlineOutlined";
 import CloseIcon from "@fabric-kit/icons/Close";
 import ErrorOutlineOutlinedIcon from "@fabric-kit/icons/ErrorOutlineOutlined";
 import InfoOutlinedIcon from "@fabric-kit/icons/InfoOutlined";
 import WarningAmberIcon from "@fabric-kit/icons/WarningAmber";
+import { textVariantStyle } from "@fabric-kit/theme";
 import { IconButton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import React, { forwardRef, type HTMLAttributes, memo, type ReactNode } from "react";
@@ -84,7 +85,7 @@ const Bar = styled("div", {
     padding: `${spacing.sm}px ${spacing.xl}px`,
     backgroundColor: `var(--mui-palette-semantic-${state}-bg)`,
     color: textPrimary,
-    ...textVariant.bodyMd,
+    ...textVariantStyle(theme, "bodyMd"),
     "& .FabricInformationBar-icon": {
       display: "inline-flex",
       flexShrink: 0,
@@ -102,7 +103,7 @@ const Bar = styled("div", {
     },
     [theme.breakpoints.down("sm")]: {
       padding: `${theme.spacing(1.5)} ${spacing.xl}px`,
-      ...textVariant.bodySm,
+      ...textVariantStyle(theme, "bodySm"),
       lineHeight: 14 / 12,
       "& .FabricInformationBar-icon .MuiSvgIcon-root, & .FabricInformationBar-close .MuiSvgIcon-root":
         { fontSize: iconSize.sm },

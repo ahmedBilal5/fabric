@@ -20,7 +20,8 @@
  * ```
  */
 
-import { brand, dark, radii, shadows, spacing, text, textVariant } from "@fabric-kit/design-tokens";
+import { brand, dark, radii, shadows, spacing, text } from "@fabric-kit/design-tokens";
+import { textVariantStyle } from "@fabric-kit/theme";
 import { Tooltip, type TooltipProps } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { memo, type ReactNode, useMemo } from "react";
@@ -44,7 +45,7 @@ const toArray = (sx?: SxProps<Theme>) => (Array.isArray(sx) ? sx : sx ? [sx] : [
 const tooltipSx =
   (variant: FabricTooltipVariant) =>
   (theme: Theme): SxProps<Theme> => ({
-    ...textVariant.bodyMd,
+    ...textVariantStyle(theme, "bodyMd"),
     padding: `${spacing.xs}px ${spacing.sm}px`,
     borderRadius: `${radii.md}px`,
     // `filter` (not boxShadow) so the shadow follows the arrow too.
