@@ -1,5 +1,18 @@
 # @fabric-kit/canvas-builder
 
+## 0.5.0
+
+### Patch Changes
+
+- e13f859: Rename a canvas node from the keyboard. The node toolbar has a Rename button, and `renderNodeToolbar` receives `onNodeRename` to open the label editor. Escape now cancels a rename. `FabricCanvasWorkspaceTopBar` no longer lets its items overlap at narrow widths: the title shortens with an ellipsis and the actions wrap onto another row.
+- Updated dependencies [7c04dc4]
+- Updated dependencies [5f80a08]
+- Updated dependencies [41b506b]
+  - @fabric-kit/design-tokens@0.5.0
+  - @fabric-kit/primitives@0.5.0
+  - @fabric-kit/components@0.5.0
+  - @fabric-kit/icons@0.5.0
+
 ## 0.4.0
 
 ### Patch Changes

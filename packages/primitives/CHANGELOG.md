@@ -1,5 +1,32 @@
 # @fabric-kit/primitives
 
+## 0.5.0
+
+### Patch Changes
+
+- 5f80a08: Fabric's text styles now take the theme's font everywhere, finishing the `typography.fontFamily` fix.
+
+  - **theme:** New `textVariantStyle(theme, name)`, which returns a `textVariant` text style with the theme's font: the heading font for display, page title and heading styles, and the body font for the rest. Use it instead of spreading `textVariant`.
+  - **primitives:** `FabricText` uses `textVariantStyle`.
+  - **components:** Alerts and information bars, tabs, tooltips, steppers, checkbox, radio and switch labels, and the action bar title use `textVariantStyle`. Before, they set Fabric's font even when the theme had another.
+  - **layout:** The top bar's badge count uses `textVariantStyle`.
+
+  With Fabric's default theme nothing changes.
+
+- 41b506b: `typography.fontFamily` in `createFabricTheme` now changes the font everywhere. Before, Fabric set its own font on every text variant and in several components, so the option changed almost nothing.
+
+  - **theme:** Your font now applies to every text variant you don't set a font for yourself. Buttons and dialogs read the theme's font.
+  - **primitives:** `FabricText`'s `textVariant` styles use the theme's font: the heading font (`h6`) for the display, page title and heading styles, and the body font for the others.
+  - **components:** Avatars, card headers, card rows, menus, button menus and `FabricListItemSimple` use the theme's font.
+
+  With Fabric's default theme nothing changes.
+
+- Updated dependencies [7c04dc4]
+- Updated dependencies [5f80a08]
+- Updated dependencies [41b506b]
+  - @fabric-kit/design-tokens@0.5.0
+  - @fabric-kit/theme@0.5.0
+
 ## 0.4.0
 
 ### Patch Changes
