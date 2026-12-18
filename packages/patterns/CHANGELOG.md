@@ -1,5 +1,20 @@
 # @fabric-kit/patterns
 
+## 0.6.1
+
+### Patch Changes
+
+- Updated dependencies [9c0a328]
+  - @fabric-kit/theme@0.6.1
+  - @fabric-kit/forms@0.6.1
+  - @fabric-kit/components@0.6.1
+  - @fabric-kit/datagrid@0.6.1
+  - @fabric-kit/date-picker@0.6.1
+  - @fabric-kit/design-tokens@0.6.1
+  - @fabric-kit/icons@0.6.1
+  - @fabric-kit/layout@0.6.1
+  - @fabric-kit/primitives@0.6.1
+
 ## 0.6.0
 
 ### Patch Changes

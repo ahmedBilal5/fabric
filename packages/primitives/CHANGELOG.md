@@ -1,5 +1,13 @@
 # @fabric-kit/primitives
 
+## 0.6.1
+
+### Patch Changes
+
+- Updated dependencies [9c0a328]
+  - @fabric-kit/theme@0.6.1
+  - @fabric-kit/design-tokens@0.6.1
+
 ## 0.6.0
 
 ### Patch Changes
