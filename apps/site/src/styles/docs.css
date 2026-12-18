@@ -810,3 +810,18 @@
 .theme-builder__status:empty {
   display: none;
 }
+.theme-builder__radius {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+}
+.theme-builder__radius input {
+  flex: 1;
+  min-inline-size: 0;
+  accent-color: var(--color-accent);
+}
+.theme-builder__radius output {
+  min-inline-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}

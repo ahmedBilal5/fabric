@@ -8,7 +8,7 @@ import "@fontsource/geist/600.css";
 import "@fontsource/geist/700.css";
 import "@fontsource/geist-mono/400.css";
 
-import { CssBaseline, ThemeProvider } from "@mui/material";
+import { CssBaseline, type Theme, ThemeProvider } from "@mui/material";
 import { useColorScheme } from "@mui/material/styles";
 import { useDarkMode } from "storybook-dark-mode";
 import { sbDarkTheme, sbLightTheme } from "./sb-themes";
@@ -60,9 +60,14 @@ export const globalTypes = {
 export const initialGlobals = { brand: DEFAULT_BRAND };
 
 export const decorators = [
-  (Story: React.ComponentType, context: { globals: Record<string, unknown> }) => {
+  (
+    Story: React.ComponentType,
+    context: { globals: Record<string, unknown>; parameters: { fabricTheme?: Theme } },
+  ) => {
+    // A story can replace the root theme with `parameters.fabricTheme`. Use it to test theme
+    // options that become CSS variables, which a nested ThemeProvider doesn't emit again.
     return (
-      <ThemeProvider theme={brandTheme(context.globals.brand)}>
+      <ThemeProvider theme={context.parameters.fabricTheme ?? brandTheme(context.globals.brand)}>
         <CssBaseline enableColorScheme />
         <SyncColorScheme />
         <Story />

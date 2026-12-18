@@ -888,9 +888,11 @@ const ShapeSection = () => {
     <>
       <H2>Shape & Border Radius</H2>
       <Desc>
-        The theme's default <InlineCode>borderRadius</InlineCode> is{" "}
-        <InlineCode>{radii.md}px</InlineCode> (radii.md). Buttons use{" "}
-        <InlineCode>radii.full</InlineCode> for pill shapes. The full radius scale:
+        The theme's base <InlineCode>shape.borderRadius</InlineCode> is{" "}
+        <InlineCode>{radii.md}px</InlineCode>. Components use <InlineCode>radius</InlineCode> from{" "}
+        <InlineCode>@fabric-kit/theme</InlineCode>, multiples of the base, so changing it changes
+        every corner. Buttons use <InlineCode>radius.full</InlineCode> for pill shapes. The scale at
+        the default base:
       </Desc>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         {radiiEntries.map(([name, value]) => (
@@ -1067,7 +1069,7 @@ const OverridesSection = () => {
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <Card label="MuiButton">
           <div style={{ fontSize: 13, color: p.text.primary, lineHeight: 1.6 }}>
-            <strong>Pill radius</strong> — <InlineCode>borderRadius: radii.full</InlineCode>
+            <strong>Pill radius</strong> — <InlineCode>borderRadius: radius.full</InlineCode>
             <br />
             <strong>No text transform</strong> — <InlineCode>textTransform: "none"</InlineCode>
           </div>

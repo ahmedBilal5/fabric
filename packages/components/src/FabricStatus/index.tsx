@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricStatus — a colored dot with a short label, for the state of a record, a job
  * or a service: "Active", "Failed", "Running".
@@ -15,7 +16,7 @@
  * ```
  */
 
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import { keyframes, type SxProps, styled, type Theme } from "@mui/material/styles";
 import { type CSSProperties, forwardRef, type HTMLAttributes, memo, type ReactNode } from "react";
 
@@ -71,7 +72,7 @@ const Dot = styled("span", { shouldForwardProp: (p) => p !== "pulse" && p !== "d
   flexShrink: 0,
   width: dotSize,
   height: dotSize,
-  borderRadius: radii.full,
+  borderRadius: radius.full,
   backgroundColor: "var(--fabric-status-color)",
   ...(pulse && {
     "&::after": {

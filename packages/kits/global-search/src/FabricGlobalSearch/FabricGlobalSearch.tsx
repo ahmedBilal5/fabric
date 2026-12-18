@@ -13,6 +13,7 @@ import {
   FabricSurface,
   FabricText,
 } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import type { AutocompleteRenderGroupParams, PaperProps } from "@mui/material";
 import { InputAdornment, List } from "@mui/material";
 import type React from "react";
@@ -78,7 +79,7 @@ const PaperSlot = forwardRef<HTMLDivElement, PaperProps>(function GlobalSearchPa
     <FabricSurface
       ref={ref}
       elevation={1}
-      sx={{ width: "100%", p: 3, borderRadius: 2 }}
+      sx={{ width: "100%", p: 3, borderRadius: radius.lg }}
       {...surfaceProps}
     />
   );

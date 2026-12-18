@@ -1,5 +1,6 @@
 import { FabricAvatar } from "@fabric-kit/components";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import type React from "react";
 import type { NotificationItem } from "../types";
 import { NotificationActions } from "./NotificationActions";
@@ -52,7 +53,7 @@ export function NotificationListItem({
       sx={{
         px: 2.5,
         py: 1.5,
-        borderRadius: 1,
+        borderRadius: radius.md,
         cursor: onItemClick ? "pointer" : "default",
         "&:hover": {
           bgcolor: "var(--mui-palette-action-hover)",

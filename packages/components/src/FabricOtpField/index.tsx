@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricOtpField — boxes for a one-time code, such as a 6-digit sign-in or
  * verification code.
@@ -18,7 +19,7 @@
  * ```
  */
 
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import { Box, FormHelperText } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import {
@@ -237,7 +238,7 @@ export const FabricOtpField = forwardRef<FabricOtpFieldHandle, FabricOtpFieldPro
                 backgroundColor: "var(--mui-palette-background-paper)",
                 border: "1px solid",
                 borderColor: error ? "var(--mui-palette-error-main)" : "var(--mui-palette-divider)",
-                borderRadius: `${radii.lg}px`,
+                borderRadius: radius.lg,
                 outline: "none",
                 caretColor: "var(--mui-palette-primary-main)",
                 transition: "border-color 120ms, box-shadow 120ms",

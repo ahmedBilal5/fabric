@@ -6,5 +6,6 @@ export { FabricThemeModeSwitcher } from "./mode-switcher";
 
 export type { FabricDesignSystemProviderProps } from "./provider";
 export { FabricDesignSystemProvider, useSafeThemeMode, useThemeMode } from "./provider";
+export { type RadiusKey, radius, radiusTimes } from "./radius";
 export { textVariantStyle } from "./text-style";
 export { useBreakpoint } from "./use-breakpoint";

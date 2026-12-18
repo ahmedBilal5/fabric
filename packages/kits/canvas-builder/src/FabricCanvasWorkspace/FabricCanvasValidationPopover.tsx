@@ -7,6 +7,7 @@ import Info from "@fabric-kit/icons/Info";
 import ReportGmailerrorred from "@fabric-kit/icons/ReportGmailerrorred";
 import Warning from "@fabric-kit/icons/Warning";
 import { FabricSurface, FabricText } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -157,7 +158,7 @@ export const FabricCanvasValidationPopover = ({
         elevation={3}
         sx={{
           p: 1,
-          borderRadius: 2,
+          borderRadius: radius.lg,
           backgroundColor: "var(--mui-palette-background-paper)",
           color: "var(--mui-palette-text-primary)",
         }}

@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricListPage — a whole list page: page header, filter bar, data grid, bulk
  * actions, and the empty, no-results, loading and error states in between.
@@ -34,7 +35,7 @@ import {
   type FabricDatagridProps,
   getSelectedCount,
 } from "@fabric-kit/datagrid";
-import { radii, spacing } from "@fabric-kit/design-tokens";
+import { spacing } from "@fabric-kit/design-tokens";
 import Download from "@fabric-kit/icons/Download";
 import { FabricPageHeader, type FabricPageHeaderProps } from "@fabric-kit/layout";
 import Box from "@mui/material/Box";
@@ -301,7 +302,7 @@ export function FabricListPage<R extends GridValidRowModel = GridValidRowModel>(
           showEmpty || error
             ? {
                 py: `${spacing["3xl"]}px`,
-                borderRadius: `${radii.lg}px`,
+                borderRadius: radius.lg,
                 border: "1px solid var(--mui-palette-divider)",
               }
             : { minWidth: 0 }

@@ -43,6 +43,7 @@ import {
   type Theme,
   type ThemeOptions,
 } from "@mui/material/styles";
+import { radius } from "./radius";
 
 type StatusTokens = Record<
   | "queued"
@@ -599,7 +600,7 @@ const baseThemeOptions: ThemeOptions = {
     MuiButton: {
       styleOverrides: {
         root: ({ theme, ownerState }) => ({
-          borderRadius: radii.md,
+          borderRadius: radius.md,
           textTransform: "none",
           fontFamily: theme.typography.fontFamily,
           fontWeight: fontWeight.semiBold,
@@ -615,7 +616,7 @@ const baseThemeOptions: ThemeOptions = {
     MuiOutlinedInput: {
       styleOverrides: {
         root: ({ theme }) => ({
-          borderRadius: radii.lg,
+          borderRadius: radius.lg,
           backgroundColor: "var(--mui-palette-background-paper)",
           color: "var(--mui-palette-text-primary)",
           fontSize: fontSize.lg,
@@ -781,7 +782,7 @@ const baseThemeOptions: ThemeOptions = {
                   color: "var(--mui-palette-text-primary)",
                   backgroundColor: "var(--mui-palette-background-paper)",
                   padding: "0 4px",
-                  borderRadius: radii.md,
+                  borderRadius: radius.md,
                 },
                 "&.Mui-focused, &.Mui-error": { color: "var(--mui-palette-text-primary)" },
                 "&.Mui-disabled": { color: "var(--mui-palette-text-disabled)" },
@@ -845,7 +846,7 @@ const baseThemeOptions: ThemeOptions = {
         "*::-webkit-scrollbar": { width: scrollbarSize.thickness, height: scrollbarSize.thickness },
         "*::-webkit-scrollbar-thumb": {
           backgroundColor: scrollbar.thumb,
-          borderRadius: radii.full,
+          borderRadius: radius.full,
         },
         // Bulletproof dark-mode text color for MUI x-date-pickers.
         // Bypasses the CssVarsProvider mechanism entirely — pins the picker
@@ -1109,7 +1110,7 @@ const baseThemeOptions: ThemeOptions = {
     MuiDialog: {
       styleOverrides: {
         paper: ({ theme: t }) => ({
-          borderRadius: radii.lg,
+          borderRadius: radius.lg,
           boxShadow: shadows.panel,
           "&.MuiDialog-paperFullScreen": { borderRadius: 0 },
           // Prevent dialogs from overflowing on small screens (full-screen dialogs stay edge-to-edge)
@@ -1211,7 +1212,7 @@ const baseThemeOptions: ThemeOptions = {
         styleOverrides: {
           root: {
             color: "var(--mui-palette-text-primary)",
-            borderRadius: radii.lg,
+            borderRadius: radius.lg,
             backgroundColor: "var(--mui-palette-background-paper)",
           },
           // 24px text + 8px top/bottom = the 40px field height.
@@ -1231,7 +1232,7 @@ const baseThemeOptions: ThemeOptions = {
             width: 32,
             height: 32,
             margin: "0 0.5px",
-            borderRadius: radii.lg,
+            borderRadius: radius.lg,
             fontSize: fontSize.lg,
           },
         },
@@ -1243,7 +1244,7 @@ const baseThemeOptions: ThemeOptions = {
             width: 32,
             height: 32,
             margin: "0 0.5px",
-            borderRadius: radii.lg,
+            borderRadius: radius.lg,
             fontSize: fontSize.lg,
           },
         },
@@ -1280,13 +1281,13 @@ const baseThemeOptions: ThemeOptions = {
       },
       MuiPickersArrowSwitcher: {
         styleOverrides: {
-          button: { color: "var(--mui-palette-text-primary)", borderRadius: radii.md },
+          button: { color: "var(--mui-palette-text-primary)", borderRadius: radius.md },
         },
       },
       MuiPickerPopper: {
         styleOverrides: {
           paper: {
-            borderRadius: radii.lg,
+            borderRadius: radius.lg,
             boxShadow: "0 4px 8px rgba(42, 36, 32, 0.25)",
             padding: 4,
           },
@@ -1323,7 +1324,7 @@ const baseThemeOptions: ThemeOptions = {
             padding: 0,
             margin: "1px 6px",
             justifyContent: "center",
-            borderRadius: radii.lg,
+            borderRadius: radius.lg,
           },
         },
       },

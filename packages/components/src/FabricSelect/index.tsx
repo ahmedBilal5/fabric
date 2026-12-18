@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricSelect — the design-system select.
  *
@@ -99,7 +100,7 @@ const baseOutlinedSx: SxProps<Theme> = {
 const menuPaperSx: SxProps<Theme> = {
   mt: 0,
   p: 0.5,
-  borderRadius: "4px",
+  borderRadius: radius.md,
   border: "1px solid var(--mui-palette-divider)",
   boxShadow: "0 0 12px -2px rgba(0, 0, 0, 0.25)",
   "& .MuiMenu-list": { p: 0, display: "flex", flexDirection: "column", gap: "2px" },
@@ -108,7 +109,7 @@ const menuPaperSx: SxProps<Theme> = {
     py: "1px",
     pl: 1,
     pr: 1,
-    borderRadius: "4px",
+    borderRadius: radius.md,
     fontSize: 14,
     lineHeight: "20px",
   },

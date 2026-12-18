@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricSkeleton — the design-system content-loading placeholder.
  *
@@ -34,7 +35,6 @@
  * ```
  */
 
-import { radii } from "@fabric-kit/design-tokens";
 import { FabricInline, FabricStack } from "@fabric-kit/primitives";
 import Skeleton, { type SkeletonProps } from "@mui/material/Skeleton";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -84,7 +84,7 @@ function renderComposed(variant: FabricSkeletonVariant, animation: AnimationValu
             width="100%"
             height={200}
             animation={animation}
-            sx={{ borderRadius: `${radii.xl}px` }}
+            sx={{ borderRadius: radius.xl }}
           />
           <Skeleton variant="text" width="80%" height={24} animation={animation} />
           <Skeleton variant="text" width="60%" height={20} animation={animation} />
@@ -134,7 +134,7 @@ function renderComposed(variant: FabricSkeletonVariant, animation: AnimationValu
           width="100%"
           height={40}
           animation={animation}
-          sx={{ borderRadius: `${radii.md}px` }}
+          sx={{ borderRadius: radius.md }}
         />
       );
 
@@ -145,7 +145,7 @@ function renderComposed(variant: FabricSkeletonVariant, animation: AnimationValu
           width="100%"
           height={400}
           animation={animation}
-          sx={{ borderRadius: `${radii.md}px` }}
+          sx={{ borderRadius: radius.md }}
         />
       );
 

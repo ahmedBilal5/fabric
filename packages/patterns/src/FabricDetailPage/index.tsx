@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricDetailPage — a whole page for one record: a header with status and actions,
  * a summary of key facts, tabbed sections, and a side panel (usually activity).
@@ -28,7 +29,7 @@ import {
   FabricKeyValueList,
   type FabricKeyValueListProps,
 } from "@fabric-kit/components";
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import { FabricPageHeader, type FabricPageHeaderProps } from "@fabric-kit/layout";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
@@ -74,7 +75,7 @@ export interface FabricDetailPageProps
 }
 
 const panelSx = {
-  borderRadius: `${radii.lg}px`,
+  borderRadius: radius.lg,
   border: "1px solid var(--mui-palette-divider)",
   backgroundColor: "var(--mui-palette-background-paper)",
   p: `${spacing.lg}px`,

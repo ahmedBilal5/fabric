@@ -1,5 +1,6 @@
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import ErrorIcon from "@fabric-kit/icons/Error";
+import { radius } from "@fabric-kit/theme";
 import { Box } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { type ReactNode, useEffect, useRef } from "react";
@@ -86,7 +87,7 @@ export function FabricFormErrorSummary({
           gridTemplateColumns: "20px minmax(0, 1fr)",
           columnGap: `${spacing.md}px`,
           p: `${spacing.lg}px`,
-          borderRadius: `${radii.lg}px`,
+          borderRadius: radius.lg,
           border: "1px solid rgba(var(--mui-palette-error-mainChannel) / 0.4)",
           backgroundColor: "rgba(var(--mui-palette-error-mainChannel) / 0.06)",
           outline: "none",
@@ -155,7 +156,7 @@ export function FabricFormErrorSummary({
                     "&:focus-visible": {
                       outline: "2px solid var(--mui-palette-error-main)",
                       outlineOffset: "2px",
-                      borderRadius: `${radii.sm}px`,
+                      borderRadius: radius.sm,
                     },
                   }}
                 >

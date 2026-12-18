@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricToggleButtonGroup — a segmented control. Wraps MUI
  * `ToggleButtonGroup` with a declarative `items` array so consumers can
@@ -24,7 +25,7 @@
  * ```
  */
 
-import { iconSize, opacity, radii, spacing } from "@fabric-kit/design-tokens";
+import { iconSize, opacity, spacing } from "@fabric-kit/design-tokens";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { styled } from "@mui/material/styles";
 import ToggleButton from "@mui/material/ToggleButton";
@@ -36,14 +37,14 @@ import { forwardRef, memo } from "react";
 // around a 24px icon); the selected segment is solid primary. `size` and `color` are accepted for
 // MUI compatibility, but Fabric defines a single look, so they render alike.
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(() => ({
-  borderRadius: `${radii.lg}px`,
+  borderRadius: radius.lg,
   overflow: "hidden",
   // The divider color, so the track follows the brand and the mode.
   backgroundColor: "var(--mui-palette-divider)",
   "& .MuiToggleButtonGroup-grouped": {
     margin: 0,
     border: 0,
-    borderRadius: `${radii.lg}px`,
+    borderRadius: radius.lg,
     padding: `2px ${spacing.xs}px`,
     color: "var(--mui-palette-text-primary)",
     "& .MuiSvgIcon-root": { fontSize: iconSize.xl },

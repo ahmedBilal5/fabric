@@ -11,7 +11,7 @@ import NotificationsOutlinedIcon from "@fabric-kit/icons/NotificationsOutlined";
 import SettingsOutlinedIcon from "@fabric-kit/icons/SettingsOutlined";
 import SwapVertIcon from "@fabric-kit/icons/SwapVert";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
-import { useBreakpoint } from "@fabric-kit/theme";
+import { radius, useBreakpoint } from "@fabric-kit/theme";
 import React from "react";
 import type { FabricNotificationDrawerProps } from "../types";
 import { NotificationListItem } from "./NotificationListItem";
@@ -141,7 +141,7 @@ export function FabricNotificationDrawer({
                 sx={{
                   width: 32,
                   height: 32,
-                  borderRadius: 1,
+                  borderRadius: radius.md,
                   cursor: "pointer",
                   "&:hover": { bgcolor: "var(--mui-palette-action-hover)" },
                 }}
@@ -161,7 +161,7 @@ export function FabricNotificationDrawer({
                 sx={{
                   width: 32,
                   height: 32,
-                  borderRadius: 1,
+                  borderRadius: radius.md,
                   cursor: "pointer",
                   "&:hover": { bgcolor: "var(--mui-palette-action-hover)" },
                 }}
@@ -252,7 +252,7 @@ function HeaderIconMenu({
         sx={{
           width: 32,
           height: 32,
-          borderRadius: 1,
+          borderRadius: radius.md,
           cursor: "pointer",
           color: "var(--mui-palette-text-secondary)",
           "&:hover": { bgcolor: "var(--mui-palette-action-hover)" },

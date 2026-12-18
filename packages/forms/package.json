@@ -48,6 +48,7 @@
     "@fabric-kit/date-picker": "workspace:*",
     "@fabric-kit/design-tokens": "workspace:*",
     "@fabric-kit/icons": "workspace:*",
+    "@fabric-kit/theme": "workspace:*",
     "@hookform/resolvers": "^5.2.2"
   },
   "peerDependencies": {

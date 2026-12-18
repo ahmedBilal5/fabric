@@ -23,9 +23,9 @@
  * ```
  */
 
-import { fontWeight, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, iconSize, spacing } from "@fabric-kit/design-tokens";
 import EditOutlinedIcon from "@fabric-kit/icons/EditOutlined";
-import { textVariantStyle } from "@fabric-kit/theme";
+import { radius, textVariantStyle } from "@fabric-kit/theme";
 import { Box, ButtonBase, Typography } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import React, { forwardRef, memo, type ReactNode, useState } from "react";
@@ -209,7 +209,7 @@ const FabricActionBarImpl = forwardRef<HTMLDivElement, FabricActionBarProps>(
                   sx={{
                     display: "flex",
                     alignItems: "center",
-                    borderRadius: `${radii.sm}px`,
+                    borderRadius: radius.sm,
                     opacity: 0,
                     transition: "opacity .15s",
                     color: "inherit",

@@ -718,6 +718,9 @@ importers:
       '@fabric-kit/icons':
         specifier: workspace:*
         version: link:../icons
+      '@fabric-kit/theme':
+        specifier: workspace:*
+        version: link:../theme
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.9.2(react-hook-form@7.92.0(@types/react@18.3.31)(react@18.3.1))(zod@4.6.7)
@@ -800,6 +803,9 @@ importers:
       '@fabric-kit/primitives':
         specifier: workspace:^
         version: link:../../primitives
+      '@fabric-kit/theme':
+        specifier: workspace:^
+        version: link:../../theme
     devDependencies:
       '@emotion/react':
         specifier: ^11.0.0

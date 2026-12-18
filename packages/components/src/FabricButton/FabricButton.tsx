@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricButton — the design-system button. Wraps MUI `Button` with Fabric's
  * look (4px `standard` or 24px `round` corners, a semi-bold label,
@@ -45,7 +46,6 @@ import {
   iconSize,
   letterSpacing,
   lineHeight,
-  radii,
   shadows,
   spacing,
   textVariant,
@@ -120,7 +120,7 @@ const StyledButton = styled(Button, {
     const padLeft = (hasStartIcon ? spacing.xs : padX) - border;
     const padRight = (hasEndIcon ? spacing.xs : padX) - border;
     return {
-      borderRadius: shape === "round" ? radii["3xl"] : radii.md,
+      borderRadius: shape === "round" ? radius["3xl"] : radius.md,
       padding: `${spec.padY - border}px ${padRight}px ${spec.padY - border}px ${padLeft}px`,
       fontSize: spec.fontSize,
       lineHeight: spec.lineHeight,
@@ -177,7 +177,7 @@ const MENU_ITEM_BASE_SX = {
   lineHeight: textVariant.uiLg.lineHeight,
   letterSpacing: letterSpacing.wide,
   textTransform: "none",
-  borderRadius: `${radii.md}px`,
+  borderRadius: radius.md,
   "&.Mui-disabled": { color: "text.disabled", opacity: 1 },
 } as const;
 
@@ -201,7 +201,7 @@ const MENU_ITEM_DESTRUCTIVE_SX = {
 
 // Menu panel: 4px corners, 1px border, 12px padding, rows 2px apart.
 const MENU_PAPER_SX = {
-  borderRadius: `${radii.md}px`,
+  borderRadius: radius.md,
   border: "1px solid var(--mui-palette-divider)",
   boxShadow: shadows.md,
   minWidth: 0,

@@ -5,6 +5,7 @@ import ErrorIcon from "@fabric-kit/icons/Error";
 import InfoIcon from "@fabric-kit/icons/Info";
 import WarningAmberIcon from "@fabric-kit/icons/WarningAmber";
 import { FabricFlex, FabricText } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import { type ReactNode, useEffect, useRef } from "react";
 import type { FabricBannerProps, FabricBannerSeverity } from "../types";
 
@@ -115,7 +116,7 @@ export function FabricBanner({
           color={severity}
           disabled={action.loading}
           onClick={action.onClick}
-          sx={{ borderRadius: 20, minWidth: 0, px: 1.5, height: 26, boxShadow: "none" }}
+          sx={{ borderRadius: radius.full, minWidth: 0, px: 1.5, height: 26, boxShadow: "none" }}
         >
           {action.loading ? <FabricCircularProgress size={18} color="inherit" /> : action.label}
         </FabricButton>

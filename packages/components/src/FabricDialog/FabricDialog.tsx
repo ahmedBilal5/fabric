@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricDialog — the design-system modal dialog.
  *
@@ -34,7 +35,7 @@
  * ```
  */
 
-import { iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { iconSize, spacing } from "@fabric-kit/design-tokens";
 import CloseIcon from "@fabric-kit/icons/Close";
 import {
   FabricDivider,
@@ -247,7 +248,7 @@ const FabricDialogImpl = forwardRef<HTMLDivElement, FabricDialogProps>(function 
                 sx={{
                   flexShrink: 0,
                   padding: `${spacing.xs}px`,
-                  borderRadius: `${radii.full}px`,
+                  borderRadius: radius.full,
                   "& svg": { fontSize: iconSize["2xl"] },
                   ...TITLE_ICON_TONE_SX[titleIconTone],
                 }}

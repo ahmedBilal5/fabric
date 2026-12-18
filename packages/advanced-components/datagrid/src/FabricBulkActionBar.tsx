@@ -4,9 +4,10 @@ import {
   FabricMenuButton,
   type FabricMenuItem,
 } from "@fabric-kit/components";
-import { fontWeight, radii, shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
+import { fontWeight, shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
 import Close from "@fabric-kit/icons/Close";
 import MoreHoriz from "@fabric-kit/icons/MoreHoriz";
+import { radius } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
 import Slide from "@mui/material/Slide";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -132,7 +133,7 @@ export function FabricBulkActionBar({
           boxSizing: "border-box",
           px: `${spacing.md}px`,
           py: `${spacing.xs}px`,
-          borderRadius: `${radii.lg}px`,
+          borderRadius: radius.lg,
           backgroundColor: "rgba(var(--mui-palette-primary-mainChannel) / 0.08)",
           boxShadow: "inset 0 0 0 1px rgba(var(--mui-palette-primary-mainChannel) / 0.24)",
         },

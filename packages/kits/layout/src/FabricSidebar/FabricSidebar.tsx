@@ -4,13 +4,13 @@ import {
   FabricMenu,
   type FabricMenuItem,
 } from "@fabric-kit/components";
-import { controlHeight, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { controlHeight, iconSize, spacing } from "@fabric-kit/design-tokens";
 // Deep imports: the package barrel re-exports every icon.
 import ArrowDropDown from "@fabric-kit/icons/ArrowDropDown";
 import ArrowMenuClose from "@fabric-kit/icons/ArrowMenuClose";
 import ArrowMenuOpen from "@fabric-kit/icons/ArrowMenuOpen";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
-import { useBreakpoint } from "@fabric-kit/theme";
+import { radius, useBreakpoint } from "@fabric-kit/theme";
 import { ButtonBase, type CSSObject, styled, type Theme } from "@mui/material";
 import React, { useState } from "react";
 import type { FabricSidebarProps, NavigationItem, WorkspaceItem } from "../types";
@@ -159,7 +159,7 @@ function WorkspaceDropdown({
             alignItems: "stretch",
             width: "100%",
             textAlign: "left",
-            borderRadius: `${radii.md}px`,
+            borderRadius: radius.md,
             "&:hover": { bgcolor: "var(--mui-palette-action-hover)" },
             "&.Mui-focusVisible": {
               outline: "2px solid var(--mui-palette-primary-main)",
@@ -241,7 +241,7 @@ function NavRow({
         height: 40,
         px: `${spacing.lg}px`,
         py: `${spacing.sm}px`,
-        borderRadius: `${radii.md}px`,
+        borderRadius: radius.md,
         cursor: "pointer",
         overflow: "hidden",
         color,
@@ -288,7 +288,7 @@ function NavRow({
           textDecoration: "none",
           color: "inherit",
           display: "block",
-          borderRadius: radii.md,
+          borderRadius: radius.md,
         }}
       >
         {row}
@@ -401,7 +401,7 @@ export const FabricSidebar = React.forwardRef<HTMLDivElement, FabricSidebarProps
                 height: 40,
                 px: "20px",
                 py: `${spacing.sm}px`,
-                borderRadius: `${radii.md}px`,
+                borderRadius: radius.md,
                 color: "var(--mui-palette-primary-main)",
                 "&:hover": { bgcolor: "transparent", color: appShellColor("hover") },
                 "&:active": { color: appShellColor("press") },
@@ -424,7 +424,7 @@ export const FabricSidebar = React.forwardRef<HTMLDivElement, FabricSidebarProps
                 alignSelf: "center",
                 px: `${spacing.md}px`,
                 py: `${spacing.sm}px`,
-                borderRadius: `${radii.lg}px`,
+                borderRadius: radius.lg,
                 bgcolor: appShellColor("toggleBg"),
                 color: appShellColor("text"),
                 "&:hover": {

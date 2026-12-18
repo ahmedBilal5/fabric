@@ -1,5 +1,6 @@
-import { radii, shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
+import { shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
 import { FabricFlex } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 
 import type { FabricCanvasNodePalettePanelProps } from "../types";
 import { toSxArray } from "../utils/sx";
@@ -54,7 +55,7 @@ export const FabricCanvasNodePalettePanel = <DropItem,>({
           maxHeight: `calc(100% - ${(CENTER_OFFSET_UP_PX + EDGE_MARGIN_PX) * 2}px)`,
           p: `${spacing.xs}px`,
           backgroundColor: "var(--mui-palette-background-default)",
-          borderRadius: `${radii.md}px`,
+          borderRadius: radius.md,
           boxShadow: shadows.panel,
         },
         ...toSxArray(sx),

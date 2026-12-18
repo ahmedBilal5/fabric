@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricListItemSimple — a compact single-selection list. Renders items as
  * MUI `ListItemButton`s with an optional leading icon, a selected state
@@ -58,7 +59,7 @@ const FabricListItemSimpleInner = forwardRef<HTMLDivElement, FabricListItemSimpl
         sx={[
           {
             width: "100%",
-            borderRadius: 2,
+            borderRadius: radius.lg,
             bgcolor: "background.paper",
             overflow: "hidden",
           },

@@ -11,7 +11,7 @@ Fabric ships one theme: warm neutrals, a clay brand color, Geist type, and full 
 
 ## Build a theme
 
-Choose brand colors for light and dark mode, and a font. The preview draws real Fabric components with the theme in both modes, and the contrast table checks each color against the text used with it: 4.5:1 for text, from WCAG 2.2 success criterion 1.4.3. When the colors look right, copy the code into your app. It's the same `createFabricTheme` call the preview uses.
+Choose brand colors for light and dark mode, a font and a corner radius. The preview draws real Fabric components with the theme in both modes, and the contrast table checks each color against the text used with it: 4.5:1 for text, from WCAG 2.2 success criterion 1.4.3. When the colors look right, copy the code into your app. It's the same `createFabricTheme` call the preview uses.
 
 <ThemeBuilder of={ThemeBuilderStories.Preview} />
 
@@ -76,6 +76,25 @@ Every live example in these docs has a brand menu and a Dark button, and Storybo
 
 Ocean and Forest are built with `createFabricTheme` exactly as above, and their source is in [`.storybook/themes.ts`](https://github.com/ahmedBilal5/fabric/blob/main/.storybook/themes.ts).
 
+## Corner radius
+
+`shape.borderRadius` is the base corner radius, 4px by default. Fabric's components take their corners from it at fixed ratios: small corners are half the base, cards and menus twice it, and large panels three or four times it. Pills and circles stay round.
+
+```ts snippet
+const theme = createFabricTheme({ shape: { borderRadius: 8 } }); // twice as round
+const square = createFabricTheme({ shape: { borderRadius: 0 } }); // square corners
+```
+
+For your own styles, use `radius` from `@fabric-kit/theme`, so they follow the same base:
+
+```tsx snippet
+import { radius } from '@fabric-kit/theme';
+
+<Box sx={{ borderRadius: radius.lg, border: 1, borderColor: 'divider' }}>Saved drafts</Box>;
+```
+
+The radius follows the root theme only: it's a CSS variable, like the colors, so a nested `ThemeProvider` with a different `shape` doesn't change Fabric's corners inside it.
+
 ## Override one component everywhere
 
 Use MUI's `components` key. Your overrides merge with Fabric's:
@@ -110,7 +129,7 @@ import { spacing, radii, duration, status } from '@fabric-kit/design-tokens';
 const chartColors = [status.running, status.success, status.warning];
 ```
 
-Inside components, prefer theme paths (`'primary.main'`) or CSS variables (`var(--mui-palette-primary-main)`): they switch with the color mode, while raw token values don't. For a Fabric text style, use `textVariantStyle` from `@fabric-kit/theme` instead of spreading `textVariant`, so it takes the theme's font:
+Inside components, prefer theme paths (`'primary.main'`) or CSS variables (`var(--mui-palette-primary-main)`): they switch with the color mode, while raw token values don't. Likewise, `radius` follows the theme's corner radius, while the `radii` tokens are fixed. For a Fabric text style, use `textVariantStyle` from `@fabric-kit/theme` instead of spreading `textVariant`, so it takes the theme's font:
 
 ```tsx snippet
 import { textVariantStyle } from '@fabric-kit/theme';
@@ -142,7 +161,3 @@ import { FabricText } from '@fabric-kit/primitives';
 ```
 
 See [Typography](?path=/story/foundations-design-tokens--typography) for the full list.
-
-## Limitations
-
-- Corner radii come from the `radii` tokens, and Fabric's components don't read `shape.borderRadius`. Setting it changes only the MUI components Fabric doesn't style. Tracked in [#96](https://github.com/ahmedBilal5/fabric/issues/96).

@@ -1,3 +1,4 @@
+import { radiusTimes } from "@fabric-kit/theme";
 /**
  * FabricNumberField — a text field for numbers, with − and + buttons, arrow-key
  * stepping, limits and locale-aware formatting for currency, percent and units.
@@ -96,7 +97,7 @@ export interface FabricNumberFieldProps
 const stepButtonSx = {
   width: 28,
   height: 28,
-  borderRadius: "6px",
+  borderRadius: radiusTimes(1.5),
   color: "var(--mui-palette-text-secondary)",
   "& svg": { fontSize: 18 },
 } as const;

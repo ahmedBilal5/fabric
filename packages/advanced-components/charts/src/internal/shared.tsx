@@ -5,6 +5,7 @@ import {
   fontWeight,
   spacing,
 } from "@fabric-kit/design-tokens";
+import { radius } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
 import { type SxProps, type Theme, useColorScheme, useTheme } from "@mui/material/styles";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
@@ -122,7 +123,7 @@ export const chartSx = {
 /** Tooltip styling, passed through `slotProps.tooltip`. */
 export const tooltipSx = {
   "& .MuiChartsTooltip-paper, & .MuiChartsTooltip-root": {
-    borderRadius: 2,
+    borderRadius: radius.lg,
     border: "1px solid var(--mui-palette-divider)",
     backgroundColor: "var(--mui-palette-background-paper)",
     color: "var(--mui-palette-text-primary)",

@@ -1,4 +1,5 @@
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
+import { radius } from "@fabric-kit/theme";
 import { Box } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { type ReactNode, useId } from "react";
@@ -106,7 +107,7 @@ export function FabricFormSection({
         },
         variant === "card" && {
           p: { xs: `${spacing.lg}px`, sm: `${spacing.xl}px` },
-          borderRadius: `${radii.xl}px`,
+          borderRadius: radius.xl,
           border: "1px solid var(--mui-palette-divider)",
           backgroundColor: "var(--mui-palette-background-paper)",
         },

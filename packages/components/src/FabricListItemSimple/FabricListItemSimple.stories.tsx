@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 import ScheduleIcon from "@fabric-kit/icons/Schedule";
 import SecurityIcon from "@fabric-kit/icons/Security";
 import SettingsIcon from "@fabric-kit/icons/Settings";
@@ -5,7 +6,6 @@ import StorageIcon from "@fabric-kit/icons/Storage";
 import TuneIcon from "@fabric-kit/icons/Tune";
 import { Box } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { radii } from "@fabric-kit/design-tokens";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 
@@ -86,7 +86,7 @@ export const SettingsList: Story = {
           aria-label="Settings sections"
           sx={{
             "& .MuiDivider-root": { display: "none" },
-            "& .MuiListItemButton-root": { borderRadius: `${radii.md}px` },
+            "& .MuiListItemButton-root": { borderRadius: radius.md },
           }}
         />
       </Box>

@@ -1,9 +1,10 @@
 import { FabricIconButton, FabricTooltip } from "@fabric-kit/components";
-import { fontSize, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontSize, iconSize, spacing } from "@fabric-kit/design-tokens";
 import CloseIcon from "@fabric-kit/icons/Close";
 import DoneIcon from "@fabric-kit/icons/Done";
 import EditIcon from "@fabric-kit/icons/Edit";
 import { FabricText } from "@fabric-kit/primitives";
+import { radius, radiusTimes } from "@fabric-kit/theme";
 import { Box, Popover as FabricPopover } from "@mui/material";
 import { NodeToolbar, Position } from "@xyflow/react";
 import { type MouseEvent, type ReactNode, useState } from "react";
@@ -37,7 +38,7 @@ const TOOLBAR_ICON_PX = iconSize.xs;
 const iconButtonSx = {
   minWidth: "auto",
   padding: `${spacing.xs}px`,
-  borderRadius: `${radii.md + spacing.xs / 2}px`,
+  borderRadius: radiusTimes(1.5),
   color: "var(--mui-palette-text-primary)",
   "&:hover": {
     backgroundColor: "var(--mui-palette-action-hover)",
@@ -50,7 +51,7 @@ const getToolbarButtonSx = (color: string) =>
     width: `${TOOLBAR_BUTTON_PX}px`,
     height: `${TOOLBAR_BUTTON_PX}px`,
     padding: 0,
-    borderRadius: `${radii.sm}px`,
+    borderRadius: radius.sm,
     color,
     "& .MuiSvgIcon-root": { fontSize: `${TOOLBAR_ICON_PX}px` },
     "&:hover": {
@@ -108,7 +109,7 @@ export const FabricCanvasNodeToolbar = <NodeConfig,>({
           gap: 0,
           padding: 0,
           border: `${BORDER_WIDTH_PX.thin}px solid var(--mui-palette-divider)`,
-          borderRadius: `${radii.sm}px`,
+          borderRadius: radius.sm,
           backgroundColor: "var(--mui-palette-background-paper)",
         }}
       >
@@ -164,7 +165,7 @@ export const FabricCanvasNodeToolbar = <NodeConfig,>({
           <Box
             sx={{
               padding: `${spacing.md}px`,
-              borderRadius: `${radii.lg}px`,
+              borderRadius: radius.lg,
               display: "flex",
               gap: `${spacing.sm}px`,
               alignItems: "center",

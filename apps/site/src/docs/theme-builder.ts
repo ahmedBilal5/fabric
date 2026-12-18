@@ -1,6 +1,6 @@
 /**
  * The theme builder's logic, kept apart from its UI so it can be tested: the choices, the
- * `createFabricTheme` options they make, the code printed for those options, and the contrast
+ * `createFabricTheme` options they make (only what differs from Fabric's theme), the code printed for those options, and the contrast
  * of the chosen colors. The preview and the copied code come from the same options object.
  */
 import { createFabricTheme, theme as fabricTheme } from "@fabric-kit/theme";
@@ -33,14 +33,19 @@ export interface BuilderState {
   colors: Record<BrandKey, Record<Mode, string>>;
   /** A `FONTS` key. */
   font: string;
+  /** The base corner radius in pixels, `shape.borderRadius`. Fabric's radius scale is built from it. */
+  radius: number;
 }
+
+/** The range the radius control offers, in pixels. */
+export const RADIUS_RANGE = { min: 0, max: 16 } as const;
 
 type Schemes = Record<Mode, { palette: Palette }>;
 const schemesOf = (theme: unknown) => (theme as { colorSchemes: Schemes }).colorSchemes;
 
 const fabricSchemes = schemesOf(fabricTheme);
 
-/** Fabric's own brand colors and font. */
+/** Fabric's own brand colors, font and radius. */
 export const DEFAULTS: BuilderState = {
   colors: {
     primary: {
@@ -53,6 +58,7 @@ export const DEFAULTS: BuilderState = {
     },
   },
   font: "geist",
+  radius: fabricTheme.shape.borderRadius as number,
 };
 
 /** A six-digit hex color, such as `#1D5FBF`. */
@@ -69,6 +75,7 @@ export function builderOptions(state: BuilderState): ThemeOptions {
   };
   const stack = FONTS.find((f) => f.key === state.font)?.stack;
   if (stack) options.typography = { fontFamily: stack };
+  if (state.radius !== DEFAULTS.radius) options.shape = { borderRadius: state.radius };
   return options;
 }
 

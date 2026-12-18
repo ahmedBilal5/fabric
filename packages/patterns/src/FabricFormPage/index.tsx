@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricFormPage — a whole page for creating or editing one record: a page
  * header, the form in sections, a sticky Save bar, and a warning before unsaved
@@ -27,7 +28,7 @@
  */
 
 import { FabricButton } from "@fabric-kit/components";
-import { radii, spacing } from "@fabric-kit/design-tokens";
+import { spacing } from "@fabric-kit/design-tokens";
 import { FabricForm, FabricFormActions, useUnsavedChanges } from "@fabric-kit/forms";
 import EditIcon from "@fabric-kit/icons/Edit";
 import { FabricPageHeader, type FabricPageHeaderProps } from "@fabric-kit/layout";
@@ -145,7 +146,7 @@ export function FabricFormPage<
         display: "grid",
         gap: `${spacing.lg}px`,
         p: `${spacing.xl}px`,
-        borderRadius: `${radii.xl}px`,
+        borderRadius: radius.xl,
         border: "1px solid var(--mui-palette-divider)",
       }}
     >

@@ -1,6 +1,6 @@
 /**
  * The theme builder on the Theming page. The reader picks brand colors for light and dark
- * mode and a font; a story of real components previews the theme in both modes, the contrast
+ * mode, a font and a corner radius; a story of real components previews the theme in both modes, the contrast
  * of each color is computed from the built theme, and the `createFabricTheme` call to copy is
  * printed from the same options the preview uses.
  */
@@ -16,6 +16,7 @@ import {
   FONTS,
   isHex,
   type Mode,
+  RADIUS_RANGE,
   themeCode,
 } from "./theme-builder";
 
@@ -132,11 +133,12 @@ export interface ThemeBuilderProps {
   name: string;
 }
 
-/** Choose brand colors and a font, preview them, check their contrast and copy the theme. */
+/** Choose brand colors, a font and a corner radius, preview them, check their contrast and copy the theme. */
 export function ThemeBuilder({ id, name }: ThemeBuilderProps) {
   const [state, setState] = useState<BuilderState>(DEFAULTS);
   const [copied, setCopied] = useState("");
   const fontId = useId();
+  const radiusId = useId();
   const options = useMemo(() => builderOptions(state), [state]);
   const code = useMemo(() => themeCode(options), [options]);
   const checks = useMemo(() => contrastChecks(options), [options]);
@@ -185,6 +187,22 @@ export function ThemeBuilder({ id, name }: ThemeBuilderProps) {
               </option>
             ))}
           </select>
+        </div>
+        <div className="theme-builder__font">
+          <label htmlFor={radiusId}>Corner radius</label>
+          <div className="theme-builder__radius">
+            <input
+              id={radiusId}
+              type="range"
+              min={RADIUS_RANGE.min}
+              max={RADIUS_RANGE.max}
+              step={1}
+              value={state.radius}
+              aria-valuetext={`${state.radius} pixels`}
+              onChange={(e) => setState((s) => ({ ...s, radius: Number(e.target.value) }))}
+            />
+            <output htmlFor={radiusId}>{state.radius}px</output>
+          </div>
         </div>
         <button type="button" className="theme-builder__reset" onClick={() => setState(DEFAULTS)}>
           Reset to Fabric's theme
