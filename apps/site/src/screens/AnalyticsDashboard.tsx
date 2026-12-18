@@ -179,7 +179,7 @@ function Dashboard() {
   const last = REVENUE.length - 1;
   const ordersGrid = (
     <FabricDatagrid
-      sx={{ "& .MuiDataGrid-topContainer": { position: "relative" } }}
+      sx={{ "& .MuiDataGrid-container--top": { position: "relative" } }}
       rows={ORDERS}
       columns={COLUMNS}
       hideFooter

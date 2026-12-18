@@ -17,7 +17,6 @@ export const fabricGridStyles: SxProps<Theme> = {
   // The design row separator; MUI's default is almost white in light mode.
   "--DataGrid-rowBorderColor": "var(--mui-palette-datagrid-rowLine)",
 
-  "& .MuiDataGrid-cellContent": cellFont,
   "& .MuiDataGrid-cell--textLeft": cellFont,
   "& .MuiDataGrid-treeDataGroupingCell": { ...cellFont, height: "100%" },
 
@@ -73,11 +72,10 @@ export const fabricGridStyles: SxProps<Theme> = {
     color: "var(--mui-palette-text-primary)",
   },
 
-  // Pinned columns get stale bg from inline style; !important required.
-  "& .MuiDataGrid-pinnedColumns, & .MuiDataGrid-pinnedColumnHeaders, & .MuiDataGrid-cell--pinnedLeft, & .MuiDataGrid-cell--pinnedRight":
-    {
-      backgroundColor: "var(--mui-palette-background-paper) !important",
-    },
+  // Pinned cells get stale bg from inline style; !important required.
+  "& .MuiDataGrid-cell--pinnedLeft, & .MuiDataGrid-cell--pinnedRight": {
+    backgroundColor: "var(--mui-palette-background-paper) !important",
+  },
 
   // Overlay ("No results found", loading, error)
   "& .MuiDataGrid-overlay": {

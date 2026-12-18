@@ -1,0 +1,90 @@
+name: MUI prerelease
+
+# Builds and tests Fabric against the newest MUI releases once a week, so a new
+# MUI major's breaking changes show up while it is in prerelease. For each MUI
+# package it installs the `next` tag where that is newer than `latest`
+# (scripts/mui-prerelease.mjs), then runs the MUI-dependent checks from ci.yml
+# and the Storybook browser tests. It doesn't run on pull requests and doesn't
+# block them.
+#
+# A failure opens an issue labeled `mui-prerelease`, or comments on the open one.
+# See docs/MUI-UPGRADES.md for what to do with it.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: mui-prerelease
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  mui-next:
+    if: github.repository == 'ahmedBilal5/fabric' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pick the newest MUI releases
+        run: |
+          node scripts/mui-prerelease.mjs > "$RUNNER_TEMP/mui-versions.md"
+          { echo "## MUI versions"; cat "$RUNNER_TEMP/mui-versions.md"; } >> "$GITHUB_STEP_SUMMARY"
+      # The lockfile pins MUI 9, so it has to be updated.
+      - run: pnpm install --no-frozen-lockfile
+      - name: Build
+        run: pnpm build
+      - name: Typecheck packages
+        run: pnpm typecheck
+      - name: Typecheck stories
+        run: pnpm typecheck:stories
+      - name: Compile docs code samples
+        run: pnpm check:samples
+      - name: MUI class names exist
+        run: pnpm check:mui-classes
+      - name: Unit tests
+        run: pnpm test
+      - name: Build Storybook
+        run: pnpm storybook:build
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser tests
+        run: pnpm exec vitest run --project=storybook
+
+      - name: Open or update the tracking issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECKLIST_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/MUI-UPGRADES.md
+        run: |
+          versions=$(cat "$RUNNER_TEMP/mui-versions.md" 2>/dev/null || echo "(The versions weren't picked.)")
+          body=$(printf 'The weekly build against the newest MUI releases failed: %s\n\n%s\n\nSee [docs/MUI-UPGRADES.md](%s).\n' "$RUN_URL" "$versions" "$CHECKLIST_URL")
+          gh label create mui-prerelease --color c5def5 \
+            --description "Failures of the weekly MUI prerelease build" 2>/dev/null || true
+          number=$(gh issue list --label mui-prerelease --state open --limit 1 --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "Build fails with the newest MUI releases" \
+              --label mui-prerelease --body "$body"
+          fi
+
+      - name: Note a passing run on the tracking issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          number=$(gh issue list --label mui-prerelease --state open --limit 1 --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "The build passes again: $RUN_URL"
+          fi
