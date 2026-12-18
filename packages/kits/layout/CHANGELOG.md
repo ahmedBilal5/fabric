@@ -1,5 +1,18 @@
 # @fabric-kit/layout
 
+## 0.6.0
+
+### Patch Changes
+
+- 18ca0de: Corners follow the theme's `shape.borderRadius`. With the default base of 4px they look the same as before.
+- Updated dependencies [18ca0de]
+- Updated dependencies [18ca0de]
+  - @fabric-kit/components@0.6.0
+  - @fabric-kit/theme@0.6.0
+  - @fabric-kit/primitives@0.6.0
+  - @fabric-kit/design-tokens@0.6.0
+  - @fabric-kit/icons@0.6.0
+
 ## 0.5.0
 
 ### Patch Changes

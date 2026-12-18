@@ -1,6 +1,6 @@
 {
   "name": "@fabric-kit/tree-view",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Fabric tree view, a styled wrapper around the free MUI X Tree View.",
   "license": "MIT",
   "author": "Ahmed Bilal",
