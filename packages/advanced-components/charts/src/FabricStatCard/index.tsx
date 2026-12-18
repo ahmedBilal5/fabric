@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricStatCard — one key number with its change versus the previous period and an
  * optional sparkline of the trend.
@@ -20,7 +21,7 @@
  * ```
  */
 
-import { fontSize, fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontSize, fontWeight, spacing } from "@fabric-kit/design-tokens";
 import ArrowDownwardIcon from "@fabric-kit/icons/ArrowDownward";
 import ArrowUpwardIcon from "@fabric-kit/icons/ArrowUpward";
 import RemoveIcon from "@fabric-kit/icons/Remove";
@@ -277,7 +278,7 @@ export const FabricStatCard = forwardRef<HTMLDivElement, FabricStatCardProps>(
         minWidth: 0,
         height: "100%",
         p: `${spacing.lg}px`,
-        borderRadius: `${radii.lg}px`,
+        borderRadius: radius.lg,
         border: "1px solid var(--mui-palette-divider)",
         backgroundColor: "var(--mui-palette-background-paper)",
         textAlign: "left",

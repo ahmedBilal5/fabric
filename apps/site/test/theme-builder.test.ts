@@ -23,6 +23,7 @@ const CUSTOM: BuilderState = {
     secondary: { light: "#0F766E", dark: "#5EEAD4" },
   },
   font: "serif",
+  radius: 12,
 };
 
 const palettes = (options: ThemeOptions) =>
@@ -35,13 +36,13 @@ const palettes = (options: ThemeOptions) =>
 describe("theme builder", () => {
   it.each([
     ["Fabric's defaults", DEFAULTS],
-    ["a custom brand and font", CUSTOM],
+    ["a custom brand, font and radius", CUSTOM],
   ])("prints code that passes the same options as the preview (%s)", (_, state) => {
     const options = builderOptions(state);
     expect(optionsInCode(themeCode(options))).toEqual(options);
   });
 
-  it("builds a theme with the chosen colors and font", () => {
+  it("builds a theme with the chosen colors, font and radius", () => {
     const options = optionsInCode(themeCode(builderOptions(CUSTOM)));
     const schemes = palettes(options);
     expect(schemes.light.palette.primary.main).toBe("#1D5FBF");
@@ -51,11 +52,19 @@ describe("theme builder", () => {
     const typography = createFabricTheme(options).typography;
     expect(typography.fontFamily).toContain("Georgia");
     expect(typography.h2.fontFamily).toContain("Georgia");
+    expect(createFabricTheme(options).shape.borderRadius).toBe(12);
   });
 
-  it("leaves typography out for Fabric's own font", () => {
-    expect(builderOptions(DEFAULTS).typography).toBeUndefined();
-    expect(themeCode(builderOptions(DEFAULTS))).not.toContain("typography");
+  it("leaves out the font and radius when they're Fabric's own", () => {
+    expect(DEFAULTS.radius).toBe(4);
+    const options = builderOptions(DEFAULTS);
+    expect(options.typography).toBeUndefined();
+    expect(options.shape).toBeUndefined();
+    expect(themeCode(options)).not.toMatch(/typography|shape/);
+  });
+
+  it("keeps a radius of 0", () => {
+    expect(builderOptions({ ...DEFAULTS, radius: 0 }).shape).toEqual({ borderRadius: 0 });
   });
 
   it("computes contrast from the built theme", () => {

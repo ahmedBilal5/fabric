@@ -1,5 +1,6 @@
 import { FabricButton, FabricStepper } from "@fabric-kit/components";
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
+import { radius } from "@fabric-kit/theme";
 import { Box, LinearProgress } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -209,7 +210,7 @@ export function FabricWizard<
             variant="determinate"
             value={((index + 1) / all.length) * 100}
             aria-hidden
-            sx={{ height: 4, borderRadius: `${radii.full}px` }}
+            sx={{ height: 4, borderRadius: radius.full }}
           />
         </Box>
 
@@ -221,7 +222,7 @@ export function FabricWizard<
             flexDirection: "column",
             gap: `${spacing.xl}px`,
             p: { xs: `${spacing.lg}px`, sm: `${spacing.xl}px` },
-            borderRadius: `${radii.xl}px`,
+            borderRadius: radius.xl,
             border: "1px solid var(--mui-palette-divider)",
             backgroundColor: "var(--mui-palette-background-paper)",
           }}

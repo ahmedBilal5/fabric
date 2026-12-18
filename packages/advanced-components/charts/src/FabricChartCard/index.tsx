@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricChartCard — a card that frames one chart: a title, an optional description and
  * action, and a Chart/Table switch so anyone can read the exact values.
@@ -14,7 +15,7 @@
  */
 
 import { FabricToggleButtonGroup } from "@fabric-kit/components";
-import { fontSize, fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontSize, fontWeight, spacing } from "@fabric-kit/design-tokens";
 import ShowChartIcon from "@fabric-kit/icons/ShowChart";
 import TableRowsIcon from "@fabric-kit/icons/TableRows";
 import Box from "@mui/material/Box";
@@ -82,7 +83,7 @@ export const FabricChartCard = forwardRef<HTMLElement, FabricChartCardProps>(
             gap: `${spacing.md}px`,
             minWidth: 0,
             p: `${spacing.lg}px`,
-            borderRadius: `${radii.lg}px`,
+            borderRadius: radius.lg,
             border: "1px solid var(--mui-palette-divider)",
             backgroundColor: "var(--mui-palette-background-paper)",
           },

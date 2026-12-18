@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricSystemPage — a whole page for when the app can't show what was asked for:
  * page not found (404), forbidden (403), no access to a workspace, a server error
@@ -19,7 +20,7 @@
  */
 
 import { FabricButton, FabricEmptyState } from "@fabric-kit/components";
-import { fontFamily, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontFamily, iconSize, spacing } from "@fabric-kit/design-tokens";
 import Construction from "@fabric-kit/icons/Construction";
 import LockOutlined from "@fabric-kit/icons/LockOutlined";
 import { FabricFlex, FabricText } from "@fabric-kit/primitives";
@@ -135,7 +136,7 @@ function IconBadge({ icon }: { icon: ReactNode }) {
       sx={{
         width: spacing.xlxl,
         height: spacing.xlxl,
-        borderRadius: `${radii.full}px`,
+        borderRadius: radius.full,
         backgroundColor: "rgba(var(--mui-palette-primary-mainChannel) / 0.1)",
         color: "var(--mui-palette-primary-main)",
         "& svg": { fontSize: iconSize["3xl"] * 1.25 },

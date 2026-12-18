@@ -48,7 +48,8 @@
     "@fabric-kit/components": "workspace:^",
     "@fabric-kit/design-tokens": "workspace:^",
     "@fabric-kit/icons": "workspace:^",
-    "@fabric-kit/primitives": "workspace:^"
+    "@fabric-kit/primitives": "workspace:^",
+    "@fabric-kit/theme": "workspace:^"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",

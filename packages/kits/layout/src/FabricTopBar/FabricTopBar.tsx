@@ -1,11 +1,11 @@
 import { FabricBadge, FabricIconButton } from "@fabric-kit/components";
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import DarkModeOutlinedIcon from "@fabric-kit/icons/DarkModeOutlined";
 import LightModeOutlinedIcon from "@fabric-kit/icons/LightModeOutlined";
 import MenuIcon from "@fabric-kit/icons/Menu";
 import Notifications from "@fabric-kit/icons/Notifications";
 import { FabricFlex, FabricHide, FabricText } from "@fabric-kit/primitives";
-import { textVariantStyle, useBreakpoint, useSafeThemeMode } from "@fabric-kit/theme";
+import { radius, textVariantStyle, useBreakpoint, useSafeThemeMode } from "@fabric-kit/theme";
 import { Tooltip } from "@mui/material";
 import React, { useState } from "react";
 import type { FabricTopBarProps } from "../types";
@@ -59,7 +59,7 @@ function IconSlot({
             minWidth: 14,
             height: 14,
             padding: "1px",
-            borderRadius: `${radii.full}px`,
+            borderRadius: radius.full,
             bgcolor: "var(--mui-palette-appShell-badgeBg)",
             color: "var(--mui-palette-text-primary)",
           },

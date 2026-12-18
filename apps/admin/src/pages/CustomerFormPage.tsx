@@ -1,5 +1,5 @@
 import { useToast } from "@fabric-kit/components";
-import { radii, spacing } from "@fabric-kit/design-tokens";
+import { spacing } from "@fabric-kit/design-tokens";
 import {
   FabricFormNumberField,
   FabricFormPhoneField,
@@ -11,6 +11,7 @@ import {
   zodResolver,
 } from "@fabric-kit/forms";
 import { FabricFormPage } from "@fabric-kit/patterns";
+import { radius } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
 import { useRef } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -266,7 +267,7 @@ function PriceSummary({
       aria-live="polite"
       sx={{
         p: `${spacing.xlsm}px`,
-        borderRadius: `${radii.xl}px`,
+        borderRadius: radius.xl,
         backgroundColor: "rgba(var(--mui-palette-primary-mainChannel) / 0.06)",
         fontSize: "0.875rem",
         lineHeight: 1.6,

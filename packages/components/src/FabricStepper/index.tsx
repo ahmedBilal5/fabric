@@ -41,7 +41,6 @@ import {
   dark,
   fontWeight,
   iconSize,
-  radii,
   spacing,
   status,
   stepper,
@@ -50,7 +49,7 @@ import {
 import CheckIcon from "@fabric-kit/icons/Check";
 import CircleIcon from "@fabric-kit/icons/Circle";
 import PriorityHighIcon from "@fabric-kit/icons/PriorityHigh";
-import { textVariantStyle } from "@fabric-kit/theme";
+import { radius, textVariantStyle } from "@fabric-kit/theme";
 import {
   Step,
   StepButton,
@@ -168,7 +167,7 @@ const StepIconRoot = styled("span", {
   width: STEP_ICON_SIZE,
   height: STEP_ICON_SIZE,
   padding: spacing.xs,
-  borderRadius: radii.full,
+  borderRadius: radius.full,
   ...stepIconColors(iconState, LIGHT),
   ...theme.applyStyles("dark", stepIconColors(iconState, DARK)),
   // Check and exclamation at 16px; the dot at 12px draws a 10px dot.

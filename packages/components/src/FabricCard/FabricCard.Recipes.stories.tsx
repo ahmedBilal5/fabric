@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import AddIcon from "@mui/icons-material/Add";
 import ExtensionIcon from "@mui/icons-material/Extension";
@@ -12,7 +13,6 @@ import {
   Typography,
 } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { radii } from "@fabric-kit/design-tokens";
 import { FabricAvatar } from "../FabricAvatar";
 import { FabricButton } from "../FabricButton";
 import { FabricChip } from "../FabricChip";
@@ -56,7 +56,7 @@ export const AddCard: Story = {
         height: 168,
         borderStyle: "dashed",
         borderWidth: 4,
-        borderRadius: `${radii.xl}px`,
+        borderRadius: radius.xl,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",

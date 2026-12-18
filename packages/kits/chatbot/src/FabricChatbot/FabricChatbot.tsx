@@ -1,12 +1,5 @@
 import { FabricChip, FabricIconButton, FabricTextField } from "@fabric-kit/components";
-import {
-  controlHeight,
-  iconSize,
-  radii,
-  shadows,
-  spacing,
-  zIndex,
-} from "@fabric-kit/design-tokens";
+import { controlHeight, iconSize, shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
 import ArrowUpward from "@fabric-kit/icons/ArrowUpward";
 import ChevronLeft from "@fabric-kit/icons/ChevronLeft";
 import CloseOutlined from "@fabric-kit/icons/CloseOutlined";
@@ -14,6 +7,7 @@ import MinimizeOutlined from "@fabric-kit/icons/MinimizeOutlined";
 import SmartToyOutlined from "@fabric-kit/icons/SmartToyOutlined";
 import StopRounded from "@fabric-kit/icons/StopRounded";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import { Link as FabricLink } from "@mui/material";
 import {
   forwardRef,
@@ -83,7 +77,7 @@ function TypingIndicator({ label }: { label: string }) {
         "& span": {
           width: spacing.sm - 2,
           height: spacing.sm - 2,
-          borderRadius: `${radii.full}px`,
+          borderRadius: radius.full,
           backgroundColor: "var(--mui-palette-text-disabled)",
           animation: "fabricChatbotBlink 1.4s infinite both",
         },
@@ -129,9 +123,9 @@ function MessageBubble({ message, labels, renderMessageContent }: MessageBubbleP
           : "var(--mui-palette-action-hover)",
         px: `${spacing.md}px`,
         py: `${spacing.sm}px`,
-        borderRadius: `${radii.lg}px`,
-        borderBottomRightRadius: isUser ? `${radii.sm}px` : undefined,
-        borderBottomLeftRadius: isUser ? undefined : `${radii.sm}px`,
+        borderRadius: radius.lg,
+        borderBottomRightRadius: isUser ? radius.sm : undefined,
+        borderBottomLeftRadius: isUser ? undefined : radius.sm,
         whiteSpace: renderMessageContent ? undefined : "pre-wrap",
         overflowWrap: "anywhere",
       }}
@@ -386,7 +380,7 @@ const FabricChatbotImpl = forwardRef<HTMLDivElement, FabricChatbotProps>(functio
           onClick={() => setLauncherVisible(true)}
           aria-label={labels.showLauncherLabel}
           sx={{
-            borderRadius: `${radii.md}px 0 0 ${radii.md}px`,
+            borderRadius: `${radius.md} 0 0 ${radius.md}`,
             px: `${spacing.xs}px`,
             py: `${spacing.sm}px`,
             backgroundColor: "var(--mui-palette-background-paper)",
@@ -470,7 +464,7 @@ const FabricChatbotImpl = forwardRef<HTMLDivElement, FabricChatbotProps>(functio
             height: PANEL_HEIGHT,
             backgroundColor: "var(--mui-palette-background-paper)",
             border: "1px solid var(--mui-palette-divider)",
-            borderRadius: `${radii.lg}px`,
+            borderRadius: radius.lg,
             boxShadow: shadows.panel,
             overflow: "hidden",
           }}

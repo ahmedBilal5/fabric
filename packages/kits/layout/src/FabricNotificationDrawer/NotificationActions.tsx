@@ -1,5 +1,6 @@
 import { FabricButton, FabricCircularProgress } from "@fabric-kit/components";
 import { FabricFlex, FabricText } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import type { NotificationItem } from "../types";
 
 /** Action buttons rendered per notification item based on type and state. */
@@ -24,7 +25,7 @@ export function NotificationActions({
           sx={{
             px: 1,
             py: 0.25,
-            borderRadius: 1,
+            borderRadius: radius.md,
             bgcolor: isPositive
               ? "var(--mui-palette-success-light)"
               : "var(--mui-palette-error-light)",

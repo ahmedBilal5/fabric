@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricFileUpload — a drop zone and file list with progress, retry and remove.
  *
@@ -25,7 +26,7 @@
  * ```
  */
 
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import { formatFileSize } from "@fabric-kit/hooks";
 import CheckCircleIcon from "@fabric-kit/icons/CheckCircle";
 import CloseIcon from "@fabric-kit/icons/Close";
@@ -288,7 +289,7 @@ export const FabricFileUpload = forwardRef<HTMLDivElement, FabricFileUploadProps
               px: `${spacing.xl}px`,
               py: `${spacing.xl}px`,
               textAlign: "center",
-              borderRadius: `${radii.xl}px`,
+              borderRadius: radius.xl,
               border: "1.5px dashed",
               borderColor,
               backgroundColor: dragging
@@ -310,7 +311,7 @@ export const FabricFileUpload = forwardRef<HTMLDivElement, FabricFileUploadProps
               sx={{
                 width: 40,
                 height: 40,
-                borderRadius: `${radii.full}px`,
+                borderRadius: radius.full,
                 display: "grid",
                 placeItems: "center",
                 color: "var(--mui-palette-primary-main)",
@@ -407,7 +408,7 @@ export const FabricFileUpload = forwardRef<HTMLDivElement, FabricFileUploadProps
                     columnGap: `${spacing.md}px`,
                     px: `${spacing.md}px`,
                     py: `${spacing.sm + 2}px`,
-                    borderRadius: `${radii.lg}px`,
+                    borderRadius: radius.lg,
                     border: "1px solid",
                     borderColor:
                       f.status === "error"
@@ -421,7 +422,7 @@ export const FabricFileUpload = forwardRef<HTMLDivElement, FabricFileUploadProps
                     sx={{
                       width: 32,
                       height: 32,
-                      borderRadius: `${radii.md}px`,
+                      borderRadius: radius.md,
                       display: "grid",
                       placeItems: "center",
                       color: "var(--mui-palette-text-secondary)",
@@ -481,7 +482,7 @@ export const FabricFileUpload = forwardRef<HTMLDivElement, FabricFileUploadProps
                         sx={{
                           mt: `${spacing.xs + 2}px`,
                           height: 4,
-                          borderRadius: `${radii.full}px`,
+                          borderRadius: radius.full,
                         }}
                       />
                     )}

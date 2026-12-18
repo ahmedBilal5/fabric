@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricIconButton — the design-system icon-only button. Wraps MUI `IconButton`
  * with Fabric's button look at a fixed 26px square, in the same three
@@ -29,7 +30,6 @@ import {
   easing,
   iconSize,
   opacity,
-  radii,
   status,
   stepper,
 } from "@fabric-kit/design-tokens";
@@ -195,7 +195,7 @@ const StyledIconButton = styled(IconButton, {
   height: BUTTON_SIZE,
   minWidth: BUTTON_SIZE,
   padding: 0,
-  borderRadius: shape === "round" ? radii["3xl"] : radii.md,
+  borderRadius: shape === "round" ? radius["3xl"] : radius.md,
   border: fabricVariant === "outlined" ? "1px solid" : 0,
   boxShadow: "none",
   transition: theme.transitions.create(["background-color", "border-color", "color"], {

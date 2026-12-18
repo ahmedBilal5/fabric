@@ -1,4 +1,5 @@
-import { iconSize, radii } from "@fabric-kit/design-tokens";
+import { iconSize } from "@fabric-kit/design-tokens";
+import { radius } from "@fabric-kit/theme";
 import type React from "react";
 
 /* ------------------------------------------------------------------ */
@@ -331,7 +332,7 @@ export const TOPBAR_HEIGHT = 56;
 export const TOPBAR_ACTION_SX = {
   width: 40,
   height: 40,
-  borderRadius: `${radii.md}px`,
+  borderRadius: radius.md,
   color: "var(--mui-palette-appShell-text)",
   "& .MuiSvgIcon-root": { fontSize: iconSize.xl },
 } as const;

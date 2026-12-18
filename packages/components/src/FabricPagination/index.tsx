@@ -1,3 +1,4 @@
+import { radiusTimes } from "@fabric-kit/theme";
 /**
  * FabricPagination -- the design-system grid pagination toolbar.
  *
@@ -67,7 +68,7 @@ const ROOT_SX: SxProps<Theme> = {
   width: "100%",
   ".MuiInputBase-root": {
     border: "1px solid var(--mui-palette-divider)",
-    borderRadius: "10px",
+    borderRadius: radiusTimes(2.5),
     width: "60px",
     justifyContent: "flex-start",
   },
@@ -86,7 +87,7 @@ const ROOT_SX: SxProps<Theme> = {
 
 const PAGE_BUTTON_SX = {
   border: 1,
-  borderRadius: "5px",
+  borderRadius: radiusTimes(1.25),
   width: "30px",
   fontSize: "small",
   borderColor: "var(--mui-palette-divider)",

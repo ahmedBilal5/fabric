@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricSettingsPage — a settings screen: a page header, a list of sections on
  * the left, and the chosen section's settings on the right.
@@ -23,7 +24,7 @@
  * ```
  */
 
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import { FabricPageHeader, type FabricPageHeaderProps } from "@fabric-kit/layout";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -149,7 +150,7 @@ export function FabricSettingsPage({
                   px: `${spacing.md}px`,
                   py: `${spacing.sm}px`,
                   border: 0,
-                  borderRadius: `${radii.lg}px`,
+                  borderRadius: radius.lg,
                   font: "inherit",
                   fontSize: "0.875rem",
                   fontWeight: active ? fontWeight.semiBold : fontWeight.medium,
@@ -258,7 +259,7 @@ export function FabricSettingsGroup({
       aria-labelledby={title ? headingId : undefined}
       sx={[
         {
-          borderRadius: `${radii.xl}px`,
+          borderRadius: radius.xl,
           border: `1px solid ${tone}`,
           backgroundColor: "var(--mui-palette-background-paper)",
           overflow: "hidden",

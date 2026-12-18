@@ -1,7 +1,8 @@
 import { FabricChip, FabricTextField } from "@fabric-kit/components";
-import { iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { iconSize, spacing } from "@fabric-kit/design-tokens";
 import WarningAmberIcon from "@fabric-kit/icons/WarningAmber";
 import { FabricText } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { type Edge, Position, useEdges } from "@xyflow/react";
@@ -187,7 +188,7 @@ export const FabricCanvasNode = <
           width: `${shape === "square" ? NODE_SQUARE_WIDTH_PX : NODE_WIDTH_PX}px`,
           minHeight: `${shape === "square" ? NODE_SQUARE_MIN_HEIGHT_PX : NODE_MIN_HEIGHT_PX}px`,
           border: `${NODE_BORDER_WIDTH_PX}px solid ${borderColor}`,
-          borderRadius: `${radii.lg}px`,
+          borderRadius: radius.lg,
           background: colors.paper,
           padding: `${shape === "square" ? spacing.sm : spacing.md}px`,
           position: "relative",

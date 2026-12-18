@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricCard — the design-system card container.
  *
@@ -6,7 +7,7 @@
  * re-exported from `@fabric-kit/components`), plus the Fabric card parts
  * `FabricCardHeader` and `FabricCardRows`. One shell, composed per use.
  *
- * Visual defaults: an 8px radius (`radii.lg`),
+ * Visual defaults: an 8px radius (`radius.lg`, which follows the theme),
  * no border, and a resting `shadows.sm`. The resting shadow is skipped when
  * the consumer opts into elevation via `raised` or `elevation`.
  *
@@ -29,7 +30,7 @@
  * ```
  */
 
-import { dark, radii, shadows, surface } from "@fabric-kit/design-tokens";
+import { dark, shadows, surface } from "@fabric-kit/design-tokens";
 import { Card, type CardProps } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import type { KeyboardEvent } from "react";
@@ -85,7 +86,7 @@ const FabricCardImpl = forwardRef<HTMLDivElement, FabricCardProps>(function Fabr
 
   const dsSx = useMemo<SxProps<Theme>>(
     () => (theme) => ({
-      borderRadius: `${radii.lg}px`,
+      borderRadius: radius.lg,
       // Zero width but keep the colour, so recipes that only set a border width or style still get it.
       border: `0 solid var(--mui-palette-divider)`,
       ...(suppressShadow ? { boxShadow: shadows.sm } : null),

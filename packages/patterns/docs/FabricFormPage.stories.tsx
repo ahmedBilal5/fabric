@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 import {
   FabricConfirmProvider,
   FabricKeyValueList,
@@ -5,7 +6,7 @@ import {
   FabricToastProvider,
   useToast,
 } from "@fabric-kit/components";
-import { radii, spacing } from "@fabric-kit/design-tokens";
+import { spacing } from "@fabric-kit/design-tokens";
 import { formatCurrency, formatDate } from "@fabric-kit/hooks";
 import Box from "@mui/material/Box";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -96,7 +97,7 @@ function EditCustomer({ startEditing = false, failSave = false }: { startEditing
         <Box
           sx={{
             p: `${spacing.xl}px`,
-            borderRadius: `${radii.xl}px`,
+            borderRadius: radius.xl,
             border: "1px solid var(--mui-palette-divider)",
             backgroundColor: "var(--mui-palette-background-paper)",
           }}
@@ -175,7 +176,7 @@ function CreateCustomer() {
         <Box
           sx={{
             p: `${spacing.xlsm}px`,
-            borderRadius: `${radii.xl}px`,
+            borderRadius: radius.xl,
             backgroundColor: "rgba(var(--mui-palette-primary-mainChannel) / 0.06)",
             fontSize: "0.875rem",
             lineHeight: 1.6,

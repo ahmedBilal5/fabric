@@ -1,8 +1,9 @@
 import { FabricAvatar, FabricMenu, type FabricMenuItem } from "@fabric-kit/components";
-import { iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { iconSize, spacing } from "@fabric-kit/design-tokens";
 import LogoutIcon from "@fabric-kit/icons/Logout";
 import PersonIcon from "@fabric-kit/icons/Person";
 import { FabricFlex, FabricText } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import { useState } from "react";
@@ -87,7 +88,7 @@ export function FabricUserMenu({ user, onAction }: FabricUserMenuProps) {
           minHeight: 40,
           minWidth: 40,
           px: `${spacing.xs}px`,
-          borderRadius: `${radii.md}px`,
+          borderRadius: radius.md,
           justifyContent: "center",
           "&:hover": { backgroundColor: "var(--mui-palette-action-hover)" },
           "&.Mui-focusVisible": {

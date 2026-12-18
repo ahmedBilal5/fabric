@@ -1,3 +1,4 @@
+import { radiusTimes } from "@fabric-kit/theme";
 /**
  * FabricAvatar — the design-system user/entity avatar.
  *
@@ -120,7 +121,7 @@ const baseSx = (border: boolean) => (theme: Theme) => ({
   fontWeight: fontWeight.semiBold,
   letterSpacing: "0.5px",
   lineHeight: 1.4,
-  "&.MuiAvatar-rounded": { borderRadius: "6px" },
+  "&.MuiAvatar-rounded": { borderRadius: radiusTimes(1.5) },
   "& .MuiAvatar-img": { borderRadius: "inherit" },
   ...(border
     ? {

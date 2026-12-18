@@ -1,8 +1,9 @@
 import { FabricTooltip } from "@fabric-kit/components";
-import { iconSize, opacity, radii, spacing } from "@fabric-kit/design-tokens";
+import { iconSize, opacity, spacing } from "@fabric-kit/design-tokens";
 import ArrowBack from "@fabric-kit/icons/ArrowBack";
 import ChevronRight from "@fabric-kit/icons/ChevronRight";
 import { FabricDivider, FabricFlex, FabricText } from "@fabric-kit/primitives";
+import { radius } from "@fabric-kit/theme";
 import { Box } from "@mui/material";
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useDrag } from "react-dnd";
@@ -285,7 +286,7 @@ const RailItem = ({
           position: "relative",
           px: `${spacing.xs}px`,
           py: `${spacing.sm}px`,
-          borderRadius: `${radii.md}px`,
+          borderRadius: radius.md,
           color: "var(--mui-palette-text-primary)",
           cursor,
           opacity: itemOpacity,

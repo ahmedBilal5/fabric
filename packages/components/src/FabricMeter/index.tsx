@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricMeter — how much of something is used ("8 of 10 seats") or done ("3 of 5
  * steps"), as a thin bar with a label and the value in words.
@@ -15,7 +16,7 @@
  * ```
  */
 
-import { fontSize, fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontSize, fontWeight, spacing } from "@fabric-kit/design-tokens";
 import ErrorIcon from "@fabric-kit/icons/Error";
 import WarningAmberIcon from "@fabric-kit/icons/WarningAmberRounded";
 import Box from "@mui/material/Box";
@@ -181,7 +182,7 @@ const FabricMeterImpl = forwardRef<HTMLDivElement, FabricMeterProps>(function Fa
         sx={{
           position: "relative",
           height: thickness,
-          borderRadius: `${radii.full}px`,
+          borderRadius: radius.full,
           overflow: "hidden",
           // The track is a pale step of the fill's own color, so the state reads across the bar.
           backgroundColor: `color-mix(in srgb, ${color} 16%, transparent)`,
@@ -193,7 +194,7 @@ const FabricMeterImpl = forwardRef<HTMLDivElement, FabricMeterProps>(function Fa
             inset: 0,
             right: "auto",
             width: `${state.ratio * 100}%`,
-            borderRadius: `${radii.full}px`,
+            borderRadius: radius.full,
             backgroundColor: color,
             transition: "width 300ms ease, background-color 150ms",
             "@media (prefers-reduced-motion: reduce)": { transition: "none" },

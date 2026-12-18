@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricPasswordField — a password box with a show/hide button and an optional
  * strength meter.
@@ -17,7 +18,7 @@
  * ```
  */
 
-import { radii, spacing } from "@fabric-kit/design-tokens";
+import { spacing } from "@fabric-kit/design-tokens";
 import VisibilityIcon from "@fabric-kit/icons/Visibility";
 import VisibilityOffIcon from "@fabric-kit/icons/VisibilityOff";
 import { Box, IconButton, InputAdornment } from "@mui/material";
@@ -88,7 +89,7 @@ export const FabricPasswordField = forwardRef<HTMLDivElement, FabricPasswordFiel
               component="span"
               sx={{
                 height: 4,
-                borderRadius: `${radii.full}px`,
+                borderRadius: radius.full,
                 backgroundColor:
                   rating && rating.score >= i
                     ? METER_COLORS[rating.score]

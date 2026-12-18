@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricTag — a compact, square-cornered label for metadata, categories and versions.
  *
@@ -33,7 +34,6 @@ import {
   easing,
   fontWeight,
   opacity,
-  radii,
   status,
   surface,
   tag,
@@ -162,7 +162,7 @@ const StyledTag = styled(Chip, {
   const isStandard = tagVariant === "standard";
   return {
     height: isStandard ? 18 : 22,
-    borderRadius: radii.md,
+    borderRadius: radius.md,
     border: "none",
     fontSize: isStandard ? 10 : 12,
     lineHeight: isStandard ? "14px" : "18px",
@@ -210,7 +210,7 @@ const IndicatorDot = styled("span")({
     content: '""',
     width: 5,
     height: 5,
-    borderRadius: radii.full,
+    borderRadius: radius.full,
     backgroundColor: "currentColor",
   },
 });

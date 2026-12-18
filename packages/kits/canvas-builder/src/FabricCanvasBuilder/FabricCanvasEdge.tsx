@@ -1,5 +1,6 @@
 import { FabricChip, FabricIconButton } from "@fabric-kit/components";
-import { duration, easing, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { duration, easing, iconSize, spacing } from "@fabric-kit/design-tokens";
+import { radius } from "@fabric-kit/theme";
 import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import {
@@ -281,7 +282,7 @@ export const FabricCanvasEdge = ({
 /** Shared fallback delete icon-button style for edges (24px square, matching the node toolbar look). */
 const getDeleteButtonSx = (borderColor: string, background: string, iconColor: string) => ({
   border: `${BORDER_WIDTH_PX.thin}px solid ${borderColor}`,
-  borderRadius: `${radii.sm}px`,
+  borderRadius: radius.sm,
   backgroundColor: background,
   color: iconColor,
   width: `${iconSize.xl}px`,

@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricSwitch — the design-system switch.
  *
@@ -22,7 +23,7 @@
  * ```
  */
 
-import { duration, easing, opacity, radii } from "@fabric-kit/design-tokens";
+import { duration, easing, opacity } from "@fabric-kit/design-tokens";
 import {
   FormControlLabel,
   type FormControlLabelProps,
@@ -85,14 +86,14 @@ const StyledSwitch = styled(Switch)(({ theme, size }) => {
       boxShadow: THUMB_SHADOW,
       width: thumb,
       height: thumb,
-      borderRadius: radii.full,
+      borderRadius: radius.full,
       transition: theme.transitions.create("transform", {
         duration: duration.normal,
         easing: easing.inOut,
       }),
     },
     "& .MuiSwitch-track": {
-      borderRadius: radii.full,
+      borderRadius: radius.full,
       opacity: 1,
       backgroundColor: "var(--mui-palette-action-disabled)",
       boxSizing: "border-box",

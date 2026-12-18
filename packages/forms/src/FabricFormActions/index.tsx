@@ -1,5 +1,6 @@
 import { FabricButton } from "@fabric-kit/components";
-import { fontWeight, radii, shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
+import { fontWeight, shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
+import { radius } from "@fabric-kit/theme";
 import { Box } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import type { ReactNode } from "react";
@@ -122,7 +123,7 @@ export function FabricFormActions({
           px: { xs: `${spacing.lg}px`, sm: `${spacing.xl}px` },
           py: `${spacing.md}px`,
           borderTop: "1px solid var(--mui-palette-divider)",
-          borderRadius: { xs: 0, sm: `${radii.xl}px ${radii.xl}px 0 0` },
+          borderRadius: { xs: 0, sm: `${radius.xl} ${radius.xl} 0 0` },
           backgroundColor: "var(--mui-palette-background-paper)",
           boxShadow: shadows.dropdown,
         },

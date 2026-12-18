@@ -1,4 +1,5 @@
-import { duration, easing, radii } from "@fabric-kit/design-tokens";
+import { duration, easing } from "@fabric-kit/design-tokens";
+import { radius } from "@fabric-kit/theme";
 import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import {
@@ -149,7 +150,7 @@ export const FabricCanvasBuilder = <
         width: "100%",
         height: "100vh",
         position: "relative",
-        borderRadius: `${radii.xl}px`,
+        borderRadius: radius.xl,
         transition: `all ${duration.fast}ms ${easing.default}`,
         ...style,
       }}

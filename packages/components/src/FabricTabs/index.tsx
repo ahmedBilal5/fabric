@@ -27,8 +27,8 @@
  * ```
  */
 
-import { dark, fontWeight, radii, spacing, text } from "@fabric-kit/design-tokens";
-import { textVariantStyle } from "@fabric-kit/theme";
+import { dark, fontWeight, spacing, text } from "@fabric-kit/design-tokens";
+import { radius, textVariantStyle } from "@fabric-kit/theme";
 import MuiBox from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
 import MuiTab, { type TabProps } from "@mui/material/Tab";
@@ -218,7 +218,7 @@ const tabSx = (appearance: FabricTabsAppearance, borderBottom: boolean) => (them
     letterSpacing: "0.5px",
     textTransform: "none",
     opacity: 1,
-    borderRadius: appearance === "fillAlt" ? `${radii.md}px` : `${radii.md}px ${radii.md}px 0 0`,
+    borderRadius: appearance === "fillAlt" ? radius.md : `${radius.md} ${radius.md} 0 0`,
     // Both pseudo-elements sit along the bottom; `::before` also stretches to the top for the
     // folder outline. (`::after` gets its border from `appearanceStyles`, so it has no own key here.)
     "&::before, &::after": {

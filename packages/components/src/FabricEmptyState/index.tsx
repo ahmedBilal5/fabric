@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricEmptyState — what to show where content would be: an empty list, a search
  * with no results, a page that failed to load, or a feature nobody has used yet.
@@ -18,7 +19,7 @@
  * ```
  */
 
-import { iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { iconSize, spacing } from "@fabric-kit/design-tokens";
 import ErrorOutlined from "@fabric-kit/icons/ErrorOutlined";
 import InboxOutlined from "@fabric-kit/icons/InboxOutlined";
 import SearchOff from "@fabric-kit/icons/SearchOff";
@@ -143,7 +144,7 @@ const FabricEmptyStateImpl = forwardRef<HTMLDivElement, FabricEmptyStateProps>(
               mb: `${spacing.xs}px`,
               width: s.badge,
               height: s.badge,
-              borderRadius: `${radii.full}px`,
+              borderRadius: radius.full,
               backgroundColor: isError
                 ? "var(--mui-palette-semantic-error-bg)"
                 : "var(--mui-palette-action-hover)",

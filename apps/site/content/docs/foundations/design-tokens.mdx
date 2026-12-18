@@ -34,6 +34,8 @@ Spacing is a scale of multiples of 4px. Use the named steps instead of one-off v
 
 <RadiusScale />
 
+These are the values at Fabric's default base radius of 4px. Components use `radius` from `@fabric-kit/theme`, the same steps as multiples of the theme's `shape.borderRadius`, so an app that changes the base changes them all. See [Theming](?path=/docs/foundations-theming--docs).
+
 ## Shadows
 
 Shadows give elevation: `xs` to `xl` for surfaces, and `dropdown`, `panel` and `header` for those parts.
@@ -61,15 +63,16 @@ Shadows give elevation: `xs` to `xl` for surfaces, and `dropdown`, `panel` and `
 
 ## Using tokens in code
 
-Inside a component, use the theme: `sx` and the palette keys follow the brand and the mode. Import a token directly for values the theme doesn't cover, such as a spacing step in a custom layout:
+Inside a component, use the theme: `sx` and the palette keys follow the brand and the mode. Import a token directly for values the theme doesn't cover, such as a spacing step in a custom layout. For corners, use `radius` from the theme, so they follow its base radius:
 
 ```tsx
-import { radii, spacing } from "@fabric-kit/design-tokens";
+import { spacing } from "@fabric-kit/design-tokens";
+import { radius } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
 
 export function Note() {
   return (
-    <Box sx={{ p: `${spacing.lg}px`, borderRadius: `${radii.lg}px`, bgcolor: "background.paper" }}>
+    <Box sx={{ p: `${spacing.lg}px`, borderRadius: radius.lg, bgcolor: "background.paper" }}>
       Saved drafts are kept for 30 days.
     </Box>
   );

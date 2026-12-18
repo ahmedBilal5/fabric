@@ -19,14 +19,14 @@
  * ```
  */
 
-import { fontSize, iconSize, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontSize, iconSize, spacing } from "@fabric-kit/design-tokens";
 import CancelOutlinedIcon from "@fabric-kit/icons/CancelOutlined";
 import CheckCircleOutlineOutlinedIcon from "@fabric-kit/icons/CheckCircleOutlineOutlined";
 import CloseIcon from "@fabric-kit/icons/Close";
 import ErrorOutlineOutlinedIcon from "@fabric-kit/icons/ErrorOutlineOutlined";
 import InfoOutlinedIcon from "@fabric-kit/icons/InfoOutlined";
 import WarningAmberIcon from "@fabric-kit/icons/WarningAmber";
-import { textVariantStyle } from "@fabric-kit/theme";
+import { radius, textVariantStyle } from "@fabric-kit/theme";
 import { Alert, type AlertProps, AlertTitle, Collapse, IconButton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import React, { forwardRef, memo, type ReactNode, useEffect } from "react";
@@ -120,7 +120,7 @@ const StyledAlert = styled(Alert, {
   return {
     gap: `${spacing.sm}px`,
     padding: `${spacing.sm - borderWidth}px`,
-    borderRadius: radii.md,
+    borderRadius: radius.md,
     border: filled ? "none" : `${borderWidth}px solid ${accent}`,
     backgroundColor: background,
     color: textColor,

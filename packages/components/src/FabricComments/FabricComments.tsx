@@ -1,6 +1,7 @@
-import { fontWeight, radii, spacing } from "@fabric-kit/design-tokens";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import type { DateInput } from "@fabric-kit/hooks";
 import MoreHoriz from "@fabric-kit/icons/MoreHoriz";
+import { radius } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -90,7 +91,7 @@ function CommentBody({ body, currentUserId }: { body: string; currentUserId?: st
             data-mention={s.id}
             sx={{
               px: "2px",
-              borderRadius: `${radii.sm}px`,
+              borderRadius: radius.sm,
               fontWeight: fontWeight.medium,
               color: "var(--mui-palette-primary-main)",
               backgroundColor:

@@ -1,5 +1,6 @@
-import { fontWeight, radii, shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
+import { fontWeight, shadows, spacing, zIndex } from "@fabric-kit/design-tokens";
 import { formatHotkey } from "@fabric-kit/hooks";
+import { radius } from "@fabric-kit/theme";
 import Box from "@mui/material/Box";
 import Popper from "@mui/material/Popper";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -217,7 +218,7 @@ export function FabricCommentComposer({
             minWidth: 240,
             maxHeight: 280,
             overflowY: "auto",
-            borderRadius: `${radii.lg}px`,
+            borderRadius: radius.lg,
             boxShadow: shadows.dropdown,
             backgroundColor: "var(--mui-palette-background-paper)",
           }}
@@ -239,7 +240,7 @@ export function FabricCommentComposer({
                 gap: `${spacing.sm}px`,
                 px: `${spacing.sm}px`,
                 py: `${spacing.xs + 2}px`,
-                borderRadius: `${radii.md}px`,
+                borderRadius: radius.md,
                 cursor: "pointer",
                 backgroundColor: i === active ? "var(--mui-palette-action-selected)" : undefined,
               }}

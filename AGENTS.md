@@ -65,7 +65,8 @@ Reuse lower layers instead of rebuilding them. A kit that needs a table uses `@f
 
 ## Styling
 
-- Spacing, radii, type, shadows, z-index and motion come from `@fabric-kit/design-tokens`.
+- Spacing, type, shadows, z-index and motion come from `@fabric-kit/design-tokens`.
+- Corner radii use `radius` from `@fabric-kit/theme` (`radius.md`, `radius.lg`, …, or `radiusTimes(n)` off the scale). They are multiples of the theme's `shape.borderRadius`, so an app's radius reaches every component. Use the `radii` tokens only for a corner that must stay fixed.
 - Colors come from MUI CSS variables, e.g. `var(--mui-palette-text-primary)`, so dark mode works.
 - Charts take series colors from `theme.palette.chart.categorical` (a fixed order checked for color-blind readers) and a single series from the primary color. Status colors are only for meaning (good or bad), never for "series 4".
 - Avoid hardcoded hex values, raw pixel values and magic z-indexes.

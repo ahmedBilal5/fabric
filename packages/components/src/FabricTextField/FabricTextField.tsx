@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricTextField — the design-system text field.
  *
@@ -36,7 +37,7 @@
  * ```
  */
 
-import { radii, spacing } from "@fabric-kit/design-tokens";
+import { spacing } from "@fabric-kit/design-tokens";
 import CancelIcon from "@fabric-kit/icons/Cancel";
 import SearchIcon from "@fabric-kit/icons/Search";
 import UnfoldMoreIcon from "@fabric-kit/icons/UnfoldMore";
@@ -108,7 +109,7 @@ const searchSx = (height: string, filled: boolean) => (theme: Theme) => ({
   width: "100%",
   height,
   px: `${spacing.md}px`,
-  borderRadius: `${radii.md}px`,
+  borderRadius: radius.md,
   borderColor: "divider",
   backgroundColor: "background.paper",
   color: filled ? "text.primary" : "var(--mui-palette-control-label)",

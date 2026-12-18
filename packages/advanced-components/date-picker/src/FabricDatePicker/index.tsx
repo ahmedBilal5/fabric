@@ -7,7 +7,7 @@
  * `onChange` fires with a plain `Date | null`.
  *
  * Design tokens drive the underlying `TextField` slot: `border.default`
- * outline, `brand.primary` focus, `radii.lg` corner radius, `status.error`
+ * outline, `brand.primary` focus, `radius.lg` corner radius, `status.error`
  * for the error state. First-class `label`, `required`, `error`, `helperText`
  * on the textfield slot with `useId()` linkage. `width` and `containerSx`
  * shortcut the outer wrapper. `forwardRef`, `React.memo`, `displayName` all

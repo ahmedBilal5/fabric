@@ -1,3 +1,4 @@
+import { radius } from "@fabric-kit/theme";
 /**
  * FabricMenu — the design-system menu primitive.
  *
@@ -35,7 +36,6 @@ import {
   fontWeight,
   iconSize,
   menu,
-  radii,
   shadows,
   spacing,
 } from "@fabric-kit/design-tokens";
@@ -75,7 +75,7 @@ export interface FabricMenuProps extends MenuProps {
 }
 
 const DS_PAPER_SX: SxProps<Theme> = {
-  borderRadius: `${radii.lg}px`,
+  borderRadius: radius.lg,
   boxShadow: shadows.dropdown,
   minWidth: 232,
   backgroundImage: "none",
@@ -117,7 +117,7 @@ const DS_LIST_SX: SxProps<Theme> = (theme) => ({
     paddingBlock: `${spacing.xs}px`,
     paddingInline: `${spacing.sm}px`,
     gap: `${spacing.sm}px`,
-    borderRadius: `${radii.md}px`,
+    borderRadius: radius.md,
     fontFamily: theme.typography.fontFamily,
     fontSize: fontSize.md,
     fontWeight: fontWeight.semiBold,
