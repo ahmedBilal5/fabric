@@ -8,103 +8,18 @@ This file is the source of truth for scope. Issue state is the source of truth f
 
 ## Done
 
-| Phase | What shipped                                                                                                                                                               | Issues  |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| 0     | Quick wins: confirm dialog, toasts, page header, empty states, system pages, hooks and formatting helpers                                                                  | #1–#8   |
-| 1     | List and detail pages: filter bar, saved views, bulk actions, key-value list, activity feed, comments                                                                      | #9–#17  |
-| 2     | Forms: react-hook-form and zod bindings, form layout, file upload, specialised inputs, settings and wizard patterns                                                        | #18–#26 |
-| 3     | Dashboards: charts package, stat cards, meters, dashboard pattern                                                                                                          | #27–#30 |
-| 4     | Example admin app, landing-page demo, starter template                                                                                                                     | #31–#33 |
-| 5     | Docs site: MDX pages, live examples, generated props tables, search                                                                                                        | #52–#55 |
-| 6     | Docs moved from Storybook to the site; Storybook kept as the workshop                                                                                                      | #56–#58 |
-| 7     | Fixes: docs corrections, a CI check that compiles the docs code samples, dialog heading, landing screens, settings                                                         | #77–#82 |
-| 8     | Public API settled: no MUI re-exports or MUI components under Fabric names, the `Fabric` prefix everywhere, labels as written, API lists in CI, one shared version (0.3.0) | #83–#88 |
-
-## Phase 9: Docs
-
-The docs describe the code accurately and plainly, show examples at a size where they work, and say what Fabric doesn't do.
-
-Order:
-
-1. Writing rules (#89), so everything written after follows them.
-2. Site changes (#90, #91), so the editing pass sees examples at their final size and theme.
-3. The editing pass (#92), one section per pull request.
-4. Visual foundations (#93 to #96). These can run alongside the editing pass.
-5. Known gaps and the version policy (#97 to #99), which collect what the editing pass finds.
-
-| Issue | Name                          | Package                     | Size |
-| ----- | ----------------------------- | --------------------------- | ---- |
-| #89   | Writing rules                 | docs                        | S    |
-| #90   | Site-wide appearance control  | site                        | M    |
-| #91   | Example sizing                | site                        | M    |
-| #92   | Editing pass                  | docs                        | L    |
-| #93   | Design tokens page            | site, docs                  | M    |
-| #94   | Icon gallery                  | site, docs                  | S    |
-| #95   | Responsive design demo        | site, docs                  | S    |
-| #96   | Theme builder                 | site, docs                  | L    |
-| #97   | Accessibility and layout gaps | date-picker, canvas-builder | M    |
-| #98   | Known limitations page        | docs                        | S    |
-| #99   | Version policy                | docs                        | S    |
-
-**#89 Writing rules.** A `docs/WRITING.md`, linked from CLAUDE.md and AGENTS.md:
-
-- Voice: state what the code does. No marketing language, filler, or promises about future work.
-- Every statement about behaviour matches the code, or it comes out. Code samples compile (#78 checks this).
-- Page templates for component, pattern and guide pages, with the sections each needs. "Accessibility" appears only when there is something specific to the component to say. "Relation to MUI" becomes one line that names the MUI component and links its API page.
-- Limitations: say what doesn't work and link the issue, without apology or a promised date.
-- Spelling (US, as most of the docs and MUI use) and sample data (Acme, Northwind, example.com).
-
-**#90 Site-wide appearance control.**
-
-- One control in the site header for the mode (light, dark or system) and the brand (Fabric, Ocean or Forest), saved in the browser.
-- Every example follows it, and the per-example switches are removed.
-- Prerendered pages set the mode before the first paint, so a dark page doesn't flash light while loading.
-- The landing page uses the same control, and its screens follow it.
-
-**#91 Example sizing.**
-
-- Examples use the full width of the main column instead of the 46rem text column.
-- Full-screen examples (app shell, page patterns, kits) render at a desktop width of 1280px and are scaled to fit. Today they render at about 734px, below MUI's `md` breakpoint (900px), so they show the tablet layout. Each gets an "Open full size" link.
-- Example frames take the height of their content, so no example is cut off or scrolls inside a frame that is too short.
-
-**#92 Editing pass.** One pull request per group. For each page: check every statement against the source and remove what doesn't match, apply `docs/WRITING.md`, and check each example at its new size.
-
-- a. Getting started: Welcome, Installation, Bundle size, Hooks, Contributing, and the landing page text. Welcome gets one line of background: "Fabric began as an internal design system used in production. This is its open-source rewrite." It links to a longer write-up on the maintainer's site once one exists.
-- b. Components and Primitives: 62 pages, in three pull requests.
-- c. Advanced components, Charts, Forms and Kits: 28 pages.
-- d. Patterns and Examples: 9 pages.
-- e. Each package's README, which is the page npm shows.
-
-Design tokens, Icons, Responsive design and Theming are rewritten in #93 to #96.
-
-**#93 Design tokens page.** Swatches for every palette colour in light and dark for each brand, each with its contrast ratio against the text colour used on it. The spacing, radius, shadow and type scales drawn at size. Values are read from the theme at build time, so the page can't drift from the code.
-
-**#94 Icon gallery.** A searchable grid of the icon set. Selecting an icon copies its import line.
-
-**#95 Responsive design demo.** A frame the reader can resize, showing a layout as it reflows, with the breakpoint values marked.
-
-**#96 Theme builder.** Choose brand colours, corner radius and font, preview real components in light and dark, and copy the resulting `createFabricTheme` call. Moved here from Later (#38). A possible addition: apply the built theme to every example on the site through the #90 control.
-
-**#97 Accessibility and layout gaps.** Fix the gaps found in Phase 6:
-
-- FabricDateRangePicker's helper text isn't linked to its inputs with `aria-describedby`, so screen readers don't announce it.
-- Renaming a canvas node has no keyboard path.
-- FabricCanvasWorkspaceTopBar's items overlap at widths around 620px.
-
-Anything not fixed goes on the Known limitations page.
-
-**#98 Known limitations page.** One page listing what Fabric doesn't do or does only in part, each with a link to its issue. It is started with the Getting started group of #92 and added to as the editing pass finds more. Candidates to verify: built-in strings in English only and no right-to-left layout (#39), no high-contrast theme (#38), MUI X Pro features not available.
-
-**#99 Version policy.** A section on the Installation page:
-
-- Fabric supports one MUI major version at a time: today MUI 9 and MUI X 9, with React 18 or 19.
-- Support for a new MUI major ships as a new Fabric major. Only the latest Fabric major gets fixes.
-- Before 1.0, a minor release may contain breaking changes, and its changelog says how to migrate. From 1.0, breaking changes need a major release.
-- Apps on MUI 5 to 7 upgrade to MUI 9 first, using MUI's migration guides.
-
-**Release:** #97 ships as patch releases. The rest changes only the site and docs.
-
-**Done when:** every page has been checked against the code, examples follow the site-wide mode and brand, the foundations pages show tokens, icons and breakpoints visually, and the Known limitations page and version policy are published.
+| Phase | What shipped                                                                                                                                                                                                 | Issues  |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| 0     | Quick wins: confirm dialog, toasts, page header, empty states, system pages, hooks and formatting helpers                                                                                                    | #1–#8   |
+| 1     | List and detail pages: filter bar, saved views, bulk actions, key-value list, activity feed, comments                                                                                                        | #9–#17  |
+| 2     | Forms: react-hook-form and zod bindings, form layout, file upload, specialised inputs, settings and wizard patterns                                                                                          | #18–#26 |
+| 3     | Dashboards: charts package, stat cards, meters, dashboard pattern                                                                                                                                            | #27–#30 |
+| 4     | Example admin app, landing-page demo, starter template                                                                                                                                                       | #31–#33 |
+| 5     | Docs site: MDX pages, live examples, generated props tables, search                                                                                                                                          | #52–#55 |
+| 6     | Docs moved from Storybook to the site; Storybook kept as the workshop                                                                                                                                        | #56–#58 |
+| 7     | Fixes: docs corrections, a CI check that compiles the docs code samples, dialog heading, landing screens, settings                                                                                           | #77–#82 |
+| 8     | Public API settled: no MUI re-exports or MUI components under Fabric names, the `Fabric` prefix everywhere, labels as written, API lists in CI, one shared version (0.3.0)                                   | #83–#88 |
+| 9     | Docs: writing rules, site-wide mode and brand, an editing pass over every page, design tokens, icon gallery, responsive demo, theme builder (colors, font, corner radius), Known limitations, version policy | #89–#99 |
 
 ## Phase 10: MUI compatibility
 
