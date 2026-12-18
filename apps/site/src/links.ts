@@ -30,6 +30,6 @@ export function docsUrl(id?: string): string {
  * visitors see what changed.
  */
 export const WHATS_NEW = {
-  label: "New in 0.3.0",
-  text: "Every package exports only Fabric's own API, and all packages share one version. Import MUI names from MUI.",
+  label: "New in the docs",
+  text: "Build a theme on the Theming page: brand colors, font and corner radius, with a live preview and contrast checks.",
 };
