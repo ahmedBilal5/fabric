@@ -24,7 +24,7 @@ permissions:
   issues: write
 
 jobs:
-  check:
+  mui-next:
     if: github.repository == 'ahmedBilal5/fabric' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
@@ -39,8 +39,6 @@ jobs:
         run: |
           node scripts/mui-prerelease.mjs > "$RUNNER_TEMP/mui-versions.md"
           { echo "## MUI versions"; cat "$RUNNER_TEMP/mui-versions.md"; } >> "$GITHUB_STEP_SUMMARY"
-      - name: TEMPORARY forced failure to test the issue steps
-        run: exit 1
       # The lockfile pins MUI 9, so it has to be updated.
       - run: pnpm install --no-frozen-lockfile
       - name: Build
@@ -67,9 +65,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECKLIST_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/MUI-UPGRADES.md
         run: |
           versions=$(cat "$RUNNER_TEMP/mui-versions.md" 2>/dev/null || echo "(The versions weren't picked.)")
-          body=$(printf 'The weekly build against the newest MUI releases failed: %s\n\n%s\n\nSee docs/MUI-UPGRADES.md.\n' "$RUN_URL" "$versions")
+          body=$(printf 'The weekly build against the newest MUI releases failed: %s\n\n%s\n\nSee [docs/MUI-UPGRADES.md](%s).\n' "$RUN_URL" "$versions" "$CHECKLIST_URL")
           gh label create mui-prerelease --color c5def5 \
             --description "Failures of the weekly MUI prerelease build" 2>/dev/null || true
           number=$(gh issue list --label mui-prerelease --state open --limit 1 --json number --jq '.[0].number')
