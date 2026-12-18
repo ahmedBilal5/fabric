@@ -34,6 +34,8 @@ jobs:
         run: pnpm api:check
       - name: Compile docs code samples
         run: pnpm check:samples
+      - name: MUI class names exist
+        run: pnpm check:mui-classes
       - name: Typecheck packages
         run: pnpm typecheck
       - name: Typecheck stories

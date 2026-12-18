@@ -116,7 +116,7 @@ export const chartSx = {
   "& .MuiLineChart-line": { strokeWidth: 2, strokeLinejoin: "round", strokeLinecap: "round" },
   "& .MuiLineChart-area": { fillOpacity: 0.12 },
   "& .MuiLineChart-mark": { strokeWidth: 2, fill: "var(--mui-palette-background-paper)" },
-  "& .MuiPieArc-root": { stroke: "var(--mui-palette-background-paper)", strokeWidth: 2 },
+  "& .MuiPieChart-arc": { stroke: "var(--mui-palette-background-paper)", strokeWidth: 2 },
   "& .MuiChartsAxisHighlight-root": { stroke: "var(--mui-palette-text-disabled)" },
 } as const;
 

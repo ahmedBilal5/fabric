@@ -70,6 +70,7 @@ Reuse lower layers instead of rebuilding them. A kit that needs a table uses `@f
 - Colors come from MUI CSS variables, e.g. `var(--mui-palette-text-primary)`, so dark mode works.
 - Charts take series colors from `theme.palette.chart.categorical` (a fixed order checked for color-blind readers) and a single series from the primary color. Status colors are only for meaning (good or bad), never for "series 4".
 - Avoid hardcoded hex values, raw pixel values and magic z-indexes.
+- A selector for an MUI class (`.MuiButton-root`, `.Mui-selected`) must name a class MUI generates. MUI X 9 renamed several (`MuiPickersDay` became `MuiPickerDay`), and a stale one fails silently. `pnpm check:mui-classes` checks every selector against the classes the installed MUI packages export, and CI runs it.
 - New tokens need a design reason, not a one-off need.
 - Prefer Fabric primitives (`FabricFlex`, `FabricStack`, `FabricText`, …) over raw layout code.
 
@@ -140,3 +141,7 @@ Don't claim success without validation. Fix the source of a failure; don't silen
 ## Releases
 
 Fabric uses [Changesets](https://github.com/changesets/changesets). Add one with `pnpm changeset` for any user-facing change. All published packages share one version number: they are a `fixed` group in `.changeset/config.json`, so a release bumps every package to the same version, changed or not. Add a new published package to that group. Merging to `main` opens a "Version packages" PR; merging that publishes to npm through npm trusted publishing, so no npm token is stored. A ruleset on `main` requires a pull request with a passing `check` job. GitHub runs no workflows on the "Version packages" PR (the Changesets action opens it with the default token), so the maintainer merges it with the admin bypass. A new package has to be published once by hand and connected to `release.yml` on npmjs.com before CI can publish it (see `CONTRIBUTING.md`). `pnpm pages:build` assembles the site and Storybook into `_site/` for GitHub Pages.
+
+## MUI versions
+
+Fabric supports one MUI major at a time. The weekly MUI prerelease workflow (`.github/workflows/mui-prerelease.yml`) builds and tests Fabric against the next MUI major while it is in prerelease, and opens an issue labeled `mui-prerelease` when that fails. [`docs/MUI-UPGRADES.md`](docs/MUI-UPGRADES.md) is the checklist for moving Fabric to a new MUI major.

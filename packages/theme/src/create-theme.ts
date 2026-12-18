@@ -952,7 +952,7 @@ const baseThemeOptions: ThemeOptions = {
           color: "var(--mui-palette-text-secondary)",
         },
         // // Column visibility / management panel (portal)
-        ".dark .MuiDataGrid-columnsManagement, .dark .MuiDataGrid-columnsPanel": {
+        ".dark .MuiDataGrid-columnsManagement": {
           backgroundColor: "var(--mui-palette-background-paper)",
           color: "var(--mui-palette-text-primary)",
         },
@@ -1023,12 +1023,12 @@ const baseThemeOptions: ThemeOptions = {
         // via a portal on <body>. The portal sits outside any theme-scoped
         // container, so it defaults to MUI's light `background.paper`. Pin
         // the popper paper + every inner surface for both modes.
-        ".dark .MuiPickersPopper-paper, .dark .MuiPickersLayout-root, .dark .MuiDateCalendar-root, .dark .MuiYearCalendar-root, .dark .MuiMonthCalendar-root, .dark .MuiMultiSectionDigitalClock-root, .dark .MuiPickersToolbar-root, .dark .MuiPickersActionBar-root":
+        ".dark .MuiPickerPopper-paper, .dark .MuiPickersLayout-root, .dark .MuiDateCalendar-root, .dark .MuiYearCalendar-root, .dark .MuiMonthCalendar-root, .dark .MuiMultiSectionDigitalClock-root, .dark .MuiPickersToolbar-root, .dark .MuiPickersLayout-actionBar":
           {
             backgroundColor: "var(--mui-palette-background-paper)",
             color: "var(--mui-palette-text-primary)",
           },
-        ".light .MuiPickersPopper-paper, .light .MuiPickersLayout-root, .light .MuiDateCalendar-root, .light .MuiYearCalendar-root, .light .MuiMonthCalendar-root, .light .MuiMultiSectionDigitalClock-root, .light .MuiPickersToolbar-root, .light .MuiPickersActionBar-root":
+        ".light .MuiPickerPopper-paper, .light .MuiPickersLayout-root, .light .MuiDateCalendar-root, .light .MuiYearCalendar-root, .light .MuiMonthCalendar-root, .light .MuiMultiSectionDigitalClock-root, .light .MuiPickersToolbar-root, .light .MuiPickersLayout-actionBar":
           {
             backgroundColor: "var(--mui-palette-background-paper)",
             color: "var(--mui-palette-text-primary)",
@@ -1054,26 +1054,24 @@ const baseThemeOptions: ThemeOptions = {
           { color: `${dark.picker.sunday} !important` },
         // Individual day cells: neutral text; MUI's selected/today states
         // are re-asserted below to win by cascade order (declared last).
-        // MUI 9.x renders class as `.MuiPickerDay-*` (singular). Older
-        // consumer overrides may have used `.MuiPickersDay-*` (plural) —
-        // include both for safety. Uses `!important` because MUI's own
-        // styled component injects `color: text.primary` at same-specificity
-        // AFTER our CssBaseline block loads (Emotion runtime insertion order),
-        // so equal-specificity rules lose the cascade fight.
-        ".dark .MuiPickerDay-root, .dark .MuiPickersDay-root": {
+        // Uses `!important` because MUI's own styled component injects
+        // `color: text.primary` at the same specificity AFTER our CssBaseline
+        // block loads (Emotion runtime insertion order), so equal-specificity
+        // rules lose the cascade fight.
+        ".dark .MuiPickerDay-root": {
           color: `var(--mui-palette-text-primary) !important`,
         },
-        ".light .MuiPickerDay-root, .light .MuiPickersDay-root": {
+        ".light .MuiPickerDay-root": {
           color: `var(--mui-palette-text-primary) !important`,
         },
-        ".dark .MuiPickerDay-root.Mui-disabled, .dark .MuiPickersDay-root.Mui-disabled": {
+        ".dark .MuiPickerDay-root.Mui-disabled": {
           color: `var(--mui-palette-text-disabled) !important`,
         },
-        ".light .MuiPickerDay-root.Mui-disabled, .light .MuiPickersDay-root.Mui-disabled": {
+        ".light .MuiPickerDay-root.Mui-disabled": {
           color: `var(--mui-palette-text-disabled) !important`,
         },
         // The design: days from neighbouring months keep their color but are faded.
-        ".MuiPickerDay-dayOutsideMonth, .MuiPickersDay-dayOutsideMonth": { opacity: 0.4 },
+        ".MuiPickerDay-dayOutsideMonth": { opacity: 0.4 },
         // Digital clock section (hours / minutes / AM-PM columns): text +
         // divider between columns.
         ".dark .MuiMultiSectionDigitalClock-root .MuiMenuItem-root:not(.Mui-selected)": {
@@ -1090,12 +1088,12 @@ const baseThemeOptions: ThemeOptions = {
         },
         // Selected day/time cell: a light primary tint with normal text in light mode,
         // a solid primary fill with contrast text in dark mode.
-        ".dark .MuiPickersDay-root.Mui-selected, .dark .MuiPickerDay-root.Mui-selected, .dark .MuiYearCalendar-button.Mui-selected, .dark .MuiMonthCalendar-button.Mui-selected, .dark .MuiMultiSectionDigitalClock-root .MuiMenuItem-root.Mui-selected":
+        ".dark .MuiPickerDay-root.Mui-selected, .dark .MuiYearCalendar-button.Mui-selected, .dark .MuiMonthCalendar-button.Mui-selected, .dark .MuiMultiSectionDigitalClock-root .MuiMenuItem-root.Mui-selected":
           {
             backgroundColor: "var(--mui-palette-primary-main) !important",
             color: "var(--mui-palette-primary-contrastText) !important",
           },
-        ".light .MuiPickersDay-root.Mui-selected, .light .MuiPickerDay-root.Mui-selected, .light .MuiYearCalendar-button.Mui-selected, .light .MuiMonthCalendar-button.Mui-selected, .light .MuiMultiSectionDigitalClock-root .MuiMenuItem-root.Mui-selected":
+        ".light .MuiPickerDay-root.Mui-selected, .light .MuiYearCalendar-button.Mui-selected, .light .MuiMonthCalendar-button.Mui-selected, .light .MuiMultiSectionDigitalClock-root .MuiMenuItem-root.Mui-selected":
           {
             backgroundColor: "rgba(var(--mui-palette-primary-mainChannel) / 0.14) !important",
             color: `var(--mui-palette-text-primary) !important`,
