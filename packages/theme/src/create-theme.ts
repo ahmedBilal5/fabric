@@ -172,9 +172,7 @@ const lightPalette = {
     toggleBgPress: appShell.toggleBgPress,
     badgeBg: appShell.badgeBg,
   },
-  // standard_grid: header fill (background base/builder/select #F6E7E2), row
-  // separator (#EFEBE6), footer line (stroke border #E6E1DB) and "no data available" text
-  // (typography disabled #CBC4BD) reuse existing tokens.
+  // Header fill, row separator, footer line and "no data available" text reuse existing tokens.
   datagrid: {
     headerBg: surface.brandLight,
     rowLine: border.light,
@@ -204,7 +202,8 @@ const darkPalette = {
   primary: {
     main: dark.brand.primary,
     light: dark.brand.primaryLight,
-    dark: brand.primary,
+    // Menus, tabs and icon buttons use primary.dark for hover text, so it has to show on dark surfaces.
+    dark: dark.brand.primaryLight,
     contrastText: dark.text.inverse,
   },
   secondary: { main: dark.brand.secondary, contrastText: dark.text.inverse },
@@ -268,8 +267,8 @@ interface ButtonStateColors {
   semantic: Record<ButtonSemantic, string>;
 }
 
-// Existing tokens closest to the hover (#9A3322) and press (#2A2420) colors,
-// typography/light (#6B625A) and disable_alt (#EAE6E1). Disabled fills and labels use MUI's defaults.
+// Hover darkens or lightens the primary (primary.dark), press goes to `brand.navy`.
+// Disabled fills and labels use MUI's defaults.
 const lightButtonColors: ButtonStateColors = {
   main: "var(--mui-palette-primary-main)",
   hover: "var(--mui-palette-primary-dark)",
@@ -1122,7 +1121,7 @@ const baseThemeOptions: ThemeOptions = {
         }),
       },
     },
-    // The design title is #1F1A17; `text.heading` (#2A2420) is the nearest existing token.
+    // Dialog titles use `text.heading`.
     MuiDialogTitle: {
       styleOverrides: {
         root: ({ theme: t }) => ({

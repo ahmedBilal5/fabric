@@ -21,7 +21,7 @@
 
 ---
 
-Fabric gives your React app a warm, consistent look and the screens most products need, without giving up anything MUI offers:
+Fabric gives your React app a consistent look and the screens most products need, without giving up anything MUI offers:
 
 - **A theme** with light and dark modes, built from design tokens, plus `createFabricTheme` to make it your brand.
 - **Components**: MUI components with better defaults and the props you end up adding anyway (button loading and menus, data-driven selects, dialogs with actions, status tags).

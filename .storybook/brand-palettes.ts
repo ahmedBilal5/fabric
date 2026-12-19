@@ -2,7 +2,8 @@
  * Colors for the sample brands in the Storybook toolbar, in plain values so both
  * the preview (MUI themes, see themes.ts) and the manager (Storybook's own UI,
  * see sb-themes.ts) can read them. The manager bundle can't import workspace
- * packages, so Fabric's own values are copied from `@fabric-kit/design-tokens`.
+ * packages, so Fabric's own (neutral) values are copied from `@fabric-kit/design-tokens`.
+ * Clay is the warm look Fabric's default theme had before 0.7.
  *
  * Each brand sets its neutrals too (backgrounds, text, dividers), not only its
  * accent, so a brand changes the whole look, as it would in a real app.
@@ -38,7 +39,42 @@ export interface BrandPalette {
 
 export const BRAND_PALETTES = {
   fabric: {
-    title: "Fabric (clay)",
+    title: "Fabric (neutral)",
+    light: {
+      primary: "#171717",
+      primaryContrast: "#FFFFFF",
+      secondary: "#525252",
+      secondaryContrast: "#FFFFFF",
+      bg: "#FFFFFF",
+      paper: "#FFFFFF",
+      subtle: "#F5F5F5",
+      text: "#171717",
+      textSecondary: "#666666",
+      textDisabled: "#A3A3A3",
+      divider: "#E5E5E5",
+      selected: "#171717",
+      dividerLight: "#F0F0F0",
+      borderStrong: "#D4D4D4",
+    },
+    dark: {
+      primary: "#FAFAFA",
+      primaryContrast: "#0A0A0A",
+      secondary: "#D4D4D4",
+      secondaryContrast: "#0A0A0A",
+      bg: "#0A0A0A",
+      paper: "#171717",
+      subtle: "#121212",
+      text: "#FAFAFA",
+      textSecondary: "#A3A3A3",
+      textDisabled: "#737373",
+      divider: "#404040",
+      selected: "#404040",
+      dividerLight: "#2E2E2E",
+      borderStrong: "#404040",
+    },
+  },
+  clay: {
+    title: "Clay (warm)",
     light: {
       primary: "#B23E2A",
       primaryContrast: "#FFFFFF",

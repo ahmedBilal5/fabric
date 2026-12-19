@@ -7,7 +7,7 @@ nav: Foundations/Theming
 import * as ThemeBuilderStories from "../../../../../packages/components/src/ThemePreview.stories";
 import { ThemeBuilder } from "../../../src/docs/ThemeBuilder";
 
-Fabric ships one theme: warm neutrals, a clay brand color, Geist type, and full light and dark color schemes. It is an ordinary MUI theme, so everything MUI's theming guide says applies. This page covers the common changes.
+Fabric ships one theme: white backgrounds, neutral grays, a near-black primary color (near-white in dark mode), Geist type, and full light and dark color schemes. It is an ordinary MUI theme, so everything MUI's theming guide says applies. This page covers the common changes.
 
 ## Build a theme
 
@@ -66,15 +66,47 @@ Fabric derives its control colors from those: field labels, tab text, input unde
 
 ### Try the example brands
 
-Every live example in these docs has a brand menu and a Dark button, and Storybook's **Theme** menu (paintbrush icon) does the same for every story. Each switches between three brands, in light and dark mode:
+The appearance control in the site header switches every live example in these docs between four brands, in light and dark mode, and Storybook's **Theme** menu (paintbrush icon) does the same for every story:
 
 | Theme | Light primary | Dark primary |
 | --- | --- | --- |
-| Fabric (default) | Clay `#B23E2A` | `#EB8E74` |
+| Fabric (default) | Near-black `#171717` | Near-white `#FAFAFA` |
+| Clay | Clay `#B23E2A` | `#EB8E74` |
 | Ocean | Blue `#1D5FBF` | `#8AB4F8` |
 | Forest | Green `#2F6B3A` | `#8FD19E` |
 
-Ocean and Forest are built with `createFabricTheme` exactly as above, and their source is in [`.storybook/themes.ts`](https://github.com/ahmedBilal5/fabric/blob/main/.storybook/themes.ts).
+Clay, Ocean and Forest are built with `createFabricTheme` exactly as above, and each sets its own neutrals (backgrounds, text and dividers) as well as its accents. Their colors are in [`.storybook/brand-palettes.ts`](https://github.com/ahmedBilal5/fabric/blob/main/.storybook/brand-palettes.ts).
+
+### Keep the Clay look
+
+Clay is the warm look Fabric's default theme had before version 0.7. To keep it, pass its colors to `createFabricTheme`. Fabric derives the hover, table-header and form-control colors from them.
+
+```tsx
+import { createFabricTheme } from '@fabric-kit/theme';
+
+export const theme = createFabricTheme({
+  colorSchemes: {
+    light: {
+      palette: {
+        primary: { main: '#B23E2A', contrastText: '#FFFFFF' },
+        secondary: { main: '#C2410C', contrastText: '#FFFFFF' },
+        text: { primary: '#2E2925', secondary: '#6E655D', disabled: '#A8A099' },
+        background: { default: '#F8F6F3', paper: '#FFFFFF' },
+        divider: '#E6E1DB',
+      },
+    },
+    dark: {
+      palette: {
+        primary: { main: '#EB8E74', contrastText: '#151210' },
+        secondary: { main: '#F0915E', contrastText: '#151210' },
+        text: { primary: '#F0ECE8', secondary: '#B5ACA3', disabled: '#776E66' },
+        background: { default: '#151210', paper: '#2A2420' },
+        divider: '#4A423B',
+      },
+    },
+  },
+});
+```
 
 ## Corner radius
 
