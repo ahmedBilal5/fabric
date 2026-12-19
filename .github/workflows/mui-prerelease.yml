@@ -13,7 +13,6 @@ on:
   schedule:
     - cron: "0 6 * * 1" # Mondays, 06:00 UTC
   workflow_dispatch:
-  pull_request: # TEMPORARY: remove before merging
 
 concurrency:
   group: mui-prerelease
@@ -48,8 +47,6 @@ jobs:
           node scripts/mui-prerelease.mjs > "$RUNNER_TEMP/mui-versions.md"
           { echo "## MUI versions"; cat "$RUNNER_TEMP/mui-versions.md"; } >> "$GITHUB_STEP_SUMMARY"
           { echo "versions<<EOF"; cat "$RUNNER_TEMP/mui-versions.md"; echo "EOF"; } >> "$GITHUB_OUTPUT"
-      - name: TEMPORARY forced failure
-        run: exit 1
       # The lockfile pins MUI 9, so it has to be updated.
       - run: pnpm install --no-frozen-lockfile
       - name: Build
