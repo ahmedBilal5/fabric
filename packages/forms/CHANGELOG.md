@@ -1,5 +1,16 @@
 # @fabric-kit/forms
 
+## 0.7.0
+
+### Patch Changes
+
+- Updated dependencies [a4f68a2]
+  - @fabric-kit/design-tokens@0.7.0
+  - @fabric-kit/theme@0.7.0
+  - @fabric-kit/date-picker@0.7.0
+  - @fabric-kit/components@0.7.0
+  - @fabric-kit/icons@0.7.0
+
 ## 0.6.1
 
 ### Patch Changes
