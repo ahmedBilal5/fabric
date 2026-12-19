@@ -8,34 +8,19 @@ This file is the source of truth for scope. Issue state is the source of truth f
 
 ## Done
 
-| Phase | What shipped                                                                                                                                                                                                 | Issues  |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| 0     | Quick wins: confirm dialog, toasts, page header, empty states, system pages, hooks and formatting helpers                                                                                                    | #1–#8   |
-| 1     | List and detail pages: filter bar, saved views, bulk actions, key-value list, activity feed, comments                                                                                                        | #9–#17  |
-| 2     | Forms: react-hook-form and zod bindings, form layout, file upload, specialised inputs, settings and wizard patterns                                                                                          | #18–#26 |
-| 3     | Dashboards: charts package, stat cards, meters, dashboard pattern                                                                                                                                            | #27–#30 |
-| 4     | Example admin app, landing-page demo, starter template                                                                                                                                                       | #31–#33 |
-| 5     | Docs site: MDX pages, live examples, generated props tables, search                                                                                                                                          | #52–#55 |
-| 6     | Docs moved from Storybook to the site; Storybook kept as the workshop                                                                                                                                        | #56–#58 |
-| 7     | Fixes: docs corrections, a CI check that compiles the docs code samples, dialog heading, landing screens, settings                                                                                           | #77–#82 |
-| 8     | Public API settled: no MUI re-exports or MUI components under Fabric names, the `Fabric` prefix everywhere, labels as written, API lists in CI, one shared version (0.3.0)                                   | #83–#88 |
-| 9     | Docs: writing rules, site-wide mode and brand, an editing pass over every page, design tokens, icon gallery, responsive demo, theme builder (colors, font, corner radius), Known limitations, version policy | #89–#99 |
-
-## Phase 10: MUI compatibility
-
-Find out what a new MUI major breaks while it is in prerelease, not when users upgrade. `@mui/material` 10.0.0-alpha.0 is already published under the `next` tag.
-
-| Issue | Name                        | Package | Size |
-| ----- | --------------------------- | ------- | ---- |
-| #100  | MUI prerelease job          | CI      | S    |
-| #101  | Upgrade checklist           | docs    | S    |
-| #102  | Screenshot tests (optional) | CI      | L    |
-
-**#100 MUI prerelease job.** A weekly scheduled workflow, which can also be run by hand. It installs the newest MUI releases (the `next` tag where it is newer than `latest`), then runs the build, typecheck, tests and Storybook build. On failure it opens a tracking issue, or comments on the open one. It doesn't block pull requests. MUI X has no v10 prerelease yet (its `next` tag points to 9.0.0-rc.0), so until it does, the job tests MUI 10 with MUI X 9.
-
-**#101 Upgrade checklist.** A `docs/MUI-UPGRADES.md`, linked from CLAUDE.md and AGENTS.md, with the steps for moving Fabric to a new MUI major: raise the peer ranges on a branch, work through the prerelease job's failures and MUI's migration guide, check every theme override, release a new Fabric major, and update the version policy.
-
-**#102 Screenshot tests (optional).** Screenshots of every story in light and dark, compared in CI (Later #41). The prerelease job catches type errors and broken behaviour, but much of what breaks in an MUI upgrade is visual: theme overrides target class names and slots that MUI can rename. Screenshots catch that. They are also the hardest of these to keep reliable, because fonts and rendering have to match between runs.
+| Phase | What shipped                                                                                                                                                                                                 | Issues    |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
+| 0     | Quick wins: confirm dialog, toasts, page header, empty states, system pages, hooks and formatting helpers                                                                                                    | #1–#8     |
+| 1     | List and detail pages: filter bar, saved views, bulk actions, key-value list, activity feed, comments                                                                                                        | #9–#17    |
+| 2     | Forms: react-hook-form and zod bindings, form layout, file upload, specialised inputs, settings and wizard patterns                                                                                          | #18–#26   |
+| 3     | Dashboards: charts package, stat cards, meters, dashboard pattern                                                                                                                                            | #27–#30   |
+| 4     | Example admin app, landing-page demo, starter template                                                                                                                                                       | #31–#33   |
+| 5     | Docs site: MDX pages, live examples, generated props tables, search                                                                                                                                          | #52–#55   |
+| 6     | Docs moved from Storybook to the site; Storybook kept as the workshop                                                                                                                                        | #56–#58   |
+| 7     | Fixes: docs corrections, a CI check that compiles the docs code samples, dialog heading, landing screens, settings                                                                                           | #77–#82   |
+| 8     | Public API settled: no MUI re-exports or MUI components under Fabric names, the `Fabric` prefix everywhere, labels as written, API lists in CI, one shared version (0.3.0)                                   | #83–#88   |
+| 9     | Docs: writing rules, site-wide mode and brand, an editing pass over every page, design tokens, icon gallery, responsive demo, theme builder (colors, font, corner radius), Known limitations, version policy | #89–#99   |
+| 10    | MUI compatibility: a weekly build against the next MUI major, an MUI class-name check in CI, screenshot tests of one story per component, an upgrade checklist                                               | #100–#102 |
 
 ## 1.0
 
@@ -63,7 +48,7 @@ Worth building but not ordered yet. Pick them up when the phases above are done,
 | #38   | Theme extras           | Density setting (compact or comfortable); high-contrast theme. The theme builder moved to Phase 9 (#96).                                                                                                                          |
 | #39   | i18n and accessibility | Translations for built-in strings; right-to-left layout; skip link, live-region announcer, visually hidden text, focus helpers                                                                                                    |
 | #40   | Design handoff         | Tokens exported as CSS variables and JSON; a Figma kit                                                                                                                                                                            |
-| #41   | Quality                | Visual regression tests (see #102); a bundle-size budget; a guide to adopting Fabric in an existing MUI app                                                                                                                       |
+| #41   | Quality                | Screenshots of every story, not one per component (see #102); a bundle-size budget; a guide to adopting Fabric in an existing MUI app                                                                                             |
 | #49   | Landing page refresh   | Lazy-loaded screens and split chunks; demos rebuilt from the page patterns, charts and wizard; every package in the table; a docs finder generated from the docs pages; the starter command in the hero                           |
 | #50   | Site-wide              | Links between the site, docs and example app; social preview and Open Graph tags; a 404 page; a what's-new strip                                                                                                                  |
 
