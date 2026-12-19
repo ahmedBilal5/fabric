@@ -1,5 +1,16 @@
 # @fabric-kit/charts
 
+## 0.6.1
+
+### Patch Changes
+
+- 9c0a328: Fix styles that stopped applying because MUI X 9 renamed the classes they selected. The date picker's popup and action bar take the theme's paper color in light and dark mode again, and pie chart slices have their separating outline again.
+- Updated dependencies [9c0a328]
+  - @fabric-kit/theme@0.6.1
+  - @fabric-kit/components@0.6.1
+  - @fabric-kit/design-tokens@0.6.1
+  - @fabric-kit/icons@0.6.1
+
 ## 0.6.0
 
 ### Patch Changes
