@@ -1,5 +1,5 @@
 // Theme audit: renders every Storybook story in several brand/mode combos and records
-// render errors, axe color-contrast violations, Fabric-clay leaks into other brands and
+// render errors, axe color-contrast violations, Clay colors leaking into other brands and
 // light surfaces in dark mode. Usage (after `pnpm storybook:build` and serving it):
 //   node scripts/theme-audit.mjs http://localhost:6006 audit.json [story-id-filter]
 import { readFileSync, writeFileSync } from "node:fs";
@@ -17,10 +17,13 @@ if (only) stories = stories.filter((s) => s.id.includes(only));
 const COMBOS = [
   { brand: "fabric", mode: "light" },
   { brand: "fabric", mode: "dark" },
+  { brand: "clay", mode: "light" },
+  { brand: "clay", mode: "dark" },
   { brand: "ocean", mode: "light" },
   { brand: "ocean", mode: "dark" },
 ];
-// Fabric's clay family: should never appear when another brand is active.
+// The Clay brand's accents: they should appear only when Clay is active, so anywhere
+// else they are a color hardcoded in a component instead of read from the theme.
 const CLAY = [
   "178, 62, 42",
   "154, 51, 34",
@@ -95,12 +98,22 @@ async function worker() {
               .join(".")}`;
           const leaks = new Map();
           const lightInDark = new Map();
+          // Fabric's default primary and secondary colors are near-white in dark mode and fill
+          // buttons, chips and selected items on purpose, so only other light backgrounds count.
+          const brandBgs = ["primary", "secondary"].map((key) => {
+            const probe = document.createElement("div");
+            probe.style.background = `var(--mui-palette-${key}-main)`;
+            document.body.append(probe);
+            const bg = getComputedStyle(probe).backgroundColor;
+            probe.remove();
+            return bg;
+          });
           const all = [...document.querySelectorAll("body *")].filter(
             (el) => !el.closest("script,style") && visible(el),
           );
           for (const el of all) {
             const cs = getComputedStyle(el);
-            if (brand !== "fabric") {
+            if (brand !== "clay") {
               for (const prop of [
                 "color",
                 "backgroundColor",
@@ -122,7 +135,11 @@ async function worker() {
               const m = cs.backgroundColor.match(
                 /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?/,
               );
-              if (m && (m[4] === undefined || +m[4] > 0.5)) {
+              if (
+                m &&
+                (m[4] === undefined || +m[4] > 0.5) &&
+                !brandBgs.includes(cs.backgroundColor)
+              ) {
                 const lum = (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255;
                 const r = el.getBoundingClientRect();
                 if (lum > 0.82 && r.width * r.height > 900) {

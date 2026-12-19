@@ -21,12 +21,13 @@ function brandOf(name: BrandName): Theme {
 }
 
 /**
- * Sample brands for the Storybook toolbar. Each is built with `createFabricTheme`,
+ * Sample brands for the Storybook toolbar. Each one but Fabric's default is built with `createFabricTheme`,
  * the same API apps use, so switching brands also tests that every component
  * follows the theme instead of Fabric's built-in colors.
  */
 export const BRAND_THEMES: Record<BrandName, { title: string; theme: Theme }> = {
   fabric: { title: BRAND_PALETTES.fabric.title, theme: fabricTheme },
+  clay: { title: BRAND_PALETTES.clay.title, theme: brandOf("clay") },
   ocean: { title: BRAND_PALETTES.ocean.title, theme: brandOf("ocean") },
   forest: { title: BRAND_PALETTES.forest.title, theme: brandOf("forest") },
 };
