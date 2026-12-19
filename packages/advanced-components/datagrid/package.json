@@ -1,6 +1,6 @@
 {
   "name": "@fabric-kit/datagrid",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Fabric data grid, a styled wrapper around the MIT-licensed MUI X Data Grid.",
   "license": "MIT",
   "author": "Ahmed Bilal",
