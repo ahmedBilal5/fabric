@@ -3,9 +3,9 @@ name: MUI prerelease
 # Builds and tests Fabric against the newest MUI releases once a week, so a new
 # MUI major's breaking changes show up while it is in prerelease. For each MUI
 # package it installs the `next` tag where that is newer than `latest`
-# (scripts/mui-prerelease.mjs), then runs the MUI-dependent checks from ci.yml
-# and the Storybook browser tests. It doesn't run on pull requests and doesn't
-# block them.
+# (scripts/mui-prerelease.mjs), then runs the MUI-dependent checks from ci.yml,
+# the Storybook browser tests and the screenshot tests. It doesn't run on pull
+# requests and doesn't block them.
 #
 # A failure opens an issue labeled `mui-prerelease`, or comments on the open one.
 # See docs/MUI-UPGRADES.md for what to do with it.
@@ -26,8 +26,15 @@ jobs:
   mui-next:
     if: github.repository == 'ahmedBilal5/fabric' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    # The screenshots are compared with ones taken in this image (see ci.yml).
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.0-noble
+    outputs:
+      versions: ${{ steps.pick.outputs.versions }}
     steps:
       - uses: actions/checkout@v4
+      # The container runs as root, and git refuses a checkout owned by another user.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: pnpm/action-setup@v4
         with:
           version: 9.15.0
@@ -35,9 +42,11 @@ jobs:
         with:
           node-version: 22
       - name: Pick the newest MUI releases
+        id: pick
         run: |
           node scripts/mui-prerelease.mjs > "$RUNNER_TEMP/mui-versions.md"
           { echo "## MUI versions"; cat "$RUNNER_TEMP/mui-versions.md"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "versions<<EOF"; cat "$RUNNER_TEMP/mui-versions.md"; echo "EOF"; } >> "$GITHUB_OUTPUT"
       # The lockfile pins MUI 9, so it has to be updated.
       - run: pnpm install --no-frozen-lockfile
       - name: Build
@@ -53,21 +62,38 @@ jobs:
       - name: Unit tests
         run: pnpm test
       - name: Build Storybook
+        id: storybook
         run: pnpm storybook:build
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
       - name: Browser tests
         run: pnpm exec vitest run --project=storybook
-
-      - name: Open or update the tracking issue
+      # Also after failed browser tests: the screenshots show what looks different.
+      - name: Screenshots
+        if: (success() || failure()) && steps.storybook.outcome == 'success'
+        run: pnpm screenshots
+      - uses: actions/upload-artifact@v4
         if: failure()
+        with:
+          name: screenshot-report
+          path: tests/screenshots/report
+          retention-days: 14
+
+  # Opens or updates the tracking issue. A separate job, because the Playwright
+  # image has no GitHub CLI.
+  report:
+    needs: mui-next
+    if: always() && needs.mui-next.result != 'skipped' && needs.mui-next.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the tracking issue
+        if: needs.mui-next.result == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSIONS: ${{ needs.mui-next.outputs.versions }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           CHECKLIST_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/MUI-UPGRADES.md
         run: |
-          versions=$(cat "$RUNNER_TEMP/mui-versions.md" 2>/dev/null || echo "(The versions weren't picked.)")
-          body=$(printf 'The weekly build against the newest MUI releases failed: %s\n\n%s\n\nSee [docs/MUI-UPGRADES.md](%s).\n' "$RUN_URL" "$versions" "$CHECKLIST_URL")
+          body=$(printf 'The weekly build against the newest MUI releases failed: %s\n\n%s\n\nWhen the screenshots differ, the run has a `screenshot-report` artifact with each difference. See [docs/MUI-UPGRADES.md](%s).\n' "$RUN_URL" "${VERSIONS:-(No versions were picked.)}" "$CHECKLIST_URL")
           gh label create mui-prerelease --color c5def5 \
             --description "Failures of the weekly MUI prerelease build" 2>/dev/null || true
           number=$(gh issue list --label mui-prerelease --state open --limit 1 --json number --jq '.[0].number')
@@ -77,11 +103,11 @@ jobs:
             gh issue create --title "Build fails with the newest MUI releases" \
               --label mui-prerelease --body "$body"
           fi
-
       - name: Note a passing run on the tracking issue
-        if: success()
+        if: needs.mui-next.result == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           number=$(gh issue list --label mui-prerelease --state open --limit 1 --json number --jq '.[0].number')

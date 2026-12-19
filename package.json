@@ -10,6 +10,8 @@
     "playwright:install": "playwright install chromium",
     "test-storybook": "pnpm run playwright:install && vitest --project=storybook",
     "test-storybook:watch": "pnpm run playwright:install && vitest --project=storybook --watch",
+    "screenshots": "playwright test -c tests/screenshots/playwright.config.ts",
+    "screenshots:accept": "node scripts/accept-screenshots.mjs",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:fix-unsafe": "biome check --write --unsafe .",

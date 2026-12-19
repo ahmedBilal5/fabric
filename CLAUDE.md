@@ -95,6 +95,7 @@ Phases 0 and 1 set these conventions. Follow them so new work looks the same.
 
 - **Files:** a component lives in `packages/<pkg>/src/FabricX/index.tsx` (extra files in the same folder) and is exported from `src/index.ts`. In `components`, `FabricX.stories.tsx` sits beside the source. In `datagrid`, `charts` and `patterns` stories live in the package's `docs/` folder, with shared sample data (`docs/sampleData.ts`, `docs/invoices.tsx`). Docs pages are MDX in `apps/site/content/docs/`.
 - **Stories:** titles are `Components/FabricX`, `Advanced Components/FabricX`, `Forms/<Topic>` (form layout, bindings, wizard), `Charts/<Topic>` (bar chart, stat card, …), `Patterns/<Name>` or `Examples/<App>`. Add `tags: ["test"]` so the stories run as browser tests (`pnpm test-storybook`), and use `play` functions for interactions.
+- **Screenshots:** CI screenshots one story per story file in light and dark mode (the `Default` story, or else the first, after its play function) and compares them with `tests/screenshots/__screenshots__/` (see [`tests/screenshots/README.md`](tests/screenshots/README.md)). When a change to how something looks is intended, the `screenshots` job fails; run `pnpm screenshots:accept` and commit the images. Take screenshots only in CI: local fonts render differently. Tag a story `no-screenshot` if its content changes on its own, or `screenshot` to capture it as well.
 - **Unit tests:** put pure logic (parsing, URL sync, selection maths) in plain `.ts` files and test it in Node. Each package with tests has a `vitest.config.ts` (`environment: "node"`, `include: ["test/**/*.test.ts"]`) and a `test` script.
 - **Dependencies between packages:** add `workspace:*` to `package.json` and a reference in `tsconfig.json`. Keep to the layer order.
 - **Data stays with the app:** patterns take rows, values and callbacks. They never fetch.
@@ -144,4 +145,4 @@ Fabric uses [Changesets](https://github.com/changesets/changesets). Add one with
 
 ## MUI versions
 
-Fabric supports one MUI major at a time. The weekly MUI prerelease workflow (`.github/workflows/mui-prerelease.yml`) builds and tests Fabric against the next MUI major while it is in prerelease, and opens an issue labeled `mui-prerelease` when that fails. [`docs/MUI-UPGRADES.md`](docs/MUI-UPGRADES.md) is the checklist for moving Fabric to a new MUI major.
+Fabric supports one MUI major at a time. The weekly MUI prerelease workflow (`.github/workflows/mui-prerelease.yml`) builds and tests Fabric against the next MUI major while it is in prerelease, and opens an issue labeled `mui-prerelease` when that fails, including when the screenshots differ. [`docs/MUI-UPGRADES.md`](docs/MUI-UPGRADES.md) is the checklist for moving Fabric to a new MUI major.
