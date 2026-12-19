@@ -30,6 +30,6 @@ export function docsUrl(id?: string): string {
  * visitors see what changed.
  */
 export const WHATS_NEW = {
-  label: "New in the docs",
-  text: "Build a theme on the Theming page: brand colors, font and corner radius, with a live preview and contrast checks.",
+  label: "MUI compatibility",
+  text: "Fabric is now built and tested every week against the next MUI major, MUI 10 today, so breaking changes show up before the release.",
 };
