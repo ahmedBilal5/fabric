@@ -26,11 +26,11 @@ This file is the source of truth for scope. Issue state is the source of truth f
 
 Fabric's default theme is the clay brand on warm grays. Make the default neutral, keep Clay as a sample brand, and let the site follow the brand as well as the mode.
 
-| Issue | Name                        | Package                                 | Size |
-| ----- | --------------------------- | --------------------------------------- | ---- |
-| #154  | Neutral default theme       | design-tokens, theme, site, Storybook   | L    |
-| #155  | Site pages follow the brand | site                                    | M    |
-| #156  | Story link in the footer    | site                                    | S    |
+| Issue | Name                        | Package                               | Size |
+| ----- | --------------------------- | ------------------------------------- | ---- |
+| #154  | Neutral default theme       | design-tokens, theme, site, Storybook | L    |
+| #155  | Site pages follow the brand | site                                  | M    |
+| #156  | Story link in the footer    | site                                  | S    |
 
 **#154 Neutral default theme.** White backgrounds and plain grays in light mode, neutral near-black backgrounds in dark mode, and a near-black primary (near-white in dark mode). Clay becomes a sample brand beside Ocean and Forest; the appearance control and the Storybook toolbar list Fabric, Clay, Ocean and Forest. Status colors and the chart palette don't change. A breaking visual change, so it ships as a minor release with a changelog that shows how to keep the clay look.
 
