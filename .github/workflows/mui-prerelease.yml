@@ -34,6 +34,8 @@ jobs:
       versions: ${{ steps.pick.outputs.versions }}
     steps:
       - uses: actions/checkout@v4
+      # The container runs as root, and git refuses a checkout owned by another user.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: pnpm/action-setup@v4
         with:
           version: 9.15.0
@@ -92,7 +94,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           CHECKLIST_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/MUI-UPGRADES.md
         run: |
-          body=$(printf 'The weekly build against the newest MUI releases failed: %s\n\n%s\n\nWhen the screenshots differ, the run has a `screenshot-report` artifact with each difference. See [docs/MUI-UPGRADES.md](%s).\n' "$RUN_URL" "${VERSIONS:-(The versions weren't picked.)}" "$CHECKLIST_URL")
+          body=$(printf 'The weekly build against the newest MUI releases failed: %s\n\n%s\n\nWhen the screenshots differ, the run has a `screenshot-report` artifact with each difference. See [docs/MUI-UPGRADES.md](%s).\n' "$RUN_URL" "${VERSIONS:-(No versions were picked.)}" "$CHECKLIST_URL")
           gh label create mui-prerelease --color c5def5 \
             --description "Failures of the weekly MUI prerelease build" 2>/dev/null || true
           number=$(gh issue list --label mui-prerelease --state open --limit 1 --json number --jq '.[0].number')
