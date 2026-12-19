@@ -1,0 +1,4 @@
+/* Applied only while a screenshot is taken (stylePath in stories.spec.ts). */
+.MuiTouchRipple-root {
+  display: none;
+}
