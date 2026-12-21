@@ -3,7 +3,7 @@
  * saved in localStorage, for the landing page, the docs and every example frame. The
  * frames share the page's origin, so they read the same storage and hear its changes.
  *
- * `appearance-head.ts` applies the mode before the first paint; keep the two in step.
+ * `appearance-head.ts` applies the mode and brand before the first paint; keep the two in step.
  */
 
 import { useSyncExternalStore } from "react";
@@ -84,7 +84,7 @@ export function setAppearance(next: Partial<Appearance>) {
     cachedRaw = JSON.stringify(value);
     cached = value;
   }
-  applyScheme();
+  applyAppearance();
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
@@ -99,11 +99,13 @@ function currentScheme(): Scheme {
   return resolveScheme(snapshot().mode, darkQuery().matches);
 }
 
-/** Sets the `dark` class the site's styles and Fabric's theme read. */
-export function applyScheme() {
+/** Sets the `dark` or `light` class and the `data-brand` attribute that the site's styles and Fabric's theme read. */
+export function applyAppearance() {
+  const root = document.documentElement;
   const dark = currentScheme() === "dark";
-  document.documentElement.classList.toggle("dark", dark);
-  document.documentElement.classList.toggle("light", !dark);
+  root.classList.toggle("dark", dark);
+  root.classList.toggle("light", !dark);
+  root.dataset.brand = snapshot().brand;
 }
 
 function subscribe(onChange: () => void) {
@@ -135,8 +137,8 @@ export function useScheme(): Scheme {
   return useSyncExternalStore(subscribe, currentScheme, serverScheme);
 }
 
-/** Keeps the `dark` class in step when the setting changes in another tab or the system. */
-export function watchScheme() {
-  applyScheme();
-  return subscribe(applyScheme);
+/** Keeps the mode and brand in step when the setting changes in another tab or the system. */
+export function watchAppearance() {
+  applyAppearance();
+  return subscribe(applyAppearance);
 }

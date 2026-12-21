@@ -1,5 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { BRANDS, MODES, type Mode, setAppearance, useAppearance, watchScheme } from "./appearance";
+import {
+  BRANDS,
+  MODES,
+  type Mode,
+  setAppearance,
+  useAppearance,
+  watchAppearance,
+} from "./appearance";
 
 /**
  * The site header's appearance control: light, dark or system mode, and the sample
@@ -15,7 +22,7 @@ export function AppearanceMenu() {
   const id = useId();
 
   // Follow changes made in another tab, and the system setting in "System" mode.
-  useEffect(() => watchScheme(), []);
+  useEffect(() => watchAppearance(), []);
 
   useEffect(() => {
     if (!open) return;

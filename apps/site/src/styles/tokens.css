@@ -44,6 +44,87 @@
   --z-modal: 400;
   --z-toast: 500;
   --z-tooltip: 600;
+  --color-paper: #FFFFFF;
+  --color-paper-2: #F5F5F5;
+  --color-paper-3: #EBEBEB;
+  --color-ink: #171717;
+  --color-ink-2: #262626;
+  --color-muted: #666666;
+  --color-rule: #E5E5E5;
+  --color-rule-2: #D4D4D4;
+  --color-accent: #171717;
+  --color-accent-ink: #171717;
+  --color-accent-2: #525252;
+  --color-focus: #171717;
+  --color-cotton: #FFFFFF;
+  --color-desk: #FAFAFA;
+  --color-print: #171717;
+  --color-board: #171717;
+  --color-board-type: #FAFAFA;
+  --color-paid: #525252;
+  --tex-cotton: none;
+  --tex-desk: none;
+  --shade: 32% 0 0;
+  --lit: 100% 0 0;
+  --deep: 7% 0 0;
+  --font-display: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 8px;
+  --radius-input: 6px;
+  --radius-pill: 999px;
+  --radius-stock: 8px;
+  --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.06);
+  --edge-stock:
+    inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07),
+    0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
+  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.3);
+  --cast-stock-lift: 12px 10px 18px -8px oklch(var(--shade) / 0.3);
+  --press-groove:
+    inset 1px 1.5px 2px oklch(var(--shade) / 0.16), inset -1px -1px 0 oklch(var(--lit) / 0.9),
+    0 0 0 0.5px oklch(var(--shade) / 0.2);
+  --tracking-display: -0.03em;
+  --display-weight: 600;
+}
+
+/* Color modes and brands. The `dark` or `light` class and `data-brand` on <html> are set
+ * before the first paint by the head script (appearance-head.ts) and afterwards by the
+ * appearance control (src/appearance.ts). Each brand takes its colors from its palette in
+ * .storybook/brand-palettes.ts; accents in dark mode are lighter so text and focus rings
+ * keep 4.5:1. :root above holds the default brand, Fabric, in light mode. */
+:root.dark {
+  color-scheme: dark;
+  --color-error: oklch(72% 0.15 27);
+  --color-success: oklch(74% 0.12 150);
+  --color-paper: #0A0A0A;
+  --color-paper-2: #171717;
+  --color-paper-3: #262626;
+  --color-ink: #FAFAFA;
+  --color-ink-2: #E5E5E5;
+  --color-muted: #A3A3A3;
+  --color-rule: #262626;
+  --color-rule-2: #404040;
+  --color-accent: #FAFAFA;
+  --color-accent-ink: #FAFAFA;
+  --color-accent-2: #A3A3A3;
+  --color-focus: #FAFAFA;
+  --color-cotton: #171717;
+  --color-desk: #0A0A0A;
+  --color-print: #FAFAFA;
+  --color-board: #000000;
+  --color-board-type: #FAFAFA;
+  --color-paid: #A3A3A3;
+  --tex-cotton: none;
+  --tex-desk: none;
+  --shade: 4% 0 0;
+  --lit: 34% 0 0;
+  --deep: 3% 0 0;
+  --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.4);
+}
+
+/* Clay: warm grays and paper textures, the site's look before the neutral default. */
+:root[data-brand="clay"] {
   --color-paper: oklch(97% 0.006 55);
   --color-paper-2: oklch(94.5% 0.007 55);
   --color-paper-3: oklch(91.5% 0.009 55);
@@ -67,34 +148,9 @@
   --shade: 32% 0.03 50;
   --lit: 100% 0.005 80;
   --deep: 7% 0.01 40;
-  --font-display: "General Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-display);
-  --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --radius-card: 8px;
-  --radius-input: 6px;
-  --radius-pill: 999px;
-  --radius-stock: 8px;
-  --rule-hair: 1px;
   --shadow-card: 0 1px 2px oklch(20% 0.01 35 / 0.05);
-  --edge-stock:
-    inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07),
-    0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
-  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.3);
-  --cast-stock-lift: 12px 10px 18px -8px oklch(var(--shade) / 0.3);
-  --press-groove:
-    inset 1px 1.5px 2px oklch(var(--shade) / 0.16), inset -1px -1px 0 oklch(var(--lit) / 0.9),
-    0 0 0 0.5px oklch(var(--shade) / 0.2);
-  --tracking-display: -0.03em;
-  --display-weight: 600;
 }
-
-/* Dark mode: the `dark` class on <html>, set by the appearance control (src/appearance.ts)
- * and before the first paint by the head script (appearance-head.ts). Warm greys that
- * match Fabric's own dark theme; accents are lighter so text and focus rings keep 4.5:1. */
-:root.dark {
-  color-scheme: dark;
-  --color-error: oklch(72% 0.15 27);
-  --color-success: oklch(74% 0.12 150);
+:root.dark[data-brand="clay"] {
   --color-paper: oklch(19.5% 0.008 50);
   --color-paper-2: oklch(23.5% 0.009 50);
   --color-paper-3: oklch(27.5% 0.01 50);
@@ -118,5 +174,111 @@
   --shade: 4% 0.01 40;
   --lit: 34% 0.01 55;
   --deep: 3% 0.01 40;
+  --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.4);
+}
+
+:root[data-brand="ocean"] {
+  --color-paper: #F3F6FA;
+  --color-paper-2: #E9EEF5;
+  --color-paper-3: #DDE4ED;
+  --color-ink: #1B2430;
+  --color-ink-2: #2B3645;
+  --color-muted: #556275;
+  --color-rule: #D9E1EB;
+  --color-rule-2: #C3CEDB;
+  --color-accent: #1D5FBF;
+  --color-accent-ink: #1B2430;
+  --color-accent-2: #1D5FBF;
+  --color-focus: #1D5FBF;
+  --color-cotton: #FFFFFF;
+  --color-desk: #EEF2F8;
+  --color-print: #1B2430;
+  --color-board: #1B2430;
+  --color-board-type: #F3F6FA;
+  --color-paid: #1D5FBF;
+  --tex-cotton: none;
+  --tex-desk: none;
+  --shade: 32% 0.03 255;
+  --lit: 100% 0.005 250;
+  --deep: 7% 0.01 255;
+  --shadow-card: 0 1px 2px oklch(20% 0.01 250 / 0.06);
+}
+:root.dark[data-brand="ocean"] {
+  --color-paper: #0D131A;
+  --color-paper-2: #17202A;
+  --color-paper-3: #1F2A36;
+  --color-ink: #E5ECF4;
+  --color-ink-2: #CBD5E1;
+  --color-muted: #A3B0C0;
+  --color-rule: #243140;
+  --color-rule-2: #2D3A49;
+  --color-accent: #8AB4F8;
+  --color-accent-ink: #E5ECF4;
+  --color-accent-2: #8AB4F8;
+  --color-focus: #8AB4F8;
+  --color-cotton: #17202A;
+  --color-desk: #0A1016;
+  --color-print: #E5ECF4;
+  --color-board: #070B10;
+  --color-board-type: #E5ECF4;
+  --color-paid: #8AB4F8;
+  --tex-cotton: none;
+  --tex-desk: none;
+  --shade: 4% 0.01 255;
+  --lit: 34% 0.01 255;
+  --deep: 3% 0.01 255;
+  --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.4);
+}
+
+:root[data-brand="forest"] {
+  --color-paper: #F3F5F0;
+  --color-paper-2: #E9EDE5;
+  --color-paper-3: #DDE3D8;
+  --color-ink: #1E2A21;
+  --color-ink-2: #2D3A30;
+  --color-muted: #5A685D;
+  --color-rule: #DAE1D5;
+  --color-rule-2: #C5CEBF;
+  --color-accent: #2F6B3A;
+  --color-accent-ink: #1E2A21;
+  --color-accent-2: #2F6B3A;
+  --color-focus: #2F6B3A;
+  --color-cotton: #FFFFFF;
+  --color-desk: #EEF1EA;
+  --color-print: #1E2A21;
+  --color-board: #1E2A21;
+  --color-board-type: #F3F5F0;
+  --color-paid: #2F6B3A;
+  --tex-cotton: none;
+  --tex-desk: none;
+  --shade: 32% 0.03 145;
+  --lit: 100% 0.005 140;
+  --deep: 7% 0.01 145;
+  --shadow-card: 0 1px 2px oklch(20% 0.01 250 / 0.06);
+}
+:root.dark[data-brand="forest"] {
+  --color-paper: #0E1410;
+  --color-paper-2: #19221B;
+  --color-paper-3: #212C24;
+  --color-ink: #E6EEE7;
+  --color-ink-2: #CCD8CE;
+  --color-muted: #A6B4A9;
+  --color-rule: #26322A;
+  --color-rule-2: #2F3D32;
+  --color-accent: #8FD19E;
+  --color-accent-ink: #E6EEE7;
+  --color-accent-2: #8FD19E;
+  --color-focus: #8FD19E;
+  --color-cotton: #19221B;
+  --color-desk: #0A0F0C;
+  --color-print: #E6EEE7;
+  --color-board: #070B08;
+  --color-board-type: #E6EEE7;
+  --color-paid: #8FD19E;
+  --tex-cotton: none;
+  --tex-desk: none;
+  --shade: 4% 0.01 145;
+  --lit: 34% 0.01 145;
+  --deep: 3% 0.01 145;
   --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.4);
 }

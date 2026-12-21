@@ -400,7 +400,7 @@
   color: var(--color-print);
 }
 .cmd--board {
-  background: var(--color-ink-2);
+  background: color-mix(in oklab, var(--color-board-type) 10%, var(--color-board));
   color: var(--color-board-type);
 }
 .cmd__text {
