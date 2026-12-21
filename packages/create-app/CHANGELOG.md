@@ -1,5 +1,11 @@
 # @fabric-kit/create-app
 
+## 0.7.1
+
+### Patch Changes
+
+- 812f015: New apps get the neutral Fabric favicon, matching the neutral default theme.
+
 ## 0.7.0
 
 ## 0.6.1
