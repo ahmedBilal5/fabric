@@ -1,7 +1,7 @@
 name: Release
 
-# Opens a "Version packages" PR from pending changesets. Merging that PR publishes
-# the new versions to npm.
+# Opens a "Version packages" PR from pending changesets and runs CI on it. Merging that
+# PR publishes the new versions to npm.
 #
 # Publishing uses npm trusted publishing: npm trusts this workflow file in this
 # repository, so no npm token is stored anywhere and every version gets provenance.
@@ -17,6 +17,7 @@ concurrency: release-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
+  actions: write # starts CI on the "Version packages" PR
   id-token: write # lets npm verify that this workflow is publishing
 
 jobs:
@@ -42,6 +43,7 @@ jobs:
       # No NPM_TOKEN or NODE_AUTH_TOKEN: if either is set, npm uses it instead of
       # trusted publishing.
       - name: Create release PR or publish
+        id: changesets
         uses: changesets/action@v1
         with:
           version: pnpm changeset version
@@ -50,3 +52,11 @@ jobs:
           commit: Version packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # GitHub runs no workflows for a PR opened or updated with the built-in token, so
+      # the "Version packages" PR would never get the `check` that `main` requires.
+      # Starting CI by hand on its branch is allowed, and its checks count for the PR.
+      - name: Run CI on the release PR
+        if: steps.changesets.outputs.hasChangesets == 'true'
+        run: gh workflow run ci.yml --ref changeset-release/main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
