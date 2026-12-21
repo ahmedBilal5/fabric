@@ -11,6 +11,7 @@ import {
   INSTALL_COMMAND,
   NPM_URL,
   ROADMAP_URL,
+  STORY_URL,
   WHATS_NEW,
 } from "./links";
 import { SiteHeader } from "./SiteHeader";
@@ -444,6 +445,9 @@ export function App() {
             </li>
             <li>
               <a href={NPM_URL}>Packages on npm</a>
+            </li>
+            <li>
+              <a href={STORY_URL}>The story behind Fabric</a>
             </li>
             <li>
               <a href={`${GITHUB_URL}/blob/main/LICENSE`}>License</a>

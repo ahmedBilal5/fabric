@@ -21,22 +21,7 @@ This file is the source of truth for scope. Issue state is the source of truth f
 | 8     | Public API settled: no MUI re-exports or MUI components under Fabric names, the `Fabric` prefix everywhere, labels as written, API lists in CI, one shared version (0.3.0)                                   | #83–#88   |
 | 9     | Docs: writing rules, site-wide mode and brand, an editing pass over every page, design tokens, icon gallery, responsive demo, theme builder (colors, font, corner radius), Known limitations, version policy | #89–#99   |
 | 10    | MUI compatibility: a weekly build against the next MUI major, an MUI class-name check in CI, screenshot tests of one story per component, an upgrade checklist                                               | #100–#102 |
-
-## Phase 11: Neutral default and brand-aware site
-
-Fabric's default theme is the clay brand on warm grays. Make the default neutral, keep Clay as a sample brand, and let the site follow the brand as well as the mode.
-
-| Issue | Name                        | Package                               | Size |
-| ----- | --------------------------- | ------------------------------------- | ---- |
-| #154  | Neutral default theme       | design-tokens, theme, site, Storybook | L    |
-| #155  | Site pages follow the brand | site                                  | M    |
-| #156  | Story link in the footer    | site                                  | S    |
-
-**#154 Neutral default theme.** White backgrounds and plain grays in light mode, neutral near-black backgrounds in dark mode, and a near-black primary (near-white in dark mode). Clay becomes a sample brand beside Ocean and Forest; the appearance control and the Storybook toolbar list Fabric, Clay, Ocean and Forest. Status colors and the chart palette don't change. A breaking visual change, so it ships as a minor release with a changelog that shows how to keep the clay look.
-
-**#155 Site pages follow the brand.** The brand is set on `<html>` before the first paint, like the mode, and each brand has its own values for the site's color variables in light and dark mode. Depends on #154.
-
-**#156 Story link in the footer.** A "The story behind Fabric" link in the landing page footer, to the post on the maintainer's site.
+| 11    | Neutral default theme with Clay, Ocean and Forest as sample brands; the site follows the brand; a link to the story behind Fabric                                                                            | #154–#156 |
 
 ## 1.0
 
