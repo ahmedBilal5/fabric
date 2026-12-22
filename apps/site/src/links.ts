@@ -5,6 +5,8 @@ export const GITHUB_URL = "https://github.com/ahmedBilal5/fabric";
 /** The pinned roadmap issue: every planned item and what has shipped. */
 export const ROADMAP_URL = `${GITHUB_URL}/issues/42`;
 export const NPM_URL = "https://www.npmjs.com/org/fabric-kit";
+/** The maintainer's post about how Fabric started. */
+export const STORY_URL = "https://ahmedbilal5.github.io/work/fabric/";
 export const INSTALL_COMMAND = "pnpm add @fabric-kit/components @fabric-kit/theme";
 export const CREATE_COMMAND = "npm create @fabric-kit/app@latest";
 
@@ -30,6 +32,6 @@ export function docsUrl(id?: string): string {
  * visitors see what changed.
  */
 export const WHATS_NEW = {
-  label: "MUI compatibility",
-  text: "Fabric is now built and tested every week against the next MUI major, MUI 10 today, so breaking changes show up before the release.",
+  label: "Neutral default",
+  text: "The default theme is now white and gray with a near-black primary color, and this site follows the brand you pick. The old warm look is the Clay brand.",
 };
