@@ -1,5 +1,15 @@
 # @fabric-kit/components
 
+## 0.7.1
+
+### Patch Changes
+
+- @fabric-kit/design-tokens@0.7.1
+- @fabric-kit/hooks@0.7.1
+- @fabric-kit/icons@0.7.1
+- @fabric-kit/primitives@0.7.1
+- @fabric-kit/theme@0.7.1
+
 ## 0.7.0
 
 ### Patch Changes
