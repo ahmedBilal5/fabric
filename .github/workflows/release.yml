@@ -52,9 +52,9 @@ jobs:
           commit: Version packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      # GitHub runs no workflows for a PR opened or updated with the built-in token, so
-      # the "Version packages" PR would never get the `check` that `main` requires.
-      # Starting CI by hand on its branch is allowed, and its checks count for the PR.
+      # GitHub holds the CI run for the "Version packages" PR until someone approves it,
+      # because the built-in token opened the PR. Starting CI on the branch here shows
+      # results early; the held run still has to be approved before the PR can merge.
       - name: Run CI on the release PR
         if: steps.changesets.outputs.hasChangesets == 'true'
         run: gh workflow run ci.yml --ref changeset-release/main
