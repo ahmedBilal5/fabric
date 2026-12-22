@@ -4,8 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
-  # The release workflow starts CI on the "Version packages" PR this way: GitHub runs no
-  # workflows for PRs opened with the built-in token, and `main` needs a passing `check`.
+  # The release workflow starts CI on the "Version packages" branch this way, so its
+  # results show before the PR's own run (held for approval) is approved.
   workflow_dispatch:
 
 concurrency:
