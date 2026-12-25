@@ -3,16 +3,16 @@
  * variables, so prefer `var(--mui-palette-*)` in styles and use these values
  * only where a raw color is unavoidable (e.g. canvas drawing, charts).
  *
- * The default is neutral: a near-black primary (`brand.primary`) on plain grays,
- * with white backgrounds. Status colors keep their conventional hues (green success, amber warning, red error,
- * blue info and running). Every token has a dark-scheme counterpart in `dark`.
+ * The default is slate: a slate charcoal primary (`brand.primary`) on cool slate grays,
+ * with white cards on an off-white page. Status colors keep their conventional hues
+ * (green success, amber warning, red error, blue info and running). Every token has a dark-scheme counterpart in `dark`.
  */
 // --- Brand ---
 export const brand = {
-  primary: "#171717",
-  primaryLight: "#525252",
-  secondary: "#525252",
-  navy: "#000000",
+  primary: "#334155",
+  primaryLight: "#64748B",
+  secondary: "#64748B",
+  navy: "#1E293B",
   yellow: "#FFC000",
   info: "#00AEEF",
   grayDark: "#58595B",
@@ -21,46 +21,46 @@ export const brand = {
 
 // --- Text ---
 export const text = {
-  primary: "#171717",
-  secondary: "#666666",
-  medium: "#404040",
-  muted: "#737373",
-  disabled: "#A3A3A3",
+  primary: "#1E293B",
+  secondary: "#5E6E82",
+  medium: "#334155",
+  muted: "#64748B",
+  disabled: "#94A3B8",
   inverse: "#ffffff",
-  heading: "#171717",
+  heading: "#1E293B",
 } as const;
 
 // --- Surface / Background ---
 export const surface = {
-  primary: "#ffffff",
-  secondary: "#FFFFFF",
-  tertiary: "#F5F5F5",
-  brandLight: "#F5F5F5",
+  primary: "#FFFFFF",
+  secondary: "#F8FAFC",
+  tertiary: "#F1F5F9",
+  brandLight: "#F1F5F9",
   info: "#e6f7fe",
   warning: "#fff6d9",
   overlay: "rgba(0, 0, 0, 0.08)",
   // Semantic backgrounds
-  queued: "#F5F5F5",
+  queued: "#F1F5F9",
   running: "#EBF9FF",
   success: "#F2FAF0",
   warningBg: "#FEF6EC",
   cancelled: "#FCF1ED",
   error: "#FFEBEB",
-  suspended: "#EBEBEB",
+  suspended: "#E2E8F0",
   archived: "#E7E9EE",
   unknown: "#E7ECEE",
 } as const;
 
 export const scrollbar = {
-  thumb: "#979797",
+  thumb: "#94A3B8",
 } as const;
 
 // --- Border ---
 export const border = {
-  default: "#E5E5E5",
-  light: "#F0F0F0",
-  strong: "#A3A3A3",
-  focus: "#171717",
+  default: "#E2E8F0",
+  light: "#F1F5F9",
+  strong: "#94A3B8",
+  focus: "#334155",
 } as const;
 
 // --- Status ---
@@ -72,7 +72,7 @@ export const status = {
   error: "#C60000",
   info: "#1F6FB2",
   published: "#0277BD",
-  queued: "#666666",
+  queued: "#64748B",
   running: "#0277BD",
   cancelled: "#C2410C",
   suspended: "#757575",
@@ -101,76 +101,76 @@ export const chip = {
     archived: "#575757",
     unknown: "#455A64",
   },
-  default: { bg: "#F5F5F5", text: "#616161", border: "#E5E5E5", solid: "#666666" },
-  disabled: { bg: "#F5F5F5", text: "#C7C7C7", border: "#EBEBEB" },
+  default: { bg: "#F1F5F9", text: "#475569", border: "#E2E8F0", solid: "#64748B" },
+  disabled: { bg: "#F1F5F9", text: "#CBD5E1", border: "#E2E8F0" },
 } as const;
 
 // --- Tag ---
 export const tag = {
-  textHover: "#404040",
-  dualSub: "#525252",
+  textHover: "#334155",
+  dualSub: "#475569",
 } as const;
 
 // --- Field ---
 export const field = {
-  label: "#666666",
-  labelHover: "#404040",
-  underline: "#BDBDBD",
+  label: "#5E6E82",
+  labelHover: "#334155",
+  underline: "#CBD5E1",
 } as const;
 
 // --- Picker ---
 export const picker = {
   sunday: "#A30000",
-  selected: "#EBEBEB",
-  weekday: "#404040",
-  nav: "#666666",
+  selected: "#E2E8F0",
+  weekday: "#334155",
+  nav: "#5E6E82",
 } as const;
 
 // --- Tab ---
 export const tab = {
-  hover: "#171717",
-  disabled: "#D4D4D4",
-  text: "#666666",
-  textHover: "#404040",
-  hoverBg: "#F5F5F5",
-  pressText: "#0A0A0A",
+  hover: "#1E293B",
+  disabled: "#CBD5E1",
+  text: "#5E6E82",
+  textHover: "#334155",
+  hoverBg: "#F1F5F9",
+  pressText: "#0F172A",
 } as const;
 
 export const stepper = {
   checkedBg: "#F1F9F1",
-  disabledBg: "#EBEBEB",
-  label: "#0A0A0A",
+  disabledBg: "#E2E8F0",
+  label: "#0F172A",
 } as const;
 
 // --- Menu ---
 export const menu = {
-  textHover: "#171717",
-  bgHover: "#F5F5F5",
-  bgPress: "#EBEBEB",
+  textHover: "#1E293B",
+  bgHover: "#F1F5F9",
+  bgPress: "#E2E8F0",
 } as const;
 
 export const accordion = {
-  hoverBg: "#FAFAFA",
+  hoverBg: "#F8FAFC",
 } as const;
 
 export const appShell = {
-  text: "#666666",
-  hover: "#171717",
-  toggleBg: "#F5F5F5",
-  toggleBgHover: "#FAFAFA",
-  toggleBgPress: "#EBEBEB",
-  badgeBg: "#D4D4D4",
+  text: "#5E6E82",
+  hover: "#1E293B",
+  toggleBg: "#F1F5F9",
+  toggleBgHover: "#F8FAFC",
+  toggleBgPress: "#E2E8F0",
+  badgeBg: "#CBD5E1",
 } as const;
 
 // --- Action (interactive elements) ---
 export const action = {
-  primary: "#171717",
-  primaryHover: "#333333",
-  primaryActive: "#000000",
-  secondary: "#171717",
-  secondaryHover: "#262626",
-  disabled: "#A3A3A3",
-  selected: "#F5F5F5",
+  primary: "#334155",
+  primaryHover: "#1E293B",
+  primaryActive: "#0F172A",
+  secondary: "#334155",
+  secondaryHover: "#1E293B",
+  disabled: "#94A3B8",
+  selected: "#F1F5F9",
 } as const;
 
 // --- Labels (categorical) ---
@@ -212,35 +212,35 @@ export const chart = {
 export const others = {
   blue: "#0a6fc4",
   black: "#000000",
-  gray: "#8F8F8F",
-  lightGray: "#C7C7C7",
+  gray: "#94A3B8",
+  lightGray: "#CBD5E1",
 } as const;
 // --- Dark mode overrides ---
 export const dark = {
   brand: {
-    primary: "#FAFAFA",
-    primaryLight: "#E5E5E5",
-    secondary: "#D4D4D4",
-    navy: "#E5E5E5",
+    primary: "#CBD5E1",
+    primaryLight: "#E2E8F0",
+    secondary: "#94A3B8",
+    navy: "#E2E8F0",
     yellow: "#ffd54d",
     info: "#67d4f1",
     grayDark: "#a3a5a8",
     grayLight: "#6b6e70",
   },
   text: {
-    primary: "#FAFAFA",
-    secondary: "#A3A3A3",
-    medium: "#D4D4D4",
-    muted: "#8F8F8F",
-    disabled: "#737373",
-    inverse: "#0A0A0A",
-    heading: "#FAFAFA",
+    primary: "#E2E8F0",
+    secondary: "#94A3B8",
+    medium: "#CBD5E1",
+    muted: "#8494A8",
+    disabled: "#64748B",
+    inverse: "#0F172A",
+    heading: "#F1F5F9",
   },
   surface: {
-    primary: "#171717",
-    secondary: "#0A0A0A",
-    tertiary: "#262626",
-    brandLight: "#262626",
+    primary: "#161B22",
+    secondary: "#0E1117",
+    tertiary: "#1F2630",
+    brandLight: "#1F2630",
     info: "#1A2630",
     warning: "#2a2010",
     overlay: "rgba(0, 0, 0, 0.4)",
@@ -254,7 +254,7 @@ export const dark = {
     archived: "rgba(160, 160, 160, 0.16)",
     unknown: "rgba(160, 160, 160, 0.16)",
   },
-  border: { default: "#404040", light: "#2E2E2E", strong: "#666666", focus: "#FAFAFA" },
+  border: { default: "#334155", light: "#1E293B", strong: "#475569", focus: "#CBD5E1" },
   /** Text on the dark status tints. Error is lighter than `status.error` to reach 4.5:1 on its tint. */
   statusText: {
     running: "#67d4f1",
@@ -281,40 +281,40 @@ export const dark = {
   chip: {
     default: {
       bg: "rgba(160, 160, 160, 0.16)",
-      text: "#A3A3A3",
-      border: "#404040",
-      solid: "#A3A3A3",
+      text: "#94A3B8",
+      border: "#334155",
+      solid: "#94A3B8",
     },
-    disabled: { bg: "rgba(160, 160, 160, 0.08)", text: "#737373", border: "#2E2E2E" },
+    disabled: { bg: "rgba(160, 160, 160, 0.08)", text: "#64748B", border: "#1E293B" },
   },
   tag: {
-    textHover: "#E5E5E5",
-    dualSub: "#D4D4D4",
+    textHover: "#E2E8F0",
+    dualSub: "#CBD5E1",
   },
   field: {
-    label: "#A3A3A3",
-    labelHover: "#E5E5E5",
-    underline: "#5C5C5C",
+    label: "#94A3B8",
+    labelHover: "#E2E8F0",
+    underline: "#475569",
   },
   picker: {
     sunday: "#e57373",
-    selected: "rgba(250, 250, 250, 0.16)",
-    weekday: "#A3A3A3",
-    nav: "#A3A3A3",
+    selected: "rgba(203, 213, 225, 0.16)",
+    weekday: "#94A3B8",
+    nav: "#94A3B8",
   },
   tab: {
-    hover: "#FAFAFA",
-    disabled: "#737373",
-    text: "#A3A3A3",
-    textHover: "#E5E5E5",
+    hover: "#E2E8F0",
+    disabled: "#64748B",
+    text: "#94A3B8",
+    textHover: "#E2E8F0",
     hoverBg: "rgba(255, 255, 255, 0.08)",
-    pressText: "#FAFAFA",
+    pressText: "#F1F5F9",
   },
   // Opaque so the connector line never shows through a step icon.
   stepper: {
     checkedBg: "#1c434a",
-    disabledBg: "#2E2E2E",
-    label: "#FAFAFA",
+    disabledBg: "#1E293B",
+    label: "#E2E8F0",
   },
   menu: {
     textHover: "#FFFFFF",
@@ -325,12 +325,12 @@ export const dark = {
     hoverBg: "rgba(255, 255, 255, 0.04)",
   },
   appShell: {
-    text: "#A3A3A3",
-    hover: "#FAFAFA",
+    text: "#94A3B8",
+    hover: "#E2E8F0",
     toggleBg: "rgba(160, 160, 160, 0.12)",
     toggleBgHover: "rgba(160, 160, 160, 0.16)",
     toggleBgPress: "rgba(160, 160, 160, 0.24)",
-    badgeBg: "#404040",
+    badgeBg: "#334155",
   },
   // The same eight hues, stepped for dark surfaces.
   chart: {
@@ -346,12 +346,12 @@ export const dark = {
     ],
   },
   action: {
-    primary: "#FAFAFA",
+    primary: "#CBD5E1",
     primaryHover: "rgba(255, 255, 255, 0.08)",
-    primaryActive: "#E5E5E5",
-    secondary: "#E5E5E5",
-    secondaryHover: "#FAFAFA",
-    disabled: "#737373",
+    primaryActive: "#E2E8F0",
+    secondary: "#CBD5E1",
+    secondaryHover: "#E2E8F0",
+    disabled: "#64748B",
     selected: "rgba(255, 255, 255, 0.12)",
   },
 } as const;

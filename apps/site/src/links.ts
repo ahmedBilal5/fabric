@@ -32,6 +32,6 @@ export function docsUrl(id?: string): string {
  * visitors see what changed.
  */
 export const WHATS_NEW = {
-  label: "Neutral default",
-  text: "The default theme is now white and gray with a near-black primary color, and this site follows the brand you pick. The old warm look is the Clay brand.",
+  label: "Slate default",
+  text: "The default theme is now a soft slate: white cards on an off-white page, with a slate primary color. The Theming page shows how to keep 0.7's neutral look.",
 };
