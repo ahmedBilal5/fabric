@@ -1,6 +1,6 @@
 {
   "name": "@fabric-kit/canvas-builder",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Node-based workflow canvas builder for Fabric apps, built on React Flow.",
   "license": "MIT",
   "author": "Ahmed Bilal",
