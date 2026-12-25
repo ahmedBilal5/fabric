@@ -1,5 +1,11 @@
 # @fabric-kit/create-app
 
+## 0.8.0
+
+### Patch Changes
+
+- 2240e60: The starter app's favicon uses the slate colors of the new default theme.
+
 ## 0.7.1
 
 ### Patch Changes
