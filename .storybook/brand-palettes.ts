@@ -2,7 +2,7 @@
  * Colors for the sample brands in the Storybook toolbar, in plain values so both
  * the preview (MUI themes, see themes.ts) and the manager (Storybook's own UI,
  * see sb-themes.ts) can read them. The manager bundle can't import workspace
- * packages, so Fabric's own (neutral) values are copied from `@fabric-kit/design-tokens`.
+ * packages, so Fabric's own (slate) values are copied from `@fabric-kit/design-tokens`.
  * Clay is the warm look Fabric's default theme had before 0.7.
  *
  * Each brand sets its neutrals too (backgrounds, text, dividers), not only its
@@ -39,38 +39,38 @@ export interface BrandPalette {
 
 export const BRAND_PALETTES = {
   fabric: {
-    title: "Fabric (neutral)",
+    title: "Fabric (slate)",
     light: {
-      primary: "#171717",
+      primary: "#334155",
       primaryContrast: "#FFFFFF",
-      secondary: "#525252",
+      secondary: "#64748B",
       secondaryContrast: "#FFFFFF",
-      bg: "#FFFFFF",
+      bg: "#F8FAFC",
       paper: "#FFFFFF",
-      subtle: "#F5F5F5",
-      text: "#171717",
-      textSecondary: "#666666",
-      textDisabled: "#A3A3A3",
-      divider: "#E5E5E5",
-      selected: "#171717",
-      dividerLight: "#F0F0F0",
-      borderStrong: "#D4D4D4",
+      subtle: "#F1F5F9",
+      text: "#1E293B",
+      textSecondary: "#58677B",
+      textDisabled: "#94A3B8",
+      divider: "#E2E8F0",
+      selected: "#334155",
+      dividerLight: "#F1F5F9",
+      borderStrong: "#CBD5E1",
     },
     dark: {
-      primary: "#FAFAFA",
-      primaryContrast: "#0A0A0A",
-      secondary: "#D4D4D4",
-      secondaryContrast: "#0A0A0A",
-      bg: "#0A0A0A",
-      paper: "#171717",
-      subtle: "#121212",
-      text: "#FAFAFA",
-      textSecondary: "#A3A3A3",
-      textDisabled: "#737373",
-      divider: "#404040",
-      selected: "#404040",
-      dividerLight: "#2E2E2E",
-      borderStrong: "#404040",
+      primary: "#CBD5E1",
+      primaryContrast: "#0F172A",
+      secondary: "#94A3B8",
+      secondaryContrast: "#0F172A",
+      bg: "#0E1117",
+      paper: "#161B22",
+      subtle: "#12161C",
+      text: "#E2E8F0",
+      textSecondary: "#94A3B8",
+      textDisabled: "#64748B",
+      divider: "#334155",
+      selected: "#334155",
+      dividerLight: "#1E293B",
+      borderStrong: "#475569",
     },
   },
   clay: {

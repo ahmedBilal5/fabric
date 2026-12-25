@@ -7,7 +7,7 @@ nav: Foundations/Theming
 import * as ThemeBuilderStories from "../../../../../packages/components/src/ThemePreview.stories";
 import { ThemeBuilder } from "../../../src/docs/ThemeBuilder";
 
-Fabric ships one theme: white backgrounds, neutral grays, a near-black primary color (near-white in dark mode), Geist type, and full light and dark color schemes. It is an ordinary MUI theme, so everything MUI's theming guide says applies. This page covers the common changes.
+Fabric ships one theme: white cards on an off-white page, cool slate grays, a slate charcoal primary color (light slate in dark mode), Geist type, and full light and dark color schemes. It is an ordinary MUI theme, so everything MUI's theming guide says applies. This page covers the common changes.
 
 ## Build a theme
 
@@ -70,7 +70,7 @@ The appearance control in the site header switches this site and every live exam
 
 | Theme | Light primary | Dark primary |
 | --- | --- | --- |
-| Fabric (default) | Near-black `#171717` | Near-white `#FAFAFA` |
+| Fabric (default) | Slate `#334155` | Light slate `#CBD5E1` |
 | Clay | Clay `#B23E2A` | `#EB8E74` |
 | Ocean | Blue `#1D5FBF` | `#8AB4F8` |
 | Forest | Green `#2F6B3A` | `#8FD19E` |
@@ -102,6 +102,37 @@ export const theme = createFabricTheme({
         text: { primary: '#F0ECE8', secondary: '#B5ACA3', disabled: '#776E66' },
         background: { default: '#151210', paper: '#2A2420' },
         divider: '#4A423B',
+      },
+    },
+  },
+});
+```
+
+### Keep the neutral look
+
+Version 0.7 had a neutral default: plain grays on white with a near-black primary color. To keep it, pass its colors to `createFabricTheme`:
+
+```tsx
+import { createFabricTheme } from '@fabric-kit/theme';
+
+export const theme = createFabricTheme({
+  colorSchemes: {
+    light: {
+      palette: {
+        primary: { main: '#171717', contrastText: '#FFFFFF' },
+        secondary: { main: '#525252', contrastText: '#FFFFFF' },
+        text: { primary: '#171717', secondary: '#666666', disabled: '#A3A3A3' },
+        background: { default: '#FFFFFF', paper: '#FFFFFF' },
+        divider: '#E5E5E5',
+      },
+    },
+    dark: {
+      palette: {
+        primary: { main: '#FAFAFA', contrastText: '#0A0A0A' },
+        secondary: { main: '#D4D4D4', contrastText: '#0A0A0A' },
+        text: { primary: '#FAFAFA', secondary: '#A3A3A3', disabled: '#737373' },
+        background: { default: '#0A0A0A', paper: '#171717' },
+        divider: '#404040',
       },
     },
   },
