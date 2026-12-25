@@ -49,7 +49,7 @@ export const BRAND_PALETTES = {
       paper: "#FFFFFF",
       subtle: "#F1F5F9",
       text: "#1E293B",
-      textSecondary: "#5E6E82",
+      textSecondary: "#58677B",
       textDisabled: "#94A3B8",
       divider: "#E2E8F0",
       selected: "#334155",

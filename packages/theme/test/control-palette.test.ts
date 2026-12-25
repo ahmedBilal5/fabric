@@ -7,7 +7,7 @@ const control = (t: typeof theme, scheme: "light" | "dark") =>
 describe("palette.control", () => {
   it("keeps Fabric's own control colors", () => {
     expect(control(theme, "light")).toEqual({
-      label: "#5E6E82",
+      label: "#58677B",
       labelHover: "#334155",
       underline: "#CBD5E1",
       disabled: "#CBD5E1",

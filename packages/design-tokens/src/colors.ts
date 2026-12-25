@@ -22,7 +22,7 @@ export const brand = {
 // --- Text ---
 export const text = {
   primary: "#1E293B",
-  secondary: "#5E6E82",
+  secondary: "#58677B",
   medium: "#334155",
   muted: "#64748B",
   disabled: "#94A3B8",
@@ -113,7 +113,7 @@ export const tag = {
 
 // --- Field ---
 export const field = {
-  label: "#5E6E82",
+  label: "#58677B",
   labelHover: "#334155",
   underline: "#CBD5E1",
 } as const;
@@ -123,14 +123,14 @@ export const picker = {
   sunday: "#A30000",
   selected: "#E2E8F0",
   weekday: "#334155",
-  nav: "#5E6E82",
+  nav: "#58677B",
 } as const;
 
 // --- Tab ---
 export const tab = {
   hover: "#1E293B",
   disabled: "#CBD5E1",
-  text: "#5E6E82",
+  text: "#58677B",
   textHover: "#334155",
   hoverBg: "#F1F5F9",
   pressText: "#0F172A",
@@ -154,7 +154,7 @@ export const accordion = {
 } as const;
 
 export const appShell = {
-  text: "#5E6E82",
+  text: "#58677B",
   hover: "#1E293B",
   toggleBg: "#F1F5F9",
   toggleBgHover: "#F8FAFC",
